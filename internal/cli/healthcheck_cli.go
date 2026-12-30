@@ -33,7 +33,7 @@ func healthcheck(args []string) error {
 	}
 	defer res.Body.Close()
 	b, _ := io.ReadAll(io.LimitReader(res.Body, 4096))
-	if res.StatusCode != http.StatusOK || !bytes.Contains(b, []byte(`"magpie"`)) {
+	if res.StatusCode != http.StatusOK || !bytes.Contains(b, []byte(`"sparrow"`)) {
 		return fmt.Errorf("%s answers %s, not as a sparrow gateway", base, res.Status)
 	}
 	return nil

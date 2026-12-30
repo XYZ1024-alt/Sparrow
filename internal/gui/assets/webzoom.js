@@ -103,6 +103,6 @@
     dispatchEvent(new Event("resize"));
   };
   let n = 100;
-  try { n = JSON.parse(localStorage.getItem("magpie.textSize")) || 100; } catch { /* the default */ }
+  try { n = JSON.parse(localStorage.getItem("sparrow.textSize")) || 100; } catch { /* the default */ }
   if (Number.isInteger(n) && n > 100 && n <= 200) webZoom(n);
 })();

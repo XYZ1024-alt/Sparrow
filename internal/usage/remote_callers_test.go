@@ -42,7 +42,7 @@ func TestRemoteCallersByDeviceAgentAndKey(t *testing.T) {
 	Append(ok(Record{Time: at(8), Agent: "claude", Provider: "anthropic", Model: "claude-opus-4-5", ClientIP: "::1"}))
 	Append(ok(Record{Time: at(8), Agent: "claude", Provider: "anthropic", Model: "claude-opus-4-5"}))
 	Append(Record{Time: at(8), Agent: "pi", ClientIP: "192.168.1.13", Status: 401, Rejected: true})
-	Append(ok(Record{Time: at(8), Agent: "magpie-router", Provider: "openai", Model: "gpt-5-nano", ClientIP: "192.168.1.14"}))
+	Append(ok(Record{Time: at(8), Agent: "sparrow-router", Provider: "openai", Model: "gpt-5-nano", ClientIP: "192.168.1.14"}))
 	Append(ok(Record{Time: at(8), Agent: "hermes", Provider: "openai", Model: "gpt-5", ClientIP: "192.168.1.15", Source: SourceReported}))
 
 	// another computer's own calls, brought here by sync: that gateway's

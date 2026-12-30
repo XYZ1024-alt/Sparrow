@@ -35,7 +35,7 @@ import (
 // its CRC-32 and its bytes; a bad entry ends the read, and the entries
 // before it stand.
 
-const requestDiskMagic = "magpie-requests-v1\n"
+const requestDiskMagic = "sparrow-requests-v1\n"
 
 func requestDiskPath() string {
 	return filepath.Join(filepath.Dir(sessions.CachePath()), "requests-v1.bin")

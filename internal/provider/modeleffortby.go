@@ -69,7 +69,7 @@ func setModelEffortBy(ref, by string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	by = strings.TrimPrefix(strings.TrimSpace(by), "magpie/")
+	by = strings.TrimPrefix(strings.TrimSpace(by), "sparrow/")
 	key := p.ID + "/" + model
 	if by != "" {
 		if err := classifierWhy(by); err != nil {

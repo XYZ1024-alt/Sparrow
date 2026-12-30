@@ -390,7 +390,7 @@ type Request struct {
 	// (chatAudioOf), set with audioOn on Chat.
 	chatAudio chatAudioShape
 	// pdfOn is set on a Chat Completions request built for a plugin or
-	// remote-magpie model known to take PDF input (takesPDF, chatPDFOn): an
+	// remote-sparrow model known to take PDF input (takesPDF, chatPDFOn): an
 	// inline PDF the user gave goes to it as a Chat file part (chatPDFPart)
 	// rather than attachmentText. Third-party Chat upstreams stay on
 	// attachmentText since their file part support is uneven (#934).
@@ -782,7 +782,7 @@ type Usage struct {
 	// It is never accumulated from earlier usage.
 	cacheCreationHasCounts bool
 	// cacheUnknown: the reply said its vendor counts no cache tokens
-	// (a plugin's magpie_cache_unknown), so a CacheRead of 0 is not a miss
+	// (a plugin's sparrow_cache_unknown), so a CacheRead of 0 is not a miss
 	cacheUnknown bool
 	// marked: it is told to another magpie, with Estimated and
 	// cacheUnknown said (Request.marked)
@@ -830,7 +830,7 @@ type Usage struct {
 	// Deferred is what the reply counted of earlier requests of its
 	// conversation or turn, which their own replies couldn't (cUsage's
 	// MagpieDeferred, Usage.after): billed with this one and told apart as
-	// magpie_deferred (billable, never context, #9584), never added to its
+	// sparrow_deferred (billable, never context, #9584), never added to its
 	// prompt
 	Deferred *Usage `json:"deferred,omitempty"`
 	// Estimated is how much of the counts above is a plugin's estimate

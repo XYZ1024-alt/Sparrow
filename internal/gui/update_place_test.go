@@ -41,7 +41,7 @@ func TestUpdateTakesTheMacTerminalBuild(t *testing.T) {
 			http.NotFound(w, r)
 			return
 		}
-		json.NewEncoder(w).Encode(update.Release{Version: "0.1.11", URL: "https://github.com/yetone/magpie-releases/releases/tag/v0.1.11",
+		json.NewEncoder(w).Encode(update.Release{Version: "0.1.11", URL: "https://github.com/XYZ1024-alt/Sparrow/releases/tag/v0.1.11",
 			Assets: map[string]update.Asset{
 				update.BinaryAsset(): {URL: "http://" + r.Host + "/asset"}}})
 	}))

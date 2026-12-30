@@ -600,7 +600,7 @@ func refetchCmd(id string) tea.Cmd {
 		ctx, keys := provider.CountKeysRead(ctx)
 		ms, dropped, err := p.Refetch(ctx)
 		if h := provider.RemoteReachHint(*p, err); h != "" {
-			// a Remote magpie not connected to: what to check there
+			// a Remote sparrow not connected to: what to check there
 			return flashMsg{text: p.Name + ": " + trf("no model list · %s · m asks again", h)}
 		}
 		if err != nil {
@@ -1045,7 +1045,7 @@ func addCmd(p provider.Provider) tea.Cmd {
 			return flashMsg{text: text, ok: true}
 		}
 		if h := provider.RemoteReachHint(*saved, err); h != "" {
-			// a Remote magpie not connected to: what to check on its
+			// a Remote sparrow not connected to: what to check on its
 			// computer, not Go's words cut short (remote_reach.go)
 			return flashMsg{text: text + " · " + h}
 		}

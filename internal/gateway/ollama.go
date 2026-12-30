@@ -130,7 +130,7 @@ func ollamaCapabilities(e provider.Entry) []string {
 
 // ollamaArch is the architecture every model is told as: model_info's
 // keys are named after it.
-const ollamaArch = "magpie"
+const ollamaArch = "sparrow"
 
 // ollamaModified stands in for when a model was pulled, which no model
 // here was.

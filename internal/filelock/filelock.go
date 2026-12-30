@@ -72,7 +72,7 @@ func Lock(path string, wait time.Duration) (unlock func(), held bool) {
 		if time.Since(start) > wait {
 			f.Close()
 			stuck.Store(path, struct{}{})
-			log.Printf("%s: another magpie held it for %v; going on without it", path, wait)
+			log.Printf("%s: another sparrow held it for %v; going on without it", path, wait)
 			return func() {}, false
 		}
 		time.Sleep(5 * time.Millisecond)

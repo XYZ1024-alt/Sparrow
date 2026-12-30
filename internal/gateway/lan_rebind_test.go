@@ -57,7 +57,7 @@ func TestReboundPageRefused(t *testing.T) {
 		t.Fatal("a browser at a localhost subdomain:", c)
 	}
 	// an agent sends no browser marks, whatever name it was given
-	if c := call("POST", evil, "Authorization", "Bearer magpie", "User-Agent", "claude-cli/2.1"); c != 200 || !reached {
+	if c := call("POST", evil, "Authorization", "Bearer sparrow", "User-Agent", "claude-cli/2.1"); c != 200 || !reached {
 		t.Fatal("an agent:", c)
 	}
 	t.Setenv("SPARROW_PUBLIC_URL", "https://magpie.example.net")
@@ -68,7 +68,7 @@ func TestReboundPageRefused(t *testing.T) {
 	if c := call("GET", evil, append([]string{"Authorization", "Bearer " + secrets[0]}, chrome...)...); c != 200 || !reached {
 		t.Fatal("with an enabled gateway key:", c)
 	}
-	if c := call("GET", evil, append([]string{"Authorization", "Bearer sk-magpie-wrong"}, chrome...)...); c != http.StatusForbidden || reached {
+	if c := call("GET", evil, append([]string{"Authorization", "Bearer sk-sparrow-wrong"}, chrome...)...); c != http.StatusForbidden || reached {
 		t.Fatal("with a wrong key:", c)
 	}
 }

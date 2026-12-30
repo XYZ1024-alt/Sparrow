@@ -18,7 +18,7 @@
 // Each engine hands the buttons over differently: Chromium (WebView2 and a
 // browser tab) and WebKit (the Mac) as button 3 and 4; WebKitGTK as button
 // 0 for both, with an auxclick, and the window (titlebar_gtk3.go) says
-// which in window.magpieSide as it is pressed. app.js imports this at the
+// which in window.sparrowSide as it is pressed. app.js imports this at the
 // start; the tray panel has no sub-pages.
 (() => {
   const ahead = []; // what Back closed, the last one first: { at, go }
@@ -90,9 +90,9 @@
   // which side button an event is of; WebKitGTK's is told by the window
   function side(e) {
     if (SIDE[e.button]) return SIDE[e.button];
-    const h = window.magpieSide;
+    const h = window.sparrowSide;
     if (e.type !== "auxclick" || e.button !== 0 || !h) return 0;
-    window.magpieSide = null;
+    window.sparrowSide = null;
     return e.timeStamp - h.at < 10000 ? SIDE[h.b] || 0 : 0;
   }
   // Chromium goes back in the webview's own history on these buttons, and a

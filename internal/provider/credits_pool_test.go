@@ -56,7 +56,7 @@ func TestCodexSeatsShareTheWorkspacesCredits(t *testing.T) {
 	if in[0].CreditsPool != "" {
 		t.Error("the cached card was written to")
 	}
-	// GET /v1/magpie/quotas says it too, and never the workspace's id
+	// GET /v1/sparrow/quotas says it too, and never the workspace's id
 	told := cardsReport(out, nil, nil, time.Now(), false)
 	if told[1].CreditsPool != first {
 		t.Errorf("the report's pool %q, want %q", told[1].CreditsPool, first)

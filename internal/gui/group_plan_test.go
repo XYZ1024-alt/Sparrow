@@ -173,7 +173,7 @@ func TestGroupPlanAndSaveOverAPin(t *testing.T) {
 
 // groups/patterns reads what is typed into a group's editor as the
 // gateway reads a saved group's patterns: Go's regexp syntax the editor's
-// JavaScript reads otherwise or refuses, and an id after "magpie/", match
+// JavaScript reads otherwise or refuses, and an id after "sparrow/", match
 // what the saved group routes to; a model's id and a regexp magpie can't
 // read are refused, each saying which.
 func TestGroupPatternsRoute(t *testing.T) {

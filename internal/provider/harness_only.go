@@ -22,7 +22,7 @@ import (
 var harnessOnly = lazyre.New(`(?i)only available (?:on|with|via|in|to|for use with) agentic harness`)
 
 // HarnessOnlyHint says what the refusal means and what to do.
-const HarnessOnlyHint = "OpenRouter serves this free model only to requests from an agent app it lists at openrouter.ai/apps, which magpie's own requests (a model test) are not; the model without :free is served to any request"
+const HarnessOnlyHint = "OpenRouter serves this free model only to requests from an agent app it lists at openrouter.ai/apps, which sparrow's own requests (a model test) are not; the model without :free is served to any request"
 
 // HarnessOnly says whether an error body is OpenRouter's refusal of a
 // request not from an agent app it lists.

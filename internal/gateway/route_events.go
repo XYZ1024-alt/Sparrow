@@ -19,7 +19,7 @@ import (
 // GitHub): a display on the LAN, an ESP32 screen, shows every agent's
 // requests as they are routed (started, each try, its first content,
 // fallback, done) without knowing their sessions, which
-// /v1/magpie/route asks for, and without the full trace, which names
+// /v1/sparrow/route asks for, and without the full trace, which names
 // accounts, folders and errors and is told to this computer alone.
 //
 // GET routeSnapshotPath is the requests going now and a cursor; GET
@@ -31,8 +31,8 @@ import (
 // key held to a budget, models or accounts, which is told no one else's
 // requests.
 const (
-	routeSnapshotPath = "/v1/magpie/route-events/snapshot"
-	routeEventsPath   = "/v1/magpie/route-events"
+	routeSnapshotPath = "/v1/sparrow/route-events/snapshot"
+	routeEventsPath   = "/v1/sparrow/route-events"
 	// routeEventsKeep is how many changes the feed keeps for a reader
 	// that fell behind, or reconnects with the cursor it last had
 	routeEventsKeep = 512
@@ -47,7 +47,7 @@ var routeEventsRecheck = time.Second
 
 // routeEventsRefused is what another machine is told while magpie isn't
 // shared with it.
-const routeEventsRefused = "magpie's routing events are told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries an enabled gateway key (Authorization: Bearer <key> or x-api-key: <key>); a read-only key reads them too"
+const routeEventsRefused = "sparrow's routing events are told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries an enabled gateway key (Authorization: Bearer <key> or x-api-key: <key>); a read-only key reads them too"
 
 // routeActivity is what the feed tells of a request. ID is the route's,
 // never a session's, an account's or a key's; Attempt counts from 1.
@@ -224,7 +224,7 @@ func routeEventsAllowed(w http.ResponseWriter, r *http.Request) bool {
 		writeError(w, provider.Chat, http.StatusForbidden, routeEventsRefused)
 		return false
 	}
-	return !refuseHeld(w, r, "this gateway key is held to a budget, models or accounts, so it is told no one else's routing: GET /v1/magpie/usage/requests tells it its own calls")
+	return !refuseHeld(w, r, "this gateway key is held to a budget, models or accounts, so it is told no one else's routing: GET /v1/sparrow/usage/requests tells it its own calls")
 }
 
 // activitySnapshot is the requests going now, by id, and the cursor of

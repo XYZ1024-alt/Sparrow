@@ -139,7 +139,6 @@ func fresh(t *testing.T) {
 // being made.
 const describedWithin = 10 * time.Second
 
-
 // forgetRouting clears what routing keeps for the gateway's life — each
 // provider's turn, each candidate's failures, tokens and media requests,
 // each weighted round, how fast each answered lately — so a test run again
@@ -231,7 +230,7 @@ func TestOpenRouterSharedPoolRateLimitRestsOneModel(t *testing.T) {
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "from b") {
 		t.Fatalf("group reply: %d %s", rec.Code, rec.Body.String())
 	}
-	if rec.Header().Get("X-Magpie-OpenRouter-Limit-Source") != "" {
+	if rec.Header().Get("X-Sparrow-OpenRouter-Limit-Source") != "" {
 		t.Fatal("internal OpenRouter routing detail reached the client")
 	}
 	if first := s.trace.routes[len(s.trace.routes)-1].Tries[0]; first.Rest == nil || first.Rest.Key != "orf/x/a:free" {
@@ -267,7 +266,7 @@ func TestOpenRouterSharedPoolDirectReplyHidesRoutingHeader(t *testing.T) {
 	if rec.Code != http.StatusTooManyRequests {
 		t.Fatalf("direct reply: %d %s", rec.Code, rec.Body.String())
 	}
-	if got := rec.Header().Get("X-Magpie-OpenRouter-Limit-Source"); got != "" {
+	if got := rec.Header().Get("X-Sparrow-OpenRouter-Limit-Source"); got != "" {
 		t.Fatalf("internal routing header leaked: %q", got)
 	}
 }

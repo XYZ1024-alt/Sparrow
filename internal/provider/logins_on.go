@@ -544,7 +544,7 @@ func codexOwnAccessToken(l savedLogin, stale string) (tok, accountID string, err
 // codexSharedLapse is why a saved ChatGPT account sharing Codex's sign-in
 // on another workspace can't be used once its access token is gone.
 func codexSharedLapse(user string) string {
-	return user + "'s sign-in has expired: it is one sign-in with Codex's, which is on another workspace now, so magpie can't renew it without signing Codex out. Sign in again, or switch Codex to it"
+	return user + "'s sign-in has expired: it is one sign-in with Codex's, which is on another workspace now, so sparrow can't renew it without signing Codex out. Sign in again, or switch Codex to it"
 }
 
 // codexOwnWorkspace is the workspace the saved ChatGPT account l is, for

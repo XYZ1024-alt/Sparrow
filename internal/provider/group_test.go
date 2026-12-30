@@ -34,7 +34,7 @@ func TestAutoGroupsSameModel(t *testing.T) {
 		t.Fatalf("groups: %+v", gs)
 	}
 
-	// a Remote magpie lists its models by the remote's ids, its provider's
+	// a Remote sparrow lists its models by the remote's ids, its provider's
 	// name before the model's: claude/claude-sonnet-5 on another
 	// computer's magpie is in the group of claude-sonnet-5 with the
 	// Claude Code here (baranwang on X)
@@ -43,7 +43,7 @@ func TestAutoGroupsSameModel(t *testing.T) {
 		{ID: "mini/claude/claude-sonnet-5", Model: "claude/claude-sonnet-5", Name: "claude/claude-sonnet-5", Provider: &Provider{ID: "mini", Preset: RemoteMagpiePreset}},
 	}, nil)
 	if len(gs) != 1 || gs[0].ID != "auto-claude-sonnet-5" || !slices.Equal(gs[0].Members, []string{"claude/claude-sonnet-5", "mini/claude/claude-sonnet-5"}) {
-		t.Fatalf("a Remote magpie's model: %+v", gs)
+		t.Fatalf("a Remote sparrow's model: %+v", gs)
 	}
 }
 

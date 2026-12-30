@@ -28,9 +28,9 @@ const (
 
 // keyMarks begin the keys magpie's gateway takes: its local key
 // (gateway.LocalKey, an app's own of it) and the ones made for other
-// computers (access.Prefix, and the older sk-magpie-). keyHex is how many
+// computers (access.Prefix, and the older sk-sparrow-). keyHex is how many
 // hex digits come after.
-var keyMarks = [][]byte{[]byte("local-"), []byte("sk-magpie-key-"), []byte("sk-magpie-")}
+var keyMarks = [][]byte{[]byte("local-"), []byte("sk-sparrow-key-"), []byte("sk-sparrow-")}
 
 const keyHex = 48
 

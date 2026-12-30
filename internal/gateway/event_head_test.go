@@ -146,7 +146,7 @@ func plainDeltas(proto provider.Protocol) [][]string {
 			join([]string{start(0, `{"type":"text","text":""}`), delta(0, "text_delta", "text", "one"), delta(5, "text_delta", "text", " <tool"),
 				delta(0, "text_delta", "text", " two"), `{"type":"content_block_stop","index":0}`}),
 			join([]string{start(0, `{"type":"text","text":""}`), `{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"a","stop_reason":"refusal"}}`,
-				`{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"b"},"usage":{"output_tokens":50,"magpie_searches":2}}`, `{"type":"content_block_stop","index":0}`}),
+				`{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"b"},"usage":{"output_tokens":50,"sparrow_searches":2}}`, `{"type":"content_block_stop","index":0}`}),
 			join([]string{start(0, `{"type":"server_tool_use","id":"s1","name":"deepseek_web_search","input":{}}`), delta(0, "input_json_delta", "partial_json", `{"query":`),
 				delta(0, "input_json_delta", "partial_json", `"q"}`), `{"type":"content_block_stop","index":0}`}),
 		}

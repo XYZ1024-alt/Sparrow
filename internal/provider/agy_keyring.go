@@ -115,11 +115,11 @@ func agySystemEntry(user string) (agyKeyring, error) {
 	case "linux":
 		p, err := exec.LookPath("secret-tool")
 		if err != nil {
-			return nil, errors.New("magpie needs secret-tool (libsecret-tools) to switch agy's account here")
+			return nil, errors.New("sparrow needs secret-tool (libsecret-tools) to switch agy's account here")
 		}
 		return agySecretTool{path: p, user: user}, nil
 	}
-	return nil, fmt.Errorf("magpie doesn't switch agy's account on %s", runtime.GOOS)
+	return nil, fmt.Errorf("sparrow doesn't switch agy's account on %s", runtime.GOOS)
 }
 
 // agyUnifiedFlag is the file whose being there has an agy whose home is
@@ -152,7 +152,7 @@ func (s agySlots) onUnified() (bool, error) {
 	case errors.Is(err, fs.ErrNotExist):
 		return false, nil
 	}
-	return false, fmt.Errorf("magpie can't tell which of agy's sign-ins agy reads (%v)", err)
+	return false, fmt.Errorf("sparrow can't tell which of agy's sign-ins agy reads (%v)", err)
 }
 
 // Read is the entry agy reads, or the other when that one holds none: a
@@ -352,7 +352,7 @@ func (s agySecretTool) Read() (string, error) {
 	case errors.As(err, &exit) && exit.ExitCode() == 1 && strings.TrimSpace(errOut.String()) == "" && ctx.Err() == nil:
 		return "", errAgyNoEntry
 	}
-	return "", errors.New("the Secret Service didn't give agy's sign-in to magpie")
+	return "", errors.New("the Secret Service didn't give agy's sign-in to sparrow")
 }
 
 func (s agySecretTool) Write(value string) error {

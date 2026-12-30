@@ -145,7 +145,7 @@ func upstreamTier(b []byte) string {
 	return ""
 }
 
-// A reply passed back to another magpie (a Remote magpie provider there)
+// A reply passed back to another magpie (a Remote sparrow provider there)
 // says the tier the request went to its vendor at here, and whether the
 // vendor's own word in the body tells anything. That magpie records them
 // as its own: its request goes to this one at the tier it asked, this
@@ -156,10 +156,10 @@ func upstreamTier(b []byte) string {
 const (
 	// tierSentHeader is the tier the reply's request went to the vendor
 	// at, as the log keeps it (Record.TierSent); tierNone for none
-	tierSentHeader = "X-Magpie-Tier-Sent"
+	tierSentHeader = "X-Sparrow-Tier-Sent"
 	// tierUnsaidHeader is "1" when the reply's "auto"/"default" tell
 	// nothing (servedTierAt)
-	tierUnsaidHeader = "X-Magpie-Tier-Unsaid"
+	tierUnsaidHeader = "X-Sparrow-Tier-Unsaid"
 	tierNone         = "none"
 )
 
@@ -180,7 +180,7 @@ func stampTier(h http.Header, p provider.Provider, sent string) {
 
 // tierThere adds to passed, the headers of a remote magpie's reply that go
 // to the try, what it said of its tier (stampTier). Only a remote magpie's
-// are read: a vendor's X-Magpie- headers are never taken.
+// are read: a vendor's X-Sparrow- headers are never taken.
 func tierThere(p provider.Provider, got, passed http.Header) http.Header {
 	if !p.IsRemoteMagpie() {
 		return passed

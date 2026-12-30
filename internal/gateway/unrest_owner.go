@@ -19,7 +19,7 @@ import (
 // beside `magpie serve`): its Try now and a replaced key lift the rest
 // where requests are routed, not in a process that routes none (mayne_wong
 // on X: Try now answered 400, and only a restart let the account be asked).
-const UnrestPath = "/v1/magpie/unrest"
+const UnrestPath = "/v1/sparrow/unrest"
 
 // unrestRefused: why an ask to lift a rest is turned away. Only a program
 // on this computer asks, never a web page or anything a proxy hands on: a
@@ -27,11 +27,11 @@ const UnrestPath = "/v1/magpie/unrest"
 func unrestRefused(r *http.Request) string {
 	switch {
 	case !local(r):
-		return "magpie lifts a rest only when a program on this computer asks, over loopback"
+		return "sparrow lifts a rest only when a program on this computer asks, over loopback"
 	case fromBrowser(r):
-		return "magpie doesn't lift a rest when a web page asks: use Try now in magpie's window"
+		return "sparrow doesn't lift a rest when a web page asks: use Try now in sparrow's window"
 	case !loopbackHost(r.Host):
-		return "magpie lifts a rest only on a call to localhost or a loopback address, not " + r.Host
+		return "sparrow lifts a rest only on a call to localhost or a loopback address, not " + r.Host
 	}
 	return ""
 }
@@ -68,7 +68,7 @@ func (s *Server) unrestAsked(w http.ResponseWriter, r *http.Request) {
 func OwnerUnrest(ctx context.Context, key string, all bool) (bool, error) {
 	base := ownerURL()
 	if base == "" {
-		return false, fmt.Errorf("the gateway listens at %s, not on this computer's loopback, so its rests are lifted in the magpie serving it", Addr())
+		return false, fmt.Errorf("the gateway listens at %s, not on this computer's loopback, so its rests are lifted in the sparrow serving it", Addr())
 	}
 	body, _ := json.Marshal(map[string]any{"key": key, "all": all})
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
@@ -80,7 +80,7 @@ func OwnerUnrest(ctx context.Context, key string, all bool) (bool, error) {
 	req.Header.Set("Content-Type", "application/json")
 	res, err := selfAsks.Do(req)
 	if err != nil {
-		return false, fmt.Errorf("no magpie answers at %s, where the gateway is served, so the rest wasn't lifted: start the gateway, then try again", base)
+		return false, fmt.Errorf("no sparrow answers at %s, where the gateway is served, so the rest wasn't lifted: start the gateway, then try again", base)
 	}
 	defer res.Body.Close()
 	b, _ := io.ReadAll(io.LimitReader(res.Body, 64<<10))
@@ -90,11 +90,11 @@ func OwnerUnrest(ctx context.Context, key string, all bool) (bool, error) {
 			Lifted bool `json:"lifted"`
 		}
 		if json.Unmarshal(b, &out) != nil {
-			return false, errors.New("the magpie serving the gateway at " + base + " answered the ask to lift a rest with something unreadable")
+			return false, errors.New("the sparrow serving the gateway at " + base + " answered the ask to lift a rest with something unreadable")
 		}
 		return out.Lifted, nil
 	case http.StatusNotFound, http.StatusMethodNotAllowed:
-		return false, fmt.Errorf("the magpie serving the gateway at %s is an older version that can't be asked to lift a rest: update it, or use Try now in its own window", base)
+		return false, fmt.Errorf("the sparrow serving the gateway at %s is an older version that can't be asked to lift a rest: update it, or use Try now in its own window", base)
 	}
 	var e struct {
 		Error struct {
@@ -102,7 +102,7 @@ func OwnerUnrest(ctx context.Context, key string, all bool) (bool, error) {
 		} `json:"error"`
 	}
 	if json.Unmarshal(b, &e) == nil && e.Error.Message != "" {
-		return false, fmt.Errorf("the magpie serving the gateway at %s refused to lift the rest: %s", base, e.Error.Message)
+		return false, fmt.Errorf("the sparrow serving the gateway at %s refused to lift the rest: %s", base, e.Error.Message)
 	}
-	return false, fmt.Errorf("the magpie serving the gateway at %s answered %d to the ask to lift a rest", base, res.StatusCode)
+	return false, fmt.Errorf("the sparrow serving the gateway at %s answered %d to the ask to lift a rest", base, res.StatusCode)
 }

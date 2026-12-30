@@ -127,7 +127,7 @@ func loopGuardMessage(msg string) bool {
 // failed reply, and every error event of a stream, is asked whether it is
 // one, and making them on each ask was about 120 allocations a request.
 var loopNeedles = sync.OnceValue(func() []string {
-	needles := []string{"magpie ended this reply"}
+	needles := []string{"sparrow ended this reply"}
 	for _, n := range loopNotices {
 		// the blank form names no channel, only its count
 		before, _, _ := strings.Cut(n.blank, "%d")

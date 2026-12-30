@@ -52,7 +52,7 @@ func bodyFromOf(r *http.Request) bodyFrom {
 func (f bodyFrom) said() string {
 	var b strings.Builder
 	if f.magpie {
-		b.WriteString("sent by another magpie")
+		b.WriteString("sent by another sparrow")
 	} else {
 		b.WriteString("sent")
 	}
@@ -73,7 +73,7 @@ func (f bodyFrom) said() string {
 // remoteHint is whether f could be another magpie passing its agents'
 // turns on as a key+URL (OpenAI-compatible) provider: uncompressed, not
 // sent as a magpie, and from another computer or through a proxy. Added
-// as a Remote magpie provider instead, the sending magpie compresses each
+// as a Remote sparrow provider instead, the sending magpie compresses each
 // turn against the one before (remote_dict.go), which a slow hop needs
 // far more than a longer wait.
 func (f bodyFrom) remoteHint() bool {
@@ -81,7 +81,7 @@ func (f bodyFrom) remoteHint() bool {
 }
 
 // remoteHintSay is the 408's advice when remoteHint holds.
-const remoteHintSay = " If the client is another magpie, add this magpie to it as a Remote magpie provider rather than an OpenAI-compatible URL: it then sends each turn compressed against the one before."
+const remoteHintSay = " If the client is another sparrow, add this sparrow to it as a Remote sparrow provider rather than an OpenAI-compatible URL: it then sends each turn compressed against the one before."
 
 // bodyPace is how fast n bytes came between first and last (unix
 // nanoseconds), and, of a body of said length d, how long the rest would
@@ -112,7 +112,7 @@ func bodyPace(n, d, first, last int64) string {
 
 // bodyStalledSaid is what the 408 of a body that stopped coming for idle
 // adds: the hop it came through, how much came and at what pace, and the
-// Remote magpie advice where it may apply, as unroutedBodyMsg says them
+// Remote sparrow advice where it may apply, as unroutedBodyMsg says them
 // for a body still arriving. "" for a request no watch holds.
 func bodyStalledSaid(r *http.Request, idle time.Duration) string {
 	u := unroutedOf(r.Context())

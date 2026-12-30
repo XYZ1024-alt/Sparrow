@@ -34,8 +34,8 @@ func TestAnthropicSafeguardsPolicyRefusal(t *testing.T) {
 		{"refused by anthropic", anthropicRefusedBy400, true, true},
 		{"content filtering policy", anthropicContentFilter400, true, false},
 		{"prefixed content filtering policy", `{"error":{"message":"Claude: Output blocked by content filtering policy."}}`, true, false},
-		{"nested magpie safeguards trailer", `{"error":{"type":"invalid_request_error","message":"` + anthropicSafeguardsAUPMsg + `\n\nmagpie: claude-opus-5-5 refused this request (safety filter: safeguards) via claude"}}`, true, true},
-		{"nested magpie safeguards code only", `{"error":{"type":"invalid_request_error","message":"blocked\n\nmagpie: claude-opus-5-5 refused this request (safety filter: safeguards) via claude"}}`, true, true},
+		{"nested magpie safeguards trailer", `{"error":{"type":"invalid_request_error","message":"` + anthropicSafeguardsAUPMsg + `\n\nsparrow: claude-opus-5-5 refused this request (safety filter: safeguards) via claude"}}`, true, true},
+		{"nested magpie safeguards code only", `{"error":{"type":"invalid_request_error","message":"blocked\n\nsparrow: claude-opus-5-5 refused this request (safety filter: safeguards) via claude"}}`, true, true},
 		{"connection refused by anthropic is not refusal", `{"error":{"type":"api_error","message":"dial tcp: connection refused by Anthropic"}}`, false, false},
 		{"assistant reply quoting safeguards is not refusal", `{"id":"m1","type":"message","role":"assistant","content":[{"type":"text","text":"` + anthropicSafeguardsAUPMsg + `"}]}`, false, false},
 	} {
@@ -47,7 +47,7 @@ func TestAnthropicSafeguardsPolicyRefusal(t *testing.T) {
 			if got := safeguardsAUPRefusal(note); got != tc.safeguards {
 				t.Fatalf("safeguardsAUPRefusal(%q) = %v, want %v", note, got, tc.safeguards)
 			}
-			if tc.name == "nested magpie safeguards trailer" && strings.Contains(note, "magpie:") {
+			if tc.name == "nested magpie safeguards trailer" && strings.Contains(note, "sparrow:") {
 				t.Fatalf("nested magpie trailer not stripped: %q", note)
 			}
 		})
@@ -178,9 +178,9 @@ func TestAnthropicSafeguardsSkipsAllClaudeChannelsAllowsOtherVendors(t *testing.
 		b := &scripted{replies: []reply{{200, "text/event-stream", anthropicAnswer}}}
 		c := &scripted{replies: []reply{{200, "text/event-stream", anthropicAnswer}}}
 		saveAnthropic(t, "local-claude", "claude-opus-5-5", a)
-		saveAnthropic(t, "remote-magpie", "claude-opus-5-5", b)
+		saveAnthropic(t, "remote-sparrow", "claude-opus-5-5", b)
 		saveAnthropic(t, "devin-relay", "claude-opus-5-5", c)
-		refusalGroup(t, "local-claude/claude-opus-5-5", "remote-magpie/claude-opus-5-5", "devin-relay/claude-opus-5-5")
+		refusalGroup(t, "local-claude/claude-opus-5-5", "remote-sparrow/claude-opus-5-5", "devin-relay/claude-opus-5-5")
 
 		s := New()
 		code, body := sendTo(s, "/v1/messages", `{"model":"group/g","max_tokens":10,"stream":true,"messages":[{"role":"user","content":"hi"}]}`)
@@ -197,8 +197,8 @@ func TestAnthropicSafeguardsSkipsAllClaudeChannelsAllowsOtherVendors(t *testing.
 		devin := &scripted{replies: []reply{{400, "application/json", anthropicRefusedBy400}}}
 		other := &scripted{replies: []reply{{200, "text/event-stream", anthropicAnswer}}}
 		saveAnthropic(t, "devin-relay", "claude-opus-5-5", devin)
-		saveAnthropic(t, "remote-magpie", "claude-opus-5-5", other)
-		refusalGroup(t, "devin-relay/claude-opus-5-5", "remote-magpie/claude-opus-5-5")
+		saveAnthropic(t, "remote-sparrow", "claude-opus-5-5", other)
+		refusalGroup(t, "devin-relay/claude-opus-5-5", "remote-sparrow/claude-opus-5-5")
 
 		s := New()
 		code, body := sendTo(s, "/v1/messages", `{"model":"group/g","max_tokens":10,"stream":true,"messages":[{"role":"user","content":"hi"}]}`)
@@ -212,11 +212,11 @@ func TestAnthropicSafeguardsSkipsAllClaudeChannelsAllowsOtherVendors(t *testing.
 
 	t.Run("nested magpie safeguards trailer stops outer claude group", func(t *testing.T) {
 		fresh(t)
-		nested := &scripted{replies: []reply{{400, "application/json", `{"type":"error","error":{"type":"invalid_request_error","message":"` + anthropicSafeguardsAUPMsg + `\n\nmagpie: claude-opus-5-5 refused this request (safety filter: safeguards) via claude"}}`}}}
+		nested := &scripted{replies: []reply{{400, "application/json", `{"type":"error","error":{"type":"invalid_request_error","message":"` + anthropicSafeguardsAUPMsg + `\n\nsparrow: claude-opus-5-5 refused this request (safety filter: safeguards) via claude"}}`}}}
 		other := &scripted{replies: []reply{{200, "text/event-stream", anthropicAnswer}}}
-		saveAnthropic(t, "remote-magpie", "claude-opus-5-5", nested)
+		saveAnthropic(t, "remote-sparrow", "claude-opus-5-5", nested)
 		saveAnthropic(t, "local-claude", "claude-opus-5-5", other)
-		refusalGroup(t, "remote-magpie/claude-opus-5-5", "local-claude/claude-opus-5-5")
+		refusalGroup(t, "remote-sparrow/claude-opus-5-5", "local-claude/claude-opus-5-5")
 
 		s := New()
 		code, body := sendTo(s, "/v1/messages", `{"model":"group/g","max_tokens":10,"stream":true,"messages":[{"role":"user","content":"hi"}]}`)

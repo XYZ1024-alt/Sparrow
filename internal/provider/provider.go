@@ -272,7 +272,7 @@ type Provider struct {
 	// AAAblwzw on X); "" sends none. Off by default, kept on this
 	// computer.
 	CodexContinue string `json:"codexContinue,omitempty"`
-	// KeepSelf, on a Remote magpie that turned out to be this magpie
+	// KeepSelf, on a Remote sparrow that turned out to be this magpie
 	// (SelfAnswered), keeps it in routing anyway: left alone, such a
 	// provider is left out (SelfLeftOut). It is this computer's own, as
 	// sync's copy of the provider on the other computer points at a
@@ -508,7 +508,7 @@ type Provider struct {
 	// gateway's ark_flex.go).
 	Flex bool `json:"flex,omitempty"`
 
-	// UpstreamProviders, on a Remote magpie, `upstream-providers=on`, names each
+	// UpstreamProviders, on a Remote sparrow, `upstream-providers=on`, names each
 	// of its models in the agents' lists by the provider serving it on
 	// the other magpie, the first in a chain of them: "Claude Sonnet 5 ·
 	// Office › RelayA", whatever that magpie's own Provider in model names
@@ -608,7 +608,7 @@ type Provider struct {
 	// NativeCompaction has Codex's compaction_trigger go to the provider
 	// as Codex sent it, and the compaction the provider writes back go to
 	// Codex as it came (#1099), where magpie otherwise asks the model for
-	// a summary and hands Codex that (its "magpie1:" compaction). Only a
+	// a summary and hands Codex that (its "sparrow1:" compaction). Only a
 	// provider whose wire carries it takes it (CarriesCompaction): a
 	// Responses API (Sub2API, a remote magpie), a ChatGPT account, GitHub
 	// Copilot's GPT models. Such a compaction is sealed by the key or
@@ -680,17 +680,17 @@ type Provider struct {
 	// HTTP/2 (kepner_53726 on Discord: a company gateway whose HTTP/2
 	// connections broke mid-reply with "tls: bad record MAC" while
 	// HTTP/1.1 to it held). A provider the user added, a preset vendor's
-	// and Remote magpie take it (TakesHTTP1), for the hosts of their own
+	// and Remote sparrow take it (TakesHTTP1), for the hosts of their own
 	// base URLs (UncheckedHosts); see Via.
 	HTTP1 bool `json:"http1,omitempty"`
 
 	// ClientCert and ClientKey are the PEM files of a client certificate
 	// magpie shows the provider's own HTTPS hosts when they ask for one,
 	// and ServerCA a PEM CA their certificate may be signed by beside the
-	// system's roots (#5596, clxsh, and hhdaxia on X: Remote magpie to a
+	// system's roots (#5596, clxsh, and hhdaxia on X: Remote sparrow to a
 	// magpie at home behind an Nginx that requires a client certificate,
 	// or one with `magpie mtls` on). Only a provider the user added, and
-	// Remote magpie, takes them (TakesClientCert), for the hosts of its
+	// Remote sparrow, takes them (TakesClientCert), for the hosts of its
 	// own base URLs (UncheckedHosts), on every request made for it:
 	// models, the connection test, requests, quotas; see Via.
 	ClientCert string `json:"clientCert,omitempty"`
@@ -718,7 +718,7 @@ type Provider struct {
 	// TakesResolve is; a plugin's requests are made by its host, which has
 	// no way to be told. See netproxy.WithResolve and CheckResolve.
 	Resolve map[string][]string `json:"resolve,omitempty"`
-	// Addresses are the provider's other addresses: a Remote magpie's,
+	// Addresses are the provider's other addresses: a Remote sparrow's,
 	// the same computer's magpie reached another way (evjohnicu on X: at
 	// home its LAN address, from outside through Tailscale or EasyTier),
 	// and those of one the user added with a base URL of their own, its
@@ -1285,7 +1285,7 @@ type unreadableError struct {
 }
 
 func (e *unreadableError) Error() string {
-	return fmt.Sprintf("%s can't be read (%v); magpie left it unchanged — fix it or move it aside", e.path, e.err)
+	return fmt.Sprintf("%s can't be read (%v); sparrow left it unchanged — fix it or move it aside", e.path, e.err)
 }
 
 func (e *unreadableError) Unwrap() []error { return []error{ErrUnreadable, e.err} }
@@ -1831,7 +1831,7 @@ func findIn(all []Provider, id string) (*Provider, error) {
 	if p := lookIn(all, id); p != nil {
 		return p, nil
 	}
-	return nil, fmt.Errorf("no provider %q — magpie providers lists them%s", id, readElsewhere())
+	return nil, fmt.Errorf("no provider %q — sparrow providers lists them%s", id, readElsewhere())
 }
 
 // lookIn is findIn without its error, which looks on disk for where else
@@ -1886,7 +1886,7 @@ func readElsewhere() string {
 	if def == "" || !isFile(filepath.Join(def, "providers.json")) && !isFile(filepath.Join(def, "logins.json")) {
 		return ""
 	}
-	return fmt.Sprintf("\n  this magpie reads its files from %s, as XDG_CONFIG_HOME says; the app opened from the Dock or Start menu keeps them in %s. Run it with XDG_CONFIG_HOME unset (env -u XDG_CONFIG_HOME magpie …) to use those", appdir.Config(), def)
+	return fmt.Sprintf("\n  this sparrow reads its files from %s, as XDG_CONFIG_HOME says; the app opened from the Dock or Start menu keeps them in %s. Run it with XDG_CONFIG_HOME unset (env -u XDG_CONFIG_HOME sparrow …) to use those", appdir.Config(), def)
 }
 
 // Slug derives an id from a name: "My Relay" → "my-relay".
@@ -2009,8 +2009,8 @@ func save(p Provider, picked bool, stamps stampMode) error {
 	if p.ID == "" || p.ID != Slug(p.ID) && !stored(p.ID) {
 		return fmt.Errorf("provider id must be lowercase letters, digits and dashes, not %q", p.ID)
 	}
-	if p.ID == "magpie" {
-		return errors.New(`"magpie" is what agents call the gateway itself; pick another id`)
+	if p.ID == "sparrow" {
+		return errors.New(`"sparrow" is what agents call the gateway itself; pick another id`)
 	}
 	if p.ID == strings.TrimSuffix(GroupPrefix, "/") {
 		return errors.New(`"group" starts the ids of routing groups; pick another id`)
@@ -2362,7 +2362,7 @@ func add(p Provider, once bool) (string, error) {
 	// for is taken (AddCopy).
 	for _, h := range All() {
 		if once && h.Account == nil && sameProvider(h, normalize(p)) && servesAll(h, normalize(p)) {
-			return "", fmt.Errorf("%s is already added with that key (%s); magpie provider key %s <key> changes its key", h.Name, h.ID, h.ID)
+			return "", fmt.Errorf("%s is already added with that key (%s); sparrow provider key %s <key> changes its key", h.Name, h.ID, h.ID)
 		}
 	}
 	p.ID, p.Name = freeID(p.ID), freeName(p.Name)
@@ -3492,7 +3492,7 @@ func (p *Provider) Native(model string) Protocol {
 	if len(out) == 0 {
 		return ""
 	}
-	// a remote magpie's own best API for it (magpie_prefers): its list
+	// a remote magpie's own best API for it (sparrow_prefers): its list
 	// names every API the model goes on as it is in the order its provider
 	// speaks them, Chat first, so a GPT its OpenAI key or ChatGPT sign-in
 	// serves best on Responses, and a routing group whose members are,

@@ -249,9 +249,9 @@ func ruleOnlyNote(kept []provider.RuleOnly) string {
 	case 0:
 		return ""
 	case 1:
-		return fmt.Sprintf(". No rule sent it to %s, which takes only what a rule sends it: add a rule that matches, or let the model take any request (Magpie's Routing page)", names[0])
+		return fmt.Sprintf(". No rule sent it to %s, which takes only what a rule sends it: add a rule that matches, or let the model take any request (Sparrow's Routing page)", names[0])
 	}
-	return fmt.Sprintf(". No rule sent it to %s, which take only what a rule sends them: add a rule that matches, or let a model take any request (Magpie's Routing page)", strings.Join(names, ", "))
+	return fmt.Sprintf(". No rule sent it to %s, which take only what a rule sends them: add a rule that matches, or let a model take any request (Sparrow's Routing page)", strings.Join(names, ", "))
 }
 
 // ruleOnlySkips are the words of the call's record (Call.Fallback) for the

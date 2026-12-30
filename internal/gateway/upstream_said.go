@@ -16,7 +16,7 @@ import (
 // magpie's own, after the vendor's: what magpie read of the error and
 // what to do, kept apart from the vendor's words so a user can copy
 // those as they were said, to the vendor (@gptchan404 on X).
-const magpieSays = "\nmagpie: "
+const magpieSays = "\nsparrow: "
 
 // upstreamTold is a vendor's error as the agent is told it: on its first
 // line the provider's name, the vendor's own words as it said them and

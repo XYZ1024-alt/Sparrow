@@ -20,7 +20,7 @@ func TestSharedLibraryTagged(t *testing.T) {
 	t.Cleanup(func() { SharedLibrary = was })
 	h := New().Handler()
 	get := func(tag string) *httptest.ResponseRecorder {
-		r := httptest.NewRequest("GET", "/v1/magpie/library", nil)
+		r := httptest.NewRequest("GET", "/v1/sparrow/library", nil)
 		r.RemoteAddr = "127.0.0.1:5000"
 		r.Host = "127.0.0.1:3425"
 		if tag != "" {
@@ -67,7 +67,7 @@ func TestSharedLibraryNotToAHeldKey(t *testing.T) {
 	}
 	h := lanGuard(New().Handler())
 	for i, want := range []int{http.StatusOK, http.StatusForbidden, http.StatusForbidden} {
-		r := httptest.NewRequest("GET", "/v1/magpie/library", nil)
+		r := httptest.NewRequest("GET", "/v1/sparrow/library", nil)
 		r.RemoteAddr, r.Host = "192.0.2.7:4000", "127.0.0.1:3425"
 		r.Header.Set("Authorization", "Bearer "+secrets[i])
 		w := httptest.NewRecorder()

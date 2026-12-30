@@ -46,7 +46,7 @@ func TestInfinitaryPromptCacheKeyReachesTheUpstream(t *testing.T) {
 			rec := httptest.NewRecorder()
 			r := httptest.NewRequest("POST", "http://127.0.0.1:3425/agent/infinitary/v1/responses", strings.NewReader(sent))
 			r.RemoteAddr = "127.0.0.1:50000"
-			r.Header.Set("Authorization", "Bearer magpie-infinitary")
+			r.Header.Set("Authorization", "Bearer sparrow-infinitary")
 			r.Header.Set("Content-Type", "application/json")
 			lanGuard(New().Handler()).ServeHTTP(rec, r)
 			if rec.Code != 200 {

@@ -52,7 +52,7 @@ const (
 	// RESOURCE_EXHAUSTED (code 429): …") fails as the error that code
 	// names, with the 429's reset as Retry-After, instead of reaching the
 	// client as a 200 (0.1.216, plugins#1416), and a response agy-cli
-	// estimated is marked magpie_estimated / magpie_deferred so a turn
+	// estimated is marked sparrow_estimated / sparrow_deferred so a turn
 	// books what agy counted, and a reused agy reads its step store
 	// again (plugins#1917);
 	// 0.1.218: what Google said of one account (disabled for its Terms
@@ -246,7 +246,7 @@ func AgyHasEvery() bool {
 // magpie without agy-cli is told to use agy-tui: nothing is installed.
 func MoveToAgy(ctx context.Context) ([]ImportedAccount, error) {
 	if !agyCLIListed() {
-		return nil, fmt.Errorf("Antigravity's accounts move only into the %s plugin already installed here, and it isn't: use %s for Antigravity (magpie plugin add %s)", agyCLIID, AgyTUIName, AgyTUIPackage)
+		return nil, fmt.Errorf("Antigravity's accounts move only into the %s plugin already installed here, and it isn't: use %s for Antigravity (sparrow plugin add %s)", agyCLIID, AgyTUIName, AgyTUIPackage)
 	}
 	accts := agyMoving()
 	if len(accts) == 0 {

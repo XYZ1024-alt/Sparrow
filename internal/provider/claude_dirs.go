@@ -66,7 +66,7 @@ var errClaudeKeychainLeft error = claudeKeychainLeft{}
 type claudeKeychainLeft struct{}
 
 func (claudeKeychainLeft) Error() string {
-	return "this Claude sign-in may be in the keychain, which magpie leaves alone while SPARROW_NO_KEYCHAIN is set; nothing was changed"
+	return "this Claude sign-in may be in the keychain, which sparrow leaves alone while SPARROW_NO_KEYCHAIN is set; nothing was changed"
 }
 
 func (claudeKeychainLeft) Is(target error) bool {
@@ -238,7 +238,7 @@ func markClaudeRun(user string) (release func()) {
 }
 
 // errClaudeRunning is a run in the account's directory past claudeRunWait.
-var errClaudeRunning = errors.New("Claude Code is still running on this account for magpie (its usage or a warm-up): try again in a moment")
+var errClaudeRunning = errors.New("Claude Code is still running on this account for sparrow (its usage or a warm-up): try again in a moment")
 
 // waitClaudeRuns waits until no process runs Claude Code in user's
 // directory for magpie.
@@ -744,7 +744,7 @@ func claudeListed(ls []savedLogin) string {
 // claudeLogoutLapse is why the account Claude Code was signed in to can't
 // be used once Claude Code let go of it: logged out, which revokes the
 // sign-in it held, or emptied that sign-in once Anthropic refused it.
-const claudeLogoutLapse = "Claude Code is no longer signed in; sign in again in magpie"
+const claudeLogoutLapse = "Claude Code is no longer signed in; sign in again in sparrow"
 
 // legacyClaudeLogoutLapse is claudeLogoutLapse as magpie wrote it before,
 // which took every such lapse for a /logout.
@@ -766,7 +766,7 @@ var errClaudeDirUnread = errors.New("Claude Code is writing this Claude account'
 
 // errClaudeHeld is why the account Claude Code itself is signed in to gets
 // no config directory of magpie's.
-const errClaudeHeld = "Claude Code itself is signed in to %s; magpie runs it there, not in a folder of its own"
+const errClaudeHeld = "Claude Code itself is signed in to %s; sparrow runs it there, not in a folder of its own"
 
 // claudeUnsureGrace is how long a sign-in of Claude Code's that can't be
 // read is taken for one being written. Claude Code on Windows rewrites

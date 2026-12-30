@@ -69,7 +69,7 @@ func appKeyMade(agent string) (string, error) {
 			return "", nil // made, and the write cut short: never handed out
 		}
 		if seg, ok := strings.CutSuffix(k, "-"+agent); !ok || !LocalKeySegment(seg) {
-			return "", fmt.Errorf("%s isn't a key magpie wrote", path)
+			return "", fmt.Errorf("%s isn't a key sparrow wrote", path)
 		}
 		return k, nil
 	})

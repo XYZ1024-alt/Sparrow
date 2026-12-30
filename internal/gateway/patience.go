@@ -362,10 +362,10 @@ func editsOf(moved func() bool) <-chan struct{} {
 	return provider.Edited()
 }
 
-// readdressedOf says whether any of cs is a Remote magpie saved at another
+// readdressedOf says whether any of cs is a Remote sparrow saved at another
 // address since the request read it: the user typed its new address in
 // while the request paused before asking it again (le13ure on X). nil
-// when none of cs is a Remote magpie, for a pause that never wakes early.
+// when none of cs is a Remote sparrow, for a pause that never wakes early.
 func readdressedOf(cs []candidate) func() bool {
 	if !someOf(cs, func(c *candidate) bool { return c.p.IsRemoteMagpie() }) {
 		return nil

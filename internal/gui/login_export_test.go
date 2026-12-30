@@ -66,7 +66,7 @@ func TestSigninExportWritesPrivateFiles(t *testing.T) {
 			t.Fatalf("%s: path %q", format, p)
 		}
 		file := filepath.Join(h, strings.TrimPrefix(p, "~"))
-		if format == "cliproxyapi" && !strings.Contains(file, "magpie-cliproxyapi-codex-") {
+		if format == "cliproxyapi" && !strings.Contains(file, "sparrow-cliproxyapi-codex-") {
 			t.Errorf("not in a folder of its own: %s", file)
 		}
 		data, err := os.ReadFile(file)

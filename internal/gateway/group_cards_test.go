@@ -16,20 +16,20 @@ import (
 // routing group here, showed none of the quotas of the providers the
 // group routes to, as nothing told it which they are. Another magpie's
 // list now tells each group's members' providers as this magpie's quota
-// cards go by (magpie_cards): a provider's id, a Remote magpie's member
-// under its id and the provider path there, and a Remote magpie's own
+// cards go by (sparrow_cards): a provider's id, a Remote sparrow's member
+// under its id and the provider path there, and a Remote sparrow's own
 // group by what its list told. A Remote's group whose list told nothing
 // adds none, and a group made only of such is not told at all, so the
 // magpie asking doesn't take "none" for known. An agent's list has no
-// magpie_cards.
+// sparrow_cards.
 func TestMagpieListTellsGroupCards(t *testing.T) {
 	fresh(t)
 	remote := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, `{"object":"list","data":[`+
-			`{"id":"relaya/deepseek-chat","object":"model","owned_by":"relaya","magpie_by":"Relay A","native_endpoints":["/v1/chat/completions"]},`+
-			`{"id":"group/fast","object":"model","owned_by":"office","magpie_by":"routing group","magpie_cards":["kiro","home/claude"]},`+
-			`{"id":"group/old","object":"model","owned_by":"office","magpie_by":"routing group"}]}`)
+			`{"id":"relaya/deepseek-chat","object":"model","owned_by":"relaya","sparrow_by":"Relay A","native_endpoints":["/v1/chat/completions"]},`+
+			`{"id":"group/fast","object":"model","owned_by":"office","sparrow_by":"routing group","sparrow_cards":["kiro","home/claude"]},`+
+			`{"id":"group/old","object":"model","owned_by":"office","sparrow_by":"routing group"}]}`)
 	}))
 	t.Cleanup(remote.Close)
 	if _, err := provider.Add(provider.Provider{ID: "office", Name: "Office", Key: "magpie", Preset: provider.RemoteMagpiePreset, Chat: remote.URL}); err != nil {
@@ -56,7 +56,7 @@ func TestMagpieListTellsGroupCards(t *testing.T) {
 		var out struct {
 			Data []struct {
 				ID    string          `json:"id"`
-				Cards json.RawMessage `json:"magpie_cards"`
+				Cards json.RawMessage `json:"sparrow_cards"`
 			}
 		}
 		if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil {
@@ -97,7 +97,7 @@ func TestMagpieListTellsGroupCards(t *testing.T) {
 	}
 	for id, raw := range list(false) {
 		if raw != nil {
-			t.Errorf("an agent's list tells %s magpie_cards %s", id, raw)
+			t.Errorf("an agent's list tells %s sparrow_cards %s", id, raw)
 		}
 	}
 }

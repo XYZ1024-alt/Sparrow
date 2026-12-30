@@ -203,7 +203,7 @@ func TestStartEstimateNeverAddedUp(t *testing.T) {
 			marks := ""
 			if r.in == 0 {
 				// the agy-cli plugin's, on a step of a generation booked before
-				marks = fmt.Sprintf(`,"magpie_estimated":{"input_tokens":0,"cache_read_input_tokens":%d,"cache_creation_input_tokens":0,"output_tokens":0}`, r.read)
+				marks = fmt.Sprintf(`,"sparrow_estimated":{"input_tokens":0,"cache_read_input_tokens":%d,"cache_creation_input_tokens":0,"output_tokens":0}`, r.read)
 			}
 			pid, _ := asSentFake(t, true, "text/event-stream", ariesReply(provider.Anthropic, r.in, r.read, r.out, marks))
 			return askedBy(t, New().Handler(), ariesRequest(t, pid+"/fake-claude"), head)

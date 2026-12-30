@@ -15,7 +15,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// JackyFill on X: Codex → magpie1 → (Remote magpie) → magpie2 → a ChatGPT
+// JackyFill on X: Codex → magpie1 → (Remote sparrow) → magpie2 → a ChatGPT
 // account, Fast on in magpie2 alone (here its gateway key's tier).
 // magpie1's log said "default", the ChatGPT backend's word in the body
 // that tells nothing, and nothing of the priority magpie2 sent. It now

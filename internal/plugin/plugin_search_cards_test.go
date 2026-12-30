@@ -8,7 +8,7 @@ import (
 )
 
 // The host passes magpie.searchCards === true to loaded plugins so a chat-only
-// plugin can feature-detect magpie_search SSE card support without changing
+// plugin can feature-detect sparrow_search SSE card support without changing
 // output for older magpie or OpenCode.
 func TestPluginHostAdvertisesSearchCards(t *testing.T) {
 	sandbox(t)

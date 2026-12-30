@@ -31,7 +31,7 @@ func TestWebAppAddsToHomeScreen(t *testing.T) {
 	do := func(method, path string, signedIn bool) *httptest.ResponseRecorder {
 		r := httptest.NewRequest(method, path, nil)
 		if signedIn {
-			r.AddCookie(&http.Cookie{Name: "magpie_web_3430", Value: key})
+			r.AddCookie(&http.Cookie{Name: "sparrow_web_3430", Value: key})
 		}
 		rec := httptest.NewRecorder()
 		srv.ServeHTTP(rec, r)
@@ -122,7 +122,7 @@ func TestWebAppAddsToHomeScreen(t *testing.T) {
 		{"GET", "/app.js"},
 		{"GET", "/boot.js"},
 		{"GET", "/icons/favicon.svg"},
-		{"GET", "/icons/magpie.svg"},
+		{"GET", "/icons/sparrow.svg"},
 		{"GET", "/api/state"},
 		{"GET", "/api/providers"},
 		{"GET", "/manifest.json/"},

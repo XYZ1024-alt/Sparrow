@@ -17,7 +17,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
-// An update pushed to a Remote magpie (KaCli on Discord: "本机网络质量好
+// An update pushed to a Remote sparrow (KaCli on Discord: "本机网络质量好
 // 但是上游网络不太行…从本地推给远程一个升级包"). This magpie, with the
 // better link to GitHub, downloads the release file the remote installs
 // from, for that computer's system, and sends it there with the release's
@@ -29,7 +29,7 @@ import (
 // there, which the provider's key is when the owner set it up.
 
 // errRemoteNoPush is a remote from before update.PushPath.
-const errRemoteNoPush = "the magpie there is too old to take an update pushed from here: update it on that computer once"
+const errRemoteNoPush = "the sparrow there is too old to take an update pushed from here: update it on that computer once"
 
 // remotePushLookWait bounds asking a remote what it installs from;
 // remotePushWait, sending it the file and its putting it in, a release's
@@ -39,10 +39,10 @@ const (
 	remotePushWait     = 2 * time.Hour
 )
 
-// pushing is the Remote magpies a push to is under way, by provider id.
+// pushing is the Remote sparrows a push to is under way, by provider id.
 var pushing sync.Map
 
-// RemotePush is what a Remote magpie's row offers to push to it: Have is
+// RemotePush is what a Remote sparrow's row offers to push to it: Have is
 // the version it runs, Latest the one out here. State is "behind" (a push
 // can go), "current", or why it can't take one: unsupported (Why, and a
 // package manager's Manager and Command), old, refused.
@@ -71,7 +71,7 @@ func remotePushInfo(ctx context.Context, p Provider) (RemotePush, error) {
 	}
 	var out RemoteUpdate
 	if err := json.Unmarshal(b, &out); err != nil || out.State == "" {
-		return RemotePush{}, fmt.Errorf("%s answered what isn't magpie's", remoteName(p))
+		return RemotePush{}, fmt.Errorf("%s answered what isn't sparrow's", remoteName(p))
 	}
 	r := RemotePush{State: out.State, Have: out.Version, Why: out.Why, Manager: out.Manager, Command: out.Command, asset: out.Asset}
 	if out.State == "ready" {
@@ -105,7 +105,7 @@ func RemotePushLook(ctx context.Context, p Provider, latest func(context.Context
 	return r, nil
 }
 
-// PushRemoteUpdate pushes the latest release here to the Remote magpie p
+// PushRemoteUpdate pushes the latest release here to the Remote sparrow p
 // (RemotePushLook first): the file for its system, from this magpie's
 // own copy or downloaded here, then sent with the signed list for it to
 // check. The answer is the remote's, which restarts into it once idle;
@@ -141,10 +141,10 @@ func PushRemoteUpdate(ctx context.Context, p Provider, latest func(context.Conte
 	}
 	out, err := sendPush(ctx, p, meta, path)
 	if err != nil {
-		log.Printf("update %s pushed to remote magpie %s: %v", rel.Version, remoteName(p), err)
+		log.Printf("update %s pushed to remote sparrow %s: %v", rel.Version, remoteName(p), err)
 		return RemoteUpdate{}, err
 	}
-	log.Printf("update %s pushed to remote magpie %s (%s): %s", rel.Version, remoteName(p), r.asset, out.State)
+	log.Printf("update %s pushed to remote sparrow %s (%s): %s", rel.Version, remoteName(p), r.asset, out.State)
 	if out.State == "updating" {
 		out.Version = rel.Version
 		noteRemoteUpdate(p.ID, "", RemoteUpdate{State: "pushed", Version: rel.Version}, time.Now())
@@ -223,7 +223,7 @@ func remotePushDo(ctx context.Context, p Provider, path, ctype string, body io.R
 	}
 	var out RemoteUpdate
 	if err := json.Unmarshal(b, &out); err != nil || out.State == "" {
-		return RemoteUpdate{}, fmt.Errorf("%s answered what isn't magpie's", remoteName(p))
+		return RemoteUpdate{}, fmt.Errorf("%s answered what isn't sparrow's", remoteName(p))
 	}
 	return out, nil
 }

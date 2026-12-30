@@ -36,7 +36,7 @@ func StaysHere(ctx context.Context, p Provider) bool {
 // localFolderWords are the words of LocalFolderError and LocalFolderSkip
 // that LocalFolderRefused knows them by, on a magpie that passed a request
 // on to another one.
-const localFolderWords = "works in a folder on the computer magpie runs on, so it only answers agents that connect to magpie directly on that computer"
+const localFolderWords = "works in a folder on the computer sparrow runs on, so it only answers agents that connect to sparrow directly on that computer"
 
 // LocalFolderSkip is why p was passed over (StaysHere), for the call's
 // record.

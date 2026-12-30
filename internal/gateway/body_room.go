@@ -81,7 +81,7 @@ type bodyFull struct {
 }
 
 func (e *bodyFull) Error() string {
-	return fmt.Sprintf("magpie is serving %d MiB of request bodies at once, as much as it holds (%d MiB, %s), "+
+	return fmt.Sprintf("sparrow is serving %d MiB of request bodies at once, as much as it holds (%d MiB, %s), "+
 		"and none of them ended within %s to make room for this %d MiB one; the provider was not asked",
 		e.held>>20, e.room>>20, e.why, e.waited, e.n>>20)
 }

@@ -449,7 +449,7 @@ func TestWindowHoldsDryAgainAfterReset(t *testing.T) {
 	}
 }
 
-// #2333: magpie quota --json and GET /v1/magpie/quotas reckon a window's
+// #2333: magpie quota --json and GET /v1/sparrow/quotas reckon a window's
 // whole by the same WithWindowHolds the Usage page does, which usage hands
 // provider (ReckonHolds) since provider can't read the log itself.
 func TestQuotaReportsReckonByTheLog(t *testing.T) {

@@ -14,7 +14,7 @@ package netproxy
 // network, has a dictionary without them. The store is opened for each
 // read: one kept would be dead once configd was started again.
 static char *magpie_proxies(size_t *n) {
-	SCDynamicStoreRef store = SCDynamicStoreCreate(NULL, CFSTR("magpie"), NULL, NULL);
+	SCDynamicStoreRef store = SCDynamicStoreCreate(NULL, CFSTR("sparrow"), NULL, NULL);
 	if (store == NULL) return NULL;
 	CFDictionaryRef d = SCDynamicStoreCopyProxies(store);
 	if (d == NULL && SCError() == kSCStatusNoKey) d = CFDictionaryCreate(NULL, NULL, NULL, 0, NULL, NULL);

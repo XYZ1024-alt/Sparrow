@@ -67,7 +67,7 @@ func observedConversation(h http.Header, agent, kind string, body []byte) string
 	if id := observedSession(h); id != "" {
 		return id
 	}
-	if kind != "" || agent == "magpie" || usage.IsLibrary(agent) || !usage.IsAgent(agent) || !conversationOpens(body) {
+	if kind != "" || agent == "sparrow" || usage.IsLibrary(agent) || !usage.IsAgent(agent) || !conversationOpens(body) {
 		return ""
 	}
 	return conversationID(h, body)
@@ -109,7 +109,7 @@ func observedKind(agent, kind string, body []byte) string {
 // told by their content. They are recorded as inferred
 // (usage.InferredSuffix), never as the client's word; "" for any other.
 // Claude Code's is told as claudeCodeAsks tells it, so one another magpie
-// passed on is told too: a Remote magpie recorded its helpers unmarked
+// passed on is told too: a Remote sparrow recorded its helpers unmarked
 // (recih, #7852).
 func inferredKind(r *http.Request, from provider.Protocol, body []byte) string {
 	if from != provider.Anthropic || !claudeCodeAsks(r) {

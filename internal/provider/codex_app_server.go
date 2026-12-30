@@ -130,7 +130,7 @@ func LastAsked() time.Time {
 }
 
 // codexAppDeskWhy is what the log line says of an end for a list named.
-const codexAppDeskWhy = "magpie's model list was named for the Codex app after its app-server started"
+const codexAppDeskWhy = "sparrow's model list was named for the Codex app after its app-server started"
 
 // CodexBeforeAppEnd is set by the agent package: it is called with Codex's
 // home just before the app's app-server is ended for a change of where
@@ -211,14 +211,14 @@ func codexAppGotNone(ctx context.Context) (stuck bool) {
 	if !codexRestartsApp() {
 		// the user's app is never quit unasked (Michael25651150 on X):
 		// the Agents row says to, and its Restart does it
-		log.Printf("codex: the Codex app started no app-server in place of the one magpie ended; left for the user to reopen (Restart the Codex app is off)")
+		log.Printf("codex: the Codex app started no app-server in place of the one sparrow ended; left for the user to reopen (Restart the Codex app is off)")
 		return true
 	}
 	if err := CodexAppReopen(ctx); err != nil {
-		log.Printf("codex: the Codex app started no app-server in place of the one magpie ended; reopening it: %v", err)
+		log.Printf("codex: the Codex app started no app-server in place of the one sparrow ended; reopening it: %v", err)
 		return true
 	}
-	log.Printf("codex: the Codex app started no app-server in place of the one magpie ended; reopened it")
+	log.Printf("codex: the Codex app started no app-server in place of the one sparrow ended; reopened it")
 	return false
 }
 
@@ -616,7 +616,7 @@ func codexAppStep(ctx context.Context, now time.Time, busy func() (int, time.Tim
 	// what the others read before magpie started isn't known
 	changed := !c.seen && out || c.seen && c.route != route && !quietEnd || c.switched
 	if quietEnd && !c.switched {
-		log.Printf("codex: Codex's sign-in is now Always magpie while magpie served it; the Codex app's app-server is left running, on no ChatGPT account as before")
+		log.Printf("codex: Codex's sign-in is now Always sparrow while sparrow served it; the Codex app's app-server is left running, on no ChatGPT account as before")
 	}
 	// magpie becoming Codex's provider for the used-up account: the
 	// app-servers are on that account, and a turn left open on it when
@@ -650,12 +650,12 @@ func codexAppStep(ctx context.Context, now time.Time, busy func() (int, time.Tim
 	// Codex's provider, which show no account till they restart
 	leftBack := false
 	if changed && !byHand && !needed && !codexRestartsApp() {
-		why := "magpie switched Codex's ChatGPT account back"
+		why := "sparrow switched Codex's ChatGPT account back"
 		if c.switched && !c.auto {
 			why = "Codex's ChatGPT account was switched"
 		}
 		if !c.switched {
-			why = "magpie gave Codex back its ChatGPT account after the reset"
+			why = "sparrow gave Codex back its ChatGPT account after the reset"
 			leftBack = c.out && !out
 		}
 		log.Printf("codex: %s; the Codex app's app-server is left running (Restart the Codex app to follow is off), and the app follows once it is restarted", why)
@@ -702,7 +702,7 @@ func codexAppStep(ctx context.Context, now time.Time, busy func() (int, time.Tim
 		case c.switched:
 			c.why = "Codex's ChatGPT account was switched"
 		case into:
-			c.why = "Codex's account is used up, so magpie serves it"
+			c.why = "Codex's account is used up, so sparrow serves it"
 		default:
 			c.why = "where Codex's config sends it changed"
 		}
@@ -725,7 +725,7 @@ func codexAppStep(ctx context.Context, now time.Time, busy func() (int, time.Tim
 			}
 		}
 		if len(read) > 0 {
-			log.Printf("codex: the Codex app's app-server %v started under magpie's takeover and is left running", slices.Sorted(maps.Keys(read)))
+			log.Printf("codex: the Codex app's app-server %v started under sparrow's takeover and is left running", slices.Sorted(maps.Keys(read)))
 		}
 		c.Unlock()
 	}

@@ -1,7 +1,7 @@
 package gateway
 
 // This computer's usage for the magpie on another one (#6211): GET
-// /v1/magpie/usage/days?from=&to= tells a gateway key whose owner let it
+// /v1/sparrow/usage/days?from=&to= tells a gateway key whose owner let it
 // (access.Key.Usage) every call made here, by whole days, as
 // usage.RemoteCall has them. That is everybody's calls, so no other key is
 // told any of it, not even this computer's name, and neither is a web page
@@ -29,7 +29,7 @@ var usageDaysOne = make(chan struct{}, 1)
 func (s *Server) usageDays(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	if fromPage(r) {
-		adminRefuse(w, http.StatusForbidden, "usage_browser_refused", "this computer's usage is told to another magpie, not to a web page: a request that carries Origin or Sec-Fetch headers is refused, with a key or without")
+		adminRefuse(w, http.StatusForbidden, "usage_browser_refused", "this computer's usage is told to another sparrow, not to a web page: a request that carries Origin or Sec-Fetch headers is refused, with a key or without")
 		return
 	}
 	if !local(r) && !sharedWith(r) {
@@ -79,7 +79,7 @@ func usageKey(w http.ResponseWriter, r *http.Request) bool {
 	case who.KeyID == "":
 		adminRefuse(w, http.StatusUnauthorized, "usage_key_required", "this computer's usage is told to a gateway key that may see it, even from this computer: send it as Authorization: Bearer <key>")
 	case !who.Usage:
-		adminRefuse(w, http.StatusForbidden, provider.KeyUsageCode, "this gateway key may not see this computer's usage: on this computer, turn on This computer's usage for the key (Gateway → Gateway keys → Advanced, or magpie gateway-key usage <id> on)")
+		adminRefuse(w, http.StatusForbidden, provider.KeyUsageCode, "this gateway key may not see this computer's usage: on this computer, turn on This computer's usage for the key (Gateway → Gateway keys → Advanced, or sparrow gateway-key usage <id> on)")
 	default:
 		return true
 	}
@@ -87,7 +87,7 @@ func usageKey(w http.ResponseWriter, r *http.Request) bool {
 }
 
 // notRemotes holds a gateway key's usage answers to this computer's own
-// calls: those a Remote magpie told its owner are another computer's.
+// calls: those a Remote sparrow told its owner are another computer's.
 func notRemotes(who access.Identity, f *usage.Filter) (cut bool) {
 	if who.KeyID == "" || who.Admin != "" {
 		return false

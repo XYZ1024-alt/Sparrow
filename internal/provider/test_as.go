@@ -539,7 +539,7 @@ func jsonString(v json.RawMessage) (string, bool) {
 // Codex's own is on each of its conversations, and none of the user's
 // Codex.
 func magpieInstallation() string {
-	b := sha256.Sum256([]byte("magpie test as codex\x00" + clientShapesPath()))
+	b := sha256.Sum256([]byte("sparrow test as codex\x00" + clientShapesPath()))
 	b[6] = (b[6] & 0x0f) | 0x40
 	b[8] = (b[8] & 0x3f) | 0x80
 	return fmt.Sprintf("%08x-%04x-%04x-%04x-%012x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:16])
@@ -619,7 +619,7 @@ func asClient(ctx context.Context, client string, proto Protocol, body string, w
 }
 
 // errNotSeen is TestsAs's answer for Claude Code before it has come through.
-const errNotSeen = "no Claude Code request has come through magpie yet: run Claude Code through magpie once, then test again"
+const errNotSeen = "no Claude Code request has come through sparrow yet: run Claude Code through sparrow once, then test again"
 
 // TestClients is the clients p's models can be tested as, each with why
 // it can't be yet ("" when it can): those whose API p has, of a provider

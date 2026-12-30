@@ -203,7 +203,7 @@ func agyHold(agent, user string, r AgyRunning, turn, stillOpen bool) *AgyPick {
 	}
 	agyPending.Lock()
 	if !agyPending.picked || !strings.EqualFold(agyPending.to, user) {
-		log.Printf("agy: the switch to %s waits for %s; magpie makes it then", user, strings.Join(what, ", "))
+		log.Printf("agy: the switch to %s waits for %s; sparrow makes it then", user, strings.Join(what, ", "))
 	}
 	agyPending.agent, agyPending.from, agyPending.to = agent, from, user
 	agyPending.picked, agyPending.said, agyPending.running, agyPending.turn = true, true, r, turn

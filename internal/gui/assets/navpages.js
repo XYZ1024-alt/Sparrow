@@ -18,8 +18,8 @@ const navPagesOf = (nav) => [...nav.querySelectorAll(":scope > button[data-view]
 
 function navPagesSave(k, list) {
   try {
-    if (list) localStorage.setItem("magpie.nav" + k, JSON.stringify(list));
-    else localStorage.removeItem("magpie.nav" + k);
+    if (list) localStorage.setItem("sparrow.nav" + k, JSON.stringify(list));
+    else localStorage.removeItem("sparrow.nav" + k);
   } catch { /* not kept */ }
   navHides();
   leaveGone();

@@ -29,7 +29,7 @@ import (
 //
 // The conversation is the one magpie's affinity keeps an account for
 // (affinityID): the agent's own session id (Claude Code's, Codex's
-// session_id, …), else X-Magpie-Session, else the hash of how the
+// session_id, …), else X-Sparrow-Session, else the hash of how the
 // conversation opens, which every later turn repeats, so a client that
 // names no session isn't counted once a request. A Claude Code subagent
 // sends its session's id and is its conversation's; a Codex subagent

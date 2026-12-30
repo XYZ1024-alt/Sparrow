@@ -212,7 +212,7 @@ func TestProviderAddReadsKeyFromStdin(t *testing.T) {
 			t.Cleanup(up.Close)
 			swapStdin(t, "rk-from-stdin\n")
 			if _, err := stdoutOf(t, func() error {
-				return providerCmd([]string{"provider", "add", "remote-magpie", word, "url=" + up.URL, "id=office"})
+				return providerCmd([]string{"provider", "add", "remote-sparrow", word, "url=" + up.URL, "id=office"})
 			}); err != nil {
 				t.Fatal(err)
 			}
@@ -225,7 +225,7 @@ func TestProviderAddReadsKeyFromStdin(t *testing.T) {
 	t.Run("empty", func(t *testing.T) {
 		helpHome(t)
 		swapStdin(t, "\n")
-		if err := providerCmd([]string{"provider", "add", "remote-magpie", "-", "url=http://127.0.0.1:1", "id=office"}); err == nil {
+		if err := providerCmd([]string{"provider", "add", "remote-sparrow", "-", "url=http://127.0.0.1:1", "id=office"}); err == nil {
 			t.Fatal("an empty stdin taken as a key")
 		}
 		if _, err := provider.Find("office"); err == nil {

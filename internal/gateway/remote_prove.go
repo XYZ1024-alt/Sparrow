@@ -13,7 +13,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// A magpie looking for its Remote magpie at a new address (provider's
+// A magpie looking for its Remote sparrow at a new address (provider's
 // remote_moved.go) asks each address that takes the connection to prove,
 // before anything keyed is sent there, that it holds the provider's
 // gateway key: it POSTs a nonce of its own and the key's sha256
@@ -50,7 +50,7 @@ func isHex(s string, least, most int) bool {
 func (s *Server) prove(w http.ResponseWriter, r *http.Request) {
 	if fromBrowser(r) {
 		log.Printf("refused %s %s from %s: a browser asked for a proof", r.Method, r.URL.Path, PeerText(r))
-		writeError(w, provider.Chat, http.StatusForbidden, "only a magpie asks this")
+		writeError(w, provider.Chat, http.StatusForbidden, "only a sparrow asks this")
 		return
 	}
 	var in struct {

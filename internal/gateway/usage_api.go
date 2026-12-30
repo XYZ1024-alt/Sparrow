@@ -12,20 +12,20 @@ import (
 
 // The usage log, as the Usage page reads it (HoGee_xxl on X: an app of
 // their own reading magpie's usage over its gateway, as they can't over
-// the GUI's /api/usage): GET /v1/magpie/usage is the page's gateway summary
+// the GUI's /api/usage): GET /v1/sparrow/usage is the page's gateway summary
 // of a ?period=, the same JSON as /api/usage, and GET
-// /v1/magpie/usage/requests its complete request ledger a page at a time,
+// /v1/sparrow/usage/requests its complete request ledger a page at a time,
 // including calls read from agents' own session files, with
 // /api/usage/requests' filters. Both are read-only, and what was said in a
 // call is not told here.
 //
-// They name accounts, keys and sessions, so, as /v1/magpie/quotas, they
+// They name accounts, keys and sessions, so, as /v1/sparrow/quotas, they
 // answer this machine, and another only with an enabled gateway key while
 // magpie is shared. A key held to a budget, to some models or to some
 // accounts is someone else's to use: it is told its own calls alone, from
-// /v1/magpie/usage/requests, and not the summary of everyone's.
+// /v1/sparrow/usage/requests, and not the summary of everyone's.
 
-const usageRefused = "magpie's usage is told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)"
+const usageRefused = "sparrow's usage is told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)"
 
 // heldKey: the request's gateway key is held to a budget, models or
 // accounts, and so sees only its own usage. The accounts its agent was
@@ -40,14 +40,14 @@ func heldKey(who access.Identity) bool {
 // would be: the quotas, their cards and history, a card's refresh and the
 // accounts' lanes (321sssrt-bit, #1981: a friend given a key with a
 // budget saw every account's card, email and balance on their Remote
-// magpie's Usage page). The key's own limit stays at /v1/magpie/limit.
-const heldRefused = "this gateway key is held to a budget, models or accounts, so it is told nothing of this magpie's accounts: GET /v1/magpie/limit tells it its own limit"
+// magpie's Usage page). The key's own limit stays at /v1/sparrow/limit.
+const heldRefused = "this gateway key is held to a budget, models or accounts, so it is told nothing of this sparrow's accounts: GET /v1/sparrow/limit tells it its own limit"
 
 // heldQuotasOff is what a held key whose owner hasn't turned its quotas on
 // is told by the quotas and the status line (scopeQuotas): it names the
 // switch that tells it those of what it may use (#2216), as steven_4422
 // read the bare refusal as "a held key gets no status line".
-const heldQuotasOff = "this gateway key is held to a budget, models or accounts, so it is told nothing of this magpie's accounts until its owner turns on Quotas for it (Gateway → Gateway keys, or magpie gateway-key quotas <id> on); it is then told the accounts it may use of each provider whose every model it may use. GET /v1/magpie/limit tells it its own limit and what holds it"
+const heldQuotasOff = "this gateway key is held to a budget, models or accounts, so it is told nothing of this sparrow's accounts until its owner turns on Quotas for it (Gateway → Gateway keys, or sparrow gateway-key quotas <id> on); it is then told the accounts it may use of each provider whose every model it may use. GET /v1/sparrow/limit tells it its own limit and what holds it"
 
 // refuseHeld answers a held key 403 with msg, marked with
 // provider.KeyHeldCode so another magpie shows the key's own card alone
@@ -65,7 +65,7 @@ func (s *Server) usageSummary(w http.ResponseWriter, r *http.Request) {
 		writeError(w, provider.Chat, http.StatusForbidden, usageRefused)
 		return
 	}
-	if refuseHeld(w, r, "this gateway key is held to a budget, models or accounts, so it is told its own calls alone: GET /v1/magpie/usage/requests") {
+	if refuseHeld(w, r, "this gateway key is held to a budget, models or accounts, so it is told its own calls alone: GET /v1/sparrow/usage/requests") {
 		return
 	}
 	period, f, bad := usageapi.SummaryQuery(r.URL)
@@ -194,5 +194,5 @@ func (s *Server) usageFeedRefused(w http.ResponseWriter, r *http.Request, err er
 		writeJSON(w, status, map[string]any{"error": map[string]any{"message": fe.Message, "type": "invalid_request_error", "code": fe.Code}})
 		return
 	}
-	writeError(w, provider.Chat, http.StatusInternalServerError, "magpie's usage feed could not be kept: "+err.Error())
+	writeError(w, provider.Chat, http.StatusInternalServerError, "sparrow's usage feed could not be kept: "+err.Error())
 }

@@ -12,12 +12,12 @@ import (
 
 // A caller the gateway is shared with (a gateway key, from the LAN or
 // through Tailscale Serve) isn't told which of the owner's providers and
-// models answered: no reply to it carries X-Magpie-Provider or
-// X-Magpie-Model, whole or streamed, on any route (an X user sharing
+// models answered: no reply to it carries X-Sparrow-Provider or
+// X-Sparrow-Model, whole or streamed, on any route (an X user sharing
 // magpie asked to take them off). Nor the vendor's names for the owner's
 // organization or account, which the native route would hand on. An
 // agent on this computer with no key is still told all of it (#822), and
-// another magpie, whose Remote magpie provider reads them, is told the
+// another magpie, whose Remote sparrow provider reads them, is told the
 // routing but not the owner.
 func TestSharedCallerToldNoRouting(t *testing.T) {
 	fresh(t)
@@ -73,12 +73,12 @@ func TestSharedCallerToldNoRouting(t *testing.T) {
 	}
 
 	// another magpie, with the same key, is told
-	res, b := callers["lan"]("/v1/chat/completions", sharedRequests[0].body, "User-Agent", "magpie/0.1.9999")
+	res, b := callers["lan"]("/v1/chat/completions", sharedRequests[0].body, "User-Agent", "sparrow/0.1.9999")
 	if res.StatusCode != http.StatusOK || res.Header.Get(providerHeader) != "fake" || res.Header.Get(modelHeader) != "fake/m1" {
 		t.Errorf("another magpie: %d %v %s", res.StatusCode, res.Header, b)
 	}
 	native := sharedRequests[len(sharedRequests)-1]
-	if res, b := callers["lan"](native.path, native.body, "User-Agent", "magpie/0.1.9999"); res.StatusCode != http.StatusOK || len(owner(res)) > 0 {
+	if res, b := callers["lan"](native.path, native.body, "User-Agent", "sparrow/0.1.9999"); res.StatusCode != http.StatusOK || len(owner(res)) > 0 {
 		t.Errorf("another magpie, native: %d told the owner in %v %s", res.StatusCode, owner(res), b)
 	}
 	// an agent on this computer with no key is told

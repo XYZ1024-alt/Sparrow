@@ -675,7 +675,7 @@ func (p *Provider) PluginDecideUnsaid(model string) string {
 	if !p.IsPlugin() || p.Decides() || !p.pluginMarks(model) {
 		return ""
 	}
-	return fmt.Sprintf("%s's plugin marks %s a decision model (decides: true), but its config hook doesn't say decide: true on the provider (cfg.provider[%q].decide = true), so magpie has no System One to ask it on. The plugin sets it, and magpie asks POST {baseURL}/systemone through its fetch", p.Name, model, p.PluginProvider())
+	return fmt.Sprintf("%s's plugin marks %s a decision model (decides: true), but its config hook doesn't say decide: true on the provider (cfg.provider[%q].decide = true), so sparrow has no System One to ask it on. The plugin sets it, and sparrow asks POST {baseURL}/systemone through its fetch", p.Name, model, p.PluginProvider())
 }
 
 // pluginDecisions are the decision models a plugin's account lists, in
@@ -1449,7 +1449,7 @@ func RouteDecider(model string) (Provider, string, error) {
 	if pid, rest, ok := strings.Cut(model, "/"); ok && rest != "" {
 		if p, ok := deciderByID(pid); ok {
 			if !p.On() {
-				return Provider{}, "", decideBadRequest("%s is switched off in magpie", p.Name)
+				return Provider{}, "", decideBadRequest("%s is switched off in sparrow", p.Name)
 			}
 			m, ok := resolveDecideModel(p, rest)
 			if !ok {
@@ -1460,7 +1460,7 @@ func RouteDecider(model string) (Provider, string, error) {
 	}
 	if p, ok := deciderByID(model); ok {
 		if !p.On() {
-			return Provider{}, "", decideBadRequest("%s is switched off in magpie", p.Name)
+			return Provider{}, "", decideBadRequest("%s is switched off in sparrow", p.Name)
 		}
 		if m := p.Jev(); m != "" {
 			return p, m, nil
@@ -1498,9 +1498,9 @@ func RouteDecider(model string) (Provider, string, error) {
 		return hits[0].p, hits[0].m, nil
 	case 0:
 		if len(on) == 0 {
-			return Provider{}, "", decideNotFound("magpie has no Jev provider")
+			return Provider{}, "", decideNotFound("sparrow has no Jev provider")
 		}
-		return Provider{}, "", decideNotFound("magpie knows no Jev model %q; name the provider before it, like %s/%s", model, on[0].ID, on[0].Jev())
+		return Provider{}, "", decideNotFound("sparrow knows no Jev model %q; name the provider before it, like %s/%s", model, on[0].ID, on[0].Jev())
 	default:
 		ps := make([]Provider, len(hits))
 		for i, h := range hits {
@@ -1775,13 +1775,13 @@ func (p Provider) AskSystemOne(ctx context.Context, model string) error {
 		ctx = p.Via(ctx)
 	}
 	if pat, off := ModelDisabled(&p, model); off { // never asked (#1867)
-		return fmt.Errorf("model %s/%s is disabled in magpie (it matches %q)", p.ID, model, pat)
+		return fmt.Errorf("model %s/%s is disabled in sparrow (it matches %q)", p.ID, model, pat)
 	}
 	// Bailian's preview id, saved before 12-15, goes as decision-model,
 	// and is held to the disabled list under that id too
 	if sent := p.DecideModelSent(model); sent != model {
 		if pat, off := ModelDisabled(&p, sent); off {
-			return fmt.Errorf("model %s/%s is disabled in magpie (it matches %q)", p.ID, sent, pat)
+			return fmt.Errorf("model %s/%s is disabled in sparrow (it matches %q)", p.ID, sent, pat)
 		}
 		model = sent
 	}

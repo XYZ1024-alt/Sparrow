@@ -16,7 +16,7 @@ import (
 )
 
 func main() {
-	err := errors.New("magpie's helper program runs tui-helper and mcp-helper only")
+	err := errors.New("sparrow's helper program runs tui-helper and mcp-helper only")
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
 		case tuihelper.Command:
@@ -26,7 +26,7 @@ func main() {
 		}
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "magpie:", termsafe.Text(err.Error()))
+		fmt.Fprintln(os.Stderr, "sparrow:", termsafe.Text(err.Error()))
 		os.Exit(1)
 	}
 }

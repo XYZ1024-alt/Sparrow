@@ -142,7 +142,7 @@ func setModelSpec(ref string, c SpecChange, did *bool) error {
 	if c.Reasoning != nil && c.ReasoningOverride != nil {
 		return errors.New("set --reasoning and --reasoning-override separately")
 	}
-	r := strings.TrimPrefix(strings.TrimSpace(ref), "magpie/")
+	r := strings.TrimPrefix(strings.TrimSpace(ref), "sparrow/")
 	if strings.HasPrefix(r, settings.AnyProvider) {
 		// a window or a vision answer is one provider's serving of a
 		// model, not the model's own: two relays serve one model at two
@@ -171,7 +171,7 @@ func setModelSpec(ref string, c SpecChange, did *bool) error {
 		return fmt.Errorf("vision and reasoning are set one model at a time, as a provider's models differ in them; %s takes --context and --output", p.ID+"/*")
 	}
 	if setting && !every && !p.serves(model) {
-		return fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+		return fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 	}
 	key := p.ID + "/" + model
 	if c.Output != nil {
@@ -284,7 +284,7 @@ func setModelEffortOverride(ref string, levels []string) (bool, error) {
 		}
 	}
 	if len(levels) > 0 && !p.serves(model) {
-		return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+		return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 	}
 	return setEffortOverride(key, effortsKept(nil, levels))
 }
@@ -339,7 +339,7 @@ func setOutput(key string, n int) (bool, error) {
 // the key as typed: a spec outlives the provider it was set for, and `magpie
 // model specs` still lists it.
 func ResetModelSpec(ref string) ([]string, error) {
-	r := strings.TrimPrefix(strings.TrimSpace(ref), "magpie/")
+	r := strings.TrimPrefix(strings.TrimSpace(ref), "sparrow/")
 	if IsGroupRef(r) {
 		return nil, errors.New("that is a routing group, not a provider's model")
 	}
@@ -408,7 +408,7 @@ func hasModelSpecKey(s settings.Settings, key string) bool {
 // part of a spec away takes it from there, and never from a live provider
 // that id is the display name of (#8803). "" otherwise.
 func goneSpecKey(ref string) string {
-	pid, model, ok := strings.Cut(strings.TrimPrefix(strings.TrimSpace(ref), "magpie/"), "/")
+	pid, model, ok := strings.Cut(strings.TrimPrefix(strings.TrimSpace(ref), "sparrow/"), "/")
 	if !ok || pid == "" || model == "" || model == "*" || IsGroupRef(pid+"/"+model) {
 		return ""
 	}

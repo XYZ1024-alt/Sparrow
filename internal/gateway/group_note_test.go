@@ -13,7 +13,7 @@ import (
 
 // asterwyx on X: a routing group's note, which the user writes in its
 // editor (备注), is that group's description in every list magpie gives
-// one: Codex's /v1/codex/models ("<note> via magpie", the " via magpie"
+// one: Codex's /v1/codex/models ("<note> via sparrow", the " via sparrow"
 // Codex's list keeps for magpie's own rows, in place of the group's
 // name there), OpenAI's /v1/models, Claude
 // Desktop's, Gemini CLI's and Muse's, and the line Codex's spawn_agent
@@ -71,7 +71,7 @@ func TestGroupNoteIsItsDescription(t *testing.T) {
 	codex := func(base string, hs ...string) map[string]any {
 		return described(get(base, CodexCatalogPath+"?client_version=0.170.0", hs...), "models", "slug", "description")
 	}
-	if got := codex(here.URL, "Authorization", "Bearer "+TokenFor("codex")); got["group/noted"] != "fast, cheap via magpie" || got["group/plain"] != "Plain · routing group via magpie" {
+	if got := codex(here.URL, "Authorization", "Bearer "+TokenFor("codex")); got["group/noted"] != "fast, cheap via sparrow" || got["group/plain"] != "Plain · routing group via sparrow" {
 		t.Errorf("/v1/codex/models: %v", got)
 	}
 	openai := func(base string, hs ...string) map[string]any {
@@ -90,7 +90,7 @@ func TestGroupNoteIsItsDescription(t *testing.T) {
 		t.Errorf("Claude Desktop's /v1/models: %v", desktop)
 	}
 	gemini := described(get(here.URL, "/v1beta/models"), "models", "name", "description")
-	if gemini["models/group/noted"] != "fast, cheap · via magpie" || gemini["models/group/plain"] != "routing group · via magpie" {
+	if gemini["models/group/noted"] != "fast, cheap · via sparrow" || gemini["models/group/plain"] != "routing group · via sparrow" {
 		t.Errorf("/v1beta/models: %v", gemini)
 	}
 	muse := map[string]any{}
@@ -106,7 +106,7 @@ func TestGroupNoteIsItsDescription(t *testing.T) {
 			muse[m.ID] = mc["description"]
 		}
 	}
-	if muse["group/noted"] != "fast, cheap · via magpie" || muse["group/plain"] != "via magpie" {
+	if muse["group/noted"] != "fast, cheap · via sparrow" || muse["group/plain"] != "via magpie" {
 		t.Errorf("/muse-code/models: %v", muse)
 	}
 	spawn := map[string]string{}

@@ -41,7 +41,7 @@ import (
 const advisorTool = "advisor"
 
 // AdvisorAgent is the User-Agent of the advisor's requests magpie makes.
-const AdvisorAgent = "magpie-advisor/1"
+const AdvisorAgent = "sparrow-advisor/1"
 
 // adviseForKey holds the session of the request that an advisor call, a
 // search or a group review magpie makes is for. The call's own request
@@ -357,7 +357,7 @@ func (s *Server) advise(ctx context.Context, q *Request, said []Part, model stri
 	// the caller named the advisor's model, not magpie's settings, so it is
 	// asked as the caller: the key's models and limits hold it (no
 	// magpieChose, which a search's or a title's model takes)
-	r, err := http.NewRequestWithContext(ownAsk(ctx), http.MethodPost, "http://magpie/v1/messages", nil)
+	r, err := http.NewRequestWithContext(ownAsk(ctx), http.MethodPost, "http://sparrow/v1/messages", nil)
 	if err != nil {
 		adviseLog(model, "unavailable", time.Since(began), err.Error())
 		return "", errAdvice{"unavailable", err}

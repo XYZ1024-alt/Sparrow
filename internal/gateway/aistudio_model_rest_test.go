@@ -8,7 +8,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// AIStudio2API (the backend of @dorokuma/magpie-gemini-web's ai-studio)
+// AIStudio2API (the backend of @dorokuma/sparrow-gemini-web's ai-studio)
 // answers a model whose accounts all cool down with its AllCoolingError
 // (internal/aistudio/accounts.go) in an OpenAI error object
 // (internal/api/errors.go), the cooldown's kind and Google's own words

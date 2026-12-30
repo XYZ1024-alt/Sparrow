@@ -46,7 +46,7 @@ func passRequest(path, body string) *http.Request {
 	r.Header.Set("X-Route", "route-from-client")
 	r.Header.Set("X-Trace-Token", "trace-secret-0123456789")
 	r.Header.Set("X-Unlisted", "no")
-	r.Header.Set("Authorization", "Bearer magpie-gateway-key")
+	r.Header.Set("Authorization", "Bearer sparrow-gateway-key")
 	r.Header.Set("X-Api-Key", "magpie-gateway-key")
 	return r
 }

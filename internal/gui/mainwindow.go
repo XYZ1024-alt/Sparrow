@@ -49,9 +49,9 @@ func mainFrameless(goos string) bool { return goos == "windows" }
 // before this or after, so its switch is wrapped once and remembers what
 // it was last asked.
 func captionJS(maximised bool) string {
-	return fmt.Sprintf(`(()=>{const m=%t;window.magpieMaximised=m;const w=window._wails;`+
-		`if(w&&typeof w.setResizable==="function"){if(!w.setResizable.edges){const f=w.setResizable,g=v=>{g.on=v;f(!!v&&!window.magpieMaximised)};g.edges=true;g.on=true;w.setResizable=g}w.setResizable(w.setResizable.on)}`+
-		`if(typeof window.magpieCaption==="function")window.magpieCaption(m)})();`, maximised)
+	return fmt.Sprintf(`(()=>{const m=%t;window.sparrowMaximised=m;const w=window._wails;`+
+		`if(w&&typeof w.setResizable==="function"){if(!w.setResizable.edges){const f=w.setResizable,g=v=>{g.on=v;f(!!v&&!window.sparrowMaximised)};g.edges=true;g.on=true;w.setResizable=g}w.setResizable(w.setResizable.on)}`+
+		`if(typeof window.sparrowCaption==="function")window.sparrowCaption(m)})();`, maximised)
 }
 
 type closeAction int

@@ -120,7 +120,7 @@ func eachProbe(blocks []*rowChunk, since time.Time, f func(r Record, off int64))
 
 func init() {
 	probelog.Sink = func(p probelog.Row) {
-		r := Record{Time: p.Time, Agent: "magpie", Provider: p.Provider, ProviderAccount: p.Account,
+		r := Record{Time: p.Time, Agent: "sparrow", Provider: p.Provider, ProviderAccount: p.Account,
 			Host: p.Host, Model: p.Model, Requested: p.Model, Status: p.Status, Millis: p.Millis,
 			Error: clipProbeError(p.Error), Endpoint: p.Endpoint, Kind: p.Kind, Source: SourceProbe}
 		if quietProbe(r) {

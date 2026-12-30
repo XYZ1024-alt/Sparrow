@@ -22,7 +22,7 @@ import (
 // SPARROW_TEST_FAKE_VERSION and SPARROW_TEST_FAKE_SERVES make it another
 // version, started another way: then it also says its pid, streams
 // /stream as an agent's reply (20 lines, 100ms apart) and tells
-// /v1/magpie/concurrency how many of those are in flight, as a magpie
+// /v1/sparrow/concurrency how many of those are in flight, as a magpie
 // since 3b6ca0557 does.
 func fakeOlderGateway(addr string) {
 	ln, err := net.Listen("tcp", addr)
@@ -35,7 +35,7 @@ func fakeOlderGateway(addr string) {
 		w.Header().Set("Content-Type", "application/json")
 		switch {
 		case version == "":
-			io.WriteString(w, `{"name":"magpie","version":"0.1.550","models":3}`)
+			io.WriteString(w, `{"name":"sparrow","version":"0.1.550","models":3}`)
 		case r.URL.Path == "/stream":
 			streams.Add(1)
 			defer streams.Add(-1)
@@ -44,10 +44,10 @@ func fakeOlderGateway(addr string) {
 				w.(http.Flusher).Flush()
 				time.Sleep(100 * time.Millisecond)
 			}
-		case r.URL.Path == "/v1/magpie/concurrency":
+		case r.URL.Path == "/v1/sparrow/concurrency":
 			fmt.Fprintf(w, `{"object":"concurrency","data":{},"requests":%d,"waiting":0,"tools":0,"active":[]}`, streams.Load())
 		default:
-			fmt.Fprintf(w, `{"name":"magpie","version":%q,"models":3,"pid":%d,"serves":%q}`, version, os.Getpid(), serves)
+			fmt.Fprintf(w, `{"name":"sparrow","version":%q,"models":3,"pid":%d,"serves":%q}`, version, os.Getpid(), serves)
 		}
 	}))
 }
@@ -133,7 +133,7 @@ func TestGatewayFixQuitsOnlyAMagpie(t *testing.T) {
 	// a program that isn't magpie is never ended, however it answers
 	other, otherEnded := start("other-server")
 	out := takeOverGateway()
-	if out.OK || out.Reason != "not-magpie" || out.PID != other.Process.Pid || filepath.Base(out.Path) != filepath.Base(other.Path) {
+	if out.OK || out.Reason != "not-sparrow" || out.PID != other.Process.Pid || filepath.Base(out.Path) != filepath.Base(other.Path) {
 		t.Fatalf("another program's port: %+v", out)
 	}
 	select {

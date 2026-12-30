@@ -437,7 +437,7 @@ func TestFreeRuleSyntax(t *testing.T) {
 	if !IsPattern("free:workbuddy/hy3") || !IsPattern("free:re:workbuddy/hy.*") {
 		t.Error("IsPattern")
 	}
-	got, err := CleanPatterns([]string{" free: magpie/workbuddy/* ", "free:re:workbuddy/hy.*", "free:workbuddy/*"})
+	got, err := CleanPatterns([]string{" free: sparrow/workbuddy/* ", "free:re:workbuddy/hy.*", "free:workbuddy/*"})
 	if err != nil || !slices.Equal(got, []string{"free:workbuddy/*", "free:re:workbuddy/hy.*"}) {
 		t.Fatalf("clean: %v %v", got, err)
 	}

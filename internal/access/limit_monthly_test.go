@@ -92,7 +92,7 @@ func TestLimitMonthlyResetKept(t *testing.T) {
 	clock := time.Date(2026, 12, 20, 8, 0, 0, 0, time.UTC)
 	Now = func() time.Time { return clock }
 	t.Cleanup(func() { Now = time.Now })
-	old := `[{"id":"k1","name":"Old","secret":"sk-magpie-key-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","limit":{"period":"month","tokens":5000}}]`
+	old := `[{"id":"k1","name":"Old","secret":"sk-sparrow-key-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","limit":{"period":"month","tokens":5000}}]`
 	if err := os.MkdirAll(strings.TrimSuffix(Path(), "caller-keys.json"), 0o755); err != nil {
 		t.Fatal(err)
 	}

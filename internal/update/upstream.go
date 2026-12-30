@@ -1,6 +1,6 @@
 package update
 
-// A magpie that uses another magpie, a Remote magpie provider (another
+// A magpie that uses another magpie, a Remote sparrow provider (another
 // computer's magpie, on its network or elsewhere), asks it for a release's
 // file first, by the file's SHA-256, and goes on to its usual routes when
 // that one hasn't the file, can't be reached, stops sending or sends bytes
@@ -43,7 +43,7 @@ import (
 
 // UpstreamPath is where a magpie's gateway serves a release's file it has,
 // by the file's SHA-256 in hex after it.
-const UpstreamPath = "/v1/magpie/update/"
+const UpstreamPath = "/v1/sparrow/update/"
 
 // Upstream is another magpie this one uses: its address (the root, as
 // http://host:port) and the gateway key it is called with.
@@ -53,7 +53,7 @@ type Upstream struct {
 }
 
 // Upstreams lists the other magpies a download asks first, nil for none.
-// internal/provider sets it: the Remote magpie providers switched on.
+// internal/provider sets it: the Remote sparrow providers switched on.
 var Upstreams func() []Upstream
 
 // upstreamsMax is how many of them a download asks at most.
@@ -86,7 +86,7 @@ func fromUpstream(ctx context.Context, a Asset, path string) bool {
 			return true
 		}
 		if !errors.Is(err, errNotThere) {
-			log.Printf("update: %s from the magpie at %s: %v; downloading it as usual", filepath.Base(path), hostOf(up.Root), err)
+			log.Printf("update: %s from the sparrow at %s: %v; downloading it as usual", filepath.Base(path), hostOf(up.Root), err)
 		}
 		if clearFile(path) != nil {
 			return false // download says why

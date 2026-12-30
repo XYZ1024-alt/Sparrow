@@ -56,12 +56,12 @@ func TestLANGuard(t *testing.T) {
 	if addr := listenAddr(); addr != "0.0.0.0:"+Port() {
 		t.Fatal(addr)
 	}
-	for _, hdr := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"x-api-key", "wrong"}} {
+	for _, hdr := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"x-api-key", "wrong"}} {
 		if c := call("192.168.1.9:5000", hdr...); c != http.StatusUnauthorized {
 			t.Fatal("unauthorized remote", hdr, c)
 		}
 	}
-	if c := call("192.168.1.9:5000", "x-api-key", secret); c != 200 || id != keyID || got != "Bearer magpie|magpie" {
+	if c := call("192.168.1.9:5000", "x-api-key", secret); c != 200 || id != keyID || got != "Bearer sparrow|magpie" {
 		t.Fatal(c, id, got)
 	}
 	if c := call("127.0.0.1:5000", "Authorization", "Bearer "+secret); c != 200 || id != keyID {
@@ -81,7 +81,7 @@ func TestLANGuard(t *testing.T) {
 	// SPARROW_ADDR on the network, not shared (the Docker image): another
 	// machine, a container's host among them, needs an enabled key too
 	t.Setenv("SPARROW_ADDR", "0.0.0.0:3499")
-	for _, hdr := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"x-api-key", "wrong"}} {
+	for _, hdr := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"x-api-key", "wrong"}} {
 		for _, from := range []string{"192.168.1.9:5000", "172.17.0.1:40312", "[fd00::1]:5000"} {
 			if c := call(from, hdr...); c != http.StatusUnauthorized || id != "" {
 				t.Fatal("SPARROW_ADDR on the network, not shared:", from, hdr, c)
@@ -92,7 +92,7 @@ func TestLANGuard(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if c := call("172.17.0.1:40312", "Authorization", "Bearer "+secret); c != 200 || id == "" || got != "Bearer magpie|" {
+	if c := call("172.17.0.1:40312", "Authorization", "Bearer "+secret); c != 200 || id == "" || got != "Bearer sparrow|" {
 		t.Fatal("SPARROW_ADDR on the network, with a key:", c, id, got)
 	}
 	if c := call("127.0.0.1:5000", "Authorization", "Bearer anything"); c != 200 {
@@ -354,9 +354,9 @@ func TestLANModelsWithKeyBesideAnotherToken(t *testing.T) {
 		{"x-api-key", key, "Authorization", "Bearer "},
 		{"x-api-key", key, "Authorization", "Bearer"},
 		{"x-api-key", key, "Authorization", "Bearer undefined"},
-		{"x-api-key", key, "Authorization", "Bearer magpie"},
+		{"x-api-key", key, "Authorization", "Bearer sparrow"},
 		{"Authorization", "bearer " + key},
-		{"Authorization", "Bearer magpie", "x-goog-api-key", key},
+		{"Authorization", "Bearer sparrow", "x-goog-api-key", key},
 	} {
 		for _, path := range []string{"/v1/models", "/models", "/v1/models?limit=1000"} {
 			c, b := list("192.168.0.9:50123", path, hdr...)
@@ -370,7 +370,7 @@ func TestLANModelsWithKeyBesideAnotherToken(t *testing.T) {
 	}
 	// a key the gateway doesn't have is refused wherever it is sent
 	for _, hdr := range [][]string{
-		{"x-api-key", "sk-magpie-wrong", "Authorization", "Bearer magpie"},
+		{"x-api-key", "sk-sparrow-wrong", "Authorization", "Bearer sparrow"},
 		{"Authorization", "Bearer "},
 		{"x-api-key", key + "x"},
 	} {
@@ -452,10 +452,10 @@ func TestNetworkGatewayGuardsEveryRoute(t *testing.T) {
 		{"GET", "/"}, {"GET", "/v1"}, {"GET", "/v1/models"}, {"GET", "/models"}, {"GET", "/v1/models/x"},
 		{"GET", "/muse-code/models"}, {"GET", "/api/hello"},
 		{"GET", "/api/version"}, {"GET", "/api/tags"}, {"POST", "/api/show"},
-		{"GET", "/v1/magpie/quotas"}, {"GET", "/v1/magpie/quotas/history"}, {"GET", AccountsPath},
+		{"GET", "/v1/sparrow/quotas"}, {"GET", "/v1/sparrow/quotas/history"}, {"GET", AccountsPath},
 		{"GET", provider.RemoteCardsPath}, {"POST", provider.RemoteRefreshPath},
 		{"POST", provider.RemoteCodexResetPath + "?user=me@example.com"},
-		{"GET", "/v1/magpie/route?session=s"}, {"GET", "/v1/magpie/concurrency"}, {"GET", "/v1/magpie/limit"},
+		{"GET", "/v1/sparrow/route?session=s"}, {"GET", "/v1/sparrow/concurrency"}, {"GET", "/v1/sparrow/limit"},
 		{"POST", "/v1/chat/completions"}, {"POST", "/chat/completions"},
 		{"POST", "/v1/responses"}, {"POST", "/responses"}, {"GET", "/v1/responses"}, {"GET", "/responses"},
 		{"POST", "/v1/messages"}, {"POST", "/messages"}, {"POST", "/v1/messages/count_tokens"},
@@ -463,7 +463,7 @@ func TestNetworkGatewayGuardsEveryRoute(t *testing.T) {
 		{"POST", "/v1/embeddings"}, {"POST", "/v1/rerank"}, {"POST", "/v1/decisions"},
 		{"GET", "/v1/realtime?model=m"}, {"GET", "/realtime?model=m"},
 		{"POST", "/v1/realtime/sd"}, {"POST", "/realtime/sd"},
-		{"POST", "/_magpie/claude-mcp/tok"}, {"POST", "/mcp/neon"},
+		{"POST", "/_sparrow/claude-mcp/tok"}, {"POST", "/mcp/neon"},
 		{"POST", CodexPath + "/responses"}, {"GET", CodexCatalogPath},
 		{"GET", "/v1beta/models"}, {"POST", "/v1beta/models/m:generateContent"},
 		{"GET", "/nowhere"},
@@ -486,7 +486,7 @@ func TestNetworkGatewayGuardsEveryRoute(t *testing.T) {
 	}
 	for _, rt := range routes {
 		for _, from := range []string{"172.17.0.1:40312", "192.168.1.9:5000"} {
-			for _, hdr := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"x-api-key", "anything"}, {"x-goog-api-key", "magpie"}, {"Authorization", "Bearer " + live}} {
+			for _, hdr := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"x-api-key", "anything"}, {"x-goog-api-key", "magpie"}, {"Authorization", "Bearer " + live}} {
 				resetAuthThrottle() // test each route's own guard, not the flood limiter that would 429 later tries
 				if c, b := call(rt[0], rt[1], from, hdr...); c != http.StatusUnauthorized || !strings.Contains(b, "gateway key") {
 					t.Errorf("%s %s from %s with %v: %d %.120s", rt[0], rt[1], from, hdr, c, b)
@@ -500,10 +500,10 @@ func TestNetworkGatewayGuardsEveryRoute(t *testing.T) {
 	if c, b := call("GET", "/v1/models", "172.17.0.1:40312", "Authorization", "Bearer "+secrets[0]); c != 200 {
 		t.Fatal("with the key:", c, b)
 	}
-	if c, b := call("GET", "/v1/magpie/quotas", "172.17.0.1:40312", "x-api-key", secrets[0]); c != 200 {
+	if c, b := call("GET", "/v1/sparrow/quotas", "172.17.0.1:40312", "x-api-key", secrets[0]); c != 200 {
 		t.Fatal("quotas with the key:", c, b)
 	}
-	if c, b := call("GET", "/v1/models", "127.0.0.1:5000", "Authorization", "Bearer magpie"); c != 200 {
+	if c, b := call("GET", "/v1/models", "127.0.0.1:5000", "Authorization", "Bearer sparrow"); c != 200 {
 		t.Fatal("loopback:", c, b)
 	}
 }

@@ -94,7 +94,7 @@ func (c *clientCache) keptWhy(req *Request) string {
 }
 
 func wantsClientCache(r *http.Request, from provider.Protocol) bool {
-	return from == provider.Anthropic && r.Header.Get("X-Magpie-Cache-Marks") == "client"
+	return from == provider.Anthropic && r.Header.Get("X-Sparrow-Cache-Marks") == "client"
 }
 
 // classifierClientCache reports whether a Messages body is Claude Code's
@@ -126,7 +126,7 @@ func (c *clientCache) selected(fresh bool) {
 // cacheReportTry scopes the report and selection hold to this candidate.
 // A non-Claude try leaves no report from an earlier subscription try.
 func cacheReportTry(hw *holdWriter, req *Request) {
-	hw.w.Header().Del("X-Magpie-Cache-Marks-Dropped")
+	hw.w.Header().Del("X-Sparrow-Cache-Marks-Dropped")
 	hw.alive.cacheReportUntil = time.Time{}
 	if req != nil {
 		hw.alive.cacheReportUntil = time.Now().Add(2 * time.Second)
@@ -223,7 +223,7 @@ func askedCacheTTL(a *aRequest) (ttl string, bare bool) {
 
 // bareMarksNoPick reports whether req's marks ask five minutes only by
 // naming no ttl, from a client whose marks say no pick by that: one that
-// isn't Claude Code and didn't opt in to place its own (X-Magpie-Cache-
+// isn't Claude Code and didn't opt in to place its own (X-Sparrow-Cache-
 // Marks). Claude Code names a ttl only for an hour, so its bare marks may
 // be its user's 5m pick (Linka); another client's are the API's default,
 // written by whoever wrote the client, and its run keeps Claude Code's own
@@ -409,9 +409,9 @@ func cacheDropped(w http.ResponseWriter, req *Request) {
 	if len(fields) > 0 {
 		value := strings.Join(fields, ",")
 		if hw, ok := w.(*holdWriter); ok {
-			hw.note("X-Magpie-Cache-Marks-Dropped", value)
+			hw.note("X-Sparrow-Cache-Marks-Dropped", value)
 		} else {
-			w.Header().Set("X-Magpie-Cache-Marks-Dropped", value)
+			w.Header().Set("X-Sparrow-Cache-Marks-Dropped", value)
 		}
 	}
 }

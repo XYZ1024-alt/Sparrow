@@ -27,18 +27,18 @@ func unknownModel(r *http.Request, asked, what string) string {
 	if provider.GoneAutoGroup(asked) {
 		// a conversation saved on a group magpie found whose model no
 		// provider serves now (canlee886 on X): what to do, not every id
-		msg := fmt.Sprintf("magpie no longer serves %q%s: it was the routing group magpie found for a model, and no provider in magpie serves that model now", asked, what)
+		msg := fmt.Sprintf("sparrow no longer serves %q%s: it was the routing group sparrow found for a model, and no provider in sparrow serves that model now", asked, what)
 		if near := provider.ClosestIn(es, asked, 3); len(near) > 0 {
 			msg += " (nearest now: " + strings.Join(near, ", ") + ")"
 		}
 		return msg + "; pick another model for this conversation in the agent (in Codex, the model menu under the message box), or add back a provider that serves it"
 	}
-	msg := fmt.Sprintf("magpie knows no model %q%s", asked, what)
+	msg := fmt.Sprintf("sparrow knows no model %q%s", asked, what)
 	if near := provider.ClosestIn(es, asked, 3); len(near) > 0 {
 		msg += "; did you mean " + strings.Join(near, ", ") + "?"
 	}
 	msg += " Name a model as provider/model (as /v1/models lists it), a routing group's id or name, or a bare model id" +
-		" (one served by several providers goes to the group magpie found for it, else to the first of them in the Providers order)"
+		" (one served by several providers goes to the group sparrow found for it, else to the first of them in the Providers order)"
 	ids := make([]string, 0, len(es))
 	for _, e := range es {
 		ids = append(ids, e.ID)
@@ -48,11 +48,11 @@ func unknownModel(r *http.Request, asked, what string) string {
 	case held && len(ids) > 0:
 		msg += "; this gateway key may use " + strings.Join(ids, ", ")
 	case held:
-		msg += "; this gateway key may use none of magpie's models now"
+		msg += "; this gateway key may use none of sparrow's models now"
 	case len(ids) > 0:
 		msg += "; it has " + strings.Join(ids, ", ")
 	default:
-		msg += "; add a provider in magpie first"
+		msg += "; add a provider in sparrow first"
 	}
 	return msg
 }
@@ -92,13 +92,13 @@ func noChatGroupRefused(id string) (string, bool) {
 		what = strings.Join(words[:n-1], ", ") + " and " + what
 	}
 	if pick {
-		return fmt.Sprintf("the routing group %s holds no conversation now: the model picked in it is for the %s API; pick a chat model in it on Magpie's Routing page, or another model in the agent", g.Name, what), true
+		return fmt.Sprintf("the routing group %s holds no conversation now: the model picked in it is for the %s API; pick a chat model in it on Sparrow's Routing page, or another model in the agent", g.Name, what), true
 	}
 	also := ""
 	if rest {
 		also = ", and the others in it aren't served now"
 	}
-	return fmt.Sprintf("the routing group %s holds no conversation now: its %s models answer their own APIs, not a chat%s; add a chat model to it on Magpie's Routing page, or pick another model in the agent", g.Name, what, also), true
+	return fmt.Sprintf("the routing group %s holds no conversation now: its %s models answer their own APIs, not a chat%s; add a chat model to it on Sparrow's Routing page, or pick another model in the agent", g.Name, what, also), true
 }
 
 // unknownRetrieval is unknownModel for a model asked of kind's API on its
@@ -124,7 +124,7 @@ func unknownRetrieval(r *http.Request, asked, kind string) string {
 		ids[i] = l.p.ID + "/" + l.m.ID
 		es[i] = provider.Entry{ID: ids[i], Model: l.m.ID, Name: cmp.Or(l.m.Name, l.m.ID), Provider: &l.p}
 	}
-	msg := fmt.Sprintf("magpie knows no %s model %q", word, asked)
+	msg := fmt.Sprintf("sparrow knows no %s model %q", word, asked)
 	if near := provider.ClosestIn(es, asked, 3); len(near) > 0 {
 		msg += "; did you mean " + strings.Join(near, ", ") + "?"
 	}
@@ -132,11 +132,11 @@ func unknownRetrieval(r *http.Request, asked, kind string) string {
 	case held && len(ids) > 0:
 		msg += " Pick one in its place in the agent's settings; this gateway key may use " + strings.Join(ids, ", ")
 	case held:
-		msg += "; this gateway key may use none of magpie's " + word + " models now"
+		msg += "; this gateway key may use none of sparrow's " + word + " models now"
 	case len(ids) > 0:
 		msg += fmt.Sprintf(" Pick one in its place in the agent's settings, as /v1/models?kind=%s lists them: %s", kind, strings.Join(ids, ", "))
 	default:
-		msg += fmt.Sprintf("; magpie serves no %s model now: add a provider that has one, or tick one under its %s models in the provider's editor", word, word)
+		msg += fmt.Sprintf("; sparrow serves no %s model now: add a provider that has one, or tick one under its %s models in the provider's editor", word, word)
 	}
 	return msg
 }

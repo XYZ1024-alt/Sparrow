@@ -708,7 +708,7 @@ func TestVoidMoreLeavesOwnCalls(t *testing.T) {
 		{"a translation", http.Header{"Authorization": {"Bearer " + TokenFor(OwnAgent)}, "User-Agent": {TranslateAgent}}, true},
 		{"a group's draft", http.Header{"Authorization": {"Bearer " + TokenFor(OwnAgent)}, "User-Agent": {GroupDraftAgent}}, true},
 		{"pi", http.Header{"User-Agent": {"pi/1.0"}}, false},
-		{"pi of another computer", http.Header{"User-Agent": {"magpie/0.1.7164"}, AgentHeader: {"pi"}, ViaHeader: {"studio"}}, false},
+		{"pi of another computer", http.Header{"User-Agent": {"sparrow/0.1.7164"}, AgentHeader: {"pi"}, ViaHeader: {"studio"}}, false},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			fresh(t)

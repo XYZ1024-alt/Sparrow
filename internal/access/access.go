@@ -27,17 +27,17 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
-const Prefix = "sk-magpie-key-"
-const legacyLANPrefix = "sk-magpie-"
-const revokedLANPrefix = "sk-magpie-revoked-"
+const Prefix = "sk-sparrow-key-"
+const legacyLANPrefix = "sk-sparrow-"
+const revokedLANPrefix = "sk-sparrow-revoked-"
 
 func Managed(secret string) bool {
 	return strings.HasPrefix(secret, legacyLANPrefix)
 }
 
-// Named: secret has a named gateway key's form (sk-magpie-…), or is the
+// Named: secret has a named gateway key's form (sk-sparrow-…), or is the
 // key's own value a user gave it (Change.Secret), so a request from this
-// computer with one is counted and limited as that key, as a sk-magpie-
+// computer with one is counted and limited as that key, as a sk-sparrow-
 // key is.
 func Named(secret string) bool {
 	if Managed(secret) {
@@ -117,7 +117,7 @@ func ownSecret(secret string, keys []Key, upstreamOK bool) (string, error) {
 		}
 	}
 	if strings.HasPrefix(secret, legacyLANPrefix) {
-		return "", errors.New("A key of your own can't start with sk-magpie-: leave the key empty and magpie makes one")
+		return "", errors.New("A key of your own can't start with sk-sparrow-: leave the key empty and sparrow makes one")
 	}
 	for _, k := range keys {
 		if subtle.ConstantTimeCompare([]byte(secret), []byte(k.Secret)) == 1 {
@@ -196,7 +196,7 @@ type Key struct {
 	// write route among them. Off, the key may do what its other limits let it.
 	ReadOnly bool `json:"readOnly,omitempty"`
 	// Browser holds the key to connecting the Magpie Browser extension
-	// (GET /v1/magpie/browser/extension) and nothing else: the key the
+	// (GET /v1/sparrow/browser/extension) and nothing else: the key the
 	// GUI writes into the extension's zip (gui's browserKey), which lands
 	// in Downloads, where anyone who reads it has it. The gateway refuses
 	// it every other route, every model and MCP server among them
@@ -204,7 +204,7 @@ type Key struct {
 	// this field, which reads it as any other key, holds it to reading
 	// stats rather than handing it every model.
 	Browser bool `json:"browser,omitempty"`
-	// Admin lets the key use the management API (/v1/magpie/admin/, ljayic
+	// Admin lets the key use the management API (/v1/sparrow/admin/, ljayic
 	// on X): AdminLocal from this computer only, AdminAny from the network
 	// too; "" for none. Only a key the user made themselves can have it:
 	// not a read-only, browser, issued or expiring key, nor the default
@@ -257,7 +257,7 @@ type Key struct {
 	// from before this issued, until its issuer is rotated (endIssued).
 	IssuerSum string `json:"issuerSum,omitempty"`
 	// Issues lets the key issue short-lived keys under itself
-	// (POST /v1/magpie/keys); an issued key never can.
+	// (POST /v1/sparrow/keys); an issued key never can.
 	Issues bool `json:"issues,omitempty"`
 	// MaxConcurrency is how many of the key's requests may be in flight
 	// at once (young02036 on Discord); over it they wait in the key's
@@ -947,7 +947,7 @@ func Update(action string, in Change) (string, error) {
 			// computer's own agents, whose chat pickers offer every model
 			// the list gives
 			if in.Kinds && defaultKey {
-				return "", errors.New("The sharing key is the one magpie gives agents that reach it from elsewhere, whose chat pickers offer every model listed, so it lists chat models alone: add a key of its own for an app that lists image and video models")
+				return "", errors.New("The sharing key is the one sparrow gives agents that reach it from elsewhere, whose chat pickers offer every model listed, so it lists chat models alone: add a key of its own for an app that lists image and video models")
 			}
 			keys[i].Kinds = in.Kinds
 		case "concurrency-key":
@@ -993,9 +993,9 @@ func Update(action string, in Change) (string, error) {
 			}
 			keys[i].Redact = mode
 		case "issuer-key":
-			// may issue short-lived keys under itself (POST /v1/magpie/keys)
+			// may issue short-lived keys under itself (POST /v1/sparrow/keys)
 			if in.Issues && keys[i].Browser {
-				return "", errors.New("This key is the Magpie Browser extension's, which can't issue keys: let another key of yours issue them")
+				return "", errors.New("This key is the Sparrow Browser extension's, which can't issue keys: let another key of yours issue them")
 			}
 			if in.Issues && (keys[i].Issuer != "" || !keys[i].Expires.IsZero()) {
 				return "", errors.New("An issued key can't issue keys of its own: let a key of yours issue them")
@@ -1006,7 +1006,7 @@ func Update(action string, in Change) (string, error) {
 			// WSL distro's under NAT, LANSecret): read-only, they could
 			// no longer use a model
 			if in.ReadOnly && defaultKey {
-				return "", errors.New("The sharing key is the one magpie gives agents that reach it from elsewhere, so it can't be read-only: add a key of its own for reading stats")
+				return "", errors.New("The sharing key is the one sparrow gives agents that reach it from elsewhere, so it can't be read-only: add a key of its own for reading stats")
 			}
 			if in.ReadOnly && keys[i].Group != "" {
 				return "", errors.New("This key is in a group, whose keys use models: take it out of the group first")
@@ -1014,7 +1014,7 @@ func Update(action string, in Change) (string, error) {
 			// the extension's key is in a zip in Downloads: it connects the
 			// extension and nothing else, whatever access is asked
 			if keys[i].Browser {
-				return "", errors.New("This key is the Magpie Browser extension's: it connects the extension and nothing else. Add another key for models or stats")
+				return "", errors.New("This key is the Sparrow Browser extension's: it connects the extension and nothing else. Add another key for models or stats")
 			}
 			keys[i].ReadOnly = in.ReadOnly
 			if in.ReadOnly {
@@ -1033,11 +1033,11 @@ func Update(action string, in Change) (string, error) {
 			if level != "" {
 				switch {
 				case defaultKey:
-					return "", errors.New("The sharing key is the one magpie gives agents that reach it from elsewhere, so it can't manage magpie: add a key of its own for that")
+					return "", errors.New("The sharing key is the one sparrow gives agents that reach it from elsewhere, so it can't manage sparrow: add a key of its own for that")
 				case keys[i].Browser || keys[i].ReadOnly:
-					return "", errors.New("A read-only key, or the Magpie Browser extension's, can't manage magpie: add another key for that")
+					return "", errors.New("A read-only key, or the Sparrow Browser extension's, can't manage sparrow: add another key for that")
 				case keys[i].Issuer != "" || !keys[i].Expires.IsZero():
-					return "", errors.New("An issued key can't manage magpie: let a key of yours do it")
+					return "", errors.New("An issued key can't manage sparrow: let a key of yours do it")
 				}
 			}
 			keys[i].Admin = level
@@ -1048,11 +1048,11 @@ func Update(action string, in Change) (string, error) {
 			if in.Memory {
 				switch {
 				case defaultKey:
-					return "", errors.New("The sharing key is the one magpie gives agents that reach it from elsewhere, so it can't use Magpie Memory from another computer: add a key of its own for that")
+					return "", errors.New("The sharing key is the one sparrow gives agents that reach it from elsewhere, so it can't use Sparrow Memory from another computer: add a key of its own for that")
 				case keys[i].Browser || keys[i].ReadOnly:
-					return "", errors.New("A read-only key, or the Magpie Browser extension's, can't use Magpie Memory: add another key for that")
+					return "", errors.New("A read-only key, or the Sparrow Browser extension's, can't use Sparrow Memory: add another key for that")
 				case keys[i].Issuer != "" || !keys[i].Expires.IsZero():
-					return "", errors.New("An issued key can't use Magpie Memory from another computer: let a key of yours do it")
+					return "", errors.New("An issued key can't use Sparrow Memory from another computer: let a key of yours do it")
 				}
 			}
 			keys[i].Memory = in.Memory
@@ -1062,9 +1062,9 @@ func Update(action string, in Change) (string, error) {
 			if in.Usage {
 				switch {
 				case defaultKey:
-					return "", errors.New("The sharing key is the one magpie gives agents that reach it from elsewhere, so it can't show this computer's usage: add a key of its own for that")
+					return "", errors.New("The sharing key is the one sparrow gives agents that reach it from elsewhere, so it can't show this computer's usage: add a key of its own for that")
 				case keys[i].Browser || keys[i].ReadOnly:
-					return "", errors.New("A read-only key, or the Magpie Browser extension's, can't show this computer's usage: add another key for that")
+					return "", errors.New("A read-only key, or the Sparrow Browser extension's, can't show this computer's usage: add another key for that")
 				case keys[i].Issuer != "" || !keys[i].Expires.IsZero():
 					return "", errors.New("An issued key can't show this computer's usage: let a key of yours do it")
 				}
@@ -1081,9 +1081,9 @@ func Update(action string, in Change) (string, error) {
 			if level != "" {
 				switch {
 				case defaultKey:
-					return "", errors.New("The sharing key is the one magpie gives agents that reach it from elsewhere, so it can't write the Library: add a key of its own for that")
+					return "", errors.New("The sharing key is the one sparrow gives agents that reach it from elsewhere, so it can't write the Library: add a key of its own for that")
 				case keys[i].Browser || keys[i].ReadOnly:
-					return "", errors.New("A read-only key, or the Magpie Browser extension's, can't write the Library: add another key for that")
+					return "", errors.New("A read-only key, or the Sparrow Browser extension's, can't write the Library: add another key for that")
 				case keys[i].Issuer != "" || !keys[i].Expires.IsZero():
 					return "", errors.New("An issued key can't write the Library: let a key of yours do it")
 				}
@@ -1142,7 +1142,7 @@ func Update(action string, in Change) (string, error) {
 		}
 		// Revoke the old-version mirror before changing the active key store.
 		if err := settings.Save(s); err != nil {
-			return "", fmt.Errorf("Cannot change the default gateway key without updating settings.json: older Magpie versions may still accept its old credential. Make the settings file writable and retry; the key is unchanged: %w", err)
+			return "", fmt.Errorf("Cannot change the default gateway key without updating settings.json: older Sparrow versions may still accept its old credential. Make the settings file writable and retry; the key is unchanged: %w", err)
 		}
 	}
 	if err := save(keys); err != nil {
@@ -1256,7 +1256,7 @@ func unmovedLANKey(keys []Key) (Key, bool) {
 func legacyLANKey(secret string) Key {
 	// The fallback and eventual persisted key must share their usage identity.
 	sum := sha256.Sum256([]byte(secret))
-	return Key{ID: "lan-" + hex.EncodeToString(sum[:12]), Name: "Magpie", LAN: true, Secret: secret}
+	return Key{ID: "lan-" + hex.EncodeToString(sum[:12]), Name: "Sparrow", LAN: true, Secret: secret}
 }
 
 // MigrateLegacyLANKey makes the old Settings key a normal, revocable caller
@@ -1270,7 +1270,7 @@ func MigrateLegacyLANKey() error {
 
 func MigrateLegacyLANKeyBestEffort() {
 	if err := MigrateLegacyLANKey(); err != nil {
-		log.Printf("magpie: could not migrate LAN key: %v", err)
+		log.Printf("sparrow: could not migrate LAN key: %v", err)
 	}
 }
 
@@ -1347,7 +1347,7 @@ func configureLAN(on, rotate bool) error {
 				if err != nil {
 					return err
 				}
-				keys = append(keys, Key{ID: id, Name: "Magpie", LAN: true})
+				keys = append(keys, Key{ID: id, Name: "Sparrow", LAN: true})
 				i = len(keys) - 1
 			}
 			endIssued(keys, keys[i])

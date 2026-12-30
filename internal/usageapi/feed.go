@@ -6,7 +6,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// The request feed as GET /v1/magpie/usage/requests?cursor= tells it
+// The request feed as GET /v1/sparrow/usage/requests?cursor= tells it
 // (rdsaltbo on X, #6060). See usage.FeedRead for how a change is found.
 
 // Originals are the ids the sources themselves gave a call, each told by who
@@ -28,7 +28,7 @@ type Originals struct {
 	MessageID string `json:"message_id,omitempty"`
 	// SessionID: the conversation, as the agent names it
 	SessionID string `json:"session_id,omitempty"`
-	// NativeSessionID: the agent's own session header when X-Magpie-Session
+	// NativeSessionID: the agent's own session header when X-Sparrow-Session
 	// named the conversation instead
 	NativeSessionID string `json:"native_session_id,omitempty"`
 }

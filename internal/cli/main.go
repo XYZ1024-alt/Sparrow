@@ -65,7 +65,7 @@ const usage = `sparrow — local AI gateway, provider pool, and usage hub
   sparrow provider add <name> k=v…      a custom vendor (sparrow provider for the fields)
   sparrow provider key|models|test|rm <id>
   sparrow provider fallback <id> <provider/model>…   use these when it's out of quota or down
-  sparrow import [-y] <link>       add the provider a magpie://import?… link describes
+  sparrow import [-y] <link>       add the provider a sparrow://import?… link describes
   sparrow models [<agent>]         every model sparrow serves, as provider/model
   sparrow model name <provider/model> <name>|--reset       the name a model goes by, everywhere
   sparrow model efforts <provider/model> <l>,<l>|--reset   the reasoning levels a model offers (sparrow model help)
@@ -128,7 +128,7 @@ func Main(v string) {
 		// with the agent's HOME (an account's own), where magpie has no
 		// folders and makes none
 		if err := tuihelper.Run(os.Args[2:]); err != nil {
-			fmt.Fprintln(os.Stderr, "magpie:", termsafe.Text(err.Error()))
+			fmt.Fprintln(os.Stderr, "sparrow:", termsafe.Text(err.Error()))
 			os.Exit(1)
 		}
 		os.Exit(0)
@@ -138,7 +138,7 @@ func Main(v string) {
 		// MCP server tui-helper names). Like the helper, it runs with the
 		// agent's HOME, where magpie makes nothing
 		if err := tuitools.RunMCP(os.Args[2:]); err != nil {
-			fmt.Fprintln(os.Stderr, "magpie:", termsafe.Text(err.Error()))
+			fmt.Fprintln(os.Stderr, "sparrow:", termsafe.Text(err.Error()))
 			os.Exit(1)
 		}
 		os.Exit(0)
@@ -162,7 +162,7 @@ func Main(v string) {
 				return
 			}
 		}
-		fmt.Fprintln(os.Stderr, "magpie:", err)
+		fmt.Fprintln(os.Stderr, "sparrow:", err)
 		os.Exit(1)
 	}
 	// moved to a disk that isn't connected: never an empty magpie in its place
@@ -191,7 +191,7 @@ func Main(v string) {
 			code = e.code
 		}
 		if msg := err.Error(); msg != "" {
-			fmt.Fprintln(os.Stderr, "magpie:", termsafe.Text(msg))
+			fmt.Fprintln(os.Stderr, "sparrow:", termsafe.Text(msg))
 		}
 		exit(code)
 	}
@@ -279,7 +279,7 @@ func servesPages(args []string) bool {
 	if len(args) == 0 {
 		return true
 	}
-	if strings.HasPrefix(strings.ToLower(args[0]), "magpie:") {
+	if strings.HasPrefix(strings.ToLower(args[0]), "sparrow:") {
 		return hasGUI
 	}
 	switch args[0] {
@@ -420,9 +420,9 @@ func run(args []string) error {
 		gateway.Serves = "tui"
 		return runTUI()
 	}
-	// a magpie:// link the system handed over (Windows, Linux): the app
+	// a sparrow:// link the system handed over (Windows, Linux): the app
 	// opens it for the user to confirm
-	if strings.HasPrefix(strings.ToLower(args[0]), "magpie:") {
+	if strings.HasPrefix(strings.ToLower(args[0]), "sparrow:") {
 		if !hasGUI {
 			return importCmd(args)
 		}

@@ -26,7 +26,7 @@ func TestLoopbackRemainsPermissive(t *testing.T) {
 		if err := settings.Save(settings.Settings{LAN: shared}); err != nil {
 			t.Fatal(err)
 		}
-		for _, token := range []string{"", "anything", Token, TokenFor("alma"), "sk-magpie-stale", secrets[0]} {
+		for _, token := range []string{"", "anything", Token, TokenFor("alma"), "sk-sparrow-stale", secrets[0]} {
 			for _, addr := range []string{"127.0.0.1:5000", "[::1]:5000"} {
 				r := httptest.NewRequest("GET", "/v1/models", nil)
 				r.RemoteAddr = addr
@@ -52,7 +52,7 @@ func TestNetworkGatewayNeedsAKey(t *testing.T) {
 	}
 	keys, _ := access.List()
 	secret, _ := access.Update("copy-key", access.Change{Key: keys[0].ID})
-	for _, token := range []string{"", "anything", "magpie", "sk-magpie-stale", secret} {
+	for _, token := range []string{"", "anything", "magpie", "sk-sparrow-stale", secret} {
 		for _, header := range []string{"Authorization", "x-api-key", "query"} {
 			r := httptest.NewRequest("GET", "/v1/models", nil)
 			r.RemoteAddr = "192.168.1.9:5000"
@@ -75,7 +75,7 @@ func TestNetworkGatewayNeedsAKey(t *testing.T) {
 func TestMigrationFailureDoesNotStopGateway(t *testing.T) {
 	fresh(t)
 	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
-	if err := settings.Save(settings.Settings{LAN: true, LANKey: "sk-magpie-old"}); err != nil {
+	if err := settings.Save(settings.Settings{LAN: true, LANKey: "sk-sparrow-old"}); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Chmod(settings.Path(), 0o400); err != nil {
@@ -121,7 +121,7 @@ func TestMigrationFailureDoesNotStopGateway(t *testing.T) {
 func TestLegacyCallerWithReadOnlyConfiguration(t *testing.T) {
 	fresh(t)
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") != "Bearer upstream" || r.URL.Query().Get("key") == "sk-magpie-readonly" {
+		if r.Header.Get("Authorization") != "Bearer upstream" || r.URL.Query().Get("key") == "sk-sparrow-readonly" {
 			t.Error("legacy caller credential leaked upstream")
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -131,7 +131,7 @@ func TestLegacyCallerWithReadOnlyConfiguration(t *testing.T) {
 	if err := provider.Save(provider.Provider{ID: "plan", Name: "Plan", Key: "upstream", Chat: up.URL + "/v1", Models: []string{"m1"}}); err != nil {
 		t.Fatal(err)
 	}
-	s := settings.Settings{LAN: true, LANKey: "sk-magpie-readonly"}
+	s := settings.Settings{LAN: true, LANKey: "sk-sparrow-readonly"}
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}

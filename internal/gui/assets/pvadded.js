@@ -82,7 +82,7 @@
     }
     if (unfoldedOff) {
       offFolded = false;
-      try { localStorage.setItem("magpie.offProvidersOpen", "1"); } catch {}
+      try { localStorage.setItem("sparrow.offProvidersOpen", "1"); } catch {}
       findProviders();
     }
     const visible = ids.map(rowOf).filter((r) => r && !r.hidden && r.getClientRects().length);

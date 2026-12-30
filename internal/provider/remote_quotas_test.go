@@ -54,7 +54,7 @@ func (f *fakePeer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	f.Lock()
 	defer f.Unlock()
 	if r.Method+" "+r.URL.Path == "GET /" && f.version != "" {
-		json.NewEncoder(w).Encode(map[string]any{"name": "magpie", "version": f.version})
+		json.NewEncoder(w).Encode(map[string]any{"name": "sparrow", "version": f.version})
 		return
 	}
 	if r.URL.Path == RemoteKeyLimitPath && f.status == 0 {
@@ -71,7 +71,7 @@ func (f *fakePeer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(body))
 		return
 	}
-	if r.Header.Get("Authorization") != "Bearer sk-magpie-office" {
+	if r.Header.Get("Authorization") != "Bearer sk-sparrow-office" {
 		w.WriteHeader(http.StatusUnauthorized)
 		return
 	}
@@ -93,7 +93,7 @@ func (f *fakePeer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		f.gets++
 	case "POST " + RemoteRefreshPath:
 		f.refreshes = append(f.refreshes, r.URL.Query().Get("provider")+"|"+r.URL.Query().Get("user"))
-	case "GET /v1/magpie/quotas/history":
+	case "GET /v1/sparrow/quotas/history":
 		hist := f.hist
 		if hist == nil {
 			hist = []QuotaHistory{{Provider: "codex", User: "a@x.com", Lines: []QuotaLine{{Name: "5h"}}}}
@@ -112,7 +112,7 @@ func remoteQuotaHome(t *testing.T, peer http.Handler) {
 	azureHome(t)
 	srv := httptest.NewServer(peer)
 	t.Cleanup(srv.Close)
-	if err := Save(Provider{ID: "office", Name: "Office", Preset: RemoteMagpiePreset, Key: "sk-magpie-office", Chat: srv.URL}); err != nil {
+	if err := Save(Provider{ID: "office", Name: "Office", Preset: RemoteMagpiePreset, Key: "sk-sparrow-office", Chat: srv.URL}); err != nil {
 		t.Fatal(err)
 	}
 	ForgetRemoteCardsForTest()
@@ -201,7 +201,7 @@ func TestRemoteMagpieCardRefresh(t *testing.T) {
 	remoteQuotaHome(t, peer)
 	ctx := context.Background()
 	cs := peerCards(RemoteCards(ctx))
-	if len(cs) != 1 || cs[0].Provider != "office" || cs[0].Error != errRemoteNothingRead || cs[0].Icon != "magpie" {
+	if len(cs) != 1 || cs[0].Provider != "office" || cs[0].Error != errRemoteNothingRead || cs[0].Icon != "sparrow" {
 		t.Fatalf("nothing read there: %+v", cs)
 	}
 	peer.Lock()
@@ -352,8 +352,8 @@ func keyCards(cs []SubscriptionQuota) map[string]SubscriptionQuota {
 func TestRemoteMagpieKeyLimits(t *testing.T) {
 	reset := time.Date(2026, 10, 12, 0, 0, 0, 0, time.UTC)
 	peer := &fakePeer{limits: map[string]string{
-		"sk-magpie-office": `{"limited":true,"key":"laptop","limit":{"period":"day","start":"2026-10-11T00:00:00Z","reset":"2026-10-12T00:00:00Z","calls":3,"tokens":1050,"cost":0.4567,"tokenLimit":10000,"costLimit":2,"tokensLeft":8950,"costLeft":1.5433}}`,
-		"sk-magpie-spare":  `{"limited":false,"key":"spare"}`,
+		"sk-sparrow-office": `{"limited":true,"key":"laptop","limit":{"period":"day","start":"2026-10-11T00:00:00Z","reset":"2026-10-12T00:00:00Z","calls":3,"tokens":1050,"cost":0.4567,"tokenLimit":10000,"costLimit":2,"tokensLeft":8950,"costLeft":1.5433}}`,
+		"sk-sparrow-spare":  `{"limited":false,"key":"spare"}`,
 	}}
 	remoteQuotaHome(t, peer)
 	p, err := Find("office")
@@ -361,7 +361,7 @@ func TestRemoteMagpieKeyLimits(t *testing.T) {
 		t.Fatal(err)
 	}
 	p.KeyName = "laptop"
-	p.Keys = []KeyAccount{{Name: "spare", Key: "sk-magpie-spare"}}
+	p.Keys = []KeyAccount{{Name: "spare", Key: "sk-sparrow-spare"}}
 	if err := Save(*p); err != nil {
 		t.Fatal(err)
 	}
@@ -392,7 +392,7 @@ func TestRemoteMagpieKeyLimits(t *testing.T) {
 	}
 	// its refresh reads again the key named
 	peer.Lock()
-	peer.limits["sk-magpie-office"] = `{"limited":true,"key":"laptop","limit":{"period":"day","reset":"2026-10-12T00:00:00Z","tokens":2000,"tokenLimit":10000,"tokensLeft":8000}}`
+	peer.limits["sk-sparrow-office"] = `{"limited":true,"key":"laptop","limit":{"period":"day","reset":"2026-10-12T00:00:00Z","tokens":2000,"tokenLimit":10000,"tokensLeft":8000}}`
 	peer.Unlock()
 	RefreshUsage(ctx, "office/"+remoteKeyCard, "laptop")
 	if peer.limitAsks != 3 {
@@ -436,8 +436,8 @@ func TestRemoteMagpieKeyLimits(t *testing.T) {
 
 // Two keys under one name each show their own, told apart by the key.
 func TestRemoteKeyNames(t *testing.T) {
-	names, _ := remoteKeys(Provider{KeyName: "a", Key: "sk-magpie-1111111111", Keys: []KeyAccount{{Name: "a", Key: "sk-magpie-2222222222"}, {Key: "sk-magpie-3333333333"}, {Name: "off", Key: "x", Off: true}}})
-	if len(names) != 3 || names[0] == names[1] || !strings.HasPrefix(names[0], "a · ") || names[2] != Mask("sk-magpie-3333333333") {
+	names, _ := remoteKeys(Provider{KeyName: "a", Key: "sk-sparrow-1111111111", Keys: []KeyAccount{{Name: "a", Key: "sk-sparrow-2222222222"}, {Key: "sk-sparrow-3333333333"}, {Name: "off", Key: "x", Off: true}}})
+	if len(names) != 3 || names[0] == names[1] || !strings.HasPrefix(names[0], "a · ") || names[2] != Mask("sk-sparrow-3333333333") {
 		t.Errorf("%q", names)
 	}
 }
@@ -451,7 +451,7 @@ func TestRemoteKeyNames(t *testing.T) {
 func TestRemoteMagpieHeldKeyShowsOnlyItsOwnCard(t *testing.T) {
 	peer := &fakePeer{
 		cards:  []SubscriptionQuota{{Provider: "codex", Name: "Codex", User: "boss@x.com", Kind: "subscription", Windows: []QuotaWindow{{Name: "5h", Used: 40}}}},
-		limits: map[string]string{"sk-magpie-office": `{"limited":true,"key":"laptop","limit":{"period":"day","reset":"2026-10-12T00:00:00Z","tokens":10,"tokenLimit":100,"tokensLeft":90}}`},
+		limits: map[string]string{"sk-sparrow-office": `{"limited":true,"key":"laptop","limit":{"period":"day","reset":"2026-10-12T00:00:00Z","tokens":10,"tokenLimit":100,"tokensLeft":90}}`},
 	}
 	remoteQuotaHome(t, peer)
 	ctx := context.Background()
@@ -505,7 +505,7 @@ func TestRemoteMagpieCardsKeptByKey(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	p.Key = "sk-magpie-other"
+	p.Key = "sk-sparrow-other"
 	if err := Save(*p); err != nil {
 		t.Fatal(err)
 	}
@@ -532,7 +532,7 @@ func TestRemoteCodexResetAnswers(t *testing.T) {
 			return
 		}
 		asks.Add(1)
-		if r.Method != http.MethodPost || r.URL.Query().Get("user") != "a@x.com" || r.URL.Query().Get("credit") != "c-2" || r.Header.Get("Authorization") != "Bearer sk-magpie-office" {
+		if r.Method != http.MethodPost || r.URL.Query().Get("user") != "a@x.com" || r.URL.Query().Get("credit") != "c-2" || r.Header.Get("Authorization") != "Bearer sk-sparrow-office" {
 			w.WriteHeader(http.StatusBadRequest)
 			return
 		}
@@ -552,11 +552,11 @@ func TestRemoteCodexResetAnswers(t *testing.T) {
 		}
 	}))
 	ctx := context.Background()
-	if _, err := UseRemoteCodexReset(ctx, "office/codex", "a@x.com", "c-2"); err == nil || !strings.HasPrefix(err.Error(), "remote magpie doesn't share its quotas") {
+	if _, err := UseRemoteCodexReset(ctx, "office/codex", "a@x.com", "c-2"); err == nil || !strings.HasPrefix(err.Error(), "remote sparrow doesn't share its quotas") {
 		t.Fatalf("an old remote: %v", err)
 	}
 	mode.Store("readonly")
-	if _, err := UseRemoteCodexReset(ctx, "office/codex", "a@x.com", "c-2"); err == nil || !strings.HasPrefix(err.Error(), "this key is read-only on the remote magpie") {
+	if _, err := UseRemoteCodexReset(ctx, "office/codex", "a@x.com", "c-2"); err == nil || !strings.HasPrefix(err.Error(), "this key is read-only on the remote sparrow") {
 		t.Fatalf("a read-only key: %v", err)
 	}
 	mode.Store("stall")
@@ -651,7 +651,7 @@ func TestRemoteCardsFollowEnabledModelsAndDedupe(t *testing.T) {
 	}
 	// enabled for one model of the remote's own Codex alone
 	list := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`{"object":"list","data":[{"id":"codex/gpt-6","object":"model","owned_by":"codex","magpie_via":["b"]},{"id":"kiro/claude","object":"model","owned_by":"kiro","magpie_via":["b"]}]}`))
+		w.Write([]byte(`{"object":"list","data":[{"id":"codex/gpt-6","object":"model","owned_by":"codex","sparrow_via":["b"]},{"id":"kiro/claude","object":"model","owned_by":"kiro","sparrow_via":["b"]}]}`))
 	}))
 	defer list.Close()
 	p, err := Find("office")
@@ -722,7 +722,7 @@ func TestRemoteCardWantedByWholePath(t *testing.T) {
 	}
 }
 
-// A user on X (0.1.3929): a Remote magpie added for the Usage page's
+// A user on X (0.1.3929): a Remote sparrow added for the Usage page's
 // quotas, with Select none (no model of it served), showed the remote's
 // cards before cfd49e36a and none after, as no card was wanted of a
 // provider with no enabled model. Select none still reads and shows usage.

@@ -46,7 +46,7 @@ func modelNameIn(names map[string]string, pid, model string) (string, bool) {
 // splitRef is "provider/model" as the provider it names, by its id now,
 // and the model.
 func splitRef(ref string) (*Provider, string, error) {
-	r := strings.TrimPrefix(strings.TrimSpace(ref), "magpie/")
+	r := strings.TrimPrefix(strings.TrimSpace(ref), "sparrow/")
 	if IsGroupRef(r) {
 		return nil, "", errors.New("that is a routing group, not a provider's model")
 	}
@@ -87,7 +87,7 @@ func setModelName(ref, name string) (bool, error) {
 		return false, errors.New("a model's name is at most 80 characters")
 	}
 	if name != "" && !p.serves(model) {
-		return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+		return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 	}
 	s := settings.Load()
 	key := p.ID + "/" + model
@@ -139,7 +139,7 @@ func SetModelPrice(id string, p *catalog.Price) error {
 		// never applies and nothing later says so; the same refusal `magpie
 		// model name` makes for the same id.
 		if model != "*" && !pr.serves(model) {
-			return fmt.Errorf("%s has no model %s (magpie provider %s lists them, and magpie model price '*/%s' prices it from any provider)", pr.ID, model, pr.ID, model)
+			return fmt.Errorf("%s has no model %s (sparrow provider %s lists them, and sparrow model price '*/%s' prices it from any provider)", pr.ID, model, pr.ID, model)
 		}
 		// the entry is written under the id the provider has now, the way a
 		// name is: a key under a display name is a price the provider is
@@ -214,7 +214,7 @@ func PriceKey(pid, model string) (string, bool) {
 // tells a mistyped id from a price that was cleared: `magpie model price --
 // reset` over a price still in the file would have the user believe it gone.
 func DropModelPrice(key string) (bool, error) {
-	key = strings.TrimPrefix(strings.TrimSpace(key), "magpie/")
+	key = strings.TrimPrefix(strings.TrimSpace(key), "sparrow/")
 	if IsGroupRef(key) {
 		return false, errors.New("that is a routing group, not a provider's model")
 	}
@@ -409,7 +409,7 @@ func setModelImage(ref string, images *bool) (bool, error) {
 		return false, err
 	}
 	if images != nil && !p.serves(model) {
-		return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+		return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 	}
 	if images != nil {
 		if vendor, known := vendorSees(p, model); known && *images == vendor {
@@ -462,7 +462,7 @@ func setModelAPI(ref, api string) (bool, error) {
 			return false, fmt.Errorf("%s has no System One URL beside a conversation one to ask %s on: add it under More endpoints first", p.ID, model)
 		}
 		if !p.serves(model) {
-			return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+			return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 		}
 	} else if proto != "" {
 		if !modelAPI(proto) {
@@ -481,7 +481,7 @@ func setModelAPI(ref, api string) (bool, error) {
 			return false, fmt.Errorf("%s has no %s URL to ask %s on: add it under More endpoints first", p.ID, proto, model)
 		}
 		if !p.serves(model) {
-			return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+			return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 		}
 	}
 	s := settings.Load()
@@ -878,7 +878,7 @@ func setModelSame(ref, same string) (bool, error) {
 		same = "" // its own id: merged by it already
 	}
 	if same != "" && !p.serves(model) {
-		return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+		return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 	}
 	s := settings.Load()
 	key := p.ID + "/" + model
@@ -1045,7 +1045,7 @@ func renameModelPrefs(s *settings.Settings, from, to string) bool {
 // "routing group" for a group's — dropped only when a name of the user's
 // own already carries the provider's, so it isn't said twice.
 //
-// A Remote magpie's model, with its upstream names on (UpstreamProviders), is
+// A Remote sparrow's model, with its upstream names on (UpstreamProviders), is
 // named by its name there alone and the provider serving it there after
 // this one's: "Claude Sonnet 5 · Office › RelayA" (lcc580 on X).
 func (e Entry) Label() string {
@@ -1098,9 +1098,9 @@ func (e Entry) ProviderLabel() string {
 	return ""
 }
 
-// upstream is the provider a Remote magpie's model is served by there,
+// upstream is the provider a Remote sparrow's model is served by there,
 // when its upstream names are on and that magpie's list said which; ""
-// otherwise (a magpie from before magpie_by says none).
+// otherwise (a magpie from before sparrow_by says none).
 func (e Entry) upstream() string {
 	if e.Group != "" || !e.Provider.UpstreamProviders || !e.Provider.IsRemoteMagpie() {
 		return ""
@@ -1109,7 +1109,7 @@ func (e Entry) upstream() string {
 }
 
 // ServedBy is the provider this magpie's list tells another magpie serves
-// the entry (magpie_by): its own provider, or, for a model it has from a
+// the entry (sparrow_by): its own provider, or, for a model it has from a
 // magpie further on, the one there, the first in the chain; "routing
 // group" for a group's.
 func (e Entry) ServedBy() string {
@@ -1123,7 +1123,7 @@ func (e Entry) ServedBy() string {
 }
 
 // ServedByShown is ServedBy as this magpie's own lists say it
-// (magpie_by_shown): the name the user gave a subscription (Provider.Shown).
+// (sparrow_by_shown): the name the user gave a subscription (Provider.Shown).
 func (e Entry) ServedByShown() string {
 	switch {
 	case e.Group != "":
@@ -1134,8 +1134,8 @@ func (e Entry) ServedByShown() string {
 	return e.Provider.Shown()
 }
 
-// RemoteGroup reports whether the entry is one of a Remote magpie's
-// routing groups, as its list said (magpie_by): a model of that provider
+// RemoteGroup reports whether the entry is one of a Remote sparrow's
+// routing groups, as its list said (sparrow_by): a model of that provider
 // here, which the GUI draws with the routing groups (maohy915 on X).
 func (e Entry) RemoteGroup() bool {
 	return e.Group == "" && e.Provider != nil && e.Provider.IsRemoteMagpie() && e.By == catalog.ByGroup
@@ -1143,10 +1143,10 @@ func (e Entry) RemoteGroup() bool {
 
 // LocalServer is the logo of the server on one of the user's computers
 // that runs the entry's model: its provider's, one of KindLocal here
-// (Ollama, LM Studio, oMLX, ...), or, for a Remote magpie's model, the
-// one its list said runs it there (magpie_local), through a chain of
+// (Ollama, LM Studio, oMLX, ...), or, for a Remote sparrow's model, the
+// one its list said runs it there (sparrow_local), through a chain of
 // magpies too. "" for a vendor's, a relay's or a routing group's. This
-// magpie's list tells another magpie it (magpie_local), whose GUI draws
+// magpie's list tells another magpie it (sparrow_local), whose GUI draws
 // those models apart from that magpie's others (maohy915 on X:
 // 远程magpie中Ollama的还没有单独列出).
 func (e Entry) LocalServer() string {
@@ -1214,7 +1214,7 @@ func LabelsFor(agent string, es []Entry) []string {
 		if !(plain || mine) || name == "" {
 			continue
 		}
-		// a Remote magpie's model named by its provider there keeps it
+		// a Remote sparrow's model named by its provider there keeps it
 		// under Off too: the user turned that on for this one (lcc580)
 		if e.upstream() != "" && !mine {
 			continue
@@ -1916,10 +1916,10 @@ func SetUpstreamName(ref, name string) error {
 		return err
 	}
 	if model != "*" && !p.serves(model) {
-		return fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+		return fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 	}
 	if p.asksOwnBackend() {
-		return fmt.Errorf("%s is %s's own account: magpie asks it for the model by the id it knows, so there is no upstream name to give it", p.Name, p.Account.Agent)
+		return fmt.Errorf("%s is %s's own account: sparrow asks it for the model by the id it knows, so there is no upstream name to give it", p.Name, p.Account.Agent)
 	}
 	s := settings.Load()
 	if s.ModelWires == nil {
@@ -1943,7 +1943,7 @@ func SetUpstreamName(ref, name string) error {
 // is really kept, rather than from under whichever provider the ref names
 // now.
 func DropUpstreamName(key string) (bool, error) {
-	key = strings.TrimPrefix(strings.TrimSpace(key), "magpie/")
+	key = strings.TrimPrefix(strings.TrimSpace(key), "sparrow/")
 	if IsGroupRef(key) {
 		return false, errors.New("that is a routing group, not a provider's model")
 	}
@@ -1976,7 +1976,7 @@ func DropUpstreamName(key string) (bool, error) {
 // was not kept where it is. The one caller has had that prefix taken off
 // already (splitModelRef), so nothing depends on it yet.
 func HasUpstreamName(key string) bool {
-	key = strings.TrimPrefix(strings.TrimSpace(key), "magpie/")
+	key = strings.TrimPrefix(strings.TrimSpace(key), "sparrow/")
 	_, ok := settings.Ref().ModelWires[key]
 	return ok
 }

@@ -136,7 +136,7 @@ func TestWorkBuddySessionThroughGateway(t *testing.T) {
 			t.Errorf("session %s captured %d turns, want %d: %v", id, transcript.Captured, want, err)
 		}
 	}
-	get := httptest.NewRequest("GET", "/v1/magpie/route", nil)
+	get := httptest.NewRequest("GET", "/v1/sparrow/route", nil)
 	get.RemoteAddr = "127.0.0.1:5000"
 	get.Header.Set("X-Conversation-ID", "chat-a")
 	rec := httptest.NewRecorder()

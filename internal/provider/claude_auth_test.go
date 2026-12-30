@@ -244,7 +244,7 @@ func TestClaudeCodeSignInLostByKind(t *testing.T) {
 			t.Errorf("%s %d %q: got %v, want %v", tc.kind, tc.status, tc.message, got, tc.want)
 		}
 	}
-	if got := ClaudeSignInLostWords("Not logged in · Please run /login"); got != "Not logged in · Please run /login · sign in to this account again in magpie" || !ClaudeSignInRequired(ClaudeSignInLostWords("anything")) {
+	if got := ClaudeSignInLostWords("Not logged in · Please run /login"); got != "Not logged in · Please run /login · sign in to this account again in sparrow" || !ClaudeSignInRequired(ClaudeSignInLostWords("anything")) {
 		t.Fatalf("words: %q", got)
 	}
 	if got := ClaudeSignInLostWords(claudeAuthLapse); got != claudeAuthLapse {

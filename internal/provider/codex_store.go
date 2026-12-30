@@ -85,8 +85,8 @@ var (
 	// exit 128) for Cancel (Security.framework's SecBase.h)
 	errKeychainRefused  = errors.New("macOS's keychain prompt was denied or cancelled")
 	errKeychainNoAnswer = errors.New("macOS's keychain prompt got no answer in time")
-	errKeychainWaiting  = errors.New("magpie is waiting for an answer to macOS's keychain prompt")
-	errKeychainUnread   = errors.New("the keychain didn't give it to magpie")
+	errKeychainWaiting  = errors.New("sparrow is waiting for an answer to macOS's keychain prompt")
+	errKeychainUnread   = errors.New("the keychain didn't give it to sparrow")
 )
 
 // securityKeychain is macOS' `security`, as readClaudeKeychainItem and
@@ -275,7 +275,7 @@ func (e *codexStoreError) words() Words {
 		vars["cause"] = e.Cause.Error()
 		return Words{"Codex keeps its sign-in in {store} (cli_auth_credentials_store = {mode} in {config}), and {cause}", vars}
 	}
-	return Words{"Codex keeps its sign-in in {store} (cli_auth_credentials_store = {mode} in {config}), which magpie doesn't read", vars}
+	return Words{"Codex keeps its sign-in in {store} (cli_auth_credentials_store = {mode} in {config}), which sparrow doesn't read", vars}
 }
 
 // codexStore is where a Codex sign-in was read from, so that a refresh
@@ -440,7 +440,7 @@ func (a *codexKeychainAsk) run(account string, k keychain, gen uint64) {
 		if err == nil {
 			var obj map[string]json.RawMessage
 			if json.Unmarshal(b, &obj) != nil || obj == nil {
-				b, err = nil, errors.New("the keychain item isn't a Codex sign-in magpie can read")
+				b, err = nil, errors.New("the keychain item isn't a Codex sign-in sparrow can read")
 			}
 		}
 	}

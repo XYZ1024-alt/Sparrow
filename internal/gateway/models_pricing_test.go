@@ -62,8 +62,8 @@ func TestModelsListPricing(t *testing.T) {
 	if got := string(priced["pricing"]); got != want {
 		t.Errorf("a/claude-sonnet-4-5's pricing is %s, want %s", got, want)
 	}
-	if _, ok := priced["magpie_price"]; ok {
-		t.Error("magpie_price told to a list that didn't ask for it")
+	if _, ok := priced["sparrow_price"]; ok {
+		t.Error("sparrow_price told to a list that didn't ask for it")
 	}
 	unpriced, ok := byID["a/mystery-9"]
 	if !ok {

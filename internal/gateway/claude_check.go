@@ -58,10 +58,10 @@ import (
 // is the person's own look.
 
 // ClaudeCheckPath is where Claude Code's PermissionRequest hook asks.
-const ClaudeCheckPath = "/v1/magpie/claude/permission"
+const ClaudeCheckPath = "/v1/sparrow/claude/permission"
 
 // ActionCheckAgent is the User-Agent of the check's own request.
-const ActionCheckAgent = "magpie-action-check/1"
+const ActionCheckAgent = "sparrow-action-check/1"
 
 // ClaudeCheckTimeout is how long Claude Code is told to wait for the hook,
 // in seconds, and claudeCheckWait how long the model has to answer: a
@@ -284,7 +284,7 @@ func (s *Server) claudeCheckAsk(r *http.Request, hook gjson.Result, model string
 // claudeCheckSend asks for a whole reply and gives its text back, an error
 // for one that isn't whole.
 func (s *Server) claudeCheckSend(ctx context.Context, from *http.Request, model string, body map[string]any) (string, error) {
-	r, err := http.NewRequestWithContext(ctx, http.MethodPost, "http://magpie/v1/chat/completions", nil)
+	r, err := http.NewRequestWithContext(ctx, http.MethodPost, "http://sparrow/v1/chat/completions", nil)
 	if err != nil {
 		return "", err
 	}

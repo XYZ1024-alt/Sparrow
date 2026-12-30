@@ -16,7 +16,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// GET /v1/magpie/route?id= says why a request went where it did (#10922):
+// GET /v1/sparrow/route?id= says why a request went where it did (#10922):
 // each account or key it was to be tried on, in order and by its pin, what
 // each try got, who rests for it and where the time went. redact=1 takes
 // out who the accounts are and what a vendor's error says of a person, and
@@ -60,7 +60,7 @@ func TestRouteLookupTellsWhy(t *testing.T) {
 	id := strconv.FormatInt(routes[0].ID, 10)
 	ask := func(from, key, more string) (SessionRoute, string) {
 		t.Helper()
-		r := httptest.NewRequest("GET", "http://127.0.0.1:3425/v1/magpie/route?id="+id+more, nil)
+		r := httptest.NewRequest("GET", "http://127.0.0.1:3425/v1/sparrow/route?id="+id+more, nil)
 		r.RemoteAddr = from
 		if key != "" {
 			r.Header.Set("Authorization", "Bearer "+key)
@@ -168,7 +168,7 @@ func TestRouteFoundByItsIDAlone(t *testing.T) {
 	h := lanGuard(s.Handler())
 	for _, id := range []int64{1000, 1002, 2003, 2004, 2009, 2010, 3000, 3001} {
 		n := strconv.FormatInt(id, 10)
-		r := httptest.NewRequest("GET", "http://127.0.0.1:3425/v1/magpie/route?id="+n, nil)
+		r := httptest.NewRequest("GET", "http://127.0.0.1:3425/v1/sparrow/route?id="+n, nil)
 		r.RemoteAddr = "127.0.0.1:5000"
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)

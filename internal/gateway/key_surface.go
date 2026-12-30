@@ -29,12 +29,12 @@ var keyModelRoutes = map[string]bool{
 	"GET /v1/models": true, "GET /models": true, "GET /v1/models/{id...}": true, "GET /muse-code/models": true,
 	"GET /api/hello": true, "GET /api/version": true, "GET /api/tags": true,
 	"POST /api/show": true, "POST /api/chat": true, "POST /api/generate": true,
-	"GET /v1/magpie/quotas": true, "GET /v1/magpie/quotas/history": true, "GET " + AccountsPath: true,
+	"GET /v1/sparrow/quotas": true, "GET /v1/sparrow/quotas/history": true, "GET " + AccountsPath: true,
 	mgmtAuthFilesPattern: true, mgmtAPICallPattern: true, mgmtPattern: true, "POST " + ClaudeCheckPath: true,
 	"GET " + provider.RemoteCardsPath: true, "POST " + provider.RemoteRefreshPath: true,
 	"POST " + provider.RemoteCodexResetPath: true,
-	"GET /v1/magpie/route": true, "GET " + provider.RemotePlanPath: true, "GET " + StatuslinePath: true, "POST " + StatuslinePath: true,
-	"GET /v1/magpie/trace": true, "GET " + DoctorPath: true, "GET " + routeSnapshotPath: true, "GET " + routeEventsPath: true,
+	"GET /v1/sparrow/route":                 true, "GET " + provider.RemotePlanPath: true, "GET " + StatuslinePath: true, "POST " + StatuslinePath: true,
+	"GET /v1/sparrow/trace": true, "GET " + DoctorPath: true, "GET " + routeSnapshotPath: true, "GET " + routeEventsPath: true,
 
 	"POST /v1/chat/completions": true, "POST /chat/completions": true,
 	"POST /v1/responses": true, "POST /responses": true, "GET /v1/responses": true, "GET /responses": true,
@@ -86,13 +86,13 @@ func keySurfaceGuard(mux *routeMux, next http.Handler) http.Handler {
 		case noModels && keyModelRoutes[pattern]:
 			log.Printf("refused %s %s: gateway key %q is for MCP servers only", r.Method, r.URL.Path, who.KeyName)
 			writeJSON(w, http.StatusForbidden, map[string]any{"error": map[string]any{
-				"message": "the gateway key " + quoteName(who.KeyName) + " is for MCP servers only: it may use no model, nor read the quotas or accounts behind them. Its owner picks its models in Gateway → Gateway keys, or with magpie gateway-key models <id> all",
+				"message": "the gateway key " + quoteName(who.KeyName) + " is for MCP servers only: it may use no model, nor read the quotas or accounts behind them. Its owner picks its models in Gateway → Gateway keys, or with sparrow gateway-key models <id> all",
 				"type":    "permission_error", "code": KeyNoModelsCode}})
 			return
 		case noMCP && keyMCPRoutes[pattern]:
 			log.Printf("refused %s %s: gateway key %q may use no MCP server", r.Method, r.URL.Path, who.KeyName)
 			writeJSON(w, http.StatusForbidden, map[string]any{"error": map[string]any{
-				"message": "the gateway key " + quoteName(who.KeyName) + " may use no MCP server: it is for models only. Its owner picks its MCP servers in Gateway → Gateway keys, or with magpie gateway-key mcp <id> all",
+				"message": "the gateway key " + quoteName(who.KeyName) + " may use no MCP server: it is for models only. Its owner picks its MCP servers in Gateway → Gateway keys, or with sparrow gateway-key mcp <id> all",
 				"type":    "permission_error", "code": KeyNoMCPCode}})
 			return
 		}

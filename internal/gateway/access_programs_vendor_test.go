@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/tidwall/gjson"
 )
 
 // programsUpstream stands in for every upstream a test names, by the
@@ -98,7 +98,7 @@ func TestAccessProgramsGoToOpenAIAlone(t *testing.T) {
 	save(provider.Provider{ID: "oai", Name: "OpenAI", Key: "sk-k",
 		Responses: "https://api.openai.com/v1", Models: []string{"gpt-5.5"}}, "responses")
 	save(provider.Provider{ID: "other-magpie", Name: "Another magpie", Key: "k", Preset: provider.RemoteMagpiePreset,
-		Responses: "http://remote-magpie.test/v1", Models: []string{"codex/gpt-5.5"}}, "responses")
+		Responses: "http://remote-sparrow.test/v1", Models: []string{"codex/gpt-5.5"}}, "responses")
 	save(provider.Provider{ID: "chatonly", Name: "Chat only", Key: "k",
 		Chat: "https://chat.test/v1", Models: []string{"deepseek-chat"}}, "chat")
 	save(provider.Provider{ID: "msgonly", Name: "Messages only", Key: "k",

@@ -139,7 +139,7 @@ func TestRemoteMagpieSentTheNewInputAfterAKeptTurn(t *testing.T) {
 	if rec := askHop(t, h, ua, storeFalseTurn("office/fake/m1", bigImage), nil); rec.Code != 200 || !strings.Contains(rec.Body.String(), "answer 1") {
 		t.Fatalf("turn 1: %d %s", rec.Code, rec.Body.String())
 	}
-	if !strings.HasPrefix(hop.header(0).Get(KeepTurnHeader), "magpie/") {
+	if !strings.HasPrefix(hop.header(0).Get(KeepTurnHeader), "sparrow/") {
 		t.Fatalf("turn 1 not asked kept: %v", hop.header(0))
 	}
 	if rec := askHop(t, h, ua, storeFalseTurn("office/fake/m1", bigImage, userSaw("answer 1"), userAsks("and now?")), nil); rec.Code != 200 || !strings.Contains(rec.Body.String(), "answer 2") {
@@ -178,7 +178,7 @@ func TestRemoteMagpieSentTheNewInputAfterAKeptTurn(t *testing.T) {
 	// no vendor is ever sent the header
 	for i := range vendor.n() {
 		for k := range vendor.header(i) {
-			if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+			if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 				t.Fatalf("vendor sent %s", k)
 			}
 		}
@@ -321,10 +321,10 @@ func TestKeepTurnOnlyFromAMagpie(t *testing.T) {
 	// plain clients: the header as a magpie writes it, or another value
 	// from Codex as a magpie's hop carries it on
 	for _, c := range []struct{ ua, keep string }{
-		{"curl/8.0", "magpie/0.1.2300"},
-		{"pi/1.0", "magpie/0.1.2300"},
+		{"curl/8.0", "sparrow/0.1.2300"},
+		{"pi/1.0", "sparrow/0.1.2300"},
 		{"codex_cli_rs/0.50.0", "1"},
-		{"magpie/0.1.2300", "1"},
+		{"sparrow/0.1.2300", "1"},
 	} {
 		rec := askHop(t, h, c.ua, storeFalseTurn("fake/m1", userAsks("my name is Ada")), map[string]string{KeepTurnHeader: c.keep})
 		if rec.Code != 200 || rec.Header().Get(KeptTurnHeader) != "" {
@@ -341,13 +341,13 @@ func TestKeepTurnOnlyFromAMagpie(t *testing.T) {
 	}
 
 	// another magpie
-	magpie := map[string]string{KeepTurnHeader: "magpie/0.1.2300", AgentHeader: "codex", ViaHeader: "studio"}
+	magpie := map[string]string{KeepTurnHeader: "sparrow/0.1.2300", AgentHeader: "codex", ViaHeader: "studio"}
 	n0 := vendor.n()
-	rec := askHop(t, h, "magpie/0.1.2300", storeFalseTurn("fake/m1", userAsks("my name is Ada")), magpie)
+	rec := askHop(t, h, "sparrow/0.1.2300", storeFalseTurn("fake/m1", userAsks("my name is Ada")), magpie)
 	if rec.Code != 200 || rec.Header().Get(KeptTurnHeader) != "1" {
 		t.Fatalf("magpie: %d, told kept %q", rec.Code, rec.Header().Get(KeptTurnHeader))
 	}
-	rec = askHop(t, h, "magpie/0.1.2300", `{"model":"fake/m1","store":false,"previous_response_id":"resp_v`+fmt.Sprint(n0+1)+`","input":[`+userAsks("what is my name?")+`]}`, magpie)
+	rec = askHop(t, h, "sparrow/0.1.2300", `{"model":"fake/m1","store":false,"previous_response_id":"resp_v`+fmt.Sprint(n0+1)+`","input":[`+userAsks("what is my name?")+`]}`, magpie)
 	if rec.Code != 200 {
 		t.Fatalf("magpie's delta: %d %s", rec.Code, rec.Body.String())
 	}
@@ -356,7 +356,7 @@ func TestKeepTurnOnlyFromAMagpie(t *testing.T) {
 	}
 	// an id not held, from a magpie asking its turns kept: not relayed
 	n := vendor.n()
-	rec = askHop(t, h, "magpie/0.1.2300", `{"model":"fake/m1","store":false,"previous_response_id":"resp_gone","input":[`+userAsks("hi")+`]}`, magpie)
+	rec = askHop(t, h, "sparrow/0.1.2300", `{"model":"fake/m1","store":false,"previous_response_id":"resp_gone","input":[`+userAsks("hi")+`]}`, magpie)
 	if rec.Code != 400 || !strings.Contains(rec.Body.String(), "previous_response_not_found") || vendor.n() != n {
 		t.Fatalf("lost id: %d %s, vendor asked %d times", rec.Code, rec.Body.String(), vendor.n()-n)
 	}

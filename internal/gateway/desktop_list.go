@@ -324,9 +324,9 @@ func desktopTierKey(id, t string) string { return id + "\x00" + t }
 func desktopTierAlias(e provider.Entry, t string) string {
 	n := aliasNumber(desktopTierKey(e.ID, t))
 	id := claudeLooking(e)
-	if rest, ok := strings.CutPrefix(id, "magpie-"); ok {
+	if rest, ok := strings.CutPrefix(id, "sparrow-"); ok {
 		if i := strings.Index(rest, desktopClaudeInfix); i > 0 {
-			return "magpie-" + n + rest[i:]
+			return "sparrow-" + n + rest[i:]
 		}
 	}
 	if strings.HasPrefix(id, desktopEffortAlias) {

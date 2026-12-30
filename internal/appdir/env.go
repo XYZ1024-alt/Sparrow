@@ -41,7 +41,7 @@ func Home() (string, error) {
 	v := homeVar()
 	switch h := os.Getenv(v); {
 	case h == "":
-		return "", fmt.Errorf("%s is not set: magpie needs the home folder to find its own files and the agents'", v)
+		return "", fmt.Errorf("%s is not set: sparrow needs the home folder to find its own files and the agents'", v)
 	case !rooted(h):
 		return "", fmt.Errorf("%s is %q, not an absolute path", v, h)
 	default:

@@ -44,7 +44,7 @@ func ingestServer(t *testing.T) func(from, body string, hdr ...string) (int, ing
 	t.Cleanup(catalog.Reset)
 	h := lanGuard(New().Handler())
 	return func(from, body string, hdr ...string) (int, ingestReply, string) {
-		r := httptest.NewRequest("POST", "/v1/magpie/usage/requests", strings.NewReader(body))
+		r := httptest.NewRequest("POST", "/v1/sparrow/usage/requests", strings.NewReader(body))
 		r.RemoteAddr = from
 		r.Host = "127.0.0.1:3425" // the address a client on this computer uses
 		r.Header.Set("Content-Type", "application/json")
@@ -74,7 +74,7 @@ func reportedLines(t *testing.T) int {
 	return bytes.Count(b, []byte(`"source":"reported"`))
 }
 
-// POST /v1/magpie/usage/requests (#1874): this computer reports a call
+// POST /v1/sparrow/usage/requests (#1874): this computer reports a call
 // it made itself and it is counted, priced at magpie's prices, as
 // reported; the same rid again is skipped; a call's own cost is kept; and
 // the page and GET tell the reported ones apart and filter them.
@@ -94,7 +94,7 @@ func TestUsageIngest(t *testing.T) {
 
 	h := lanGuard(New().Handler())
 	get := func(q string) usageapi.Ledger {
-		r := httptest.NewRequest("GET", "/v1/magpie/usage/requests?period=all"+q, nil)
+		r := httptest.NewRequest("GET", "/v1/sparrow/usage/requests?period=all"+q, nil)
 		r.RemoteAddr = "127.0.0.1:5000"
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)
@@ -161,7 +161,6 @@ func TestUsageIngestBackfill(t *testing.T) {
 	}
 }
 
-
 // Who may report: this computer; another only with an enabled key while
 // shared; a browser page, from anywhere, only with a key, since corsGuard
 // lets a page on localhost through keyless (an opaque origin it refuses);
@@ -177,7 +176,7 @@ func TestUsageIngestAccess(t *testing.T) {
 	if c, _, b := do("192.168.1.9:5000", rec); c != http.StatusUnauthorized {
 		t.Fatal("another machine with no key:", c, b)
 	}
-	if c, _, b := do("192.168.1.9:5000", rec, "Authorization", "Bearer sk-magpie-wrong-wrong-wrong"); c != http.StatusUnauthorized {
+	if c, _, b := do("192.168.1.9:5000", rec, "Authorization", "Bearer sk-sparrow-wrong-wrong-wrong"); c != http.StatusUnauthorized {
 		t.Fatal("another machine with a wrong key:", c, b)
 	}
 	pages := [][]string{
@@ -344,7 +343,7 @@ func TestUsageIngestTellsSpeed(t *testing.T) {
 	}
 
 	h := lanGuard(New().Handler())
-	r := httptest.NewRequest("GET", "/v1/magpie/usage/requests?period=all&via=reported", nil)
+	r := httptest.NewRequest("GET", "/v1/sparrow/usage/requests?period=all&via=reported", nil)
 	r.RemoteAddr = "127.0.0.1:5000"
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, r)
@@ -422,7 +421,7 @@ func TestUsageIngestRequestedAndServed(t *testing.T) {
 		t.Fatal(c, b)
 	}
 	h := lanGuard(New().Handler())
-	r := httptest.NewRequest("GET", "/v1/magpie/usage/requests?period=all&via=reported", nil)
+	r := httptest.NewRequest("GET", "/v1/sparrow/usage/requests?period=all&via=reported", nil)
 	r.RemoteAddr = "127.0.0.1:5000"
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, r)
@@ -490,7 +489,7 @@ func TestUsageIngestAccountIsALabel(t *testing.T) {
 		t.Fatal("a key id was taken:", c, b)
 	}
 	h := lanGuard(New().Handler())
-	r := httptest.NewRequest("GET", "/v1/magpie/usage/requests?period=all&via=reported&account=dee@example.com", nil)
+	r := httptest.NewRequest("GET", "/v1/sparrow/usage/requests?period=all&via=reported&account=dee@example.com", nil)
 	r.RemoteAddr = "127.0.0.1:5000"
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, r)

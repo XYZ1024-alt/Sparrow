@@ -14,8 +14,8 @@ import (
 )
 
 // A fixed 272K the user picked in Long conversations holds on every model
-// with a longer window, a Remote magpie's among them (Brian and cxzlw on
-// Discord, 12-18: remote-magpie/coolti/gpt-6.1-sol kept the remote's
+// with a longer window, a Remote sparrow's among them (Brian and cxzlw on
+// Discord, 12-18: remote-sparrow/coolti/gpt-6.1-sol kept the remote's
 // auto_compact_token_limit of 500000, Codex's own window for GPT-6.1 Sol,
 // and a session ran to 415K). Picked, it is stored as 272000, apart from
 // the 0 of a user who never chose, whose Codex still gets the 500K that
@@ -29,17 +29,17 @@ func TestChosen272KHoldsOnARemoteMagpiesModel(t *testing.T) {
 		case "/v1/codex/models":
 			// as a remote magpie whose user never chose answers its own Codex
 			w.Write([]byte(`{"models":[` +
-				`{"slug":"coolti/gpt-6.1-sol","display_name":"GPT-6.1 Sol","description":"GPT-6.1 Sol via magpie","base_instructions":"p","shell_type":"shell_command","supported_reasoning_levels":[],"context_window":922000,"auto_compact_token_limit":500000},` +
-				`{"slug":"coolti/deepseek-v4.1-flash","display_name":"DeepSeek V4.1 Flash","description":"DeepSeek V4.1 Flash via magpie","base_instructions":"p","shell_type":"shell_command","supported_reasoning_levels":[],"context_window":1000000,"auto_compact_token_limit":272000}]}`))
+				`{"slug":"coolti/gpt-6.1-sol","display_name":"GPT-6.1 Sol","description":"GPT-6.1 Sol via sparrow","base_instructions":"p","shell_type":"shell_command","supported_reasoning_levels":[],"context_window":922000,"auto_compact_token_limit":500000},` +
+				`{"slug":"coolti/deepseek-v4.1-flash","display_name":"DeepSeek V4.1 Flash","description":"DeepSeek V4.1 Flash via sparrow","base_instructions":"p","shell_type":"shell_command","supported_reasoning_levels":[],"context_window":1000000,"auto_compact_token_limit":272000}]}`))
 		default:
 			http.NotFound(w, r)
 		}
 	}))
 	defer srv.Close()
-	if err := Save(Provider{ID: "remote-magpie", Preset: RemoteMagpiePreset, Key: "sk-magpie-x", Chat: srv.URL + "/v1"}); err != nil {
+	if err := Save(Provider{ID: "remote-sparrow", Preset: RemoteMagpiePreset, Key: "sk-sparrow-x", Chat: srv.URL + "/v1"}); err != nil {
 		t.Fatal(err)
 	}
-	p, err := Find("remote-magpie")
+	p, err := Find("remote-sparrow")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -66,7 +66,7 @@ func TestChosen272KHoldsOnARemoteMagpiesModel(t *testing.T) {
 		}
 		return out
 	}
-	sol, flash := "remote-magpie/coolti/gpt-6.1-sol", "remote-magpie/coolti/deepseek-v4.1-flash"
+	sol, flash := "remote-sparrow/coolti/gpt-6.1-sol", "remote-sparrow/coolti/deepseek-v4.1-flash"
 	check := func(what string, want map[string]any) {
 		t.Helper()
 		got := limits()
@@ -100,13 +100,13 @@ func TestChosen272KHoldsOnARemoteMagpiesModel(t *testing.T) {
 	check("Codex's own Compact at, no size typed", map[string]any{sol: float64(272000)})
 
 	// a threshold set on the provider still comes first
-	if err := SetModelCompacts("remote-magpie", map[string]int{"*": 400000}); err != nil {
+	if err := SetModelCompacts("remote-sparrow", map[string]int{"*": 400000}); err != nil {
 		t.Fatal(err)
 	}
 	check("the provider's 400K", map[string]any{sol: float64(400000), flash: float64(400000)})
 }
 
-// A Remote magpie's ChatGPT model (remote/codex/<slug>) is one of Codex's
+// A Remote sparrow's ChatGPT model (remote/codex/<slug>) is one of Codex's
 // own when the Codex here has that slug in its cache, and its entry is
 // made from the cache's (codexcat.entriesAt's own branch). hxy920830 on
 // X: the remote magpie set gpt-6.2-astra to an 872K window, 272K was
@@ -132,16 +132,16 @@ func TestRemoteMagpiesChatGPTModelKeepsItsLimitPastCodexCache(t *testing.T) {
 					w.Write([]byte(`{"data":[{"id":"codex/gpt-6.2-astra","context_window":872000}]}`))
 				case "/v1/codex/models":
 					// as a remote magpie answers for its ChatGPT account's model
-					w.Write([]byte(`{"models":[{"slug":"codex/gpt-6.2-astra","display_name":"GPT-6.2 Astra · ChatGPT","description":"GPT-6.2 Astra · ChatGPT via magpie","base_instructions":"p","shell_type":"shell_command","supported_reasoning_levels":[],"context_window":872000,"max_context_window":872000` + remote.limit + `}]}`))
+					w.Write([]byte(`{"models":[{"slug":"codex/gpt-6.2-astra","display_name":"GPT-6.2 Astra · ChatGPT","description":"GPT-6.2 Astra · ChatGPT via sparrow","base_instructions":"p","shell_type":"shell_command","supported_reasoning_levels":[],"context_window":872000,"max_context_window":872000` + remote.limit + `}]}`))
 				default:
 					http.NotFound(w, r)
 				}
 			}))
 			defer srv.Close()
-			if err := Save(Provider{ID: "remote-magpie", Preset: RemoteMagpiePreset, Key: "sk-magpie-x", Chat: srv.URL + "/v1"}); err != nil {
+			if err := Save(Provider{ID: "remote-sparrow", Preset: RemoteMagpiePreset, Key: "sk-sparrow-x", Chat: srv.URL + "/v1"}); err != nil {
 				t.Fatal(err)
 			}
-			p, err := Find("remote-magpie")
+			p, err := Find("remote-sparrow")
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -160,7 +160,7 @@ func TestRemoteMagpiesChatGPTModelKeepsItsLimitPastCodexCache(t *testing.T) {
 			if err := os.WriteFile(filepath.Join(home, ".codex", "models_cache.json"), []byte(`{"etag":"\"v1\"","models":[{"slug":"gpt-6.2-astra","priority":2,"context_window":272000,"max_context_window":872000,"effective_context_window_percent":95}]}`), 0o600); err != nil {
 				t.Fatal(err)
 			}
-			const id = "remote-magpie/codex/gpt-6.2-astra"
+			const id = "remote-sparrow/codex/gpt-6.2-astra"
 			check := func(what string, want any) {
 				t.Helper()
 				var got struct {

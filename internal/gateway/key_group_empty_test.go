@@ -107,7 +107,7 @@ func TestKeyGroupWithNothingLeaksNothing(t *testing.T) {
 		{"GET", "/models", ""},
 		{"GET", "/api/tags", ""},
 		{"GET", CodexCatalogPath, ""},
-		{"GET", "/v1/magpie/quotas?kept=1", ""},
+		{"GET", "/v1/sparrow/quotas?kept=1", ""},
 	}
 	for key, secret := range secrets {
 		var rs []req

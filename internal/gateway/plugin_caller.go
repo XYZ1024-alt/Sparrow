@@ -109,7 +109,7 @@ func forElsewhere(ctx context.Context, who access.Identity) context.Context {
 }
 
 // pluginCaller is the agent a request came from as a plugin is told it: the
-// one value behind a fetch's x-magpie-caller-* headers (chat.headers'
+// one value behind a fetch's x-sparrow-caller-* headers (chat.headers'
 // input.caller), the JS middleware's ctx.caller and the async request
 // hooks' ctx.caller (@febsincos on X: refuse an agent before a provider is
 // picked). nil when the gateway knows no agent.

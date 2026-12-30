@@ -85,7 +85,7 @@ func TestCommandCodeSessionOnEveryCall(t *testing.T) {
 	if len(got) != 2 || got[0][0] != "/provider/v1/models" || got[1][0] != "/provider/v1/chat/completions" {
 		t.Fatalf("asked: %q", got)
 	}
-	if !strings.HasPrefix(got[0][1], "magpie-") || !strings.HasPrefix(got[1][1], "magpie-") || got[0][1] == got[1][1] {
+	if !strings.HasPrefix(got[0][1], "sparrow-") || !strings.HasPrefix(got[1][1], "sparrow-") || got[0][1] == got[1][1] {
 		t.Errorf("list session %q, probe session %q", got[0][1], got[1][1])
 	}
 
@@ -101,7 +101,7 @@ func TestCommandCodeSessionOnEveryCall(t *testing.T) {
 	proxied := Provider{ID: "cc-proxy", Preset: "commandcode", Key: "k", Chat: "https://proxy.example.test/provider/v1"}
 	h1, h2 := sign(proxied, "https://proxy.example.test/provider/v1/chat/completions"), sign(proxied, "https://proxy.example.test/provider/v1/chat/completions")
 	s1, s2 := h1.Get(CommandCodeSessionHeader), h2.Get(CommandCodeSessionHeader)
-	if !strings.HasPrefix(s1, "magpie-") || !strings.HasPrefix(s2, "magpie-") || s1 == s2 {
+	if !strings.HasPrefix(s1, "sparrow-") || !strings.HasPrefix(s2, "sparrow-") || s1 == s2 {
 		t.Errorf("stateless Sign sessions: %q %q", s1, s2)
 	}
 
@@ -136,16 +136,16 @@ func TestCommandCodeSessionOnEveryCall(t *testing.T) {
 		t.Errorf("valid ASCII normalized to %q", v)
 	}
 	nonASCII := CommandCodeSessionValue("会话-1")
-	if !strings.HasPrefix(nonASCII, "magpie-") || !isPrintableASCII(nonASCII) || nonASCII != CommandCodeSessionValue("会话-1") {
+	if !strings.HasPrefix(nonASCII, "sparrow-") || !isPrintableASCII(nonASCII) || nonASCII != CommandCodeSessionValue("会话-1") {
 		t.Errorf("non-ASCII normalized to %q", nonASCII)
 	}
 	tooLong := strings.Repeat("a", 300)
 	longHash := CommandCodeSessionValue(tooLong)
-	if !strings.HasPrefix(longHash, "magpie-") || len(longHash) > 256 || !isPrintableASCII(longHash) || longHash != CommandCodeSessionValue(tooLong) {
+	if !strings.HasPrefix(longHash, "sparrow-") || len(longHash) > 256 || !isPrintableASCII(longHash) || longHash != CommandCodeSessionValue(tooLong) {
 		t.Errorf("long value normalized to %q", longHash)
 	}
 	ctrl := CommandCodeSessionValue("abc\ndef")
-	if !strings.HasPrefix(ctrl, "magpie-") || !isPrintableASCII(ctrl) {
+	if !strings.HasPrefix(ctrl, "sparrow-") || !isPrintableASCII(ctrl) {
 		t.Errorf("control char normalized to %q", ctrl)
 	}
 }

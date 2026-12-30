@@ -60,14 +60,14 @@ type Model struct {
 	// a model may be asked besides (Provider.AskResponsesAtChatBase).
 	Types []string `json:",omitempty"`
 	// Prefers, on a model of another magpie's list, is the API that magpie
-	// asks it on best (magpie_prefers): "responses" for a GPT its OpenAI
+	// asks it on best (sparrow_prefers): "responses" for a GPT its OpenAI
 	// key or ChatGPT sign-in is best asked on there, or a routing group
 	// whose members are; "" when it didn't say.
 	Prefers string `json:",omitempty"`
 	// ChatPDF, on a model of another magpie's list, is whether that magpie
 	// safely accepts inline PDFs as Chat Completions file parts for this
-	// model (magpie_chat_pdf): true for a PDF-capable Chat plugin, a model
-	// whose backend speaks a non-Chat API, a further remote-magpie hop that
+	// model (sparrow_chat_pdf): true for a PDF-capable Chat plugin, a model
+	// whose backend speaks a non-Chat API, a further remote-sparrow hop that
 	// says the same, or a routing group containing one; false for a regular
 	// third-party Chat upstream (#934).
 	ChatPDF bool `json:",omitempty"`
@@ -134,39 +134,39 @@ type Model struct {
 	Compact int `json:",omitempty"`
 	// Plain, on a model of another magpie's list, is its name there alone
 	// (display_name), when Name is its label there, with that magpie's
-	// provider after it (magpie_label): the name Provider in model names
+	// provider after it (sparrow_label): the name Provider in model names
 	// Off has here (ARNO on Discord).
 	Plain string `json:",omitempty"`
 	// By, on a model of another magpie's list, is the provider that
-	// magpie names as serving it (magpie_by): its own provider's name, or,
+	// magpie names as serving it (sparrow_by): its own provider's name, or,
 	// for a model it has from a magpie further on, the one there, the
-	// first in the chain. Its Remote magpie's upstream names (Provider's
+	// first in the chain. Its Remote sparrow's upstream names (Provider's
 	// UpstreamProviders) say it after the model (lcc580 on X). ByGroup
 	// for one of its routing groups (RoutingGroup).
 	By string `json:",omitempty"`
 	// Shown is Name as a list shows it, when that differs: with the name
 	// the user gave the subscription serving it in place of its vendor's
 	// (provider.Provider.Shown), told by another magpie of its own
-	// (magpie_label_shown), or in a list magpie hands Codex. ByShown is By
-	// so (magpie_by_shown). For lists alone: Codex writes a description,
+	// (sparrow_label_shown), or in a list magpie hands Codex. ByShown is By
+	// so (sparrow_by_shown). For lists alone: Codex writes a description,
 	// and magpie the models it adds to spawn_agent, into the prompt, and
 	// those say Name.
 	Shown   string `json:",omitempty"`
 	ByShown string `json:",omitempty"`
 	// Local, on a model of another magpie's list, is the logo of the
 	// server on a computer of that magpie's user that runs it there, as
-	// its list said (magpie_local): Ollama's, LM Studio's. "" for a
+	// its list said (sparrow_local): Ollama's, LM Studio's. "" for a
 	// vendor's or a relay's model, and from a magpie before the field.
 	// Its models are drawn as a group of their own, as the user's own
 	// Ollama's are (maohy915 on X: 远程magpie中Ollama的还没有单独列出).
 	Local string `json:",omitempty"`
 	// Via, on a model of another magpie's list, is the magpies it passes
-	// through to its vendor, that one last (magpie_via.go)
+	// through to its vendor, that one last (sparrow_via.go)
 	Via []string `json:",omitempty"`
 	// Cards, on a routing group of another magpie's list, are the
-	// provider paths there of the group's members (magpie_cards): the ids
+	// provider paths there of the group's members (sparrow_cards): the ids
 	// that magpie's quota cards of them go by ("codex", "office/codex"),
-	// so a Remote magpie ticked for the group alone still shows the
+	// so a Remote sparrow ticked for the group alone still shows the
 	// quotas behind it (huige545 on X). CardsTold says that magpie told
 	// them, none found included; a magpie before the field tells nothing,
 	// and the group's providers are unknown there.
@@ -230,11 +230,11 @@ type Model struct {
 	// offered to agents as a model to talk to.
 	Draws bool `json:",omitempty"`
 	// Films is set on a model another magpie lists as one it makes videos
-	// with (a Remote magpie's Grok Imagine Video): kept with the list for
+	// with (a Remote sparrow's Grok Imagine Video): kept with the list for
 	// its videos API, never offered as a model to talk to or draw with.
 	Films bool `json:",omitempty"`
 	// PickedOnly is set on another magpie's image or video model that its
-	// Automatic never picks, as it said (magpie_picked_only): a WorkBuddy
+	// Automatic never picks, as it said (sparrow_picked_only): a WorkBuddy
 	// plan's, each of whose images costs the plan's credits. It draws or
 	// films here only when picked or named, as it does there.
 	PickedOnly bool `json:",omitempty"`
@@ -302,7 +302,7 @@ type Model struct {
 	// at when none is asked: Kimi Code's think_efforts.default_effort
 	// (reasoning.effort.default). "" is not said.
 	DefaultEffort string `json:",omitempty"`
-	// WebSearch is how another magpie (a Remote magpie) searches the web
+	// WebSearch is how another magpie (a Remote sparrow) searches the web
 	// for the model when a web search tool is offered: "native", its own
 	// provider by itself, or "magpie", with that magpie's searcher; "" it
 	// doesn't, or didn't say. A plugin's model it says searches by itself
@@ -920,7 +920,7 @@ func syncLock(ctx context.Context, onlyIfMissing bool) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "magpie")
+	req.Header.Set("User-Agent", "sparrow")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return err
@@ -3355,8 +3355,8 @@ func parseCodex(b []byte) ([]Model, error) {
 // which Codex's slugs never look like). Read back as Codex's own, they were
 // listed under OpenAI, and kept there after Codex was routed elsewhere.
 func MagpieAdded(etag, slug, description string) bool {
-	return strings.HasSuffix(description, " via magpie") ||
-		strings.Contains(etag, "+magpie-") && strings.Contains(slug, "/")
+	return strings.HasSuffix(description, " via sparrow") ||
+		strings.Contains(etag, "+sparrow-") && strings.Contains(slug, "/")
 }
 
 // EffortRank orders the reasoning levels agents and vendors name, weakest

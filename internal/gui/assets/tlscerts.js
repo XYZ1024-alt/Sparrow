@@ -51,7 +51,7 @@ function drawPin(pin, draft, peek, seen) {
 
 // tlsCertRows draws the rows where app.js left at. Server certificate is
 // for an https:// address at a host the user chose (provider.PinHosts):
-// every one of theirs and Remote magpie's, and a preset's pointed at their
+// every one of theirs and Remote sparrow's, and a preset's pointed at their
 // own server, never the vendor's own hosts; save has the Save body carry
 // the pin. The client certificate's fields are saved by app.js itself.
 window.tlsTyped = (draft, body) => {
@@ -74,9 +74,9 @@ window.tlsCertRows = function ({ p, pr, draft, at, certTakes, http1Takes, onHTTP
     rows.push(row);
     show(shownWhile(row, onHTTPS));
   }
-  // a Remote magpie's other addresses (evjohnicu on X), or a provider of
+  // a Remote sparrow's other addresses (evjohnicu on X), or a provider of
   // the user's own's backup base URLs (acezan on Discord), first
-  const remote = (p?.preset || pr?.id) === "remote-magpie";
+  const remote = (p?.preset || pr?.id) === "remote-sparrow";
   if (p ? !!p.takesAddresses : remote || !pr) rows.push(addressesRow(p, draft, remote));
   const takes = certTakes() || (p ? !!p.takesServerPin || (!!p.preset && !p.account) : !!pr) && (p?.preset || pr?.id) !== "google-vertex";
   if (takes) rows.push(pinRow({ p, pr, draft, certTakes, addresses, asTyped, show, save: keep }));

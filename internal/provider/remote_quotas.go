@@ -19,7 +19,7 @@ import (
 )
 
 // A remote magpie's quotas (莫 on Discord): a computer whose providers are
-// another's magpie (remote-magpie) has the accounts signed in there, not
+// another's magpie (remote-sparrow) has the accounts signed in there, not
 // here, so its Usage page, menu bar and magpie quota had nothing to show.
 // They now show the other magpie's cards as it last read them, each named
 // with that magpie ("Codex · office") and its provider id put after the
@@ -32,12 +32,12 @@ import (
 // (RemoteRefreshPath), which is the one time a vendor is asked for us.
 
 // RemoteCardsPath is the gateway's answer of its kept cards.
-const RemoteCardsPath = "/v1/magpie/quotas/cards"
+const RemoteCardsPath = "/v1/sparrow/quotas/cards"
 
 // RemoteRefreshPath has the gateway read a card (?provider=, &user=)
 // again, or every card when no provider is named, then answer as
 // RemoteCardsPath.
-const RemoteRefreshPath = "/v1/magpie/quotas/refresh"
+const RemoteRefreshPath = "/v1/sparrow/quotas/refresh"
 
 // RemoteCodexResetPath has the gateway spend one of its Codex account's
 // rate-limit resets (?user=, the account always named; &credit=, one of
@@ -46,7 +46,7 @@ const RemoteRefreshPath = "/v1/magpie/quotas/refresh"
 // card, or in an app reading the cards, can be used from there too. It
 // can't be undone, so the gateway takes it only with a gateway key of full
 // access, never from a page or app it lets in without one.
-const RemoteCodexResetPath = "/v1/magpie/quotas/codex-reset"
+const RemoteCodexResetPath = "/v1/sparrow/quotas/codex-reset"
 
 // RemoteResetWait is how long a remote magpie is waited for to spend a
 // reset: its use (20s at most) and its wait for routing to know (10s).
@@ -59,17 +59,17 @@ const remoteCardsFor = 30 * time.Second
 
 // errRemoteNothingRead is a remote magpie that has read no card since it
 // started: it is asked to only when a card is refreshed here.
-const errRemoteNothingRead = "nothing read on that magpie yet; refresh to have it read"
+const errRemoteNothingRead = "nothing read on that sparrow yet; refresh to have it read"
 
 // errRemoteNoShare is a remote magpie too old to answer RemoteCardsPath.
-const errRemoteNoShare = "remote magpie doesn't share its quotas; update magpie on that computer"
+const errRemoteNoShare = "remote sparrow doesn't share its quotas; update sparrow on that computer"
 
 // errRemoteNotShared is a remote magpie that answers models but not its
 // quotas (403): it isn't shared on its local network, as an older magpie's
 // gateway that SPARROW_ADDR opened (Docker's) wasn't until it was (Fim980 on
 // X: the card said only "Allowance unavailable"). A newer one asks a key of
 // every other machine and, given one, answers the quotas too.
-const errRemoteNotShared = "remote magpie isn't shared; turn on Share on local network on that computer"
+const errRemoteNotShared = "remote sparrow isn't shared; turn on Share on local network on that computer"
 
 // errRemoteHeld is the remote's own card while it holds this provider's
 // key to a budget, models or accounts (errKeyHeld): its accounts' cards
@@ -77,7 +77,7 @@ const errRemoteNotShared = "remote magpie isn't shared; turn on Share on local n
 // on, rather than leaving the remote's Claude or Codex out with no word
 // (yi_time on Discord: a Claude shared from another computer showed no
 // usage on any page here, its key held to Claude's models there).
-const errRemoteHeld = "remote magpie tells this key none of its quotas, as it holds the key to a budget, models or accounts; on that computer, turn on Quotas for the key under Gateway keys, and let it use every model of a provider whose usage it is to see"
+const errRemoteHeld = "remote sparrow tells this key none of its quotas, as it holds the key to a budget, models or accounts; on that computer, turn on Quotas for the key under Gateway keys, and let it use every model of a provider whose usage it is to see"
 
 // remoteRefused is the error of a 403 from p that isn't a key held or
 // read-only: "isn't shared" only when the magpie there says so (its
@@ -101,13 +101,13 @@ func remoteRefused(p Provider, res *http.Response, b []byte) error {
 	}
 	if said == "" || strings.HasPrefix(said, "<") || len(said) > 600 {
 		// an HTML page, most likely a proxy's
-		return fmt.Errorf("%s refused magpie's request (%s), not as a magpie that isn't shared would; a proxy or a client certificate check in front of it may have", remoteName(p), res.Status)
+		return fmt.Errorf("%s refused sparrow's request (%s), not as a sparrow that isn't shared would; a proxy or a client certificate check in front of it may have", remoteName(p), res.Status)
 	}
-	return fmt.Errorf("%s refused magpie's request (%s): %s", remoteName(p), res.Status, said)
+	return fmt.Errorf("%s refused sparrow's request (%s): %s", remoteName(p), res.Status, said)
 }
 
 // errRemoteKey is a remote magpie that didn't take this provider's key (401).
-const errRemoteKey = "remote magpie didn't take this key; use one of its enabled gateway keys"
+const errRemoteKey = "remote sparrow didn't take this key; use one of its enabled gateway keys"
 
 // KeyReadOnlyCode is the error code a gateway answers a read-only key
 // with on a route that uses or changes anything.
@@ -115,7 +115,7 @@ const KeyReadOnlyCode = "gateway_key_read_only"
 
 // errRemoteReadOnly is a remote magpie whose key here is read-only: it
 // shows the cards, and spends nothing.
-const errRemoteReadOnly = "this key is read-only on the remote magpie; give the provider a key with full access to use a reset from here"
+const errRemoteReadOnly = "this key is read-only on the remote sparrow; give the provider a key with full access to use a reset from here"
 
 // KeyHeldCode is the error code a gateway answers a key held to a budget,
 // models or accounts with, where its own accounts would be told (#1981):
@@ -126,14 +126,14 @@ const KeyHeldCode = "gateway_key_held"
 // budget, models or accounts: it tells the key's own card (remoteKeyCards)
 // and none of its accounts', so none is shown, not even one kept from
 // before the key was held; the remote's own card says why (errRemoteHeld).
-var errKeyHeld = errors.New("remote magpie holds this key to a budget, models or accounts")
+var errKeyHeld = errors.New("remote sparrow holds this key to a budget, models or accounts")
 
-// errRemoteGroupsUntold is the card standing for a Remote magpie's cards
+// errRemoteGroupsUntold is the card standing for a Remote sparrow's cards
 // left out as no routing group here tells their providers: the Remote is
-// enabled for a group of its own, and a magpie before magpie_cards
+// enabled for a group of its own, and a magpie before sparrow_cards
 // doesn't say which providers the group reaches (huige545 on X, a
 // 0.1.4626 there). The groups' ids there follow in brackets.
-const errRemoteGroupsUntold = "remote magpie doesn't tell which providers its routing groups use, so their quotas aren't shown; update magpie on that computer"
+const errRemoteGroupsUntold = "remote sparrow doesn't tell which providers its routing groups use, so their quotas aren't shown; update sparrow on that computer"
 
 // remoteGroupsCard is the card id errRemoteGroupsUntold's card goes
 // under, after the remote's id ("office/~groups").
@@ -141,11 +141,11 @@ const remoteGroupsCard = "~groups"
 
 // errRemoteUnreachable starts the error of a remote magpie that couldn't
 // be reached at all.
-const errRemoteUnreachable = "couldn't reach the remote magpie"
+const errRemoteUnreachable = "couldn't reach the remote sparrow"
 
 // CachedCards is the Usage page's cards as this magpie last read them,
 // each with its kind, for another magpie to show: no vendor is asked,
-// whatever their age. The cards a Remote magpie gave this one, as last
+// whatever their age. The cards a Remote sparrow gave this one, as last
 // read from it (passedOnCards), are passed on too, so a magpie that
 // uses this one sees the accounts behind it as well (yuyong_id on
 // Discord: a third magpie in a chain had none of the first's Codex
@@ -206,7 +206,7 @@ func CachedCards(now time.Time) []SubscriptionQuota {
 	return oneCardPerAccount(append(out, passedOnCards()...))
 }
 
-// passedOnCards are the cards of each Remote magpie this one uses, as
+// passedOnCards are the cards of each Remote sparrow this one uses, as
 // last read from it (remoteCards, at most 30 seconds old while anything
 // here shows them): no remote is asked, so a chain of magpies, or two
 // that are each the other's Remote, never asks along itself. A remote
@@ -349,14 +349,14 @@ func remoteCards(ctx context.Context, p Provider, fresh bool) []SubscriptionQuot
 		} else if msg == "" {
 			msg = errRemoteNothingRead
 		}
-		return []SubscriptionQuota{{Provider: p.ID, Name: name, Icon: "magpie", Kind: "subscription", From: name, Windows: []QuotaWindow{}, Error: msg}}
+		return []SubscriptionQuota{{Provider: p.ID, Name: name, Icon: "sparrow", Kind: "subscription", From: name, Windows: []QuotaWindow{}, Error: msg}}
 	}
 	scope := remoteCardScope(p)
 	out, hidden := namedRemoteCardsIn(p, scope, r.cards)
 	if hidden && len(scope.untold) > 0 {
 		// cards left out as no group's providers are known: said, not
-		// silently gone (a Remote magpie before magpie_cards)
-		out = append(out, SubscriptionQuota{Provider: p.ID + "/" + remoteGroupsCard, Name: "Routing groups · " + name, Icon: "magpie", Kind: "subscription", From: name, Windows: []QuotaWindow{},
+		// silently gone (a Remote sparrow before sparrow_cards)
+		out = append(out, SubscriptionQuota{Provider: p.ID + "/" + remoteGroupsCard, Name: "Routing groups · " + name, Icon: "sparrow", Kind: "subscription", From: name, Windows: []QuotaWindow{},
 			Error: errRemoteGroupsUntold + " (" + strings.Join(scope.untold, ", ") + ")"})
 	}
 	return out
@@ -510,7 +510,7 @@ func keepRemoteCardsOf(id string, gen int, asked time.Time, cards []Subscription
 }
 
 // RemoteQuotaHistories is every remote magpie's quota history since days
-// ago, as its own GET /v1/magpie/quotas/history has it (read from its
+// ago, as its own GET /v1/sparrow/quotas/history has it (read from its
 // disk, no vendor asked), the providers named as RemoteCards names them.
 func RemoteQuotaHistories(ctx context.Context, days string) []QuotaHistory {
 	ps := remoteMagpies()
@@ -521,7 +521,7 @@ func RemoteQuotaHistories(ctx context.Context, days string) []QuotaHistory {
 		go func() {
 			defer wg.Done()
 			var hs []QuotaHistory
-			if err := remoteJSON(ctx, p, http.MethodGet, "/v1/magpie/quotas/history?days="+url.QueryEscape(days), remoteWait, &hs); err != nil {
+			if err := remoteJSON(ctx, p, http.MethodGet, "/v1/sparrow/quotas/history?days="+url.QueryEscape(days), remoteWait, &hs); err != nil {
 				return
 			}
 			for j := range hs {
@@ -750,9 +750,9 @@ func remoteMissing(ctx context.Context, p Provider, res *http.Response, old stri
 	case said && (ver == "" || update.Newer(since, ver)):
 		return errors.New(old)
 	case said:
-		return fmt.Errorf("remote magpie runs %s, which serves this read, but %s answered %s: a proxy or tunnel in front of it may not pass this path, or the address may not be magpie's own", ver, at, res.Status)
+		return fmt.Errorf("remote sparrow runs %s, which serves this read, but %s answered %s: a proxy or tunnel in front of it may not pass this path, or the address may not be sparrow's own", ver, at, res.Status)
 	}
-	return fmt.Errorf("remote magpie's address answered %s for %s, and %s, not as a magpie would: check the address, and any proxy or tunnel in front of it", res.Status, at, why)
+	return fmt.Errorf("remote sparrow's address answered %s for %s, and %s, not as a sparrow would: check the address, and any proxy or tunnel in front of it", res.Status, at, why)
 }
 
 // askRemoteVersion asks the magpie that sent was sent to for its version
@@ -802,7 +802,7 @@ func askRemoteInfo(ctx context.Context, p Provider, sent *http.Request, path str
 		Name    string `json:"name"`
 		Version string `json:"version"`
 	}
-	if res.StatusCode/100 != 2 || json.Unmarshal(b, &info) != nil || info.Name != "magpie" {
+	if res.StatusCode/100 != 2 || json.Unmarshal(b, &info) != nil || info.Name != "sparrow" {
 		return "", false, res.Status
 	}
 	return info.Version, true, ""
@@ -826,7 +826,7 @@ const errRemoteResetUnknown = "%s didn't say in time whether the reset was used;
 func UseRemoteCodexReset(ctx context.Context, id, user, credit string) (ResetOutcome, error) {
 	p, card, ok := remoteOf(id)
 	if !ok || card != "codex" {
-		return ResetOutcome{}, fmt.Errorf("%s is no remote magpie's ChatGPT card", id)
+		return ResetOutcome{}, fmt.Errorf("%s is no remote sparrow's ChatGPT card", id)
 	}
 	if user == "" {
 		return ResetOutcome{}, errors.New("name the ChatGPT account whose reset is used")

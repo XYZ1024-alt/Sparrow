@@ -13,7 +13,7 @@ package cli
 // is that server, newline-delimited JSON-RPC on stdin and stdout. Each
 // read asks the gateway on this computer what it already holds: the
 // thread's latest route (Codex sends its thread id as session_id) and the
-// accounts as last read (/v1/magpie/quotas?kept=1), never a vendor. The
+// accounts as last read (/v1/sparrow/quotas?kept=1), never a vendor. The
 // Agents page writes it into config.toml (internal/agent/codex_statusline.go).
 //
 // Its tool is listed to the model like any MCP tool, so its name and
@@ -193,7 +193,7 @@ func (c *codexStatus) cells(thread string) []string {
 					Model string `json:"model"`
 				} `json:"route"`
 			}
-			if getJSON(c.client, c.base+"/v1/magpie/route?session="+url.QueryEscape(thread), &route) && route.Route != nil {
+			if getJSON(c.client, c.base+"/v1/sparrow/route?session="+url.QueryEscape(thread), &route) && route.Route != nil {
 				model = cmp.Or(route.Route.Model, route.Route.Asked)
 			}
 		}()
@@ -225,7 +225,7 @@ func (c *codexStatus) accounts() ([]provider.Quota, bool) {
 	var quotas struct {
 		Data []provider.Quota `json:"data"`
 	}
-	if !getJSON(c.client, c.base+"/v1/magpie/quotas?kept=1&holds=0", &quotas) {
+	if !getJSON(c.client, c.base+"/v1/sparrow/quotas?kept=1&holds=0", &quotas) {
 		c.quotasAt = time.Time{}
 		return nil, false
 	}

@@ -26,7 +26,7 @@ func TestServeWaitsForTheGatewayBeforeStartingUp(t *testing.T) {
 			asked.Add(1)
 		}
 		w.Header().Set("Content-Type", "application/json")
-		w.Write([]byte(`{"name":"magpie","version":"0.1.2770","pid":4242,"serves":"app","window":true}`))
+		w.Write([]byte(`{"name":"sparrow","version":"0.1.2770","pid":4242,"serves":"app","window":true}`))
 	}))
 	defer app.Close()
 	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(app.URL, "http://"))
@@ -106,7 +106,7 @@ func TestServeUpdatedWhileItWaited(t *testing.T) {
 					asked.Add(1)
 				}
 				w.Header().Set("Content-Type", "application/json")
-				w.Write([]byte(`{"name":"magpie","version":"0.1.2770","pid":4242,"serves":"app","window":true}`))
+				w.Write([]byte(`{"name":"sparrow","version":"0.1.2770","pid":4242,"serves":"app","window":true}`))
 			}))
 			defer app.Close()
 			t.Setenv("SPARROW_ADDR", strings.TrimPrefix(app.URL, "http://"))

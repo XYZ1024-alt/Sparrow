@@ -461,7 +461,7 @@ func cutHint() string {
 		return ""
 	}
 	// short, for the bridge's log line to hold it whole
-	return "; on this Windows, a conpty folder beside magpie.exe fixes it (#5205)"
+	return "; on this Windows, a conpty folder beside sparrow.exe fixes it (#5205)"
 }
 
 // checkWhole is wholeIn for a message just sent, given wholeWait for the

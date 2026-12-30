@@ -17,7 +17,7 @@ import (
 // Codex is offered Fast on another magpie's model where that magpie offers
 // its own Codex Fast on it, and a turn in Fast mode goes on to that magpie
 // with service_tier priority, which it sends its vendor as its own Codex's
-// turn would be (PennyVibe, #1234: remote-magpie/codex/gpt-6.1-sol had no
+// turn would be (PennyVibe, #1234: remote-sparrow/codex/gpt-6.1-sol had no
 // tiers while sub2api/gpt-6.1-sol had Fast). A model it offers no tier on
 // is offered none here either. Here the gateway is both computers', as in
 // TestRemoteMagpieNativeAPI: "office" is it, reached over HTTP, and its

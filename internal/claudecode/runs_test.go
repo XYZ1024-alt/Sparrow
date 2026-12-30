@@ -145,7 +145,7 @@ func TestKeepCurrentDownloadsForAnOwnThatIgnoresTheTap(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(said, "doesn't load magpie's tap") || !strings.Contains(said, "magpie downloaded 2.1.337") {
+	if !strings.Contains(said, "doesn't load sparrow's tap") || !strings.Contains(said, "sparrow downloaded 2.1.337") {
 		t.Errorf("said %q", said)
 	}
 	if _, v := Downloaded(); v != "2.1.337" {

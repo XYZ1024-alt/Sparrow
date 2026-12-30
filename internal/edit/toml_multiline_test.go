@@ -171,7 +171,7 @@ func TestAtomically(t *testing.T) {
 	os.WriteFile(cfg, []byte(issue253), 0o600)
 	fail := errors.New("step two")
 	err := Atomically(func() error {
-		if err := SetTOMLTable(cfg, "model_providers.magpie", KV{Path: "name", Value: "magpie"}); err != nil {
+		if err := SetTOMLTable(cfg, "model_providers.sparrow", KV{Path: "name", Value: "magpie"}); err != nil {
 			return err
 		}
 		if err := WriteAtomic(extra, []byte("{}")); err != nil {

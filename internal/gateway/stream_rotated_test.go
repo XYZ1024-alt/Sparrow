@@ -65,7 +65,7 @@ func TestStreamsEndWhenTheirKeyIsRotatedOrHeld(t *testing.T) {
 				}
 				res.Body.Close()
 			}
-			res := openUsageStream(t, srv.URL+"/v1/magpie/usage/requests?stream=1", "", "Authorization", "Bearer "+key)
+			res := openUsageStream(t, srv.URL+"/v1/sparrow/usage/requests?stream=1", "", "Authorization", "Bearer "+key)
 			if res.StatusCode != http.StatusOK {
 				t.Fatal(res.Status)
 			}

@@ -443,7 +443,7 @@ func (p *Provider) askBedrock(ctx context.Context) *bedrockKept {
 			return nil
 		}
 		k.Failed = true
-		log.Printf("%s: AWS gave no list of Bedrock's models at %s (%v); the ones magpie knows are listed", p.ID, host, err)
+		log.Printf("%s: AWS gave no list of Bedrock's models at %s (%v); the ones sparrow knows are listed", p.ID, host, err)
 	}
 	return k
 }

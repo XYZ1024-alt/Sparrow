@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/klauspost/compress/zstd"
 	"github.com/XYZ1024-alt/Sparrow/internal/codexcat"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
+	"github.com/klauspost/compress/zstd"
 )
 
 // chatgpt stands in for the ChatGPT backend behind CodexBase.
@@ -614,7 +614,7 @@ func TestCodexModelList(t *testing.T) {
 	// ETag is the backend's with magpie's list in it.
 	tag := codexcat.Tag(provider.CodexListed())
 	if rec.Code != 200 || len(slugs) < 2 || slugs[0] != "gpt-5.5" || fake == nil || fake["base_instructions"] == "" ||
-		rec.Header().Get("ETag") != `"v1+magpie-`+tag+`"` || auth != "Bearer chatgpt-token" {
+		rec.Header().Get("ETag") != `"v1+sparrow-`+tag+`"` || auth != "Bearer chatgpt-token" {
 		t.Errorf("%d %v %q %q", rec.Code, slugs, rec.Header().Get("ETag"), auth)
 	}
 	for _, s := range slugs {
@@ -953,7 +953,7 @@ func TestCodexModelsEtagTagged(t *testing.T) {
 	req.Header.Set("Authorization", "Bearer chatgpt-token")
 	New().Handler().ServeHTTP(rec, req)
 	tag := codexcat.Tag(provider.CodexListed())
-	if got := rec.Header().Get("X-Models-Etag"); got != `W/"v1+magpie-`+tag+`"` || !codexcat.Tagged(got, tag) {
+	if got := rec.Header().Get("X-Models-Etag"); got != `W/"v1+sparrow-`+tag+`"` || !codexcat.Tagged(got, tag) {
 		t.Errorf("%d X-Models-Etag %q", rec.Code, got)
 	}
 }
@@ -1297,7 +1297,7 @@ func TestCodexModelListOwnOnlyForFailover(t *testing.T) {
 	if len(own) != 1 || own[0] != "gpt-5.5" {
 		t.Errorf("failover-only list = %v, want just gpt-5.5", own)
 	}
-	if ownTag == fullTag || ownTag != `"v1+magpie-`+provider.CodexOwnListTag()+`"` ||
+	if ownTag == fullTag || ownTag != `"v1+sparrow-`+provider.CodexOwnListTag()+`"` ||
 		codexcat.Tagged(ownTag, provider.CodexListTag()) || codexcat.Tagged(fullTag, provider.CodexOwnListTag()) {
 		t.Errorf("ETag own %q, full %q", ownTag, fullTag)
 	}

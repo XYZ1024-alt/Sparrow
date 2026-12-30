@@ -13,12 +13,12 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// TestRemotePathNotPassedIsNotTooOld: a Remote magpie whose reads of its
+// TestRemotePathNotPassedIsNotTooOld: a Remote sparrow whose reads of its
 // key's limit and its cards were answered 404 was told to update magpie
 // there, while both computers ran v0.1.5452 (yunma1688 on X, a gateway
 // shared through a Cloudflare tunnel). A 404 says only that what answered
 // at the address didn't have the path. Here a tunnel in front of a
-// current magpie passes its model routes and not /v1/magpie/…: the cards
+// current magpie passes its model routes and not /v1/sparrow/…: the cards
 // name the release the magpie runs and what answered, never "too old".
 // A magpie that does run a release from before the reads is still told
 // to update, and an address where no magpie answers is said as such.
@@ -50,7 +50,7 @@ func TestRemotePathNotPassedIsNotTooOld(t *testing.T) {
 	// the tunnel passes the model routes and the info at /v1, as an
 	// ingress with path rules would, and answers anything else itself
 	tunnel := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if strings.HasPrefix(r.URL.Path, "/v1/magpie/") {
+		if strings.HasPrefix(r.URL.Path, "/v1/sparrow/") {
 			http.NotFound(w, r)
 			return
 		}
@@ -61,7 +61,7 @@ func TestRemotePathNotPassedIsNotTooOld(t *testing.T) {
 	// came after), and nothing else
 	old := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/" {
-			writeJSON(w, 200, map[string]any{"name": "magpie", "version": "0.1.600"})
+			writeJSON(w, 200, map[string]any{"name": "sparrow", "version": "0.1.600"})
 			return
 		}
 		http.NotFound(w, r)
@@ -86,12 +86,12 @@ func TestRemotePathNotPassedIsNotTooOld(t *testing.T) {
 		got[q.Provider] = q.Error
 	}
 	want := map[string]string{
-		"tun/~keys":   "remote magpie runs 0.1.5452, which serves this read, but " + tunnel.URL + "/v1/magpie/limit answered 404 Not Found",
-		"tun":         "remote magpie runs 0.1.5452, which serves this read, but " + tunnel.URL + "/v1/magpie/quotas/cards answered 404 Not Found",
-		"old/~keys":   "remote magpie is too old to tell this key's limit",
-		"old":         "remote magpie doesn't share its quotas",
-		"other/~keys": "remote magpie's address answered 404 Not Found for " + other.URL + "/v1/magpie/limit, and 404 Not Found for GET /v1 and 404 Not Found for GET /",
-		"other":       "remote magpie's address answered 404 Not Found for " + other.URL + "/v1/magpie/quotas/cards, and 404 Not Found for GET /v1 and 404 Not Found for GET /",
+		"tun/~keys":   "remote sparrow runs 0.1.5452, which serves this read, but " + tunnel.URL + "/v1/sparrow/limit answered 404 Not Found",
+		"tun":         "remote sparrow runs 0.1.5452, which serves this read, but " + tunnel.URL + "/v1/sparrow/quotas/cards answered 404 Not Found",
+		"old/~keys":   "remote sparrow is too old to tell this key's limit",
+		"old":         "remote sparrow doesn't share its quotas",
+		"other/~keys": "remote sparrow's address answered 404 Not Found for " + other.URL + "/v1/sparrow/limit, and 404 Not Found for GET /v1 and 404 Not Found for GET /",
+		"other":       "remote sparrow's address answered 404 Not Found for " + other.URL + "/v1/sparrow/quotas/cards, and 404 Not Found for GET /v1 and 404 Not Found for GET /",
 	}
 	for id, w := range want {
 		if !strings.HasPrefix(got[id], w) {

@@ -703,10 +703,10 @@ func madeEntry(own map[string]map[string]any, m catalog.Model, priority int, wor
 	// a routing group's description is the user's note on it, where they
 	// wrote one (asterwyx on X: the group's description should say
 	// what Codex's catalog says of it), else its name; it still ends
-	// " via magpie", which is how its entry is told from Codex's own
+	// " via sparrow", which is how its entry is told from Codex's own
 	// (catalog.MagpieAdded)
 	e := model{
-		Slug: m.ID, DisplayName: shownName(m), Description: cmp.Or(m.Note, m.Name) + " via magpie",
+		Slug: m.ID, DisplayName: shownName(m), Description: cmp.Or(m.Note, m.Name) + " via sparrow",
 		Instructions: text, Messages: msgs, Efforts: []level{},
 		Shell: "unified_exec", Visibility: "list", InAPI: true, Priority: priority,
 		ApplyPatch: "freeform", Tools: []string{}, Modalities: inputKinds(m, audio),
@@ -743,10 +743,10 @@ func madeEntry(own map[string]map[string]any, m catalog.Model, priority int, wor
 	if !m.Images && !strings.HasPrefix(m.ID, "group/") && !strings.HasPrefix(m.ID, "auto/") { // a routing group, a found one as auto/<model>
 		// Codex turns a pasted image away itself, saying only that the
 		// model doesn't take images; /model says where that is changed
-		// (KimYx0207 on X). The description still ends " via magpie",
+		// (KimYx0207 on X). The description still ends " via sparrow",
 		// which is how its entry is told from Codex's own
 		// (catalog.MagpieAdded)
-		e.Description = m.Name + " (text only: Accepts images is in its provider's Model settings in magpie) via magpie"
+		e.Description = m.Name + " (text only: Accepts images is in its provider's Model settings in sparrow) via sparrow"
 	}
 	e.Context, e.AutoCompact = madeSizes(m, work)
 	e.Truncation.Mode, e.Truncation.Limit = "tokens", 10000
@@ -1836,7 +1836,7 @@ func shownName(m catalog.Model) string {
 // window, compaction or levels the user gave the model, its images
 // switched, and the auto-review model picked in magpie, are said as the
 // entries magpie makes say them; with none of them it is the vendor's
-// entry, its description ending " via magpie" so it is told from Codex's
+// entry, its description ending " via sparrow" so it is told from Codex's
 // own (catalog.MagpieAdded). False when m has none, or one magpie can't
 // read, which is then made as any other model's.
 func listedEntry(m catalog.Model, priority int, work settings.Settings, autoReview string, v1 bool, effort string, audio bool) (map[string]any, bool) {
@@ -1847,7 +1847,7 @@ func listedEntry(m catalog.Model, priority int, work settings.Settings, autoRevi
 	e := ownEntry(raw, m.ID, shownName(m), priority)
 	desc, _ := e["description"].(string)
 	// another magpie's entry ends so already: said once
-	e["description"] = cmp.Or(m.Note, strings.TrimSuffix(strings.TrimSpace(desc), " via magpie"), m.Name) + " via magpie"
+	e["description"] = cmp.Or(m.Note, strings.TrimSuffix(strings.TrimSpace(desc), " via sparrow"), m.Name) + " via sparrow"
 	listedSizes(e, m, work)
 	// the levels, where the user's differ from the vendor's: those the
 	// vendor lists kept as it wrote them, with their descriptions
@@ -2118,10 +2118,10 @@ func UsedTag(used []string) string {
 const catalogFormat = "v3"
 
 // tagMark is where a tag starts in an ETag magpie made.
-const tagMark = "+magpie-"
+const tagMark = "+sparrow-"
 
 // WithTag is an ETag of the backend's (or none) with magpie's tag in it:
-// W/"abc" becomes W/"abc+magpie-<tag>".
+// W/"abc" becomes W/"abc+sparrow-<tag>".
 func WithTag(etag, tag string) string {
 	if strings.HasSuffix(etag, `"`) && len(etag) > 1 {
 		return strings.TrimSuffix(etag, `"`) + tagMark + tag + `"`

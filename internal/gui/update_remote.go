@@ -12,7 +12,7 @@ import (
 )
 
 // updateAsked answers provider.RemoteUpdatePath: another magpie using
-// this one as its Remote magpie updated to want (nnlrl_75403 on Discord).
+// this one as its Remote sparrow updated to want (nnlrl_75403 on Discord).
 // This one updates as its own automatic update would, downloading the
 // latest and restarting into it once nothing would be cut short
 // (waitIdle), or says why it doesn't: nothing newer, automatic updates
@@ -135,7 +135,7 @@ func (u *updater) TakePush(ctx context.Context, rel *update.Release) error {
 	return nil
 }
 
-// remoteUpdateJSON is a Remote magpie's row's word on its last ask to
+// remoteUpdateJSON is a Remote sparrow's row's word on its last ask to
 // update (provider.UpdateRemotes): Say on the row, Tip over it, each an
 // English key the page translates with the rest as its values.
 type remoteUpdateJSON struct {
@@ -147,7 +147,7 @@ type remoteUpdateJSON struct {
 	Image   string `json:"image,omitempty"`
 }
 
-// remoteUpdateNote is what the Remote magpie id's row says of its last
+// remoteUpdateNote is what the Remote sparrow id's row says of its last
 // ask to update, nil when nothing: one that is current, or not asked.
 func remoteUpdateNote(id string, now time.Time) *remoteUpdateJSON {
 	u, ok := provider.RemoteUpdateOf(id, now)

@@ -1,6 +1,6 @@
 package usageapi
 
-// Reading the usage of the Remote magpies (#6211): while a page of this
+// Reading the usage of the Remote sparrows (#6211): while a page of this
 // computer's window shows the requests, the days of theirs that are out of
 // date are asked for behind it, and kept by usage.KeepRemote, from which
 // the page is drawn like from any other computer's days. Nothing is asked
@@ -20,7 +20,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// How a Remote magpie's usage stands (RemoteState.State).
+// How a Remote sparrow's usage stands (RemoteState.State).
 const (
 	RemoteOK   = "ok"
 	RemoteOff  = "off"  // its key may not see it there
@@ -28,7 +28,7 @@ const (
 	RemoteAway = "away" // not reached, or it couldn't answer
 )
 
-// RemoteState is a Remote magpie on the page that shows its usage.
+// RemoteState is a Remote sparrow on the page that shows its usage.
 type RemoteState struct {
 	Provider string `json:"provider"`
 	Name     string `json:"name"`
@@ -48,7 +48,7 @@ type RemoteState struct {
 // again: one updated, or allowed to there, shows up while the page is open.
 var remoteWait = map[string]time.Duration{RemoteOff: 30 * time.Second, RemoteOld: time.Minute, RemoteAway: time.Minute}
 
-// remoteRead is what is known of one Remote magpie, for as long as magpie runs.
+// remoteRead is what is known of one Remote sparrow, for as long as magpie runs.
 type remoteRead struct {
 	state   string // "" until it was asked
 	at      time.Time
@@ -62,7 +62,7 @@ var remotes = struct {
 	wg sync.WaitGroup
 }{of: map[string]*remoteRead{}}
 
-// ReadRemotes is how each Remote magpie's usage stands, in the order they
+// ReadRemotes is how each Remote sparrow's usage stands, in the order they
 // were added, the days of it that are out of date being asked for behind
 // the answer.
 func ReadRemotes() []RemoteState {
@@ -167,7 +167,7 @@ func readRemote(p provider.Provider, from, to string) error {
 }
 
 // LedgerHere is a page of the ledger for this computer's own window, with
-// how the Remote magpies' part of it stands.
+// how the Remote sparrows' part of it stands.
 type LedgerHere struct {
 	Ledger
 	Remotes []RemoteState `json:"remotes,omitempty"`

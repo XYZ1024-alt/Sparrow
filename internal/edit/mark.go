@@ -25,7 +25,7 @@ var Mark func(table, key, value string) string
 
 // MarkTag starts every note: a comment line that starts with it is
 // magpie's, and is written again, or taken out, with the line under it.
-const MarkTag = "magpie: "
+const MarkTag = "sparrow: "
 
 const markComment = "# " + MarkTag
 

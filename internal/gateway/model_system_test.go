@@ -323,7 +323,7 @@ func TestModelSystemReachesAPluginsModel(t *testing.T) {
 	}
 	rec := httptest.NewRecorder()
 	r := httptest.NewRequest("POST", "/v1/messages", strings.NewReader(`{"model":"`+pid+`/fake-1","max_tokens":10,"system":"AGENT","messages":[{"role":"user","content":"hi"}]}`))
-	r.Header.Set("Authorization", "Bearer magpie")
+	r.Header.Set("Authorization", "Bearer sparrow")
 	New().Handler().ServeHTTP(rec, r)
 	if rec.Code != 200 {
 		t.Fatalf("%d %s", rec.Code, rec.Body)

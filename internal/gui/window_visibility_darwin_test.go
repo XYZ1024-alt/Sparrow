@@ -80,7 +80,7 @@ func init() {
 				w.Header().Set("Content-Type", "text/html")
 				fmt.Fprint(w, `<!doctype html><script type="module">import "/wails/runtime.js";</script><style>
 #probe{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
-html.magpie-out-of-sight #probe{animation-play-state:paused!important}
+html.sparrow-out-of-sight #probe{animation-play-state:paused!important}
 </style><i id="probe"></i><script>
 const probe = document.querySelector("#probe");
 // as app.js: hidden while magpie says so
@@ -90,7 +90,7 @@ for (const [k, off] of [["hidden", true], ["visibilityState", "hidden"]]) {
   own && Object.defineProperty(Document.prototype, k, { configurable: true, get() { return outOfSight ? off : own.call(this); } });
 }
 let hiddenTold = false, showing = false;
-window.magpieWindowVisibility = (visible) => {
+window.sparrowWindowVisibility = (visible) => {
   if (visible) hiddenTold = false;
   // shown again: what it last saw while hidden, once
   const seen = visible && localStorage.getItem("hiddenProbe");
@@ -99,7 +99,7 @@ window.magpieWindowVisibility = (visible) => {
     fetch("/report?probe=" + encodeURIComponent(seen));
   }
   outOfSight = !visible;
-  document.documentElement.classList.toggle("magpie-out-of-sight", !visible);
+  document.documentElement.classList.toggle("sparrow-out-of-sight", !visible);
   showing = visible;
   document.dispatchEvent(new Event("visibilitychange"));
   showing = false;
@@ -112,7 +112,7 @@ document.addEventListener("visibilitychange", () => {
     localStorage.setItem("hiddenProbe", JSON.stringify({
       hidden: document.hidden,
       state: document.visibilityState,
-      marked: document.documentElement.classList.contains("magpie-out-of-sight"),
+      marked: document.documentElement.classList.contains("sparrow-out-of-sight"),
       play: getComputedStyle(probe).animationPlayState,
     }));
     // once a hiding: the host shows the window again only after this

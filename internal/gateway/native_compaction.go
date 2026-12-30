@@ -3,7 +3,7 @@ package gateway
 // Native compaction (#1099): a provider the user set to compact natively
 // (provider.Provider.NativeCompaction) is asked Codex's compaction_trigger
 // as Codex sent it, and the compaction item it writes back goes to Codex
-// as it came, sealed (encrypted_content), not as magpie's "magpie1:"
+// as it came, sealed (encrypted_content), not as magpie's "sparrow1:"
 // summary. Only the key or account that sealed it can read it again, so
 // magpie remembers who wrote each one (compactions.json, beside
 // affinity.json), and a later request carrying it goes only there — a
@@ -35,11 +35,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/edit"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/steady"
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
+	"github.com/tidwall/gjson"
 )
 
 const (
@@ -66,7 +66,7 @@ func compactionTriggerIn(body []byte) bool {
 
 // sealedCompactions are the encrypted_content of the compaction items in
 // a Responses request's input that a vendor sealed: magpie's own
-// ("magpie1:") are text by the time a request is sent, and aren't. The
+// ("sparrow1:") are text by the time a request is sent, and aren't. The
 // items are read in place (gjsonList), each only to its type: gjson's
 // Array made a Result of every item of a long Codex conversation, and its
 // Get walked each to its type, twice a try (#8033).
@@ -371,7 +371,7 @@ func saveCheckpoints() {
 	if err != nil {
 		return
 	}
-	tmp := target + ".magpie-tmp"
+	tmp := target + ".sparrow-tmp"
 	if os.WriteFile(tmp, b, 0o600) != nil {
 		return
 	}
@@ -576,7 +576,7 @@ func checkpointError(model string, cp checkpointWriter) string {
 		// another ChatGPT account may: none that can was left to ask
 		others = "which no other key or account can read but another of the same subscription's accounts, and none of those that serve it is left to ask"
 	}
-	msg := fmt.Sprintf("This conversation was compacted natively by %s: the compaction is sealed (encrypted) to that %s, %s. The request for %s can't go to it now: %s. magpie doesn't send the compaction to another, which would refuse it, nor drop it or summarise it in its place, which would lose the conversation's earlier context. To go on with this conversation, %s; or start a new conversation.",
+	msg := fmt.Sprintf("This conversation was compacted natively by %s: the compaction is sealed (encrypted) to that %s, %s. The request for %s can't go to it now: %s. sparrow doesn't send the compaction to another, which would refuse it, nor drop it or summarise it in its place, which would lose the conversation's earlier context. To go on with this conversation, %s; or start a new conversation.",
 		provider.RestShown(cp.Who), what, others, model, why, fix)
 	if p, err := provider.Find(cp.Provider); err == nil {
 		if p.NativeCompaction {
@@ -585,9 +585,9 @@ func checkpointError(model string, cp checkpointWriter) string {
 				// a ChatGPT account's goes on on the others (#7384, #10669)
 				held = "the subscription's ChatGPT accounts, the one that compacted it first"
 			}
-			msg += fmt.Sprintf(" Native compaction is on for %s, so each conversation it compacts is held to %s; turned off (the provider's Compaction row), magpie summarises instead, which any of them can read.", p.ID, held)
+			msg += fmt.Sprintf(" Native compaction is on for %s, so each conversation it compacts is held to %s; turned off (the provider's Compaction row), sparrow summarises instead, which any of them can read.", p.ID, held)
 		} else {
-			msg += fmt.Sprintf(" Native compaction is off for %s now, so a compaction magpie routes among its %ss is magpie's summary, which any of them can read.", p.ID, what)
+			msg += fmt.Sprintf(" Native compaction is off for %s now, so a compaction sparrow routes among its %ss is sparrow's summary, which any of them can read.", p.ID, what)
 		}
 	}
 	return msg
@@ -609,7 +609,7 @@ func poolRefusedSaid(readers []string, said string) string {
 	if len(said) > 300 {
 		said = said[:300] + "…"
 	}
-	return fmt.Sprintf(" %s, of the same subscription, was asked in its place and couldn't read the compaction (%s), so magpie doesn't send it compactions that account sealed again.", strings.Join(readers, ", "), said)
+	return fmt.Sprintf(" %s, of the same subscription, was asked in its place and couldn't read the compaction (%s), so sparrow doesn't send it compactions that account sealed again.", strings.Join(readers, ", "), said)
 }
 
 // checkpointGone is why the key or account that sealed cp can't be asked
@@ -620,7 +620,7 @@ func poolRefusedSaid(readers []string, said string) string {
 func checkpointGone(model, what string, cp checkpointWriter) (why, fix string) {
 	p, err := provider.Find(cp.Provider)
 	if err != nil {
-		return fmt.Sprintf("the provider %s is no longer in magpie", cp.Provider),
+		return fmt.Sprintf("the provider %s is no longer in sparrow", cp.Provider),
 			fmt.Sprintf("add %s again with that %s", cp.Provider, what)
 	}
 	served := cp.Model
@@ -657,18 +657,18 @@ func checkpointGone(model, what string, cp checkpointWriter) (why, fix string) {
 		shown := p.AccountShown(l.User) // as the user named it
 		switch {
 		case l.Lapsed != "":
-			return "its sign-in has lapsed", fmt.Sprintf("sign in to %s again in magpie", shown)
+			return "its sign-in has lapsed", fmt.Sprintf("sign in to %s again in sparrow", shown)
 		case l.Paused:
-			return "it is paused, passed over while magpie's other accounts are on", fmt.Sprintf("turn %s on again: the others can stay on beside it, and only this conversation is held to it", shown)
+			return "it is paused, passed over while sparrow's other accounts are on", fmt.Sprintf("turn %s on again: the others can stay on beside it, and only this conversation is held to it", shown)
 		case !l.On:
-			return "it is switched off in magpie", fmt.Sprintf("switch %s on again: the others can stay on beside it, and only this conversation is held to it", shown)
+			return "it is switched off in sparrow", fmt.Sprintf("switch %s on again: the others can stay on beside it, and only this conversation is held to it", shown)
 		case !p.AccountServes(l.User, served):
 			return fmt.Sprintf("it is set not to serve %s: its own list of models leaves it out", served), fmt.Sprintf("in Providers, click the model count on %s's row, tick %s and Save, or choose All models", shown, served)
 		}
 		return checkpointNotRouted(model, served)
 	}
 	shown := p.AccountShown(user)
-	return fmt.Sprintf("%s is no longer signed in to magpie", shown), fmt.Sprintf("sign in to %s again in magpie", shown)
+	return fmt.Sprintf("%s is no longer signed in to sparrow", shown), fmt.Sprintf("sign in to %s again in sparrow", shown)
 }
 
 // checkpointNotRouted is checkpointGone for a writer that is on and may
@@ -680,7 +680,7 @@ func checkpointNotRouted(model, served string) (why, fix string) {
 // carrierError is what Codex is told when its compaction_trigger, asked
 // of a provider set to compact natively, has nowhere left that carries it.
 func carrierError(model string) string {
-	return fmt.Sprintf("Codex asked %s for its own compaction (native compaction), and none of the keys or accounts that serve %s now can be asked it on the Responses API. magpie doesn't turn it into a summary of its own unasked. Turn native compaction off for the provider to have magpie summarise the conversation instead.", model, model)
+	return fmt.Sprintf("Codex asked %s for its own compaction (native compaction), and none of the keys or accounts that serve %s now can be asked it on the Responses API. sparrow doesn't turn it into a summary of its own unasked. Turn native compaction off for the provider to have sparrow summarise the conversation instead.", model, model)
 }
 
 // compactionWatch reads, on the way past, the compaction a native

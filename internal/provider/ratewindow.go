@@ -147,7 +147,7 @@ func RateAt(ws []RateWindow, t time.Time) float64 {
 // userRateAt is RateAt of the windows the user set alone.
 func userRateAt(ws []RateWindow, t time.Time) float64 {
 	// t's own zone is whatever wrote it: a call reported to
-	// /v1/magpie/usage as "…Z" parses in UTC, and its hour read there
+	// /v1/sparrow/usage as "…Z" parses in UTC, and its hour read there
 	// missed a window by the zone's offset
 	t = t.Local()
 	m := t.Hour()*60 + t.Minute()

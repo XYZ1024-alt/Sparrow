@@ -71,7 +71,7 @@ func sideTimeout(ctx context.Context) (sideTimedOut, bool) {
 // the pages count it (usage.CanceledBy); the second is.
 func canceled(ctx context.Context) (int, string) {
 	if t, ok := sideTimeout(ctx); ok {
-		return usage.StatusCanceled, "magpie stopped waiting: its " + t.what + " had " + t.Error()
+		return usage.StatusCanceled, "sparrow stopped waiting: its " + t.what + " had " + t.Error()
 	}
 	return usage.StatusCanceled, usage.AgentCanceled
 }

@@ -316,16 +316,16 @@ func TestSaveKeepsTheListsScheduleAndRules(t *testing.T) {
 	}
 }
 
-// A Remote magpie's list follows the other magpie's with no schedule set
+// A Remote sparrow's list follows the other magpie's with no schedule set
 // (6igsteven on Discord, 10-24): a model listed there later, ZCode's
 // GLM-5.3-Trial once its plugin read the gift, is served here after
 // RemoteMagpieEvery, not only after Fetch models in the editor. A relay
-// with no schedule is still asked only when told, and a Remote magpie its
+// with no schedule is still asked only when told, and a Remote sparrow its
 // user set off is too.
 func TestRemoteMagpieListFollowsTheOtherMagpie(t *testing.T) {
 	autolistHome(t)
 	r := newRelayList(t, "zcode/GLM-5.2")
-	if err := Save(Provider{ID: "office", Name: "Office", Preset: RemoteMagpiePreset, Chat: r.srv.URL, Key: "sk-magpie-office"}); err != nil {
+	if err := Save(Provider{ID: "office", Name: "Office", Preset: RemoteMagpiePreset, Chat: r.srv.URL, Key: "sk-sparrow-office"}); err != nil {
 		t.Fatal(err)
 	}
 	other := newRelayList(t, "x-1")
@@ -354,7 +354,7 @@ func TestRemoteMagpieListFollowsTheOtherMagpie(t *testing.T) {
 	}
 	// as `magpie provider show` and refresh-every say it
 	if p, _ := Find("office"); p.RefreshSchedule() != RemoteMagpieEvery {
-		t.Fatalf("a Remote magpie's schedule with none set: %q, want %q", p.RefreshSchedule(), RemoteMagpieEvery)
+		t.Fatalf("a Remote sparrow's schedule with none set: %q, want %q", p.RefreshSchedule(), RemoteMagpieEvery)
 	}
 
 	// set off by its user: asked only when told, and the off is kept
@@ -366,6 +366,6 @@ func TestRemoteMagpieListFollowsTheOtherMagpie(t *testing.T) {
 	}
 	n := r.asked.Load()
 	if got := refreshDueLists(context.Background(), now.Add(2*time.Hour)); len(got) != 0 || r.asked.Load() != n {
-		t.Fatalf("a Remote magpie set off was asked: %v", got)
+		t.Fatalf("a Remote sparrow set off was asked: %v", got)
 	}
 }

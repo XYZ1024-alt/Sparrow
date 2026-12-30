@@ -13,14 +13,14 @@ import (
 // from the same generation comes as a reply of its own: no model call ran
 // for it, but Claude Code reads its input and cache buckets as how full
 // its context is, so it is told the generation's window as read, marked
-// magpie_estimated, and booked as nothing. A reply that spans two native
+// sparrow_estimated, and booked as nothing. A reply that spans two native
 // calls is told the latest call's prompt and books the earlier one's too,
-// as magpie_deferred.
+// as sparrow_deferred.
 const (
 	agyCallJSON     = `{"id":"msg_1","type":"message","role":"assistant","model":"m1","content":[{"type":"tool_use","id":"t1","name":"Read","input":{"path":"/a"}}],"stop_reason":"tool_use","stop_sequence":null,"usage":{"input_tokens":4210,"cache_read_input_tokens":149120,"cache_creation_input_tokens":0,"output_tokens":812}}`
-	agySameGenUsage = `{"input_tokens":0,"cache_read_input_tokens":153330,"cache_creation_input_tokens":0,"output_tokens":0,"magpie_estimated":{"input_tokens":0,"cache_read_input_tokens":153330,"cache_creation_input_tokens":0,"output_tokens":0}}`
+	agySameGenUsage = `{"input_tokens":0,"cache_read_input_tokens":153330,"cache_creation_input_tokens":0,"output_tokens":0,"sparrow_estimated":{"input_tokens":0,"cache_read_input_tokens":153330,"cache_creation_input_tokens":0,"output_tokens":0}}`
 	// gen 2 (2,582 + 83,270) and gen 3 (2,355 + 83,803) in one reply
-	agyTwoCallsUsage = `{"input_tokens":2355,"cache_read_input_tokens":83803,"cache_creation_input_tokens":0,"output_tokens":553,"magpie_deferred":{"input_tokens":2582,"cache_read_input_tokens":83270,"cache_creation_input_tokens":0,"output_tokens":0}}`
+	agyTwoCallsUsage = `{"input_tokens":2355,"cache_read_input_tokens":83803,"cache_creation_input_tokens":0,"output_tokens":553,"sparrow_deferred":{"input_tokens":2582,"cache_read_input_tokens":83270,"cache_creation_input_tokens":0,"output_tokens":0}}`
 )
 
 func agyWhole(usage string) string {
@@ -120,7 +120,7 @@ func TestEstimatedCacheComesOff(t *testing.T) {
 		t.Fatalf("real %+v", r)
 	}
 	// Estimated is told to another magpie alone (usage_marks.go), which
-	// this isn't; Deferred is told apart as magpie_deferred
+	// this isn't; Deferred is told apart as sparrow_deferred
 	// without altering the context-size fields (#9584).
 	a := aUsage{CacheReadInputTokens: 7, Estimated: &aCounts{CacheReadInputTokens: 7}, Deferred: &aCounts{InputTokens: 3}}.usage().anthropic()
 	if a.Estimated != nil || a.Deferred == nil || *a.Deferred != (aCounts{InputTokens: 3}) || a.CacheReadInputTokens != 7 {

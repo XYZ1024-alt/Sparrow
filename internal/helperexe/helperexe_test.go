@@ -31,7 +31,7 @@ func TestReadyWritesOnce(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := filepath.Join(tmp, "magpie-helper-"+itoa(os.Getuid()), s[:16], "magpie"); p != want {
+	if want := filepath.Join(tmp, "sparrow-helper-"+itoa(os.Getuid()), s[:16], "sparrow"); p != want {
 		t.Fatalf("path %s, want %s", p, want)
 	}
 	fi, err := os.Stat(p)
@@ -64,7 +64,7 @@ func TestReadyRefusesFoldersNotOwn(t *testing.T) {
 		t.Skip("no exec on Windows")
 	}
 	b, s := fakeBin("x")
-	root := func(tmp string) string { return filepath.Join(tmp, "magpie-helper-"+itoa(os.Getuid())) }
+	root := func(tmp string) string { return filepath.Join(tmp, "sparrow-helper-"+itoa(os.Getuid())) }
 
 	tmp := t.TempDir()
 	if err := os.Mkdir(root(tmp), 0o777); err != nil {

@@ -59,7 +59,6 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/santhosh-tekuri/jsonschema/v6"
 	"github.com/XYZ1024-alt/Sparrow/internal/access"
 	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 	"github.com/XYZ1024-alt/Sparrow/internal/bridgesid"
@@ -73,6 +72,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 	"github.com/XYZ1024-alt/Sparrow/internal/uncpath"
+	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
 type subscriptionBridge struct {
@@ -400,8 +400,8 @@ type subscriptionRun struct {
 	// askerSession is that request's session, which its advisor calls
 	// are recorded in (adviseForKey)
 	askerSession adviseFor
-	adviceSaid []string
-	advised    int
+	adviceSaid   []string
+	advised      int
 	// sideCtx is what the run's own calls for a turn (advisor, web search,
 	// web_fetch) end with besides their own limits: sideStop ends it as
 	// the turn is taken back (letGo) or the run ends, since Claude Code
@@ -537,7 +537,7 @@ const (
 	bridgeMCPServer        = claudetui.MCPServer
 	bridgeMCPPrefix        = "mcp__" + bridgeMCPServer + "__"
 	bridgeTempPrefix       = "claude-run-"
-	legacyBridgeTempPrefix = "magpie-claude-"
+	legacyBridgeTempPrefix = "sparrow-claude-"
 )
 
 type mcpToolResult struct {
@@ -946,9 +946,9 @@ func claudeToRun() (claudeCLI, error) {
 		// how to install it, nothing downloaded
 		return claudeCLI{}, &claudeMissing{errors.New(claudeMissingSaid + ": " + claudecode.Hint())}
 	case fetching:
-		return claudeCLI{}, &claudeMissing{errors.New(claudeMissingSaid + ": magpie is downloading Anthropic's build of it, about 240 MB; try again in a minute or two")}
+		return claudeCLI{}, &claudeMissing{errors.New(claudeMissingSaid + ": sparrow is downloading Anthropic's build of it, about 240 MB; try again in a minute or two")}
 	case ferr != nil:
-		return claudeCLI{}, &claudeMissing{fmt.Errorf(claudeMissingSaid+": magpie's download of it failed (%v) and is tried again in a few minutes, %s", ferr, claudecode.InstallHint)}
+		return claudeCLI{}, &claudeMissing{fmt.Errorf(claudeMissingSaid+": sparrow's download of it failed (%v) and is tried again in a few minutes, %s", ferr, claudecode.InstallHint)}
 	}
 	return claudeCLI{}, &claudeMissing{err}
 }
@@ -1035,7 +1035,7 @@ func callbackBaseURL() string {
 
 // claudeMCPPath is where the Claude subscription bridge's MCP helper hands
 // a tool call back: the path, then the run's callback token.
-const claudeMCPPath = "/_magpie/claude-mcp/"
+const claudeMCPPath = "/_sparrow/claude-mcp/"
 
 // from, when set, is the conversation's session a run let go past idleMost
 // saved (unshelve): Claude Code goes on with it, told only the messages
@@ -1088,7 +1088,7 @@ func (b *subscriptionBridge) startTrusted(ctx context.Context, req *Request, mod
 	// run started anew replayed the whole conversation once in each
 	// folder (sleepy_shibe on Discord)
 	b.untrusted.Store(untrusted.key, time.Now())
-	log.Printf("claude: Claude Code asks whether to trust %s, which its user hasn't; the run goes in magpie's own folder, told the caller's", untrusted.dir)
+	log.Printf("claude: Claude Code asks whether to trust %s, which its user hasn't; the run goes in sparrow's own folder, told the caller's", untrusted.dir)
 	return b.startRun(ctx, req, model, configDir, owner, from)
 }
 
@@ -1118,7 +1118,7 @@ func (b *subscriptionBridge) untrustedHere(req *Request, binary claudeCLI, confi
 		return false
 	}
 	if !trusted {
-		log.Printf("claude: Claude Code hasn't been told to trust %s; the run goes in magpie's own folder, told the caller's", logSafe(work))
+		log.Printf("claude: Claude Code hasn't been told to trust %s; the run goes in sparrow's own folder, told the caller's", logSafe(work))
 	}
 	return !trusted
 }
@@ -2130,7 +2130,7 @@ func claudeTUIErr(why string) error {
 	// the settings come first: "Models" close before the error's
 	// "invalid_request_error" read as a model the account doesn't serve
 	// (provider.ModelUnserved), and the next account was asked
-	return fmt.Errorf(claudeTUIErrLead+" › Models › Replies, can't answer this request (%s), and magpie never runs it as claude -p instead; turned off there, every request runs as -p", why)
+	return fmt.Errorf(claudeTUIErrLead+" › Models › Replies, can't answer this request (%s), and sparrow never runs it as claude -p instead; turned off there, every request runs as -p", why)
 }
 
 // tuiRefusal is a request the interactive mode refuses for what it asks,
@@ -2166,7 +2166,7 @@ func (r *subscriptionRun) control(ctx context.Context, id string, request map[st
 	ch := make(chan controlReply, 1)
 	// one that ended says how, and the last it wrote to stderr: "Claude
 	// Code ended" alone left the user nothing to act on
-	what := fmt.Sprintf("answered magpie's %v request", request["subtype"])
+	what := fmt.Sprintf("answered sparrow's %v request", request["subtype"])
 	r.mu.Lock()
 	if r.closed {
 		r.mu.Unlock()
@@ -5311,7 +5311,7 @@ func (r *subscriptionRun) endSegment() {
 func (r *subscriptionRun) broke() {
 	r.emit(Event{Kind: KError, Text: errBroke.Error(), Status: http.StatusInternalServerError})
 	r.endSegment()
-	r.abortFor("magpie broke on its output")
+	r.abortFor("sparrow broke on its output")
 }
 
 func (r *subscriptionRun) readOutput(rd io.Reader) {
@@ -6473,7 +6473,7 @@ func (u Usage) carryUpdate(this, before Usage) Usage {
 // they wrote out was streamed to the client as it came, so their output
 // and reasoning are added to this one's. Their prompt (input, cache
 // reads and writes) is billed as the reply's Deferred and told apart in
-// usage.magpie_deferred (billable, never context, #9584), never folded
+// usage.sparrow_deferred (billable, never context, #9584), never folded
 // into its own prompt: a client reads the last reply's prompt back as
 // how full its conversation is, and each later request re-sent what the
 // earlier one had, so a reply told the sum read twice its size and
@@ -8596,7 +8596,7 @@ func (r *subscriptionRun) endedBefore(what string) error {
 	defer r.mu.Unlock()
 	why := "exited before it " + what
 	if r.killed {
-		why = "was ended by magpie before it " + what
+		why = "was ended by sparrow before it " + what
 	} else if r.exit != nil {
 		why += " (" + r.exit.Error() + ")"
 	}
@@ -8838,7 +8838,7 @@ func (r *subscriptionRun) whyLost() string {
 	case why != "":
 		return why
 	case killed:
-		return "magpie ended it"
+		return "sparrow ended it"
 	case exit != nil:
 		return "its Claude Code exited (" + exit.Error() + ")"
 	}
@@ -9148,7 +9148,7 @@ func claudeRunsFast(req *Request, p provider.Provider, model string) bool {
 		user = p.Account.User
 	}
 	if provider.ClaudeExtraHeld(user, allowances("claude")[user], time.Now()) {
-		log.Printf("claude: %s asked fast goes at the usual speed: fast mode is billed as extra usage, which magpie spends none of on the account now", model)
+		log.Printf("claude: %s asked fast goes at the usual speed: fast mode is billed as extra usage, which sparrow spends none of on the account now", model)
 		return false
 	}
 	return true
@@ -9840,17 +9840,17 @@ func thirdPartyRefused(name string, req *Request, code int, msg string) string {
 	}
 	if !req.interactive {
 		log.Printf("claude: Anthropic refused a claude -p turn on %s as a third-party app's (#4503)", req.Model)
-		return msg + " (magpie: Anthropic counted this turn, run as claude -p, as a third-party app's and answered nothing. " +
-			"Asking again may draw from the Claude account's extra usage, so magpie doesn't ask again on its own.)"
+		return msg + " (sparrow: Anthropic counted this turn, run as claude -p, as a third-party app's and answered nothing. " +
+			"Asking again may draw from the Claude account's extra usage, so sparrow doesn't ask again on its own.)"
 	}
 	when := "once its reply had begun"
 	if req.redone {
 		when = "as it was asked again"
 	}
 	log.Printf("claude: Anthropic refused an interactive-mode turn on %s as a third-party app's %s (#4503)", req.Model, when)
-	return msg + " (magpie: Anthropic counted this turn as a third-party app's " + when + ". " +
+	return msg + " (sparrow: Anthropic counted this turn as a third-party app's " + when + ". " +
 		"It ran in Claude Code's interactive mode with your agent's own system prompt, which Anthropic can refuse there. " +
-		"magpie runs this agent's next turns as claude -p, which is served such prompts: ask again.)"
+		"sparrow runs this agent's next turns as claude -p, which is served such prompts: ask again.)"
 }
 
 // thirdPartySaid is whether a Claude Code run's failure is Anthropic's

@@ -201,7 +201,7 @@ func TestReentrantWindowCreationGuardsWired(t *testing.T) {
 // magpieGo loads it as before.
 func TestMainGoesThroughPage(t *testing.T) {
 	got := goJS(`/?view=providers&q=a"b</script>` + "\u2028")
-	want := `window.magpieGo ? magpieGo("/?view=providers\u0026q=a\"b\u003c/script\u003e\u2028") : location.replace("/?view=providers\u0026q=a\"b\u003c/script\u003e\u2028")`
+	want := `window.sparrowGo ? sparrowGo("/?view=providers\u0026q=a\"b\u003c/script\u003e\u2028") : location.replace("/?view=providers\u0026q=a\"b\u003c/script\u003e\u2028")`
 	if got != want {
 		t.Fatalf("goJS:\n got %s\nwant %s", got, want)
 	}

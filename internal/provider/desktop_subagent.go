@@ -45,7 +45,7 @@ func DesktopSubagentModel() string {
 func SetDesktopSubagentModel(id string) error {
 	id = strings.TrimSpace(id)
 	if pid, model, ok := strings.Cut(id, "/"); id != "" && (!ok || pid == "" || model == "") {
-		return fmt.Errorf("Claude Desktop's subagents can't be put on %q: pick one of magpie's models (provider/model)", id)
+		return fmt.Errorf("Claude Desktop's subagents can't be put on %q: pick one of sparrow's models (provider/model)", id)
 	}
 	s := settings.Load()
 	if s.DesktopSubagentModel == id {
@@ -74,7 +74,7 @@ func Unserved(id string) string {
 			return ""
 		}
 	}
-	return "magpie doesn't serve it now"
+	return "sparrow doesn't serve it now"
 }
 
 // DesktopSubagentEffort is the effort set for Desktop's subagent turns,

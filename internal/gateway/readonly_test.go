@@ -24,7 +24,7 @@ var readOnlyRefused = []string{
 	// display's (update_files.go)
 	"GET " + update.UpstreamPath + "{sum}",
 	// the models this computer's agents are on: a client's picks to follow
-	"GET /v1/magpie/agent-models",
+	"GET /v1/sparrow/agent-models",
 	// an action of Claude Code's checked by a model: spends it
 	"POST " + ClaudeCheckPath,
 	// model lists and their Ollama spellings: what the key could use
@@ -34,7 +34,7 @@ var readOnlyRefused = []string{
 	// everybody's calls here, for a key that may see them (usage_days.go)
 	"GET " + provider.RemoteUsagePath,
 	// writes, another key's routes, the whole trace, debugging
-	"POST /v1/magpie/usage/requests", "POST " + provider.RemoteRefreshPath,
+	"POST /v1/sparrow/usage/requests", "POST " + provider.RemoteRefreshPath,
 	// CLIProxyAPI's management routes but its usage reads: its writes
 	// (reset-quota, auth-files' own), answered 404 or 405 to anyone
 	mgmtPattern,
@@ -42,7 +42,7 @@ var readOnlyRefused = []string{
 	"POST " + provider.RemoteCodexResetPath,
 	// an update another magpie asks for, or pushes
 	"POST " + provider.RemoteUpdatePath, "GET " + update.PushPath, "POST " + update.PushPath,
-	"GET /v1/magpie/route", "GET /v1/magpie/plan", "GET /v1/magpie/trace", "GET " + DoctorPath,
+	"GET /v1/sparrow/route", "GET /v1/sparrow/plan", "GET /v1/sparrow/trace", "GET " + DoctorPath,
 	"GET " + ClaudeRunsPath, "GET " + HeapPath, "GET " + CPUPath, "GET " + GoroutinesPath,
 	"POST " + RestartPath,
 	AdminPath, "POST " + KeysPath, "GET " + KeysPath, "DELETE " + KeysPath + "/{id}",
@@ -195,11 +195,11 @@ func TestReadOnlyKeyEveryRoute(t *testing.T) {
 			}
 		}
 		// the usage summary, which a held key isn't told, and the quotas
-		c, b := do("GET", "/v1/magpie/usage", from, display)
+		c, b := do("GET", "/v1/sparrow/usage", from, display)
 		if c != 200 || !strings.Contains(b, "Laptop") {
 			t.Errorf("read-only key from %s: the usage summary: %d %.300s", from, c, b)
 		}
-		if c, b := do("GET", "/v1/magpie/quotas", from, display); c != 200 || strings.Contains(b, provider.KeyHeldCode) {
+		if c, b := do("GET", "/v1/sparrow/quotas", from, display); c != 200 || strings.Contains(b, provider.KeyHeldCode) {
 			t.Errorf("read-only key from %s: the quotas: %d %.300s", from, c, b)
 		}
 	}

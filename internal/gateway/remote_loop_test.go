@@ -15,7 +15,7 @@ import (
 )
 
 // loopRig is this process playing one magpie of several, its Self
-// named, with its own provider "own" serving m1 and a Remote magpie
+// named, with its own provider "own" serving m1 and a Remote sparrow
 // "rem" whose list is peerList. What the vendor and the peer were sent
 // is kept.
 type loopRig struct {
@@ -135,7 +135,7 @@ func (g *loopRig) ask(model, ua, selves string) (int, string) {
 func (g *loopRig) listed(selves string) map[string]bool {
 	g.t.Helper()
 	req, _ := http.NewRequest(http.MethodGet, g.srv.URL+"/v1/models", nil)
-	req.Header.Set("User-Agent", "magpie")
+	req.Header.Set("User-Agent", "sparrow")
 	req.Header.Set(provider.DrawersHeader, "1")
 	if selves != "" {
 		req.Header.Set(provider.SelvesHeader, selves)
@@ -166,16 +166,16 @@ func (g *loopRig) counts() (vendor, peer int) {
 	return g.vendor, len(g.peerAsks)
 }
 
-// Two magpies, A and B, each the other's Remote magpie, each with a
+// Two magpies, A and B, each the other's Remote sparrow, each with a
 // model m1 (@eachg0 on X): B's group of m1 has A's m1 in it, through B's
-// Remote magpie for A. A request A passed on to B's group was sent back
+// Remote sparrow for A. A request A passed on to B's group was sent back
 // to A, the way it came. Here this process is B, and its remote is A.
 func TestRemoteMagpieGroupNotBackToAsker(t *testing.T) {
-	g := newLoopRig(t, "B", `{"object":"list","data":[{"id":"up/m1","object":"model","magpie_via":["A"]}]}`,
+	g := newLoopRig(t, "B", `{"object":"list","data":[{"id":"up/m1","object":"model","sparrow_via":["A"]}]}`,
 		provider.Group{ID: "x", Name: "X", Routing: provider.Ordered, Members: []string{"rem/up/m1", "own/m1"}},
 		provider.Group{ID: "back", Name: "Back", Routing: provider.Ordered, Members: []string{"rem/up/m1"}},
 	)
-	if code, text := g.ask("group/x", "magpie/test", "A"); code != http.StatusOK || text != "own" {
+	if code, text := g.ask("group/x", "sparrow/test", "A"); code != http.StatusOK || text != "own" {
 		t.Fatalf("A's request to B's group/x: %d %q; want 200 from B's own m1", code, text)
 	}
 	if _, peer := g.counts(); peer != 0 {
@@ -187,7 +187,7 @@ func TestRemoteMagpieGroupNotBackToAsker(t *testing.T) {
 		t.Fatalf("an agent's request on B: %d %q; want 200 from A", code, text)
 	}
 	// a request through Z first goes on naming both
-	g.ask("rem/up/m1", "magpie/test", "Z")
+	g.ask("rem/up/m1", "sparrow/test", "Z")
 	g.mu.Lock()
 	asks := append([]string(nil), g.peerAsks...)
 	lists := append([]string(nil), g.peerList...)
@@ -199,7 +199,7 @@ func TestRemoteMagpieGroupNotBackToAsker(t *testing.T) {
 		t.Errorf("A's list was asked as %q; want B named", lists)
 	}
 	// a group every member of which goes back to A has nothing for it
-	if code, _ := g.ask("group/back", "magpie/test", "A"); code != http.StatusLoopDetected {
+	if code, _ := g.ask("group/back", "sparrow/test", "A"); code != http.StatusLoopDetected {
 		t.Errorf("A's request to a group of A's own model alone: %d, want 508", code)
 	}
 	// B's list to A leaves out what goes back to A; to another, not
@@ -242,10 +242,10 @@ func TestRemoteMagpieCameBackAnswered508(t *testing.T) {
 		{"A,B,C", http.StatusLoopDetected}, // round three
 		{"A,C,A", http.StatusLoopDetected}, // A twice: A restarted, or B did
 		{"A", http.StatusOK},
-		{"A,B", http.StatusOK}, // B's Remote magpie is B itself: asked once
+		{"A,B", http.StatusOK}, // B's Remote sparrow is B itself: asked once
 	} {
 		before, _ := g.counts()
-		code, _ := g.ask("own/m1", "magpie/test", c.selves)
+		code, _ := g.ask("own/m1", "sparrow/test", c.selves)
 		if code != c.want {
 			t.Errorf("a request that came through %s: %d, want %d", c.selves, code, c.want)
 		}
@@ -273,24 +273,24 @@ func TestRemoteMagpieCameBackAnswered508(t *testing.T) {
 	}
 }
 
-// Three magpies in a ring, A → B → C → A: C's Remote magpie is B, whose
-// list has B's own m1 and A's (through B's Remote magpie for A). A
+// Three magpies in a ring, A → B → C → A: C's Remote sparrow is B, whose
+// list has B's own m1 and A's (through B's Remote sparrow for A). A
 // request from A through B reaches C's group, which holds both: neither
 // goes back, and C's own answers.
 func TestRemoteMagpieRingOfThreeNotBack(t *testing.T) {
 	g := newLoopRig(t, "C", `{"object":"list","data":[
-	  {"id":"up/m1","object":"model","magpie_via":["B"]},
-	  {"id":"ra/up/m1","object":"model","magpie_via":["A","B"]}]}`,
+	  {"id":"up/m1","object":"model","sparrow_via":["B"]},
+	  {"id":"ra/up/m1","object":"model","sparrow_via":["A","B"]}]}`,
 		provider.Group{ID: "x", Name: "X", Routing: provider.Ordered, Members: []string{"rem/ra/up/m1", "rem/up/m1", "own/m1"}},
 	)
-	if code, text := g.ask("group/x", "magpie/test", "A,B"); code != http.StatusOK || text != "own" {
+	if code, text := g.ask("group/x", "sparrow/test", "A,B"); code != http.StatusOK || text != "own" {
 		t.Fatalf("A's request through B to C's group: %d %q; want 200 from C's own m1", code, text)
 	}
 	if _, peer := g.counts(); peer != 0 {
 		t.Errorf("C passed a request from A through B back to B %d times", peer)
 	}
 	// from elsewhere, B is asked as before
-	if code, text := g.ask("group/x", "magpie/test", "D"); code != http.StatusOK || text != "peer" {
+	if code, text := g.ask("group/x", "sparrow/test", "D"); code != http.StatusOK || text != "peer" {
 		t.Errorf("D's request to C's group: %d %q; want 200 from B", code, text)
 	}
 	// C's list for A leaves out B's way back to A, keeps B's own

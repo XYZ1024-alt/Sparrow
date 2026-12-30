@@ -20,7 +20,7 @@
   let failed = "";       // why what's installed couldn't be loaded
   let failedList = "";   // ...and the plugins suggested
   let tab = "discover", regBox;
-  try { tab = localStorage.getItem("magpie.pluginTab") || tab; } catch {}
+  try { tab = localStorage.getItem("sparrow.pluginTab") || tab; } catch {}
   let query = "";
   let hits = null;       // npm's answer for query: { q, list } | { q, loading } | { q, error }
   let searchTimer = 0;
@@ -1117,7 +1117,7 @@
     const n = (mine?.plugins?.length || 0) + own().filter((l) => l.entry).length;
     const tabs = segs(pmTabs().map(([id, name]) => [id, id === "installed" && n ? name + " · " + n : name]), tab, (id) => {
       tab = id;
-      try { localStorage.setItem("magpie.pluginTab", id); } catch {}
+      try { localStorage.setItem("sparrow.pluginTab", id); } catch {}
       searchShown();
       drawBody();
     });
@@ -2032,7 +2032,7 @@
   // this file was here to load it
   if (view === "plugins") load();
   // a plugin's sheet over the page the reader is on, for a plugin page's
-  // magpie.openPlugin, or the window opened by a magpie://plugin link
+  // magpie.openPlugin, or the window opened by a sparrow://plugin link
   // (?plugin=): pluginlink.js
   window.pluginOpen = (n) => import("./pluginlink.js").then((m) => m.open(n, async () => {
     if (!mine || !listings) await (loadCore || load());

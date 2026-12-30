@@ -8,7 +8,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
-// Which of a Remote magpie's cards are shown, and which of several copies
+// Which of a Remote sparrow's cards are shown, and which of several copies
 // of one account's card (X on 0.1.3678: three magpies each other's Remote,
 // A → B → C → A, and A's "only one local model" Remote still told Kiro and
 // Codex, by remote-B/kiro and remote-B/remote-C/remote-A/remote-B/…/kiro,
@@ -33,7 +33,7 @@ func remoteCardWanted(p Provider) func(id string) bool {
 	return remoteCardScope(p).wanted
 }
 
-// cardScope is which of a Remote magpie's cards are shown here (wanted),
+// cardScope is which of a Remote sparrow's cards are shown here (wanted),
 // and the ids there of the routing groups it is enabled for whose
 // members' providers it didn't tell (untold).
 type cardScope struct {
@@ -43,7 +43,7 @@ type cardScope struct {
 
 // remoteCardScope is remoteCardWanted with the groups it couldn't place.
 // A routing group of p's that p is enabled for wants the cards of its
-// members' providers, as p's list names them (magpie_cards, huige545 on
+// members' providers, as p's list names them (sparrow_cards, huige545 on
 // X: ticked for group/astra and zhipu/*, the Codex accounts astra routes
 // to showed nowhere here). A magpie before that field doesn't say, and
 // such a group wants no card: which providers it reaches is unknown, and
@@ -81,9 +81,9 @@ func remoteCardScope(p Provider) cardScope {
 	return cardScope{wanted: cardWantedFor(ids, paths...), untold: untold}
 }
 
-// remoteGroupModel is whether m, a model of a Remote magpie's list, is
-// one of its routing groups: its list says so (magpie_by, or the members'
-// providers it tells), or, from a magpie before magpie_by, its id is a
+// remoteGroupModel is whether m, a model of a Remote sparrow's list, is
+// one of its routing groups: its list says so (sparrow_by, or the members'
+// providers it tells), or, from a magpie before sparrow_by, its id is a
 // group's.
 func remoteGroupModel(m catalog.Model) bool {
 	return m.By == catalog.ByGroup || m.CardsTold || strings.HasPrefix(m.ID, GroupPrefix) || strings.HasPrefix(m.ID, AutoPrefix)
@@ -96,7 +96,7 @@ func remoteGroupModel(m catalog.Model) bool {
 // enabled tells relay/strata and relay, never relay/kiro or relay/strat.
 // A model with no provider before its name leaves it unknown, so wanted.
 // paths are provider paths wanted as they are (a routing group's
-// members', magpie_cards), with their parents.
+// members', sparrow_cards), with their parents.
 func cardWantedFor(ids []string, paths ...string) func(id string) bool {
 	want := map[string]bool{}
 	add := func(path string) {
@@ -125,9 +125,9 @@ func cardWantedFor(ids []string, paths ...string) func(id string) bool {
 }
 
 // GroupCards is what this magpie's list tells another magpie of the
-// routing group e (magpie_cards): the provider paths here of the quota
+// routing group e (sparrow_cards): the provider paths here of the quota
 // cards of its members, as this magpie's cards go by (CachedCards):
-// a provider's id, or for a member on a Remote magpie here, that one's id
+// a provider's id, or for a member on a Remote sparrow here, that one's id
 // and the provider path there ("office/codex"); and whether it is told
 // at all. A member whose providers aren't known here (a group of a Remote
 // magpie too old to tell them) adds none. membersOf finds a group's
@@ -148,7 +148,7 @@ func GroupCards(e Entry, membersOf func(string) []Member) ([]string, bool) {
 			}
 		}
 	case e.Provider != nil && e.Provider.IsRemoteMagpie() && e.CardsTold:
-		// a Remote magpie's group, passed on down a chain of magpies
+		// a Remote sparrow's group, passed on down a chain of magpies
 		out = make([]string, 0, len(e.Cards))
 		for _, c := range e.Cards {
 			out = append(out, e.Provider.ID+"/"+c)
@@ -183,12 +183,12 @@ func memberCards(p Provider, model string) []string {
 }
 
 // RemoteCardOf is the id here of the cards of the remote's provider that
-// serves model, a model the Remote magpie p serves as p lists it
+// serves model, a model the Remote sparrow p serves as p lists it
 // ("codex/gpt-6"): p's id, a slash and the model's provider path there
 // ("office/codex"), as namedRemoteCards names them. A card at a parent of
 // it ("office/relay" for "relay/strata/m") is cardWantedFor's too, so the
 // Routing page's groups look there next (baranwang on X: a group's member
-// served by a Remote magpie showed none of the remote's quotas). "" for
+// served by a Remote sparrow showed none of the remote's quotas). "" for
 // another provider, or a model with no provider before its name there (a
 // routing group of the remote's, its members on several of them).
 func RemoteCardOf(p Provider, model string) string {
@@ -293,11 +293,11 @@ func oneCardPerAccount(cards []SubscriptionQuota) []SubscriptionQuota {
 	return out
 }
 
-// RemotePath is the provider path there that the Remote magpie p has its
+// RemotePath is the provider path there that the Remote sparrow p has its
 // model under, by p's own id of it: "codex" for codex/gpt-6, "relay/strata"
 // for relay/strata/m. ok is false where no one provider is told: a routing
 // group there or behind it (home/group/x), a model with no provider before
-// its name, or another provider than a Remote magpie.
+// its name, or another provider than a Remote sparrow.
 func RemotePath(p Provider, model string) (path string, ok bool) {
 	i := strings.LastIndex(model, "/")
 	if i <= 0 || !p.IsRemoteMagpie() {

@@ -1339,7 +1339,7 @@ func restartToUpdate(web, window bool, view string) bool {
 }
 
 // restartBySelf is the restart nobody clicked (Settings' AutoRestart,
-// `magpie update` in a terminal, a Remote magpie's ask, another copy
+// `magpie update` in a terminal, a Remote sparrow's ask, another copy
 // replacing this one's binary). The new version comes back as the user
 // left this one: its main window open again if it was (StringKe on X: after
 // an update only the menu bar icon was left), where and at the size it

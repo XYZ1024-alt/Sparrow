@@ -156,7 +156,7 @@ func TestDSMLAlmaResponsesPlugin(t *testing.T) {
 	for _, model := range []string{pid + "/fake-1", "group/ds"} {
 		req := httptest.NewRequest("POST", "/v1/responses", strings.NewReader(`{"model":"`+model+`","stream":true,"input":[{"role":"user","content":[{"type":"input_text","text":"What is the latest Python?"}]}],`+
 			`"tools":[{"type":"function","name":"web_search","parameters":{"type":"object","properties":{"query":{"type":"string"}}},"strict":false}],"tool_choice":"auto"}`))
-		req.Header.Set("Authorization", "Bearer magpie")
+		req.Header.Set("Authorization", "Bearer sparrow")
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)
 		raw := rec.Body.String()

@@ -272,7 +272,7 @@ func StartSignInWith(agent string, o SignInOptions) (SignInState, error) {
 	// one moved onto its plugin signs in there: an account signed in to
 	// here would be the built-in's, which nothing serves now
 	if PluginServes(agent) {
-		return SignInState{}, fmt.Errorf("%s runs on its plugin: sign in through the plugin (magpie plugin login %s)", agent, agent)
+		return SignInState{}, fmt.Errorf("%s runs on its plugin: sign in through the plugin (sparrow plugin login %s)", agent, agent)
 	}
 	s := &signInFlow{verifier: randomToken(48), state: randomToken(24), done: make(chan struct{}), site: site, away: o.Away}
 	if err := s.pickProxy(agent, o); err != nil {
@@ -425,7 +425,7 @@ func (s *signInFlow) begin() error {
 		}
 		startGoogleSignIn(s, app, ln.Addr().(*net.TCPAddr).Port, challenge)
 	default:
-		return fmt.Errorf("magpie can't sign in to %s accounts", agent)
+		return fmt.Errorf("sparrow can't sign in to %s accounts", agent)
 	}
 
 	if ln != nil || blocked != "" {
@@ -572,7 +572,7 @@ func (s *signInFlow) pastedCallback(raw string) error {
 	select {
 	case <-s.done:
 	case <-ctx.Done():
-		return errors.New("the sign-in is still finishing; magpie shows the account when it's done")
+		return errors.New("the sign-in is still finishing; sparrow shows the account when it's done")
 	}
 	switch st := s.status(); st.State {
 	case "done":
@@ -752,7 +752,7 @@ func (s *signInFlow) callback(w http.ResponseWriter, r *http.Request) {
 	}
 	q := r.URL.Query()
 	if s.status().State != "waiting" {
-		signInPage(w, false, "This sign-in is over", "Start it again from magpie.")
+		signInPage(w, false, "This sign-in is over", "Start it again from sparrow.")
 		return
 	}
 	if e := q.Get("error"); e != "" {
@@ -766,12 +766,12 @@ func (s *signInFlow) callback(w http.ResponseWriter, r *http.Request) {
 	}
 	if q.Get("state") != s.state || q.Get("code") == "" {
 		// not ours: someone else's page, or a stale tab
-		signInPage(w, false, "This link isn't from magpie's sign-in", "Start it again from magpie.")
+		signInPage(w, false, "This link isn't from sparrow's sign-in", "Start it again from sparrow.")
 		return
 	}
 	if !s.claim() {
 		// its address was pasted too, and that one is being finished
-		signInPage(w, false, "This sign-in is already finishing", "magpie shows the account when it's done.")
+		signInPage(w, false, "This sign-in is already finishing", "sparrow shows the account when it's done.")
 		return
 	}
 	ctx, cancel := context.WithTimeout(s.via(r.Context()), 30*time.Second)
@@ -790,7 +790,7 @@ func (s *signInFlow) callback(w http.ResponseWriter, r *http.Request) {
 		var using bool
 		if err = keepLogin(ctx, func() (err error) { using, err = addLoginNamed(&l); return err }); err == nil {
 			s.finish(SignInState{State: "done", User: l.User, Plan: l.Plan, Using: using})
-			signInPage(w, true, "You're signed in", fmt.Sprintf("%s is added to magpie. You can close this tab.", l.User))
+			signInPage(w, true, "You're signed in", fmt.Sprintf("%s is added to sparrow. You can close this tab.", l.User))
 			return
 		}
 	} else {
@@ -820,7 +820,7 @@ func (s *signInFlow) googleDone(ctx context.Context, w http.ResponseWriter, app 
 		using = true
 	}
 	s.finish(SignInState{State: "done", User: g.user, Plan: plan, Using: using})
-	signInPage(w, true, "You're signed in", fmt.Sprintf("%s is added to magpie. You can close this tab.", g.user))
+	signInPage(w, true, "You're signed in", fmt.Sprintf("%s is added to sparrow. You can close this tab.", g.user))
 }
 
 // exchange trades the code for tokens and makes them into a login.

@@ -65,7 +65,7 @@ func cliFor(agent string) (agentCLI, bool) {
 		return agentCLI{Name: "Claude Code", find: func() string {
 			c, _ := findClaudeCLI()
 			return c.path
-		}, native: fetchClaudeCode, manual: "magpie claude-code install"}, true
+		}, native: fetchClaudeCode, manual: "sparrow claude-code install"}, true
 	case "devin":
 		return agentCLI{Name: "Devin CLI", find: func() string { return DevinExecutable() },
 			sh:    "curl -fsSL https://cli.devin.ai/install.sh | bash",
@@ -242,9 +242,9 @@ func installCLI(ctx context.Context, c agentCLI) error {
 		return errorf("installing %s failed (%s); install it yourself with `%s`, then sign in again", c.Name, msg, manual)
 	}
 	if manual == "" {
-		return errorf("the %s installer finished, but magpie can't find it; install it yourself, then sign in again", c.Name)
+		return errorf("the %s installer finished, but sparrow can't find it; install it yourself, then sign in again", c.Name)
 	}
-	return errorf("the %s installer finished, but magpie can't find it; install it yourself with `%s`, then sign in again", c.Name, manual)
+	return errorf("the %s installer finished, but sparrow can't find it; install it yourself with `%s`, then sign in again", c.Name, manual)
 }
 
 // lastLine is the last line of a command's output with something on it,

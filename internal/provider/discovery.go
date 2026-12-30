@@ -26,7 +26,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
-var errAccountDiscoveryOff = errors.New("subscription accounts are off in magpie (Settings › Privacy & Security, or `magpie accounts discovery on`)")
+var errAccountDiscoveryOff = errors.New("subscription accounts are off in sparrow (Settings › Privacy & Security, or `sparrow accounts discovery on`)")
 
 // discoveryOff is whether agents' sign-ins are left unread; see above.
 func discoveryOff() bool { return settings.AccountDiscoveryOff() }

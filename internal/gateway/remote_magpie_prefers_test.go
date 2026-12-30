@@ -15,7 +15,7 @@ import (
 )
 
 // A remote magpie's list says which API it asks each model on best
-// (magpie_prefers), which native_endpoints, in its provider's order with
+// (sparrow_prefers), which native_endpoints, in its provider's order with
 // Chat first, doesn't: a GPT whose provider there is best on Responses,
 // and a routing group whose members are, are asked on Responses here too.
 // Without it the magpie that has it as its provider took Chat for both,

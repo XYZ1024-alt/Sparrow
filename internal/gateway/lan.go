@@ -350,7 +350,7 @@ func inContainer(root string) bool {
 	}
 	comm, _ := os.ReadFile(filepath.Join(root, "proc/1/comm"))
 	switch strings.TrimSpace(string(comm)) {
-	case "magpie", "tini", "docker-init", "dumb-init", "catatonit":
+	case "sparrow", "tini", "docker-init", "dumb-init", "catatonit":
 		return true
 	}
 	if strings.TrimSpace(string(b)) == "0::/" {
@@ -820,22 +820,22 @@ func lanGuard(next http.Handler) http.Handler {
 		remote := !local(r)
 		if !remote && rebound(r) {
 			log.Printf("refused %s %s: a web page reached loopback under the name %q", r.Method, r.URL.Path, r.Host)
-			writeError(w, provider.Chat, http.StatusForbidden, "magpie doesn't answer a browser that reached it as "+r.Host+" (a web site's name pointed at this computer): call it as localhost or 127.0.0.1, or send an enabled gateway key")
+			writeError(w, provider.Chat, http.StatusForbidden, "sparrow doesn't answer a browser that reached it as "+r.Host+" (a web site's name pointed at this computer): call it as localhost or 127.0.0.1, or send an enabled gateway key")
 			return
 		}
 		if remote && !keyedFrom(r) {
 			if viaPagePort(r) {
-				log.Printf("refused %s %s on magpie web's page port: magpie isn't shared", r.Method, r.URL.Path)
-				http.Error(w, "this request came to magpie web's page port, which answers the gateway's routes as from another machine (the port may sit behind a proxy or a forward): only while Settings → Network and sharing → Share on local network is on, with an enabled gateway key (Gateway → Gateway keys) sent as Authorization: Bearer <key> or x-api-key. An agent on this computer calls the gateway's own address ("+URL()+") instead, which needs no key", http.StatusForbidden)
+				log.Printf("refused %s %s on sparrow web's page port: sparrow isn't shared", r.Method, r.URL.Path)
+				http.Error(w, "this request came to sparrow web's page port, which answers the gateway's routes as from another machine (the port may sit behind a proxy or a forward): only while Settings → Network and sharing → Share on local network is on, with an enabled gateway key (Gateway → Gateway keys) sent as Authorization: Bearer <key> or x-api-key. An agent on this computer calls the gateway's own address ("+URL()+") instead, which needs no key", http.StatusForbidden)
 				return
 			}
 			if proxied(r) {
 				seen := forwardSeen(r)
-				log.Printf("refused %s %s through a proxy or tunnel (%s): magpie isn't shared", r.Method, r.URL.Path, seen)
-				http.Error(w, "this request came through a proxy or tunnel (it carries "+seen+"), so magpie answers it as one from another machine. An app whose servers make its model calls, with its client on this computer passing them on, arrives the same way (Trae CN does this for a custom model). It is answered only while Settings → Network and sharing → Share on local network is on, or Advanced → Answer tunnels on this computer is, with an enabled gateway key (Gateway → Gateway keys) sent as Authorization: Bearer <key> or x-api-key", http.StatusForbidden)
+				log.Printf("refused %s %s through a proxy or tunnel (%s): sparrow isn't shared", r.Method, r.URL.Path, seen)
+				http.Error(w, "this request came through a proxy or tunnel (it carries "+seen+"), so sparrow answers it as one from another machine. An app whose servers make its model calls, with its client on this computer passing them on, arrives the same way (Trae CN does this for a custom model). It is answered only while Settings → Network and sharing → Share on local network is on, or Advanced → Answer tunnels on this computer is, with an enabled gateway key (Gateway → Gateway keys) sent as Authorization: Bearer <key> or x-api-key", http.StatusForbidden)
 				return
 			}
-			http.Error(w, "magpie isn't shared on the local network", http.StatusForbidden)
+			http.Error(w, "sparrow isn't shared on the local network", http.StatusForbidden)
 			return
 		}
 		// an app's own key, pasted into it by the user, is the token that
@@ -1045,7 +1045,7 @@ func identifyCaller(w http.ResponseWriter, r *http.Request) (*http.Request, bool
 			// no unbounded work) until the bucket refills. A valid key never
 			// reaches here, so a real caller is not held.
 			w.Header().Set("Retry-After", strconv.Itoa(int(retry.Seconds())+1))
-			writeError(w, provider.Chat, http.StatusTooManyRequests, "too many failed authentications; slow down and send an enabled magpie gateway key")
+			writeError(w, provider.Chat, http.StatusTooManyRequests, "too many failed authentications; slow down and send an enabled sparrow gateway key")
 			return r, false
 		}
 		msg := refusedKey(callerKey(r))
@@ -1175,7 +1175,7 @@ func callerKeys(r *http.Request) []string {
 	return out
 }
 
-// managedKey: the request carries a named gateway key's form (sk-magpie-…),
+// managedKey: the request carries a named gateway key's form (sk-sparrow-…),
 // or a key's own value a user gave it, in any of the places a key is read.
 func managedKey(r *http.Request) bool {
 	return slices.ContainsFunc(callerKeys(r), access.Named)
@@ -1185,17 +1185,17 @@ func managedKey(r *http.Request) bool {
 // one that came (its last four characters, and only of a long one) is no enabled
 // gateway key, so a client that drops its key is told apart from a wrong
 // key (#545). It says where the keys are: a magpie sending this one's key
-// as a remote-magpie provider shows the text to its user, who has to find
+// as a remote-sparrow provider shows the text to its user, who has to find
 // them on this computer (EKvan on Discord, after a backup imported here).
 func refusedKey(key string) string {
 	if key == "" {
-		return "no API key was sent: send a magpie gateway key as Authorization: Bearer <key> (or x-api-key)"
+		return "no API key was sent: send a sparrow gateway key as Authorization: Bearer <key> (or x-api-key)"
 	}
 	which := "the API key sent"
 	if len(key) >= 12 { // a short one isn't named, so as not to give most of it away
 		which = "the API key ending in " + key[len(key)-4:]
 	}
-	return which + " is not an enabled magpie gateway key: it is disabled, removed or mistyped (the magpie answering lists its keys under Gateway → Gateway keys)"
+	return which + " is not an enabled sparrow gateway key: it is disabled, removed or mistyped (the sparrow answering lists its keys under Gateway → Gateway keys)"
 }
 
 // local is a request from this computer: one that reached the gateway on

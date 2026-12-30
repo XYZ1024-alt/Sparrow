@@ -15,7 +15,7 @@ import (
 
 // magpieOnly are fields of a model a list gives an agent on this computer
 // and another magpie, never a caller the gateway is shared with.
-var magpieOnly = []string{"magpie_label", "magpie_via", "magpie_by", "magpie_prefers", "magpie_chat_pdf", "magpie_price", "native_endpoints", "service_tiers", "max_context_window", "web_search"}
+var magpieOnly = []string{"sparrow_label", "sparrow_via", "sparrow_by", "sparrow_prefers", "sparrow_chat_pdf", "sparrow_price", "native_endpoints", "service_tiers", "max_context_window", "web_search"}
 
 // modelsRoutes are a GET of each route that lists models or answers one,
 // with the headers it is asked with: plain, every kind, an agent's own
@@ -132,7 +132,7 @@ func TestSharedCallerToldModelsOnly(t *testing.T) {
 		}
 	}
 
-	// another magpie's list as its Remote magpie provider asks for it:
+	// another magpie's list as its Remote sparrow provider asks for it:
 	// the headers a real Fetch sends, recorded
 	var asked http.Header
 	rec := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -150,7 +150,7 @@ func TestSharedCallerToldModelsOnly(t *testing.T) {
 	rp, _ := provider.Find(rid)
 	rp.Fetch(context.Background())
 	if asked == nil || asked.Get("Authorization") != "Bearer "+secrets[0] {
-		t.Fatalf("a Remote magpie's list asked with %v", asked)
+		t.Fatalf("a Remote sparrow's list asked with %v", asked)
 	}
 	var fetched []string
 	for k := range asked {
@@ -168,7 +168,7 @@ func TestSharedCallerToldModelsOnly(t *testing.T) {
 	}{
 		"here, no key":           {here.URL, nil},
 		"another magpie":         {lan.URL, fetched},
-		"another magpie, by req": {lan.URL, append([]string{"User-Agent", "magpie/0.1.9999", provider.DrawersHeader, "1"}, key...)},
+		"another magpie, by req": {lan.URL, append([]string{"User-Agent", "sparrow/0.1.9999", provider.DrawersHeader, "1"}, key...)},
 	}
 	for name, c := range full {
 		for _, path := range []string{"/v1/models", "/v1/models/fake/m1"} {
@@ -184,11 +184,11 @@ func TestSharedCallerToldModelsOnly(t *testing.T) {
 				if _, ok := m["native_endpoints"]; !ok {
 					t.Errorf("%s %s: not told native_endpoints: %v", name, path, m)
 				}
-				if _, ok := m["magpie_label"]; !ok && path == "/v1/models" {
-					t.Errorf("%s %s: not told magpie_label: %v", name, path, m)
+				if _, ok := m["sparrow_label"]; !ok && path == "/v1/models" {
+					t.Errorf("%s %s: not told sparrow_label: %v", name, path, m)
 				}
-				if _, ok := m["magpie_via"]; !ok && name != "here, no key" && path == "/v1/models" {
-					t.Errorf("%s %s: not told magpie_via: %v", name, path, m)
+				if _, ok := m["sparrow_via"]; !ok && name != "here, no key" && path == "/v1/models" {
+					t.Errorf("%s %s: not told sparrow_via: %v", name, path, m)
 				}
 			}
 		}

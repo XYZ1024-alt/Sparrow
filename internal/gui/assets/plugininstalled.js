@@ -180,7 +180,7 @@ window.pmAgentLine = function (a) {
 // it moves. Apart only when both are shown: all of them off, or all of a
 // kind picked, are the list itself, not a fold with nothing over it.
 let offFolded = true, offBox = null;
-try { offFolded = localStorage.getItem("magpie.offPluginsOpen") !== "1"; } catch {}
+try { offFolded = localStorage.getItem("sparrow.offPluginsOpen") !== "1"; } catch {}
 // "Turned off" is Providers' word too, which zh says 已关闭的供应商: this
 // key names the page, and English reads the same there
 const offWord = () => { const w = t("plugins: Turned off"); return w === "plugins: Turned off" ? "Turned off" : w; };
@@ -193,7 +193,7 @@ function pmOffHead(offList) {
     box.append(fold);
     fold.onclick = () => {
       offFolded = !offFolded;
-      try { localStorage.setItem("magpie.offPluginsOpen", offFolded ? "0" : "1"); } catch {}
+      try { localStorage.setItem("sparrow.offPluginsOpen", offFolded ? "0" : "1"); } catch {}
       offBox.set();
     };
     offBox = { box, fold, list: null, n: 0 };

@@ -53,7 +53,7 @@ func agyFellBack(r *http.Request, model string) string {
 		return ""
 	}
 	name, _ := target["displayName"].(string)
-	return `agy is set to the model "` + alias + `", which magpie doesn't serve, so agy asked for "` + name + `" in its place; magpie turned that away rather than answer with another model. Pick a model in agy's /model.`
+	return `agy is set to the model "` + alias + `", which sparrow doesn't serve, so agy asked for "` + name + `" in its place; sparrow turned that away rather than answer with another model. Pick a model in agy's /model.`
 }
 
 // fromAgy reports whether r is agy's, on this machine: its User-Agent is

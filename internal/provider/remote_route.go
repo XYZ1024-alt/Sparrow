@@ -13,25 +13,25 @@ import (
 )
 
 // RemoteRoutePath is the gateway's answer of one of its routes by id
-// (GET /v1/magpie/route?id=): what a Remote magpie did with a request
+// (GET /v1/sparrow/route?id=): what a Remote sparrow did with a request
 // this magpie sent it, for the Routing page's step of it (enocxzlw on X).
-const RemoteRoutePath = "/v1/magpie/route"
+const RemoteRoutePath = "/v1/sparrow/route"
 
 // errRemoteNoRoute is a route the remote magpie doesn't have: gone from
 // its history, or a magpie too old to tell a route by its id.
-const errRemoteNoRoute = "the remote magpie no longer has this request's routing"
+const errRemoteNoRoute = "the remote sparrow no longer has this request's routing"
 
 // errRemoteRouteKey is a try asked with a key this provider no longer has.
 const errRemoteRouteKey = "the gateway key this request was sent with is no longer in this provider"
 
-// AskRemoteRoute asks p, a Remote magpie, for its route id, with the
+// AskRemoteRoute asks p, a Remote sparrow, for its route id, with the
 // gateway key whose fingerprint (KeyID) is key: the key the request went
 // with, as a key held to a budget, models or accounts is told only its
 // own requests' routes there. at is when the request went, for the
 // history of its day. The answer is the remote's JSON, as it sent it.
 func AskRemoteRoute(ctx context.Context, p Provider, key string, id int64, at time.Time) (json.RawMessage, error) {
 	if !p.IsRemoteMagpie() {
-		return nil, fmt.Errorf("%s isn't a Remote magpie", p.Name)
+		return nil, fmt.Errorf("%s isn't a Remote sparrow", p.Name)
 	}
 	secret := ""
 	for _, k := range append([]KeyAccount{{Key: p.Key}}, p.Keys...) {
@@ -70,7 +70,7 @@ func AskRemoteRoute(ctx context.Context, p Provider, key string, id int64, at ti
 	case res.StatusCode == http.StatusUnauthorized:
 		return nil, errors.New(errRemoteKey)
 	case res.StatusCode < 200 || res.StatusCode >= 300:
-		return nil, fmt.Errorf("remote magpie answered %d", res.StatusCode)
+		return nil, fmt.Errorf("remote sparrow answered %d", res.StatusCode)
 	}
 	var got struct {
 		Route json.RawMessage `json:"route"`

@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/tidwall/gjson"
 )
 
 // Two magpies that share their gateways with each other (LotusDecoder on
@@ -53,9 +53,9 @@ import (
 const (
 	// KeepTurnHeader asks a remote magpie to keep the turn though the
 	// request says store false
-	KeepTurnHeader = "X-Magpie-Keep-Turn"
+	KeepTurnHeader = "X-Sparrow-Keep-Turn"
 	// KeptTurnHeader on a magpie's reply says it kept the turn when asked
-	KeptTurnHeader = "X-Magpie-Kept-Turn"
+	KeptTurnHeader = "X-Sparrow-Kept-Turn"
 	// remoteRefusedWait is how long a route whose magpie refused the id
 	// is sent whole before a delta is tried again
 	remoteRefusedWait = 30 * time.Minute
@@ -403,7 +403,7 @@ func (t *remoteTurn) refused() {
 // tee reads the reply as it is relayed; finish keeps the turn once it is
 // read, if it completed.
 func (t *remoteTurn) tee(rc io.ReadCloser, ctype string) (io.ReadCloser, func()) {
-	sp := &spool{limit: prevReplyMax, pattern: "magpie-remoteturn-*"}
+	sp := &spool{limit: prevReplyMax, pattern: "sparrow-remoteturn-*"}
 	tr := &teeBody{ReadCloser: rc, ctype: ctype}
 	tr.ev = newReplyEvents(sp, func() string { return tr.ctype })
 	return tr, func() {
@@ -477,7 +477,7 @@ func keptTurnLost(r *http.Request) string {
 // is ignored. A client that copies both is kept to its own scope and the
 // caps, as store true would have it.
 func keepTurnAsks(r *http.Request) bool {
-	if !strings.HasPrefix(r.Header.Get(KeepTurnHeader), "magpie/") {
+	if !strings.HasPrefix(r.Header.Get(KeepTurnHeader), "sparrow/") {
 		return false
 	}
 	return magpieAsks(r) || fromCodex(r.Header)
@@ -485,5 +485,5 @@ func keepTurnAsks(r *http.Request) bool {
 
 // magpieAsks is whether r comes from another magpie, by its User-Agent.
 func magpieAsks(r *http.Request) bool {
-	return strings.HasPrefix(r.Header.Get("User-Agent"), "magpie/")
+	return strings.HasPrefix(r.Header.Get("User-Agent"), "sparrow/")
 }

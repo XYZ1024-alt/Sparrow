@@ -196,7 +196,7 @@ func fetchLive(ctx context.Context) (Rate, error) {
 	if err != nil {
 		return Rate{}, err
 	}
-	req.Header.Set("User-Agent", "magpie")
+	req.Header.Set("User-Agent", "sparrow")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return Rate{}, err

@@ -29,8 +29,8 @@
     title: "Library",
     // those it showed last time (libTabs), for the sidebar's list of them
     tabs() {
-      const few = !!gatewayMode || kept("magpie.libAgentless") === "1";
-      const off = few ? [] : list(kept("magpie.libUntaken")), hide = list(window.bootPrefs?.pluginConfig?.library?.hide);
+      const few = !!gatewayMode || kept("sparrow.libAgentless") === "1";
+      const off = few ? [] : list(kept("sparrow.libUntaken")), hide = list(window.bootPrefs?.pluginConfig?.library?.hide);
       const all = libTabs(few).filter(([id]) => !off.includes(id)), shown = all.filter(([id]) => !hide.includes(id));
       return shown.length ? shown : all.slice(0, 1);
     },
@@ -47,7 +47,7 @@
 
   // the page the window opens on (start.js), or a link's that one of them reads
   const asks = new URLSearchParams(location.search);
-  const first = new Set(tags(PAGES[asks.get("view") || kept("magpie.lastView")]));
+  const first = new Set(tags(PAGES[asks.get("view") || kept("sparrow.lastView")]));
   if (asks.get("libshared")) for (const tag of tags(LIBRARY)) first.add(tag);
   if (asks.get("newgroup") || asks.get("shared")) for (const tag of tags(ROUTING)) first.add(tag);
   for (const tag of first) {

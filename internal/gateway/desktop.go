@@ -86,7 +86,7 @@ func desktopKnowsMythos(ua string) bool {
 // catalog changes around it. Desktop's list of other vendors' names grows
 // from release to release, so no part of such a model's id is shown to it;
 // its display_name and description carry the model's name and magpie id.
-const desktopAlias = "anthropic/magpie-"
+const desktopAlias = "anthropic/sparrow-"
 
 // Claude Desktop offers a thinking-effort picker only for a model it knows:
 // in a gateway's mode it reads no effort from /v1/models (IIt keeps id,
@@ -115,7 +115,7 @@ const desktopAlias = "anthropic/magpie-"
 // The effort chosen reaches the gateway as thinking plus
 // output_config.effort and is fitted to the model's own levels there.
 const (
-	desktopEffortAlias = "mythos-magpie-"
+	desktopEffortAlias = "mythos-sparrow-"
 	desktopClaudeInfix = ".anthropic."
 )
 
@@ -164,7 +164,7 @@ func claudeModel(e provider.Entry) string {
 func claudeLooking(e provider.Entry) string {
 	if len(e.Efforts) > 0 {
 		if m := claudeModel(e); m != "" && e.Group == "" {
-			return "magpie-" + aliasNumber(e.ID) + desktopClaudeInfix + m
+			return "sparrow-" + aliasNumber(e.ID) + desktopClaudeInfix + m
 		}
 		return desktopEffortAlias + aliasNumber(e.ID)
 	}
@@ -192,7 +192,7 @@ func DesktopID(e provider.Entry) string { return claudeLooking(e) }
 // doesn't know (mythos-magpie-<n>, anthropic/magpie-<n>), named by
 // display_name.
 func DesktopNumber(e provider.Entry) string {
-	rest, ok := strings.CutPrefix(claudeLooking(e), "magpie-")
+	rest, ok := strings.CutPrefix(claudeLooking(e), "sparrow-")
 	if !ok {
 		return ""
 	}
@@ -475,7 +475,7 @@ func desktopTierTurn(asked string) string {
 // (claudeLooking: magpie-<n>.anthropic.claude-opus-5-5, with or without
 // Claude Code's "[1m]"), as Desktop's IC reads it; "" for any other id.
 func aliasClaude(id string) string {
-	if !magpieAliasAsked(id) || !strings.HasPrefix(id, "magpie-") {
+	if !magpieAliasAsked(id) || !strings.HasPrefix(id, "sparrow-") {
 		return ""
 	}
 	_, m, _ := strings.Cut(strings.TrimSuffix(id, "[1m]"), desktopClaudeInfix)
@@ -637,7 +637,7 @@ func desktopOwnName(asked string) bool {
 // The list magpie writes into Desktop's profile is brought up to the
 // gateway's at once (desktopListCheck), so reopening it is enough.
 func menuStale(app, asked string) string {
-	return fmt.Sprintf("%s asked for %q, a model its menu still lists that magpie no longer serves (its provider was removed or switched off, or its list no longer has the model), so magpie sent this request nowhere rather than to another model. Quit and reopen %s so its menu is magpie's models as they are now, then pick one there", app, asked, app)
+	return fmt.Sprintf("%s asked for %q, a model its menu still lists that sparrow no longer serves (its provider was removed or switched off, or its list no longer has the model), so sparrow sent this request nowhere rather than to another model. Quit and reopen %s so its menu is sparrow's models as they are now, then pick one there", app, asked, app)
 }
 
 // DesktopListCheck brings the model lists magpie wrote into agents' files,
@@ -692,7 +692,7 @@ func aliasDigits(id string) string {
 	} else if n, ok := strings.CutPrefix(id, scienceAlias); ok {
 		// Claude Science's (science.go)
 		return n
-	} else if rest, ok := strings.CutPrefix(id, "magpie-"); ok {
+	} else if rest, ok := strings.CutPrefix(id, "sparrow-"); ok {
 		if i := strings.Index(rest, desktopClaudeInfix); i > 0 {
 			return rest[:i]
 		}
@@ -934,7 +934,7 @@ func claudeOwnID(asked string) bool {
 // servedBeside is the catalog id the session's provider serves a Claude
 // model by that Claude Code asked for by Claude's own id. The provider
 // may list it as that model (claude-sonnet-5), or, where no entry has it
-// as its id or model: another magpie (a Remote magpie provider) lists
+// as its id or model: another magpie (a Remote sparrow provider) lists
 // it under its own provider's prefix, office/claude/claude-sonnet-5 with
 // the model claude/claude-sonnet-5. Its auto mode's classifier asks for
 // its sonnet by name while the session is on office/claude/claude-opus-5-5,

@@ -101,7 +101,7 @@ func TestConcurrentKeyCreationAndCorruptStore(t *testing.T) {
 func TestLegacyLANKeyMigrationIsIdempotentAndRevocable(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	s := settings.Load()
-	s.LAN, s.LANKey = true, "sk-magpie-legacy-lan-secret"
+	s.LAN, s.LANKey = true, "sk-sparrow-legacy-lan-secret"
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}
@@ -109,7 +109,7 @@ func TestLegacyLANKeyMigrationIsIdempotentAndRevocable(t *testing.T) {
 		t.Fatal(err)
 	}
 	keys, err := List()
-	if err != nil || len(keys) != 1 || keys[0].Name != "Magpie" || !strings.HasPrefix(keys[0].Masked, "sk-magpie-…") {
+	if err != nil || len(keys) != 1 || keys[0].Name != "Sparrow" || !strings.HasPrefix(keys[0].Masked, "sk-sparrow-…") {
 		t.Fatal(keys, err)
 	}
 	if settings.Load().LANKey != s.LANKey || !settings.Load().LAN {
@@ -154,7 +154,7 @@ func TestLegacyLANKeyMigrationPreservesNamedKeys(t *testing.T) {
 	keys, _ := List()
 	id := keys[0].ID
 	s := settings.Load()
-	s.LANKey = "sk-magpie-legacy"
+	s.LANKey = "sk-sparrow-legacy"
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}
@@ -162,7 +162,7 @@ func TestLegacyLANKeyMigrationPreservesNamedKeys(t *testing.T) {
 		t.Fatal(err)
 	}
 	keys, _ = List()
-	if len(keys) != 2 || keys[0].ID != id || keys[1].Name != "Magpie" {
+	if len(keys) != 2 || keys[0].ID != id || keys[1].Name != "Sparrow" {
 		t.Fatal(keys)
 	}
 	if _, ok := Authenticate(secret); !ok {
@@ -176,7 +176,7 @@ func TestLegacyLANKeyMigrationPreservesNamedKeys(t *testing.T) {
 func TestLegacyLANKeyMigrationRetryAndFailure(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	s := settings.Load()
-	s.LANKey = "sk-magpie-test-legacy-lan"
+	s.LANKey = "sk-sparrow-test-legacy-lan"
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}
@@ -328,7 +328,7 @@ func TestOwnKeyValue(t *testing.T) {
 	if !Named(own) || Named(own+"x") || Named("") || !Named(Prefix+"abc") {
 		t.Fatal("Named")
 	}
-	for _, bad := range []string{"short", own, "has a space in it", "tab\there-and-more", "非ascii-key-value", "sk-magpie-key-mine-1234", strings.Repeat("k", 257)} {
+	for _, bad := range []string{"short", own, "has a space in it", "tab\there-and-more", "非ascii-key-value", "sk-sparrow-key-mine-1234", strings.Repeat("k", 257)} {
 		if _, err := Update("add-key", Change{Name: "Other", Secret: bad}); err == nil {
 			t.Fatalf("accepted %q", bad)
 		}
@@ -401,7 +401,7 @@ func TestAuthenticateTellsTheDefaultKey(t *testing.T) {
 	t.Run("older magpie's settings key", func(t *testing.T) {
 		t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 		s := settings.Load()
-		s.LAN, s.LANKey = true, "sk-magpie-legacy-lan-secret"
+		s.LAN, s.LANKey = true, "sk-sparrow-legacy-lan-secret"
 		if err := settings.Save(s); err != nil {
 			t.Fatal(err)
 		}
@@ -428,7 +428,7 @@ func TestRotateToOwnValue(t *testing.T) {
 	}
 	keys, _ := List()
 	id := keys[0].ID
-	for _, bad := range []string{"short", "has a space in it", "非ascii-key-value", "sk-magpie-key-mine-1234", "other-key-of-mine", "upstream-first-key", "upstream-second-key", strings.Repeat("k", 257)} {
+	for _, bad := range []string{"short", "has a space in it", "非ascii-key-value", "sk-sparrow-key-mine-1234", "other-key-of-mine", "upstream-first-key", "upstream-second-key", strings.Repeat("k", 257)} {
 		if _, err := Update("rotate-key", Change{Key: id, Secret: bad}); err == nil {
 			t.Fatalf("accepted %q", bad)
 		}

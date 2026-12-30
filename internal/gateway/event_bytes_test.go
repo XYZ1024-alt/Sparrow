@@ -16,7 +16,7 @@ var eventReaderEvents = []string{
 	`{"id":"c1","provider":"Fireworks","service_tier":"flex","choices":[{"delta":{"reasoning_content":"why"}}]}`,
 	`{"choices":[{"delta":{"provider_metadata":{"gateway":{"routing":{"finalProvider":"groq"}}}}}]}`,
 	`{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Hello \"there\"\n"}}`,
-	`{"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":9,"magpie_searches":2}}`,
+	`{"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":9,"sparrow_searches":2}}`,
 	`{"type":"content_block_start","index":1,"content_block":{"type":"server_tool_use","id":"s1","name":"web_search","input":{}}}`,
 	`{"type":"message_start","message":{"id":"m","model":"claude-x","usage":{"service_tier":"priority"},"provider":"anthropic"}}`,
 	`{"type":"response.completed","response":{"status":"incomplete","incomplete_details":{"reason":"max_output_tokens"},"service_tier":"default"}}`,

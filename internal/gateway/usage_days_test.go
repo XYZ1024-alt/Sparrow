@@ -135,7 +135,7 @@ func TestUsageDaysToARemoteMagpie(t *testing.T) {
 		}
 	}
 	ask(secrets[1], nil)
-	ask(secrets[0], map[string]string{"User-Agent": "magpie/1", AgentHeader: "claude", ViaHeader: "Air"})
+	ask(secrets[0], map[string]string{"User-Agent": "sparrow/1", AgentHeader: "claude", ViaHeader: "Air"})
 	if n := len(usage.Load(time.Time{})); n != 2 {
 		t.Fatalf("%d calls logged, want 2", n)
 	}
@@ -181,7 +181,7 @@ func TestKeyFromBeforeUsagePermission(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, _ = newCaller(t, "Now") // shares magpie; its key goes with the file
-	const secret = "sk-magpie-key-00000000000000000000000000000000"
+	const secret = "sk-sparrow-key-00000000000000000000000000000000"
 	// caller-keys.json as an earlier magpie wrote it
 	if err := os.WriteFile(access.Path(), []byte(`[{"id":"00000000000000aa","name":"Old","secret":"`+secret+`"}]`), 0o600); err != nil {
 		t.Fatal(err)
@@ -272,7 +272,7 @@ func TestUsageDaysNameNobody(t *testing.T) {
 }
 
 // A gateway key's usage answers cover this computer's own calls: what a
-// Remote magpie told its owner is that computer's.
+// Remote sparrow told its owner is that computer's.
 func TestToldDaysAreNotToldOn(t *testing.T) {
 	fresh(t)
 	t.Setenv("SPARROW_ADDR", "")
@@ -280,7 +280,7 @@ func TestToldDaysAreNotToldOn(t *testing.T) {
 	now := time.Now()
 	usage.Append(usage.Record{Time: now, Agent: "claude", Provider: "plan", Model: "made-here", Input: 30, Status: 200})
 	h := lanGuard(New().Handler())
-	paths := []string{"/v1/magpie/usage", "/v1/magpie/usage/requests", "/v1/magpie/usage/requests?computer=others", "/v1/magpie/usage/requests?computer=bbbb0000bbbb0000"}
+	paths := []string{"/v1/sparrow/usage", "/v1/sparrow/usage/requests", "/v1/sparrow/usage/requests?computer=others", "/v1/sparrow/usage/requests?computer=bbbb0000bbbb0000"}
 	read := func(path, secret string) (string, map[string]any) {
 		t.Helper()
 		w := adminCall(h, "GET", path, "192.0.2.7:50000", "", secret, nil)
@@ -295,7 +295,7 @@ func TestToldDaysAreNotToldOn(t *testing.T) {
 		_, m := read(p, secrets[0])
 		total[p] = m["total"]
 	}
-	_, feed := read("/v1/magpie/usage/requests?cursor=start", secrets[0])
+	_, feed := read("/v1/sparrow/usage/requests?cursor=start", secrets[0])
 	day := now.Format(time.DateOnly)
 	a := usage.RemoteAnswer{Computer: "bbbb0000bbbb0000", Name: "Studio", From: day, To: day, Days: []usage.RemoteDay{{Day: day, Calls: []usage.RemoteCall{{Time: now, Agent: "claude", Provider: "there", Model: "made-there", Input: 7, Status: 200}}}}}
 	if _, err := usage.KeepRemote("studio", "", day, a, now); err != nil {
@@ -304,7 +304,7 @@ func TestToldDaysAreNotToldOn(t *testing.T) {
 	if n := usage.QueryPage(usage.All, usage.Filter{}, 0, 10).Total; n != 2 {
 		t.Fatalf("the owner sees %d calls, want 2", n)
 	}
-	for _, p := range append(paths, "/v1/magpie/usage/requests?cursor=start") {
+	for _, p := range append(paths, "/v1/sparrow/usage/requests?cursor=start") {
 		body, m := read(p, secrets[0])
 		for _, no := range []string{"made-there", "bbbb0000bbbb0000", "Studio", `"there"`} {
 			if strings.Contains(body, no) {

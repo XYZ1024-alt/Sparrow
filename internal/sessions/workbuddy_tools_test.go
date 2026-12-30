@@ -103,17 +103,17 @@ func TestWorkBuddyToolsAndSkills(t *testing.T) {
 			"providerData": map[string]any{"messageId": "m2", "model": "deepseek-v4"},
 			"sessionId":    cbID, "cwd": "/Users/me/proj",
 		}),
-		// router skill should count Skill tool call, NOT Skills["magpie-skills"]
+		// router skill should count Skill tool call, NOT Skills["sparrow-skills"]
 		line(map[string]any{
 			"id": "fc3", "timestamp": ts(13), "type": "function_call", "callId": "call_3", "name": "Skill",
-			"arguments":    `{"skill":"magpie-skills"}`,
+			"arguments":    `{"skill":"sparrow-skills"}`,
 			"providerData": map[string]any{"messageId": "m2", "model": "deepseek-v4"},
 			"sessionId":    cbID, "cwd": "/Users/me/proj",
 		}),
 		// routed Read counts Read tool call AND Skills["pdf"]
 		line(map[string]any{
 			"id": "fc4", "timestamp": ts(14), "type": "function_call", "callId": "call_4", "name": "Read",
-			"arguments":    `{"file_path":"/Users/me/.codebuddy/skills/magpie-skills/.skills/pdf/SKILL.md"}`,
+			"arguments":    `{"file_path":"/Users/me/.codebuddy/skills/sparrow-skills/.skills/pdf/SKILL.md"}`,
 			"providerData": map[string]any{"messageId": "m2", "model": "deepseek-v4", "usage": map[string]any{"inputTokens": 120, "outputTokens": 15}},
 			"sessionId":    cbID, "cwd": "/Users/me/proj",
 		}),
@@ -189,7 +189,7 @@ func TestWorkBuddyToolsAndSkills(t *testing.T) {
 	if cb.ToolCalls != 6 || cb.tools.of("Skill") != 3 || cb.tools.of("Read") != 2 || cb.tools.of("Bash") != 1 {
 		t.Fatalf("codebuddy tools = %d %v, want 6 (Skill:3 Read:2 Bash:1)", cb.ToolCalls, cb.tools)
 	}
-	if cb.skills.of("demo-skill") != 1 || cb.skills.of("pdf") != 1 || cb.skills.of("sub-skill") != 1 || cb.skills.of("magpie-skills") != 0 || len(cb.skills) != 3 {
+	if cb.skills.of("demo-skill") != 1 || cb.skills.of("pdf") != 1 || cb.skills.of("sub-skill") != 1 || cb.skills.of("sparrow-skills") != 0 || len(cb.skills) != 3 {
 		t.Fatalf("codebuddy skills = %v, want demo-skill:1 pdf:1 sub-skill:1", cb.skills)
 	}
 

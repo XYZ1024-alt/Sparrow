@@ -1079,7 +1079,7 @@ function asked(input, init) {
   )
 }
 
-// MAGPIE_ONLY are the headers magpie tells a plugin's fetch where the agent
+// SPARROW_ONLY are the headers magpie tells a plugin's fetch where the agent
 // that asked works (WorkDirHeader and WorkGitHeader in internal/provider),
 // that a queue needn't be waited out (FallbackHeader), the session,
 // subagent and parent subagent the agent named (SessionToPluginHeader,
@@ -1088,18 +1088,21 @@ function asked(input, init) {
 // from (CallerAgentHeader and the four beside it): for the plugin to read,
 // never for its vendor, so a plugin that sends on the headers it was given
 // sends them nowhere.
-const MAGPIE_ONLY = ["x-magpie-work-dir", "x-magpie-work-git", "x-magpie-fallback", "x-magpie-session", "x-magpie-subagent", "x-magpie-parent-subagent", "x-magpie-effort", "x-magpie-caller-agent", "x-magpie-caller-name", "x-magpie-caller-via", "x-magpie-caller-elsewhere", "x-magpie-caller-api"]
+const SPARROW_ONLY = [
+  "x-sparrow-work-dir", "x-sparrow-work-git", "x-sparrow-fallback", "x-sparrow-session", "x-sparrow-subagent", "x-sparrow-parent-subagent", "x-sparrow-effort", "x-sparrow-caller-agent", "x-sparrow-caller-name", "x-sparrow-caller-via", "x-sparrow-caller-elsewhere", "x-sparrow-caller-api",
+  "x-magpie-work-dir", "x-magpie-work-git", "x-magpie-fallback", "x-magpie-session", "x-magpie-subagent", "x-magpie-parent-subagent", "x-magpie-effort", "x-magpie-caller-agent", "x-magpie-caller-name", "x-magpie-caller-via", "x-magpie-caller-elsewhere", "x-magpie-caller-api",
+]
 
 function unsaid(input, init) {
-  if (input instanceof Request && MAGPIE_ONLY.some((k) => input.headers.has(k))) {
+  if (input instanceof Request && SPARROW_ONLY.some((k) => input.headers.has(k))) {
     const h = new Headers(input.headers)
-    for (const k of MAGPIE_ONLY) h.delete(k)
+    for (const k of SPARROW_ONLY) h.delete(k)
     input = new Request(input, { headers: h })
   }
   if (init?.headers) {
     const h = new Headers(init.headers)
-    if (MAGPIE_ONLY.some((k) => h.has(k))) {
-      for (const k of MAGPIE_ONLY) h.delete(k)
+    if (SPARROW_ONLY.some((k) => h.has(k))) {
+      for (const k of SPARROW_ONLY) h.delete(k)
       init = { ...init, headers: h }
     }
   }
@@ -3236,7 +3239,7 @@ async function info(id, key, strict, limit, quiet, signal, refresh, local) {
       // list a request should be built from
       if (e instanceof Late) out.late = true
       // an error the models hook throws may say what it means for the
-      // sign-in, as an answer's X-Magpie-Sign-In does: a built-in whose
+      // sign-in, as an answer's X-Sparrow-Sign-In does: a built-in whose
       // model list the vendor refused marked the account
       if (["expired", "kept", "renewed"].includes(e?.signIn) && all[k]) send({ event: "signIn", provider: id, account: k, said: e.signIn })
       // strict (a move's check) fails on what the account can't do, but
@@ -4861,7 +4864,7 @@ async function load({ provider, account, proxy }) {
 //       position the vendor names, beside the fill or alone; display
 //       only, #9314) }],
 //     signIn?: "expired" | "kept" | "renewed" (what the read means for the
-//       account's sign-in, as a model request's X-Magpie-Sign-In says;
+//       account's sign-in, as a model request's X-Sparrow-Sign-In says;
 //       without it an error saying to sign in again marks the account and
 //       a clean read clears it)
 //   }
@@ -5208,10 +5211,10 @@ function callerOf(headers) {
       return ""
     }
   }
-  const agent = dec(headers?.["x-magpie-caller-agent"])
+  const agent = dec(headers?.["x-sparrow-caller-agent"])
   if (!agent) return undefined
-  const via = String(headers["x-magpie-caller-via"] ?? "").split(",").map(dec).filter(Boolean)
-  return { agent, name: dec(headers["x-magpie-caller-name"]) || agent, via }
+  const via = String(headers["x-sparrow-caller-via"] ?? "").split(",").map(dec).filter(Boolean)
+  return { agent, name: dec(headers["x-sparrow-caller-name"]) || agent, via }
 }
 
 async function fetchAs(id, record, key, params) {
@@ -5280,9 +5283,9 @@ async function fetchAs(id, record, key, params) {
     transitionFetch(record, "streaming")
     const rh = {}
     res.headers.forEach((v, k) => (rh[k] = v))
-    if (res.status === 401 && !("x-magpie-sign-in" in rh) && key) {
+    if (res.status === 401 && !("x-sparrow-sign-in" in rh) && key) {
       const said = await staleAccess(key, before)
-      if (said) rh["x-magpie-sign-in"] = said
+      if (said) rh["x-sparrow-sign-in"] = said
     }
     const head = headCost(rh)
     if (head.entries > HEAD_ENTRIES || head.n > HEAD_MAX) {

@@ -513,7 +513,7 @@ func ShellPath(sh string) []string {
 }
 
 // shellMark tells shellEnv's answer apart from whatever the profile prints.
-const shellMark = "__magpie_path__"
+const shellMark = "__sparrow_path__"
 
 // shellProbe is the command the login shell sh runs to print its PATH and
 // agentenv.Vars and ProxyVars (shellVars), between two marks. A NUL (which

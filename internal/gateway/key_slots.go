@@ -24,7 +24,7 @@ import (
 // than it does. With no cap nothing is counted or waited.
 //
 // Every route that asks a model is held, whichever way the request came
-// (the LAN, a Remote magpie, a socket's turn): keySlots sits in Handler
+// (the LAN, a Remote sparrow, a socket's turn): keySlots sits in Handler
 // beside keyLimited, which each of them passes. keySlotRoutes names those
 // routes; TestKeySlotEveryRoute fails on a route judged neither way.
 // count_tokens isn't held, as a provider's MaxConcurrency doesn't count
@@ -56,35 +56,35 @@ const (
 // their key's MaxConcurrency, and how; every other route of routes() is in
 // keySlotFree (key_slots_test.go).
 var keySlotRoutes = map[string]keySlotKind{
-	"POST /v1/chat/completions":     keySlotLazy,
-	"POST /chat/completions":        keySlotLazy,
-	"POST /v1/responses":            keySlotLazy,
-	"POST /responses":               keySlotLazy,
-	"POST /v1/responses/compact":    keySlotLazy,
-	"POST /responses/compact":       keySlotLazy,
-	"POST /v1/messages":             keySlotLazy,
-	"POST /messages":                keySlotLazy,
-	"POST /api/chat":                keySlotLazy,
-	"POST /api/generate":            keySlotLazy,
-	"POST /v1beta/models/{call...}": keySlotLazy,
-	"POST " + interactionsPath:      keySlotLazy,
-	"POST " + interactionsQuotaPath: keySlotLazy,
-	CodexPath + "/":                 keySlotLazy,
-	"POST /v1/systemone":            keySlotEager,
-	"POST /v1" + AlphaSearchPath: keySlotEager,
-	"POST " + AlphaSearchPath:    keySlotEager,
-	"POST /v1/embeddings":        keySlotEager,
-	"POST /embeddings":           keySlotEager,
-	"POST /v1/rerank":            keySlotEager,
-	"POST /rerank":               keySlotEager,
-	"POST /v1/decisions":         keySlotEager,
-	"POST /decisions":            keySlotEager,
-	"GET /v1/realtime":              keySlotEager, // a session holds its slot while it lasts
-	"GET /realtime":                 keySlotEager,
-	"POST " + NativePath + "{provider}/{path...}":     keySlotEager,
-	"PUT " + NativePath + "{provider}/{path...}":      keySlotEager,
-	"PATCH " + NativePath + "{provider}/{path...}":    keySlotEager,
-	"DELETE " + NativePath + "{provider}/{path...}":   keySlotEager,
+	"POST /v1/chat/completions":                     keySlotLazy,
+	"POST /chat/completions":                        keySlotLazy,
+	"POST /v1/responses":                            keySlotLazy,
+	"POST /responses":                               keySlotLazy,
+	"POST /v1/responses/compact":                    keySlotLazy,
+	"POST /responses/compact":                       keySlotLazy,
+	"POST /v1/messages":                             keySlotLazy,
+	"POST /messages":                                keySlotLazy,
+	"POST /api/chat":                                keySlotLazy,
+	"POST /api/generate":                            keySlotLazy,
+	"POST /v1beta/models/{call...}":                 keySlotLazy,
+	"POST " + interactionsPath:                      keySlotLazy,
+	"POST " + interactionsQuotaPath:                 keySlotLazy,
+	CodexPath + "/":                                 keySlotLazy,
+	"POST /v1/systemone":                            keySlotEager,
+	"POST /v1" + AlphaSearchPath:                    keySlotEager,
+	"POST " + AlphaSearchPath:                       keySlotEager,
+	"POST /v1/embeddings":                           keySlotEager,
+	"POST /embeddings":                              keySlotEager,
+	"POST /v1/rerank":                               keySlotEager,
+	"POST /rerank":                                  keySlotEager,
+	"POST /v1/decisions":                            keySlotEager,
+	"POST /decisions":                               keySlotEager,
+	"GET /v1/realtime":                              keySlotEager, // a session holds its slot while it lasts
+	"GET /realtime":                                 keySlotEager,
+	"POST " + NativePath + "{provider}/{path...}":   keySlotEager,
+	"PUT " + NativePath + "{provider}/{path...}":    keySlotEager,
+	"PATCH " + NativePath + "{provider}/{path...}":  keySlotEager,
+	"DELETE " + NativePath + "{provider}/{path...}": keySlotEager,
 }
 
 // keyCapped says whether who's key, or the one it was issued under, has a

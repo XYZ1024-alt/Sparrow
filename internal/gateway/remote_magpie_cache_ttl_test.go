@@ -23,9 +23,9 @@ func TestClaudeCacheTTLFromAMagpieOnly(t *testing.T) {
 		want                string
 		here                bool
 	}{
-		{name: "a magpie's 5m", ua: "magpie/0.1.3267", addr: "192.0.2.7:5000", ttl: "5m", want: "5m"},
-		{name: "a magpie's default", ua: "magpie/0.1.3267", addr: "192.0.2.7:5000", ttl: "default", want: "default"},
-		{name: "a magpie's unknown value", ua: "magpie/0.1.3267", addr: "192.0.2.7:5000", ttl: "7d"},
+		{name: "a magpie's 5m", ua: "sparrow/0.1.3267", addr: "192.0.2.7:5000", ttl: "5m", want: "5m"},
+		{name: "a magpie's default", ua: "sparrow/0.1.3267", addr: "192.0.2.7:5000", ttl: "default", want: "default"},
+		{name: "a magpie's unknown value", ua: "sparrow/0.1.3267", addr: "192.0.2.7:5000", ttl: "7d"},
 		{name: "Claude Code's own header", ua: "claude-cli/2.1.316 (external, cli)", addr: "192.0.2.7:5000", ttl: "1h"},
 		{name: "Claude Code here", ua: "claude-cli/2.1.316 (external, cli)", addr: "127.0.0.1:5000", ttl: "1h", here: true},
 		{name: "Codex here", ua: "codex_cli_rs/0.50.0", addr: "127.0.0.1:5000"},
@@ -50,7 +50,7 @@ func TestClaudeCacheTTLFromAMagpieOnly(t *testing.T) {
 	}
 }
 
-// What a Remote magpie is told of the cache lifetime: Claude Code's here
+// What a Remote sparrow is told of the cache lifetime: Claude Code's here
 // is its user's pick, "default" with none, nothing when settings.json
 // can't be read; another magpie's word goes on as it came; no other
 // agent's request names one.
@@ -101,7 +101,7 @@ func TestClaudeCacheTTLReachesTheRemoteMagpie(t *testing.T) {
 		io.Copy(io.Discard, r.Body)
 		mu.Lock()
 		for k := range r.Header {
-			if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+			if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 				leaked = append(leaked, k)
 			}
 		}

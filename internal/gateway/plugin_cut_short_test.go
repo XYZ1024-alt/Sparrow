@@ -23,7 +23,7 @@ type cutShortVendor struct {
 	mu   sync.Mutex
 	saw  []string // the API each request was told
 	fine bool     // the replies come whole
-	leak []string // x-magpie-* headers that reached the vendor
+	leak []string // x-sparrow-* headers that reached the vendor
 }
 
 func (v *cutShortVendor) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -33,7 +33,7 @@ func (v *cutShortVendor) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	v.saw = append(v.saw, api)
 	fine := v.fine
 	for k := range r.Header {
-		if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+		if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 			v.leak = append(v.leak, k)
 		}
 	}
@@ -167,7 +167,7 @@ func TestPluginReplyCutShortEndsAsTheAgentTakesIt(t *testing.T) {
 	}
 }
 
-// The API a plugin is told is the agent's own: a Remote magpie provider
+// The API a plugin is told is the agent's own: a Remote sparrow provider
 // hands a Gemini agent's request on as Chat, and names Gemini beside it,
 // and so does each magpie after. A client that isn't a magpie isn't
 // believed, nor is a name no API has; a magpie that names none is taken by
@@ -189,13 +189,13 @@ func TestPluginToldTheAPIThroughAnotherMagpie(t *testing.T) {
 	for _, c := range cutShortAsks {
 		rec := askCutShort(New().Handler(), c.path, c.body, oid+"/"+pid+"/fake-1", nil)
 		if got := rec.Body.String(); !strings.Contains(got, c.broke) || strings.Contains(got, c.whole) || strings.Contains(got, "cut short when") {
-			t.Errorf("%s, through a Remote magpie: a reply cut short was given as\n%s", c.api, got)
+			t.Errorf("%s, through a Remote sparrow: a reply cut short was given as\n%s", c.api, got)
 		}
 		if saw := v.take(); len(saw) != 1 || saw[0] != c.api {
-			t.Errorf("%s, through a Remote magpie: the plugin was told %q; want %q once", c.api, saw, c.api)
+			t.Errorf("%s, through a Remote sparrow: the plugin was told %q; want %q once", c.api, saw, c.api)
 		}
 	}
-	passed := map[string]string{"User-Agent": "magpie/0.1.0", AgentHeader: "pi", ViaHeader: "laptop", HopsHeader: "1"}
+	passed := map[string]string{"User-Agent": "sparrow/0.1.0", AgentHeader: "pi", ViaHeader: "laptop", HopsHeader: "1"}
 	with := func(api string, magpie bool) map[string]string {
 		h := map[string]string{provider.CallerAPIHeader: api}
 		if magpie {

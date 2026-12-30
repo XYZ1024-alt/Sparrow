@@ -18,7 +18,7 @@ import (
 func TestUpdateFindsAMagpieThatWroteNoRecord(t *testing.T) {
 	fakeServing(t, 4242) // sandbox HOME, no record, SPARROW_ADDR unset
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		io.WriteString(w, `{"name":"magpie","version":"v0.1.3600"}`)
+		io.WriteString(w, `{"name":"sparrow","version":"v0.1.3600"}`)
 	}))
 	defer ts.Close()
 	oldProbe, oldCands := updateProbe, updateCandidates

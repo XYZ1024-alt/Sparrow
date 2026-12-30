@@ -205,7 +205,7 @@ func (st *dsFileStore) save() {
 	if err != nil {
 		return
 	}
-	tmp := target + ".magpie-tmp"
+	tmp := target + ".sparrow-tmp"
 	if os.WriteFile(tmp, b, 0o600) != nil {
 		return
 	}

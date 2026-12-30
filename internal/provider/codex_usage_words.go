@@ -50,7 +50,7 @@ func codexUsageWords(err error) error {
 	case errors.As(err, &ue):
 		return &codexUsageFailed{err, "couldn't reach chatgpt.com for the usage read: " + ue.Err.Error()}
 	case errors.As(err, &syn), errors.As(err, &te):
-		return &codexUsageFailed{err, "ChatGPT's usage reply isn't one magpie reads: " + err.Error()}
+		return &codexUsageFailed{err, "ChatGPT's usage reply isn't one sparrow reads: " + err.Error()}
 	}
 	return err
 }

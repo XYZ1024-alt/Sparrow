@@ -135,7 +135,7 @@ func LoadsTap(path string) bool {
 
 // ErrNewerDownloading is FetchNewer given up on while its download is still
 // under way: it goes on, for a later request.
-var ErrNewerDownloading = errors.New("magpie is downloading a newer Claude Code")
+var ErrNewerDownloading = errors.New("sparrow is downloading a newer Claude Code")
 
 // newerRetry holds a second download back after the last one ended without
 // what was asked for: Anthropic's newest release is asked for again only
@@ -231,7 +231,7 @@ func fetchNewer(done chan struct{}) {
 			if _, err = installIn(ctx, newerRoot(), r, nil); err != nil {
 				err = fmt.Errorf("Claude Code %s: %w", r.Version, err)
 			} else {
-				log.Printf("Claude Code: magpie downloaded %s for the models Anthropic serves to newer versions only; the others stay on theirs", r.Version)
+				log.Printf("Claude Code: sparrow downloaded %s for the models Anthropic serves to newer versions only; the others stay on theirs", r.Version)
 			}
 		}
 	}

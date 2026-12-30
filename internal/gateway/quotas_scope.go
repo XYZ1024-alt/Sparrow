@@ -38,7 +38,7 @@ import (
 //
 // The quotas, their kept report, their history, the cards another magpie
 // reads, a card's refresh and the accounts list all go through it. The
-// accounts' lanes (/v1/magpie/concurrency) and the usage summary are
+// accounts' lanes (/v1/sparrow/concurrency) and the usage summary are
 // still refused.
 
 // quotaScope is what a held key with Quotas set may be told; nil is

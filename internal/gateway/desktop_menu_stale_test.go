@@ -82,7 +82,7 @@ func TestDesktopMenuStaleRefused(t *testing.T) {
 	}
 }
 
-// Claude Science's picker lists magpie's models by claude-magpie-<number>:
+// Claude Science's picker lists magpie's models by claude-sparrow-<number>:
 // one that names no model now is refused too, while a Claude id of its
 // own (its default before a pick, its small tasks') still goes to the
 // model its last turn was on.

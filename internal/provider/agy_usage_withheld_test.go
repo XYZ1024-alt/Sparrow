@@ -113,7 +113,7 @@ func TestAgyUsageNotAsked(t *testing.T) {
 func TestUsageUnreadSaysWhy(t *testing.T) {
 	agyWorld(t, true)
 	for _, agent := range []string{agyCLIID, "plugin:" + agyCLIID} {
-		if got := UsageUnread(agent); !strings.Contains(got, "magpie quota refresh agy-cli") || strings.Contains(got, "app.log") {
+		if got := UsageUnread(agent); !strings.Contains(got, "sparrow quota refresh agy-cli") || strings.Contains(got, "app.log") {
 			t.Fatalf("UsageUnread(%q) = %q", agent, got)
 		}
 	}
@@ -123,7 +123,7 @@ func TestUsageUnreadSaysWhy(t *testing.T) {
 	if got := UsageUnread(agyCLIID); !strings.Contains(got, "app.log") {
 		t.Fatalf("UsageUnread with Switch by itself on = %q", got)
 	}
-	if got := UsageUnread("antigravity"); !strings.Contains(got, "retired") || !strings.Contains(got, "magpie accounts agy-cli") {
+	if got := UsageUnread("antigravity"); !strings.Contains(got, "retired") || !strings.Contains(got, "sparrow accounts agy-cli") {
 		t.Fatalf("UsageUnread(antigravity) = %q", got)
 	}
 	for _, agent := range []string{"codex", "claude", "gemini"} {

@@ -77,7 +77,7 @@ func TestRemoteMagpieAddReportsModels(t *testing.T) {
 				up.Close()
 			}
 			out, err := stdoutOf(t, func() error {
-				return providerCmd([]string{"provider", "add", "remote-magpie", "remote-key", "url=" + up.URL, "id=office"})
+				return providerCmd([]string{"provider", "add", "remote-sparrow", "remote-key", "url=" + up.URL, "id=office"})
 			})
 			if err != nil {
 				t.Fatal(err)
@@ -109,7 +109,7 @@ func TestTencentOldRegionAtCLI(t *testing.T) {
 
 // provider show prints the System One URL a decide= gave, the only
 // address a decision-only provider has; one asked where chat goes (Ollama,
-// a Remote magpie) isn't said twice.
+// a Remote sparrow) isn't said twice.
 func TestProviderShowDecide(t *testing.T) {
 	groupsHome(t)
 	show := func(p provider.Provider) string {

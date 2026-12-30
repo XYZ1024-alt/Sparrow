@@ -249,7 +249,7 @@ func hookKey(r *http.Request) *plugin.GatewayKey {
 // (plugins#526). Plugins that trust only "local" see both as not local.
 func gatewayOrigin(r *http.Request) string {
 	if who := access.Caller(r.Context()); who.KeyID != "" && who.Default && ownComputer(r) {
-		return "magpie-key"
+		return "sparrow-key"
 	} else if who.KeyID != "" || managedKey(r) {
 		return "gateway-key"
 	}

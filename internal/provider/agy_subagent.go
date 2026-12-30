@@ -35,7 +35,7 @@ func AgySubagentModel() string {
 func SetAgySubagentModel(id string) error {
 	id = strings.TrimSpace(id)
 	if pid, model, ok := strings.Cut(id, "/"); id != "" && (!ok || pid == "" || model == "") {
-		return fmt.Errorf("Antigravity CLI's subagents can't be put on %q: pick one of magpie's models (provider/model)", id)
+		return fmt.Errorf("Antigravity CLI's subagents can't be put on %q: pick one of sparrow's models (provider/model)", id)
 	}
 	s := settings.Load()
 	if s.AgySubagentModel == id {

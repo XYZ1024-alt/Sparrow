@@ -171,7 +171,7 @@ func serveGatewayLocked() *gateway.Server {
 		// the service logged "bind: address already in use")
 		if gateway.Taken() {
 			if !takenSaid.Swap(true) {
-				log.Printf("gateway: %s is taken but doesn't answer as magpie yet; this magpie serves the gateway once it is free", gateway.URL())
+				log.Printf("gateway: %s is taken but doesn't answer as sparrow yet; this sparrow serves the gateway once it is free", gateway.URL())
 				// who has it, when that can be read: the page says it too
 				if h, ok := gateway.NoteHeld(); ok {
 					log.Printf("gateway: %s", h.Sentence())

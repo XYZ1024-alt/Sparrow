@@ -206,7 +206,7 @@ window.drawCatalog = function (tiles, query, at = sheetAt) {
   tiles.replaceChildren();
   const f = query.trim().toLowerCase();
   if (f && at.shone) at.shone = -Infinity; // a search ends the light
-  // the note is found in the words it is shown in, too (远程 for Remote magpie)
+  // the note is found in the words it is shown in, too (远程 for Remote sparrow)
   const hit = (pr) => !f || pr.name.toLowerCase().includes(f) || pr.id.includes(f) || hostOf(pr.chat || pr.responses || pr.anthropic).includes(f) || (pr.note || "").toLowerCase().includes(f) || (pr.note ? t(pr.note).toLowerCase().includes(f) : false);
   // a section: its name, what it is in a word, and its rows, three to a line
   const section = (title, hint) => {
@@ -348,7 +348,7 @@ window.catalogTools = function () {
 // under way, show what is folded for as long as they last, and Add provider,
 // which glides here, until the page is left; none of them changes the choice.
 let belowFolded = false, belowAsked = false;
-try { belowFolded = localStorage.getItem("magpie.addBelowFolded") === "1"; } catch {}
+try { belowFolded = localStorage.getItem("sparrow.addBelowFolded") === "1"; } catch {}
 function foldBelow() {
   const fold = $("#foldBelow"), more = $("#pvMore");
   if (!fold) return;
@@ -367,7 +367,7 @@ function belowHead() {
   fold.onclick = () => {
     belowFolded = !$("#pvMore").hidden;
     belowAsked = false;
-    try { localStorage.setItem("magpie.addBelowFolded", belowFolded ? "1" : "0"); } catch {}
+    try { localStorage.setItem("sparrow.addBelowFolded", belowFolded ? "1" : "0"); } catch {}
     foldBelow();
   };
   return fold;

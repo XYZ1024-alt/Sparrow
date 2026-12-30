@@ -479,7 +479,7 @@ func trustWork(binary claudeCLI, configDir, work string) {
 		return
 	}
 	if err := provider.ClaudeTrustFolder(configDir, claudeTrustKeys(binary, work)...); err != nil {
-		log.Printf("claude: magpie's work folder not recorded as trusted for %s: %v", configDir, err)
+		log.Printf("claude: sparrow's work folder not recorded as trusted for %s: %v", configDir, err)
 	}
 }
 
@@ -566,7 +566,7 @@ func oneOffErr(ctx context.Context, stderr string, runErr error) error {
 		return errors.New("Claude Code: " + clip(msg))
 	}
 	if ctx.Err() != nil {
-		return fmt.Errorf("Claude Code's interactive mode said nothing before magpie stopped waiting for it (%v)", ctx.Err())
+		return fmt.Errorf("Claude Code's interactive mode said nothing before sparrow stopped waiting for it (%v)", ctx.Err())
 	}
 	if runErr != nil {
 		return runErr

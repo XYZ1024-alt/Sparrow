@@ -19,7 +19,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// POST /v1/magpie/usage/requests (#1874): a client that calls its vendor
+// POST /v1/sparrow/usage/requests (#1874): a client that calls its vendor
 // itself, not through magpie, tells magpie of its calls, so the Usage page
 // counts them with the rest. It takes one record, or an array of them, in
 // the shape usage.jsonl has, and writes each beside the gateway's own,
@@ -33,7 +33,7 @@ import (
 // field, and none is written.
 //
 // It writes into what this computer's usage says, so it is let in as
-// GET /v1/magpie/usage is: this computer, or another with an enabled
+// GET /v1/sparrow/usage is: this computer, or another with an enabled
 // gateway key while magpie is shared. A request with a browser's marks
 // needs an enabled gateway key even from this computer: corsGuard lets
 // a page on localhost or 127.0.0.1 (any port) through keyless, and it
@@ -113,7 +113,7 @@ func (s *Server) usageIngest(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		if who.KeyID == "" {
-			writeError(w, provider.Chat, http.StatusForbidden, "a browser page may report usage only with an enabled magpie gateway key (Authorization: Bearer <key>): a page has no say in what this computer's usage counts")
+			writeError(w, provider.Chat, http.StatusForbidden, "a browser page may report usage only with an enabled sparrow gateway key (Authorization: Bearer <key>): a page has no say in what this computer's usage counts")
 			return
 		}
 	}

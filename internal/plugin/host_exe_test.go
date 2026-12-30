@@ -29,9 +29,9 @@ func TestHostToldMagpieExe(t *testing.T) {
 func TestHostToldHelperExe(t *testing.T) {
 	old := helperExe
 	t.Cleanup(func() { helperExe = old })
-	helperExe = func() string { return "/tmp/magpie-helper-501/0123456789abcdef/magpie" }
+	helperExe = func() string { return "/tmp/sparrow-helper-501/0123456789abcdef/magpie" }
 	env := hostEnv([]string{"PATH=/usr/bin", "SPARROW_HELPER_EXE=/somewhere/else"})
-	if !slices.Contains(env, "SPARROW_HELPER_EXE=/tmp/magpie-helper-501/0123456789abcdef/magpie") {
+	if !slices.Contains(env, "SPARROW_HELPER_EXE=/tmp/sparrow-helper-501/0123456789abcdef/magpie") {
 		t.Errorf("no SPARROW_HELPER_EXE in %q", env)
 	}
 	if slices.Contains(env, "SPARROW_HELPER_EXE=/somewhere/else") {

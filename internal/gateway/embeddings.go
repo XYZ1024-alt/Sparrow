@@ -44,7 +44,7 @@ func (s *Server) retrieve(path, operation string) http.HandlerFunc {
 		var asked string
 		json.Unmarshal(req["model"], &asked)
 		if asked == "" {
-			writeError(w, provider.Chat, 400, "name the model: \"model\" is a magpie model id, as /v1/models lists them")
+			writeError(w, provider.Chat, 400, "name the model: \"model\" is a sparrow model id, as /v1/models lists them")
 			return
 		}
 		s.serveRetrieval(w, r, path, operation, start, asked, &jsonRetrieval{req: req, embeds: path == "/embeddings"})
@@ -551,7 +551,7 @@ func (s *Server) retrieveOpenSigned(ctx context.Context, p provider.Provider, pr
 	// magpie's, or the agent's own where the provider passes it on (#1851)
 	stampUA(ctx, p, req.Header)
 	if p.IsRemoteMagpie() {
-		req.Header.Set("User-Agent", "magpie/"+Version)
+		req.Header.Set("User-Agent", "sparrow/"+Version)
 		passOnCaller(ctx, req)
 		passOnUA(req, callerUA(ctx))
 		if err := passOnHold(ctx, req, p); err != nil {

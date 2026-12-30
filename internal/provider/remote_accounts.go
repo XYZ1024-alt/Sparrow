@@ -11,11 +11,11 @@ import (
 	"time"
 )
 
-// A gateway key here can be held to a Remote magpie's own accounts
+// A gateway key here can be held to a Remote sparrow's own accounts
 // (equinox0253 on Discord: A shares its ChatGPT accounts with B through
-// a Remote magpie, and B shares them on by account, a key of B's for
+// a Remote sparrow, and B shares them on by account, a key of B's for
 // each). The key's entry is "<remote>/<its provider>/<id>", the account
-// as the remote's /v1/magpie/accounts lists it. This magpie passes the
+// as the remote's /v1/sparrow/accounts lists it. This magpie passes the
 // hold on with every request it sends the remote (RemoteHeldHeader), and
 // the remote holds the request to it within what this magpie's key for
 // it allows there: it narrows, never widens. A remote that doesn't say
@@ -24,24 +24,24 @@ import (
 
 // RemoteAccountsPath is a magpie's list of its accounts and keys, the
 // gateway's AccountsPath.
-const RemoteAccountsPath = "/v1/magpie/accounts"
+const RemoteAccountsPath = "/v1/sparrow/accounts"
 
-// RemoteHeldHeader carries, on a request to a Remote magpie, the
+// RemoteHeldHeader carries, on a request to a Remote sparrow, the
 // accounts of its own the request is held to: "<provider>/<ref>" to use
 // and "<provider>/!<ref>" to keep out, comma-separated. RemoteHoldsAsk
 // alone asks only whether it would hold them.
-const RemoteHeldHeader = "X-Magpie-Held-Accounts"
+const RemoteHeldHeader = "X-Sparrow-Held-Accounts"
 
 // RemoteHoldsHeader is a magpie's answer, on its reply to a request that
 // carried RemoteHeldHeader, that it holds the request to those accounts.
-const RemoteHoldsHeader = "X-Magpie-Holds-Accounts"
+const RemoteHoldsHeader = "X-Sparrow-Holds-Accounts"
 
 // RemoteHoldsAsk is RemoteHeldHeader's value that holds to nothing and
 // only asks.
 const RemoteHoldsAsk = "?"
 
-// RemoteAccount is one of a Remote magpie's accounts or keys as its
-// /v1/magpie/accounts lists it.
+// RemoteAccount is one of a Remote sparrow's accounts or keys as its
+// /v1/sparrow/accounts lists it.
 type RemoteAccount struct {
 	Provider     string `json:"provider"`
 	ProviderName string `json:"providerName"`
@@ -77,12 +77,12 @@ func remoteAccountsKey(p Provider) string {
 	return strings.ToLower(p.ID) + "\x00" + p.Anthropic + "\x00" + keyID(p.Key)
 }
 
-// RemoteAccounts are the accounts and keys the Remote magpie p lists to
+// RemoteAccounts are the accounts and keys the Remote sparrow p lists to
 // its key, and whether it holds a request to some of them
 // (RemoteHoldsHeader), read at most every few minutes.
 func RemoteAccounts(ctx context.Context, p Provider) ([]RemoteAccount, bool, error) {
 	if !p.IsRemoteMagpie() || p.Key == "" || p.Anthropic == "" {
-		return nil, false, fmt.Errorf("%s is no Remote magpie with a key", cmp.Or(p.Name, p.ID))
+		return nil, false, fmt.Errorf("%s is no Remote sparrow with a key", cmp.Or(p.Name, p.ID))
 	}
 	k := remoteAccountsKey(p)
 	c := &remoteAccountsCache
@@ -146,7 +146,7 @@ func readRemoteAccounts(ctx context.Context, p Provider) remoteAccountsRead {
 	return out
 }
 
-// RemoteHolds says the Remote magpie p holds a request to the accounts of
+// RemoteHolds says the Remote sparrow p holds a request to the accounts of
 // its own RemoteHeldHeader names: it said so on its last answer, read
 // again when that is old.
 func RemoteHolds(ctx context.Context, p Provider) bool {
@@ -155,7 +155,7 @@ func RemoteHolds(ctx context.Context, p Provider) bool {
 }
 
 // ResolveRemoteAccount is the entry "<remote>/<provider>/<id>" a gateway
-// key keeps for the Remote magpie remote's account or key ref of its
+// key keeps for the Remote sparrow remote's account or key ref of its
 // provider pid: by its id or the name it is shown by, as the remote
 // lists them. It fails for a remote that can't be read now, so a typo
 // can't hold a key to nothing.
@@ -181,7 +181,7 @@ func ResolveRemoteAccount(remote, pid, ref string) (string, error) {
 	return "", fmt.Errorf("%s has no account %q", p.Name, pid+"/"+ref)
 }
 
-// RemoteAccountNames maps the entry of each Remote magpie's account as
+// RemoteAccountNames maps the entry of each Remote sparrow's account as
 // last read ("<remote>/<provider>/<id>") to how it is shown,
 // "<remote>/<provider>/<label>", as AccountNames does this magpie's. It
 // reads nothing.

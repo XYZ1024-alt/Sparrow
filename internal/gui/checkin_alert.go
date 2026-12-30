@@ -10,7 +10,7 @@ import (
 
 // checkinNotice is the id a check-in alert is notified under, followed by
 // the card it is about ("" for several providers' accounts) and "|".
-const checkinNotice = "magpie-checkin-"
+const checkinNotice = "sparrow-checkin-"
 
 // checkinKind is the start of the id the alerts as are notified under
 // (sendAs puts the time after it): the account's card for one, the

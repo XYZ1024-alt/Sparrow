@@ -173,7 +173,7 @@ func modelsHere() heldModels {
 // doesn't know (Qoder's qmodel_latest: which model that is only its own
 // list says, so PublicShare says it by the model's public name).
 func (h heldModels) serves(m string) bool {
-	m = CanonicalRef(strings.TrimPrefix(strings.TrimSpace(m), "magpie/"))
+	m = CanonicalRef(strings.TrimPrefix(strings.TrimSpace(m), "sparrow/"))
 	m, _ = MemberAccount(m) // another magpie's account, never this one's
 	m, _ = memberEffortIn(h.entries, m)
 	pid, id, ok := strings.Cut(m, "/")

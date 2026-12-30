@@ -16,7 +16,7 @@ import (
 //
 // Only a mark the account's own code keeps counts, never a status read
 // here: a plugin's account marked by what its plugin said
-// (notePluginSignIn: X-Magpie-Sign-In "expired", or a 401 the plugin
+// (notePluginSignIn: X-Sparrow-Sign-In "expired", or a 401 the plugin
 // didn't keep), cleared by a usage reading or a request it serves; a
 // built-in's saved account whose refresh the vendor refused
 // (savedRefreshFailed), cleared when it is signed in again; a sign-in the

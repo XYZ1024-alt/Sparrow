@@ -22,7 +22,7 @@ func TestHealthcheck(t *testing.T) {
 	t.Setenv("USERPROFILE", os.Getenv("HOME"))
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	magpie := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`{"name":"magpie","version":"dev"}`))
+		w.Write([]byte(`{"name":"sparrow","version":"dev"}`))
 	}))
 	defer magpie.Close()
 	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(magpie.URL, "http://"))
@@ -97,7 +97,7 @@ func fakeServing(t *testing.T, pid int) string {
 			w.Write([]byte(`{"state":"restarting","version":"v9.9.9"}`))
 			return
 		}
-		fmt.Fprintf(w, `{"name":"magpie","version":"v9.9.9","pid":%d,"serves":"web"}`, pid)
+		fmt.Fprintf(w, `{"name":"sparrow","version":"v9.9.9","pid":%d,"serves":"web"}`, pid)
 	}))
 	t.Cleanup(m.Close)
 	return strings.TrimPrefix(m.URL, "http://")

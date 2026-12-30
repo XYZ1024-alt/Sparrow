@@ -100,7 +100,7 @@ func TestKeyHeldToSomeModelsToldTheirQuotas(t *testing.T) {
 		slices.Sort(cards)
 		return slices.Compact(cards)
 	}
-	for _, path := range []string{"/v1/magpie/quotas?kept=1", provider.RemoteCardsPath, AccountsPath} {
+	for _, path := range []string{"/v1/sparrow/quotas?kept=1", provider.RemoteCardsPath, AccountsPath} {
 		for i, s := range secrets {
 			name := keys[i].Name
 			c, b := do("GET", path, s)
@@ -119,7 +119,7 @@ func TestKeyHeldToSomeModelsToldTheirQuotas(t *testing.T) {
 		}
 	}
 	// read afresh, and the history, go by the same cards
-	for _, path := range []string{"/v1/magpie/quotas", "/v1/magpie/quotas/history"} {
+	for _, path := range []string{"/v1/sparrow/quotas", "/v1/sparrow/quotas/history"} {
 		for i, s := range secrets {
 			name := keys[i].Name
 			c, b := do("GET", path, s)
@@ -133,9 +133,9 @@ func TestKeyHeldToSomeModelsToldTheirQuotas(t *testing.T) {
 			}
 		}
 	}
-	// /v1/magpie/limit names the same providers
+	// /v1/sparrow/limit names the same providers
 	for i, want := range []string{"[alpha]", "[alpha]", "[beta]", "[alpha]", "[alpha]", "[]"} {
-		c, b := do("GET", "/v1/magpie/limit", secrets[i])
+		c, b := do("GET", "/v1/sparrow/limit", secrets[i])
 		var out map[string]any
 		if c != 200 || json.Unmarshal([]byte(b), &out) != nil || fmt.Sprint(out["quotaProviders"]) != want {
 			t.Errorf("%s limit: %d %s, want quotaProviders %s", keys[i].Name, c, b, want)

@@ -21,7 +21,7 @@ import (
 
 // tmr11235 on X, after Test on account… took the accounts that are off
 // (af75743be): "用关闭的账号发请求的能力希望暴露给插件也能用". A plugin
-// sends with X-Magpie-Account, and a key the user turned off was 404. Now
+// sends with X-Sparrow-Account, and a key the user turned off was 404. Now
 // it is sent the request alone, by its pin, its id or its name, while
 // routing still leaves it out; its failure is the reply and rests nothing.
 // A key held to limits is told no, and the vendor isn't asked.
@@ -146,7 +146,7 @@ func TestAccountPinnedOffLogin(t *testing.T) {
 	*heads = nil
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("POST", "/v1/responses", strings.NewReader(`{"model":"codex/gpt-5.5","stream":true,"input":"ping"}`))
-	req.Header.Set("Authorization", "Bearer magpie")
+	req.Header.Set("Authorization", "Bearer sparrow")
 	s.Handler().ServeHTTP(rec, req)
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "from acct-1") {
 		t.Fatalf("unpinned: %d %s", rec.Code, rec.Body.String())
@@ -231,7 +231,7 @@ func TestPluginAccountPinnedOff(t *testing.T) {
 	post := func(account string) (int, string) {
 		rec := httptest.NewRecorder()
 		req := httptest.NewRequest("POST", "/v1/chat/completions", strings.NewReader(`{"model":"fakeco/fake-1","messages":[{"role":"user","content":"ping"}]}`))
-		req.Header.Set("Authorization", "Bearer magpie")
+		req.Header.Set("Authorization", "Bearer sparrow")
 		if account != "" {
 			req.Header.Set(AccountHeader, account)
 		}
@@ -322,7 +322,7 @@ func TestPluginSendsWithAKeyOff(t *testing.T) {
 	}
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("POST", "/v1/chat/completions", strings.NewReader(`{"model":"fakeco/fake-1","messages":[{"role":"user","content":"ping"}]}`))
-	req.Header.Set("Authorization", "Bearer magpie")
+	req.Header.Set("Authorization", "Bearer sparrow")
 	s.Handler().ServeHTTP(rec, req)
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "from "+offKey) {
 		t.Fatalf("a plugin sending with the key off: %d %s", rec.Code, rec.Body.String())

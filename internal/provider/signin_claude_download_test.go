@@ -57,7 +57,7 @@ func TestClaudeSignInDownloadFails(t *testing.T) {
 		t.Fatal(err)
 	}
 	st = waitPast(t, st.ID, "installing")
-	if st.State != "failed" || !strings.Contains(st.Error, "403 Forbidden") || !strings.Contains(st.Error, "magpie claude-code install") {
+	if st.State != "failed" || !strings.Contains(st.Error, "403 Forbidden") || !strings.Contains(st.Error, "sparrow claude-code install") {
 		t.Fatalf("state %+v", st)
 	}
 }

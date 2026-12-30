@@ -385,7 +385,7 @@ var webAppFiles = map[string]bool{
 }
 
 // webSignInPath takes the key pasted into the form a page turned away shows.
-const webSignInPath = "/_magpie/sign-in"
+const webSignInPath = "/_sparrow/sign-in"
 
 // localPath is back when it is a path on this server, else "/": the form's
 // return address never leads to another site, nor to the form's own.
@@ -544,7 +544,7 @@ func LANAddrs() []string {
 // routes, judged by the gateway (onePort) and never by box, and the page
 // and its API behind the allow list and the key, or box's sign-in.
 func webServed(port, key, where string, box boxSignIn, page http.Handler) http.Handler {
-	return closesWhenDraining(onePort(webSignedIn("magpie_web_"+port, key, box), gateway.AllowGuard(webHandler(port, key, where, box, page))))
+	return closesWhenDraining(onePort(webSignedIn("sparrow_web_"+port, key, box), gateway.AllowGuard(webHandler(port, key, where, box, page))))
 }
 
 // webSignedIn: a request carries the page's sign-in as webGuard takes it,
@@ -583,7 +583,7 @@ func closesWhenDraining(h http.Handler) http.Handler {
 // webHandler is what `magpie web` on port serves: the page and its API
 // behind the key, or box's sign-in, compressed for the browser.
 func webHandler(port, key, where string, box boxSignIn, page http.Handler) http.Handler {
-	return webCompressed(webGuard("magpie_web_"+port, key, where, box, webOwnPage(page)))
+	return webCompressed(webGuard("sparrow_web_"+port, key, where, box, webOwnPage(page)))
 }
 
 // webOwnPage turns away a request for /api that another page sent with

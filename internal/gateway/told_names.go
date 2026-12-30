@@ -360,7 +360,7 @@ func nameStands(before, after string, of []string) bool {
 		{"turn ", " on again"},
 		{"switch ", " on again"},
 		{"model count on ", "'s row"},
-		{"", " is no longer signed in to magpie"},
+		{"", " is no longer signed in to sparrow"},
 		{"sealed by ", ", and only"},
 		{"Add ", " to the key"},
 		{"", ", of the same subscription"},

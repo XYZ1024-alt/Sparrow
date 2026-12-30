@@ -40,13 +40,13 @@ func cleanListedAs(g Group, groups []Group) (string, error) {
 		return "", nil
 	}
 	if strings.HasPrefix(g.ID, "auto-") {
-		return "", fmt.Errorf("%s is a group magpie found, listed by its model's id (auto/<model>): it takes no name of its own to be listed as", g.Name)
+		return "", fmt.Errorf("%s is a group sparrow found, listed by its model's id (auto/<model>): it takes no name of its own to be listed as", g.Name)
 	}
 	if !listedName(l) {
 		return "", fmt.Errorf("a group is listed as letters, digits, dots and dashes, starting with a letter or digit, at most %d, not %q", listedLongest, l)
 	}
 	if strings.HasPrefix(strings.ToLower(l), "auto-") {
-		return "", fmt.Errorf("%q starts like the groups magpie finds (auto-…): pick another name to list %s as", l, g.Name)
+		return "", fmt.Errorf("%q starts like the groups sparrow finds (auto-…): pick another name to list %s as", l, g.Name)
 	}
 	for _, o := range groups {
 		if o.ID == g.ID {

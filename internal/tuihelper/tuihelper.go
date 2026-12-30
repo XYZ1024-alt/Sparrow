@@ -127,7 +127,7 @@ type out struct {
 // Run is the helper, on os.Stdin and os.Stdout.
 func Run(args []string) error {
 	if len(args) > 0 {
-		fmt.Fprintln(os.Stderr, "usage: magpie tui-helper (JSON lines on stdin; see internal/tuihelper)")
+		fmt.Fprintln(os.Stderr, "usage: sparrow tui-helper (JSON lines on stdin; see internal/tuihelper)")
 		return errors.New("tui-helper takes no arguments")
 	}
 	// One P: the helper relays one program's terminal, a read, a redraw

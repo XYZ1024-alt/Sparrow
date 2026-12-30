@@ -204,7 +204,7 @@ func TestCodexProjectsFollowASwitch(t *testing.T) {
 	if top["electron-main-window-bounds"] == nil {
 		t.Fatal("an unrelated key was lost")
 	}
-	if _, err := os.Stat(path + ".magpie-before-projects"); err != nil {
+	if _, err := os.Stat(path + ".sparrow-before-projects"); err != nil {
 		t.Fatalf("no backup: %v", err)
 	}
 	// once more: nothing to do
@@ -372,7 +372,7 @@ func TestCodexProjectsUnknownFileLeft(t *testing.T) {
 		if got, _ := os.ReadFile(path); n != 0 || string(got) != body {
 			t.Fatalf("%s: carried to %d, file %s", name, n, got)
 		}
-		if _, err := os.Stat(path + ".magpie-before-projects"); err == nil {
+		if _, err := os.Stat(path + ".sparrow-before-projects"); err == nil {
 			t.Fatalf("%s: a backup written", name)
 		}
 	}

@@ -26,7 +26,7 @@ import (
 // beside it answered the refusal from before the upgrade till it was
 // restarted, every upgrade. GET names the models of the account's rests
 // an eased reading would ask again; POST tells the word.
-const ToldPath = "/v1/magpie/told"
+const ToldPath = "/v1/sparrow/told"
 
 // servingHere counts the gateways this process serves (ListenAndServe
 // listening), so a reading here is told here and relayed nowhere.
@@ -217,7 +217,7 @@ func postTold(ctx context.Context, v map[string]any) {
 	io.Copy(io.Discard, io.LimitReader(res.Body, 64<<10))
 	res.Body.Close()
 	if res.StatusCode != http.StatusOK {
-		log.Printf("the magpie serving the gateway at %s answered %d to a reading's %v", base, res.StatusCode, v["told"])
+		log.Printf("the sparrow serving the gateway at %s answered %d to a reading's %v", base, res.StatusCode, v["told"])
 	}
 }
 

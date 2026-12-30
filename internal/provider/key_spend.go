@@ -197,7 +197,7 @@ func SetKeySpendCap(id, ref string, c *SpendCap) error {
 		return err
 	}
 	if p.Account != nil {
-		return fmt.Errorf("%s is a subscription: a spend cap is for an API key (an account's cap is a share of its usage windows, magpie provider account-cap)", p.Name)
+		return fmt.Errorf("%s is a subscription: a spend cap is for an API key (an account's cap is a share of its usage windows, sparrow provider account-cap)", p.Name)
 	}
 	r, ok := p.accountRef(ref)
 	if !ok {
@@ -240,7 +240,7 @@ func prepareSpendCap(c *SpendCap) error {
 		}
 		rate, known := cnyPerUSD()
 		if !known || rate <= 0 {
-			return fmt.Errorf("a spend cap in yuan needs the dollar's rate in yuan, which magpie hasn't learned yet; try again in a moment, or set the cap in USD")
+			return fmt.Errorf("a spend cap in yuan needs the dollar's rate in yuan, which sparrow hasn't learned yet; try again in a moment, or set the cap in USD")
 		}
 		c.Rate = rate
 		c.USD = *c.CNY / rate
@@ -264,7 +264,7 @@ func normalizeSpendCap(c SpendCap) SpendCap {
 // at and the USD it worked out to.
 func checkSpendCap(c SpendCap) error {
 	if c.Tokens != 0 || c.CacheReads {
-		return fmt.Errorf("a spend cap is an amount of money; a budget of tokens is the whole provider's (magpie provider budget <id> day 100m tokens)")
+		return fmt.Errorf("a spend cap is an amount of money; a budget of tokens is the whole provider's (sparrow provider budget <id> day 100m tokens)")
 	}
 	switch c.Period {
 	case SpendDay, SpendMonth, SpendTotal:

@@ -213,7 +213,7 @@ func TestRelaunchMarkerNotAGuessableName(t *testing.T) {
 	for _, forward := range []bool{false, true} {
 		name := "magpie-started-" + strconv.Itoa(os.Getpid())
 		if forward {
-			name = "magpie-installed-" + strconv.Itoa(os.Getpid())
+			name = "sparrow-installed-" + strconv.Itoa(os.Getpid())
 		}
 		planted := filepath.Join(tmp, name)
 		os.Remove(planted)

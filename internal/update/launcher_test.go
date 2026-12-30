@@ -10,7 +10,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
-// claude-magpie (baranwang on X) is a command of its own beside magpie's:
+// claude-sparrow (baranwang on X) is a command of its own beside magpie's:
 // on Windows a .cmd that runs the magpie beside it (magpie.com, the
 // console one, before magpie.exe), elsewhere a shell script that runs
 // this program by its path. Each passes every argument on as it is.
@@ -44,7 +44,7 @@ func TestLauncherRunsWithEveryArgument(t *testing.T) {
 	if err := os.WriteFile(prog, []byte("#!/bin/sh\nfor a in \"$@\"; do printf '%s\\n' \"$a\"; done > '"+out+"'\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	l := filepath.Join(dir, "claude-magpie")
+	l := filepath.Join(dir, "claude-sparrow")
 	if err := writeLauncher(prog, l, launcherText(runtime.GOOS, prog, "claude", "run")); err != nil {
 		t.Fatal(err)
 	}
@@ -61,13 +61,13 @@ func TestLauncherRunsWithEveryArgument(t *testing.T) {
 // magpie wrote is written again.
 func TestLauncherLeavesTheUsersOwnFile(t *testing.T) {
 	dir := t.TempDir()
-	p := filepath.Join(dir, "claude-magpie")
+	p := filepath.Join(dir, "claude-sparrow")
 	own := "#!/bin/sh\necho mine\n"
 	if err := os.WriteFile(p, []byte(own), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := writeLauncher("/opt/magpie", p, launcherText("linux", "/opt/magpie", "claude", "run")); err == nil {
-		t.Fatal("the user's own claude-magpie was written over")
+		t.Fatal("the user's own claude-sparrow was written over")
 	}
 	if b, _ := os.ReadFile(p); string(b) != own {
 		t.Fatalf("the user's file is now:\n%s", b)

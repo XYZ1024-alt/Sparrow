@@ -1,6 +1,6 @@
 package provider
 
-// A Remote magpie with other addresses (Addresses, netproxy.WithFailover)
+// A Remote sparrow with other addresses (Addresses, netproxy.WithFailover)
 // is one reached from more than one network: at home at its LAN address,
 // from outside through Tailscale or EasyTier (evjohnicu on X). Away from
 // home, its home network's address is a private one on whatever network

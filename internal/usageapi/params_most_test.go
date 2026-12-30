@@ -27,7 +27,7 @@ func TestUsageQueryHasALimit(t *testing.T) {
 		{"200 providers, a parameter each", "period=7d" + repeated(200), "ok"},
 		{"a long query", "period=7d&model=" + strings.Repeat("m", 40<<10), ""},
 	} {
-		u := &url.URL{Path: "/v1/magpie/usage", RawQuery: c.query}
+		u := &url.URL{Path: "/v1/sparrow/usage", RawQuery: c.query}
 		_, err := ReadRequestsQuery(u)
 		_, _, sum := SummaryQuery(u)
 		for read, err := range map[string]*ParamError{"requests": err, "summary": sum} {

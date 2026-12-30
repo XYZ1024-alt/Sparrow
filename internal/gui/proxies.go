@@ -273,7 +273,7 @@ func handleProxySave(rw http.ResponseWriter, r *http.Request) {
 	proxyTestsMu.Lock()
 	delete(proxyTests, p.ID)
 	proxyTestsMu.Unlock()
-	rw.Header().Set("X-Magpie-Proxy", p.ID) // the page tests what it saved
+	rw.Header().Set("X-Sparrow-Proxy", p.ID) // the page tests what it saved
 	writeJSON(rw, settingsState())
 }
 

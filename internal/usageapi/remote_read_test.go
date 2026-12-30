@@ -14,7 +14,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// The window reads a Remote magpie's usage as its state goes (#6211): not
+// The window reads a Remote sparrow's usage as its state goes (#6211): not
 // let by its key, said as that and nothing listed; let, its calls beside
 // this computer's, its provider by its name there; the computer off, its
 // last known calls stay, with their time; the key turned off again, they
@@ -71,7 +71,7 @@ func TestReadRemotes(t *testing.T) {
 		}
 	}))
 	t.Cleanup(srv.Close)
-	if err := provider.Save(provider.Provider{ID: "studio", Name: "Studio", Preset: provider.RemoteMagpiePreset, Anthropic: srv.URL, Key: "sk-magpie-0123456789", Models: []string{"m"}}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "studio", Name: "Studio", Preset: provider.RemoteMagpiePreset, Anthropic: srv.URL, Key: "sk-sparrow-0123456789", Models: []string{"m"}}); err != nil {
 		t.Fatal(err)
 	}
 	// look is the page read, then what it is read again once the Remote
@@ -88,7 +88,7 @@ func TestReadRemotes(t *testing.T) {
 		}
 		return s[0], LedgerPage(usage.All, usage.Filter{}, 0, 100)
 	}
-	if s, l := look("off"); s.State != RemoteOff || s.Computer != "" || s.At != nil || s.Key != access.Masked("sk-magpie-0123456789") || l.Total != 0 || len(l.Computers) != 0 {
+	if s, l := look("off"); s.State != RemoteOff || s.Computer != "" || s.At != nil || s.Key != access.Masked("sk-sparrow-0123456789") || l.Total != 0 || len(l.Computers) != 0 {
 		t.Errorf("not let: %+v, %d calls, %+v", s, l.Total, l.Computers)
 	}
 	if s, l := look("old"); s.State != RemoteOld || l.Total != 0 {

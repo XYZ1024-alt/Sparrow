@@ -80,7 +80,7 @@ func TestCommandCodeSessionHeader(t *testing.T) {
 		{"session-id", provider.Chat, "/v1/chat/completions", chatMsgA, map[string]string{"session-id": "cursor-sess-1"}, "cursor-sess-1"},
 		{"goose agent-session-id", provider.Chat, "/v1/chat/completions", chatMsgA, map[string]string{"agent-session-id": "goose-sess-1"}, "goose-sess-1"},
 		{"dsh", provider.Chat, "/v1/chat/completions", chatMsgA, map[string]string{"x-deepseek-harness-session-id": "dsh-sess-1"}, "dsh-sess-1"},
-		{"magpie session", provider.Chat, "/v1/chat/completions", chatMsgA, map[string]string{"X-Magpie-Session": "magpie-sess-1"}, "magpie-sess-1"},
+		{"magpie session", provider.Chat, "/v1/chat/completions", chatMsgA, map[string]string{"X-Sparrow-Session": "magpie-sess-1"}, "magpie-sess-1"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			if got := run(tc.proto, "commandcode", tc.path, tc.body, tc.hdr, nil); got != tc.want {
@@ -135,7 +135,7 @@ func TestCommandCodeSessionHeader(t *testing.T) {
 		}); err != nil {
 			t.Fatal(err)
 		}
-		if code, resp := postWith(t, "/v1/magpie/native/cc/provider/v1/chat/completions", chatMsgA, map[string]string{"X-Session-Id": "native-sess-1"}); code != 200 {
+		if code, resp := postWith(t, "/v1/sparrow/native/cc/provider/v1/chat/completions", chatMsgA, map[string]string{"X-Session-Id": "native-sess-1"}); code != 200 {
 			t.Fatalf("native status %d: %s", code, resp)
 		}
 		if got != "native-sess-1" {

@@ -167,7 +167,7 @@ func StartMistralSignIn(ctx context.Context) (id, page string, err error) {
 		return "", "", fmt.Errorf("Mistral didn't start a sign-in: %d %s", code, volcHead(raw))
 	}
 	if !mistralUnder(r.SignInURL, mistralBrowserBase(api)) || !mistralUnder(r.PollURL, api) {
-		return "", "", errors.New("Mistral's sign-in pointed outside console.mistral.ai: magpie didn't open it")
+		return "", "", errors.New("Mistral's sign-in pointed outside console.mistral.ai: sparrow didn't open it")
 	}
 	life := 10 * time.Minute
 	if t, err := time.Parse(time.RFC3339Nano, r.ExpiresAt); err == nil {
@@ -290,7 +290,7 @@ func mistralWait(ctx context.Context, api string, every time.Duration, process, 
 			}
 			return "", errors.New("Mistral ended the sign-in with an error")
 		default:
-			return "", fmt.Errorf("Mistral answered the sign-in in a form magpie doesn't know: %s", volcHead(raw))
+			return "", fmt.Errorf("Mistral answered the sign-in in a form sparrow doesn't know: %s", volcHead(raw))
 		}
 	}
 }

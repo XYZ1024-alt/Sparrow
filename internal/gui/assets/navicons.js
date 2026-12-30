@@ -106,7 +106,7 @@ window.navFold = (v) => {
   if (v !== view || !r?.classList.contains("can-fold")) return false;
   const f = navList("Folded").filter((x) => x !== v);
   if (r.getAttribute("aria-expanded") === "true") f.push(v);
-  try { localStorage.setItem("magpie.navFolded", JSON.stringify(f)); } catch { /* this time only */ }
+  try { localStorage.setItem("sparrow.navFolded", JSON.stringify(f)); } catch { /* this time only */ }
   navSubs();
   return true;
 };

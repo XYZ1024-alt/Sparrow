@@ -105,7 +105,7 @@ import (
 // given one and nothing else keeps the rest of its bytes. Other
 // vendors' streams go byte for byte, as they came.
 //
-// And a usage's magpie_searches, the web searches a plugin's vendor ran
+// And a usage's sparrow_searches, the web searches a plugin's vendor ran
 // in the reply (#9584), is told as magpie counted it (toldSearches): a
 // positive whole number goes as it came, one that counts none (0, a
 // negative) is left out, as a translated reply leaves it out (Usage.chat),
@@ -142,7 +142,7 @@ var (
 	contentPartsSpace = []byte(`"content": [`)
 	toolCallsField    = []byte(`"tool_calls"`)
 	functionCallField = []byte(`"function_call":{`)
-	magpieSearchField = []byte(`"magpie_search"`)
+	magpieSearchField = []byte(`"sparrow_search"`)
 )
 
 // write takes what was read and gives back what to send on: every line
@@ -231,7 +231,7 @@ func missingChatObject(b []byte) bool {
 
 var (
 	usageField          = []byte(`"usage"`)
-	magpieSearchesField = []byte(`"magpie_searches"`)
+	magpieSearchesField = []byte(`"sparrow_searches"`)
 	cachedTokensField   = []byte(`"cached_tokens"`)
 	// the names other than OpenAI's that cUsage reads a cache in
 	otherCacheFields = [][]byte{[]byte(`"prompt_cache_hit_tokens"`), []byte(`"num_cached_tokens"`),
@@ -241,7 +241,7 @@ var (
 // mayMendUsage reports whether b has a usage that may tell its cache in
 // names other than OpenAI's, which openAIUsage may have to tell again:
 // DeepSeek's, Mistral's or Anthropic's, or Moonshot's top-level cached_tokens beside
-// prompt_tokens_details' own; or a magpie_searches toldSearches may tell
+// prompt_tokens_details' own; or a sparrow_searches toldSearches may tell
 // again. A usage in OpenAI's names alone, every OpenAI reply, is left
 // unread.
 func mayMendUsage(b []byte) bool {
@@ -268,7 +268,7 @@ func tidyUsage(raw json.RawMessage) (json.RawMessage, bool) {
 	return out, mended || told
 }
 
-// toldSearches is a relayed Chat usage whose magpie_searches is told as
+// toldSearches is a relayed Chat usage whose sparrow_searches is told as
 // searchTally counts it (#9584): left as it came when it is a positive
 // whole number, the plugin's own count; left out when it counts none, as
 // Usage.chat leaves it out at zero; otherwise the number searchTally read
@@ -277,7 +277,7 @@ func toldSearches(raw json.RawMessage) (json.RawMessage, bool) {
 	if !bodyHasBytes(raw, magpieSearchesField) {
 		return raw, false
 	}
-	v := gjson.GetBytes(raw, "magpie_searches")
+	v := gjson.GetBytes(raw, "sparrow_searches")
 	if !v.Exists() {
 		return raw, false
 	}
@@ -290,9 +290,9 @@ func toldSearches(raw json.RawMessage) (json.RawMessage, bool) {
 		return raw, false
 	}
 	if n > 0 {
-		m["magpie_searches"], _ = marshalPlain(n)
+		m["sparrow_searches"], _ = marshalPlain(n)
 	} else {
-		delete(m, "magpie_searches")
+		delete(m, "sparrow_searches")
 	}
 	out, err := marshalPlain(m)
 	if err != nil {
@@ -376,8 +376,8 @@ func (t *chatTidy) line(line []byte) []byte {
 		return line
 	}
 	searchMended := false
-	if _, ok := chunk["magpie_search"]; ok {
-		delete(chunk, "magpie_search")
+	if _, ok := chunk["sparrow_search"]; ok {
+		delete(chunk, "sparrow_search")
 		searchMended = true
 	}
 	objectMended := false
@@ -918,8 +918,8 @@ func (t *chatWhole) flush() []byte {
 		return b
 	}
 	searchMended := false
-	if _, ok := reply["magpie_search"]; ok {
-		delete(reply, "magpie_search")
+	if _, ok := reply["sparrow_search"]; ok {
+		delete(reply, "sparrow_search")
 		searchMended = true
 	}
 	usageMended := false

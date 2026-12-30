@@ -23,7 +23,7 @@ var ccAsSentHeaders = map[string]string{
 	"User-Agent": "claude-cli/2.1.327 (external, cli)", "x-app": "cli", "X-Stainless-Lang": "js",
 	"X-Stainless-Package-Version": "0.70.0", "X-Stainless-Retry-Count": "0", "x-claude-code-session-id": "s-123",
 	"anthropic-dangerous-direct-browser-access": "true", "Accept": "application/json",
-	"Authorization": "Bearer magpie", "X-Forwarded-For": "10.0.0.9",
+	"Authorization": "Bearer sparrow", "X-Forwarded-For": "10.0.0.9",
 }
 
 type seenAsk struct {
@@ -149,7 +149,7 @@ func checkAsSent(t *testing.T, got seenAsk, body string) {
 		}
 	}
 	for k := range got.head {
-		if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+		if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 			t.Errorf("%s reached the vendor", k)
 		}
 	}
@@ -172,4 +172,3 @@ func TestPluginWithoutPassthroughSentAsMagpieBuildsIt(t *testing.T) {
 		t.Fatalf("sent as the agent sent it: %+v", got[0])
 	}
 }
-

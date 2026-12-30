@@ -99,7 +99,7 @@ function byMaker(models, kept, labelled) {
 const newestFirst = (models) => models.sort(released);
 
 // modelOrder: models in the order drawn, and put(chip, model), which
-// appends a chip to chips under its maker's label. A Remote magpie's
+// appends a chip to chips under its maker's label. A Remote sparrow's
 // routing groups (m.route, as its list said) go first, under Routing
 // groups, as its list has them: a group has no maker, and one named like
 // a model went under that model's maker (maohy915 on X). Then those a
@@ -176,14 +176,14 @@ window.orderJoin = function (shown, rest) {
 // an order the user dragged stays theirs, in every group. By maker, a
 // server of the user's own (Ollama, another magpie: m.server) keeps its
 // models under its name, after the routing groups (maohy915 on X). A
-// Remote magpie's routing groups (m.route) are a group of their own in
+// Remote sparrow's routing groups (m.route) are a group of their own in
 // both views, named Routing groups · its name, right after the user's own
 // routing groups: with the groups, as asked, and named, as they are that
 // magpie's groups, its members and rules there, not editable here, and
 // two magpies' groups can share a name (maohy915 on X: 我添加远程
 // magpie，路由组是混在各模型厂家里的). A group's routes marks it either way.
 //
-// A Remote magpie's models a server on that computer runs (m.runBy: its
+// A Remote sparrow's models a server on that computer runs (m.runBy: its
 // Ollama's) are a group of their own too, in both views, named the
 // server · the Remote's name, as its routing groups are, with the
 // server's logo: right after the user's own local servers' groups (the

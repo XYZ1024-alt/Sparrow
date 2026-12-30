@@ -118,7 +118,7 @@ func TestRemoteMagpieSystemOne(t *testing.T) {
 		if h.path != "/v1/systemone" {
 			continue
 		}
-		if h.head.Get("Authorization") != "Bearer remote-key" || h.head.Get(AgentHeader) != "pi" || h.head.Get(ViaHeader) == "" || h.head.Get(SessionHeader) != "decision-session" || h.head.Get("session_id") != "native-session" || !strings.HasPrefix(h.head.Get("User-Agent"), "magpie/") {
+		if h.head.Get("Authorization") != "Bearer remote-key" || h.head.Get(AgentHeader) != "pi" || h.head.Get(ViaHeader) == "" || h.head.Get(SessionHeader) != "decision-session" || h.head.Get("session_id") != "native-session" || !strings.HasPrefix(h.head.Get("User-Agent"), "sparrow/") {
 			t.Errorf("remote caller: %v", h.head)
 		}
 	}
@@ -158,14 +158,14 @@ func TestRemoteMagpieDecisionListPermissions(t *testing.T) {
 	req := httptest.NewRequest("GET", "/v1/models", nil)
 	req.Header.Set("Authorization", "Bearer "+secrets[0])
 	req.Header.Set(provider.DecidersHeader, "1")
-	req.Header.Set("User-Agent", "magpie") // as a Remote magpie's list asks
+	req.Header.Set("User-Agent", "sparrow") // as a Remote sparrow's list asks
 	rec := httptest.NewRecorder()
 	New().Handler().ServeHTTP(rec, req)
 	var list struct {
 		Data []struct {
 			ID, Kind string
 			Name     string `json:"display_name"`
-			Label    string `json:"magpie_label"`
+			Label    string `json:"sparrow_label"`
 		}
 	}
 	if rec.Code != 200 || json.Unmarshal(rec.Body.Bytes(), &list) != nil || len(list.Data) != 1 || list.Data[0].ID != "judge/custom-a" || list.Data[0].Kind != "decision" {

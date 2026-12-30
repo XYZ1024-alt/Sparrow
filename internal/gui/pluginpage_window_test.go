@@ -102,7 +102,7 @@ func TestPluginPageWebPolicyNamesItsScheme(t *testing.T) {
 			// no source without its scheme is left
 			for _, d := range strings.Split(policy, ";") {
 				for _, src := range strings.Fields(d)[1:] {
-					if strings.Contains(src, "/_magpie/") && !strings.HasPrefix(src, "https://") && !strings.HasPrefix(src, "http://") {
+					if strings.Contains(src, "/_sparrow/") && !strings.HasPrefix(src, "https://") && !strings.HasPrefix(src, "http://") {
 						t.Errorf("scheme-less source %q in %s", src, policy)
 					}
 				}

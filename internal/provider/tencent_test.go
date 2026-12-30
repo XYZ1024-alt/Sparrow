@@ -134,13 +134,13 @@ func TestTencentCloud(t *testing.T) {
 			}
 		}
 	}
-	// a magpie://import link: Tencent Cloud at a region, an old link by
+	// a sparrow://import link: Tencent Cloud at a region, an old link by
 	// its old id, and an old id at another region, each where it says
 	for _, c := range tcRegions {
 		for _, link := range []string{
-			"magpie://import?preset=tencent-cloud&region=" + c.region,
-			"magpie://import?preset=" + c.old,
-			"magpie://import?preset=tencent-tokenhub&region=" + c.region,
+			"sparrow://import?preset=tencent-cloud&region=" + c.region,
+			"sparrow://import?preset=" + c.old,
+			"sparrow://import?preset=tencent-tokenhub&region=" + c.region,
 		} {
 			p, err := ParseImport(link)
 			if err != nil {
@@ -193,7 +193,7 @@ func TestTencentCloudEnterprisePlan(t *testing.T) {
 				t.Fatalf("imported from %+v at %+v", e, got)
 			}
 		}
-		p, err := ParseImport("magpie://import?preset=tencent-cloud&region=" + c.region)
+		p, err := ParseImport("sparrow://import?preset=tencent-cloud&region=" + c.region)
 		if err != nil || p.Chat != r.Chat || p.Responses != r.Responses || p.Anthropic != r.Anthropic || p.KeysURL != c.keys {
 			t.Fatalf("link: %v %+v", err, p)
 		}
@@ -378,7 +378,7 @@ func TestTencentPlanMovedFromLkeap(t *testing.T) {
 		t.Fatalf("volcengine: %q", v.KeyPlan)
 	}
 	// an import link made when 企业版 China was a region of its own
-	l, err := ParseImport("magpie://import?preset=tencent-cloud&region=enterprise")
+	l, err := ParseImport("sparrow://import?preset=tencent-cloud&region=enterprise")
 	if err != nil || l.Chat != tcPlanChat || l.Anthropic != tcPlanMsgs {
 		t.Fatalf("link to the old region: %+v %v", l, err)
 	}

@@ -137,13 +137,13 @@ func (s *Server) interactions(w http.ResponseWriter, r *http.Request) {
 func ixUnserved(req ixRequest) string {
 	switch {
 	case req.PreviousInteractionID != "":
-		return "previous_interaction_id is not supported: magpie keeps no interactions. Send the whole conversation in input, with store false"
+		return "previous_interaction_id is not supported: sparrow keeps no interactions. Send the whole conversation in input, with store false"
 	case req.ContinuationToken != "":
-		return "continuation_token is not supported: magpie keeps no interactions. Send the whole conversation in input, with store false"
+		return "continuation_token is not supported: sparrow keeps no interactions. Send the whole conversation in input, with store false"
 	case len(req.Agent) > 0 && string(req.Agent) != "null" && string(req.Agent) != `""`:
-		return "agent is not supported: magpie serves models, not Google's agents"
+		return "agent is not supported: sparrow serves models, not Google's agents"
 	case req.Background:
-		return "background is not supported: magpie answers while the request is open"
+		return "background is not supported: sparrow answers while the request is open"
 	}
 	return ""
 }
@@ -189,7 +189,7 @@ func ixGeminiBody(req ixRequest) ([]byte, error) {
 		case "code_execution":
 			tools = append(tools, map[string]any{"codeExecution": map[string]any{}})
 		default:
-			return nil, fmt.Errorf("tools[%d]: magpie doesn't serve the %q tool", i, typ)
+			return nil, fmt.Errorf("tools[%d]: sparrow doesn't serve the %q tool", i, typ)
 		}
 	}
 	if len(decls) > 0 {
@@ -337,7 +337,7 @@ func ixResponseFormat(req ixRequest, gc map[string]any) error {
 					gc["imageConfig"] = ic
 				}
 			default:
-				return fmt.Errorf("response_format: magpie doesn't serve %q", e.Type)
+				return fmt.Errorf("response_format: sparrow doesn't serve %q", e.Type)
 			}
 		}
 		if len(mods) > 0 && !containsFold(mods, "TEXT") && gc["responseMimeType"] != nil {
@@ -704,7 +704,7 @@ func ixBlock(where string, b map[string]any) (map[string]any, string, error) {
 		// url_context_result…): what it found is in the answer after it
 		return nil, "model", nil
 	}
-	return nil, "", fmt.Errorf("%s: magpie doesn't serve %q", where, typ)
+	return nil, "", fmt.Errorf("%s: sparrow doesn't serve %q", where, typ)
 }
 
 // ixWriter takes what the Gemini handler writes, a streamGenerateContent

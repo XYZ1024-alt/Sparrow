@@ -78,7 +78,7 @@ func TestClaudeSignInEndsOnRowAndCard(t *testing.T) {
 	}
 }
 
-// The end a card says is this computer's to say: a card a Remote magpie
+// The end a card says is this computer's to say: a card a Remote sparrow
 // told keeps the end it told, and a card here whose account no longer
 // ends soon (signed in anew) says none, though the array it came in had
 // one. The array given is never written into.
@@ -108,7 +108,7 @@ func TestWithSignInEndsKeepsRemoteCards(t *testing.T) {
 }
 
 // The cards another magpie is told (CachedCards, read through
-// /v1/magpie/quotas) carry the end as signInEnds, so a Remote magpie's
+// /v1/sparrow/quotas) carry the end as signInEnds, so a Remote sparrow's
 // account says it on the computer reading it.
 func TestCachedCardsTellSignInEnds(t *testing.T) {
 	_, side := claudeAuthFixture(t, "")

@@ -28,7 +28,7 @@ const (
 
 // SharedGroup is the text a group is shared as.
 type SharedGroup struct {
-	Magpie  string `json:"magpie"`
+	Magpie  string `json:"sparrow"`
 	Version int    `json:"version"`
 	Group   Group  `json:"group"`
 	// Models are the models the group's patterns matched when it was shared
@@ -201,7 +201,7 @@ func ReadShared(text string) (SharedGroup, error) {
 		return s, notOne
 	}
 	var probe struct {
-		Magpie  string          `json:"magpie"`
+		Magpie  string          `json:"sparrow"`
 		Version int             `json:"version"`
 		Group   json.RawMessage `json:"group"`
 		Models  json.RawMessage `json:"models"`
@@ -349,7 +349,7 @@ func PlanImport(s SharedGroup, use map[string]string, over bool) ImportPlan {
 		ClassifierPicked: res.Classifier != "",
 		Asks:             s.Group.Effort == EffortAuto || slices.ContainsFunc(s.Group.Rules, func(r Rule) bool { return r.Intent != "" })}
 	if cs := s.Group.Classifiers(); len(cs) > 0 {
-		plan.ClassifierShared = strings.TrimPrefix(strings.TrimSpace(cs[0]), "magpie/")
+		plan.ClassifierShared = strings.TrimPrefix(strings.TrimSpace(cs[0]), "sparrow/")
 	}
 	here := modelsHere()
 	entries, all := here.entries, here.all
@@ -430,7 +430,7 @@ func WithNear(s SharedGroup, use map[string]string) map[string]string {
 // told by its name alone), a family of one letter (o3, m9: too short to
 // say a family), or when no model here is of its family.
 func nearHere(entries []Entry, m string) string {
-	m = CanonicalRef(strings.TrimPrefix(strings.TrimSpace(m), "magpie/"))
+	m = CanonicalRef(strings.TrimPrefix(strings.TrimSpace(m), "sparrow/"))
 	m, _ = MemberAccount(m)
 	model, effort := memberEffortIn(entries, m)
 	pid, id, ok := strings.Cut(model, "/")
@@ -545,7 +545,7 @@ func versionsApart(a, b []int) (lead, gap, older int) {
 // sameHere find one; a routing group never is.
 func sameModelHere(entries []Entry, m, to string) bool {
 	model := func(id string) (string, string, bool) {
-		id, _ = MemberAccount(CanonicalRef(strings.TrimPrefix(strings.TrimSpace(id), "magpie/")))
+		id, _ = MemberAccount(CanonicalRef(strings.TrimPrefix(strings.TrimSpace(id), "sparrow/")))
 		id, _ = memberEffortIn(entries, id)
 		pid, mid, ok := strings.Cut(id, "/")
 		return pid, mid, ok && pid+"/" != GroupPrefix
@@ -567,7 +567,7 @@ func usedHere(entries []Entry, all []Group, to string) string {
 // sameHere are this magpie's members that serve shared member m's model
 // (AutoGroupOf), with its effort: what the user may send it to instead.
 func sameHere(entries []Entry, m string) []string {
-	m = CanonicalRef(strings.TrimPrefix(strings.TrimSpace(m), "magpie/"))
+	m = CanonicalRef(strings.TrimPrefix(strings.TrimSpace(m), "sparrow/"))
 	m, _ = MemberAccount(m)
 	model, effort := memberEffortIn(entries, m)
 	pid, id, ok := strings.Cut(model, "/")
@@ -723,7 +723,7 @@ func planShared(s SharedGroup, use map[string]string, over bool) (Group, Importe
 	asks := g.Effort == EffortAuto || slices.ContainsFunc(g.Rules, func(r Rule) bool { return r.Intent != "" })
 	if pick, ok := use[UseClassifier]; ok {
 		// the user's own pick, in place of the shared ones: "" none
-		pick = strings.TrimPrefix(strings.TrimSpace(pick), "magpie/")
+		pick = strings.TrimPrefix(strings.TrimSpace(pick), "sparrow/")
 		if pick == GroupPrefix+g.ID || pick != "" && classifierWhy(pick) != nil {
 			pick = ""
 		}
@@ -841,7 +841,7 @@ func patternTakes(entries []Entry, p string) int {
 // (AutoGroupOf) under the first provider here that serves it, in the
 // Providers order; "" when none does. A member's own effort goes with it.
 func memberHere(entries []Entry, all []Group, m string) string {
-	m = CanonicalRef(strings.TrimPrefix(strings.TrimSpace(m), "magpie/"))
+	m = CanonicalRef(strings.TrimPrefix(strings.TrimSpace(m), "sparrow/"))
 	m, _ = MemberAccount(m) // another magpie's account, never this one's
 	model, effort := memberEffortIn(entries, m)
 	if gid, ok := strings.CutPrefix(model, GroupPrefix); ok {

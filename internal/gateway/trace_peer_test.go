@@ -16,7 +16,7 @@ func TestGatewayTraceIsLoopbackOnly(t *testing.T) {
 
 	t.Run("this computer", func(t *testing.T) {
 		w := httptest.NewRecorder()
-		r := httptest.NewRequest("GET", "/v1/magpie/trace", nil)
+		r := httptest.NewRequest("GET", "/v1/sparrow/trace", nil)
 		r.RemoteAddr = "127.0.0.1:50123"
 		h.ServeHTTP(w, r)
 		if w.Code != 200 {
@@ -46,7 +46,7 @@ func TestGatewayTraceIsLoopbackOnly(t *testing.T) {
 	t.Run("through a proxy here", func(t *testing.T) {
 		for _, hdr := range []string{"X-Forwarded-For", "Cf-Connecting-IP", "Tailscale-User-Login"} {
 			w := httptest.NewRecorder()
-			r := httptest.NewRequest("GET", "/v1/magpie/trace", nil)
+			r := httptest.NewRequest("GET", "/v1/sparrow/trace", nil)
 			r.RemoteAddr = "127.0.0.1:50123"
 			r.Header.Set(hdr, "203.0.113.7")
 			h.ServeHTTP(w, r)
@@ -58,7 +58,7 @@ func TestGatewayTraceIsLoopbackOnly(t *testing.T) {
 
 	t.Run("another machine", func(t *testing.T) {
 		w := httptest.NewRecorder()
-		r := httptest.NewRequest("GET", "/v1/magpie/trace", nil)
+		r := httptest.NewRequest("GET", "/v1/sparrow/trace", nil)
 		r.RemoteAddr = "192.168.0.9:50123"
 		h.ServeHTTP(w, r)
 		if w.Code != 403 {

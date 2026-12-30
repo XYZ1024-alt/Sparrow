@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// #6708 (zzh11223311 on X): routing weighs a Remote magpie by the cards
+// #6708 (zzh11223311 on X): routing weighs a Remote sparrow by the cards
 // it tells, as last read here. Each window is read as the remote's
 // routing reads it (its span, the model it alone counts), the account
 // with the most left for the model when the remote has several, and

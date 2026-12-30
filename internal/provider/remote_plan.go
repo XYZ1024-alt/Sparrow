@@ -14,19 +14,19 @@ import (
 )
 
 // RemotePlanPath is the gateway's answer of where one of its routing
-// groups' requests would go now (GET /v1/magpie/plan?model=), as another
+// groups' requests would go now (GET /v1/sparrow/plan?model=), as another
 // magpie is told it: the groups in it, each member's provider and model
 // and how many accounts or keys serve it, never whose (enocxzlw on X: the
-// Routing page draws a Remote magpie's group under its leaf).
-const RemotePlanPath = "/v1/magpie/plan"
+// Routing page draws a Remote sparrow's group under its leaf).
+const RemotePlanPath = "/v1/sparrow/plan"
 
 // errRemoteNoPlan is a model the remote magpie has no routing group for,
 // one its key may not see, or a magpie too old to tell a group's plan.
-const errRemoteNoPlan = "the remote magpie tells no routing group by this name"
+const errRemoteNoPlan = "the remote sparrow tells no routing group by this name"
 
 // errRemotePlanHeld is a key held to a budget, models or accounts there,
 // which is told nothing of that magpie's accounts.
-const errRemotePlanHeld = "the remote magpie tells this gateway key nothing of its accounts"
+const errRemotePlanHeld = "the remote sparrow tells this gateway key nothing of its accounts"
 
 // remotePlanFor is how long a plan read is kept, and a failed read
 // remotePlanMiss: the Routing page asks on each redraw, and a remote
@@ -55,7 +55,7 @@ var (
 	remotePlanWaits = func() {}
 )
 
-// RemotePlan is the routing group model names on p, a Remote magpie, as
+// RemotePlan is the routing group model names on p, a Remote sparrow, as
 // it tells it to p's gateway key: the one whose fingerprint (KeyID) is
 // key, else p's first. A read is kept a while (remotePlanFor) and shared
 // by those asking at once; fresh asks again once the kept read is
@@ -63,7 +63,7 @@ var (
 // as a leaf, never an empty group.
 func RemotePlan(ctx context.Context, p Provider, key, model string, fresh bool) (json.RawMessage, error) {
 	if !p.IsRemoteMagpie() {
-		return nil, fmt.Errorf("%s isn't a Remote magpie", p.Name)
+		return nil, fmt.Errorf("%s isn't a Remote sparrow", p.Name)
 	}
 	secret := ""
 	for _, k := range append([]KeyAccount{{Key: p.Key}}, p.Keys...) {
@@ -142,7 +142,7 @@ func readRemotePlan(ctx context.Context, p Provider, secret, model string) (json
 	case res.StatusCode == http.StatusUnauthorized:
 		return nil, errors.New(errRemoteKey)
 	case res.StatusCode < 200 || res.StatusCode >= 300:
-		return nil, fmt.Errorf("remote magpie answered %d", res.StatusCode)
+		return nil, fmt.Errorf("remote sparrow answered %d", res.StatusCode)
 	}
 	var got struct {
 		Members []json.RawMessage `json:"members"`

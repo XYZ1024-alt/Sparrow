@@ -35,7 +35,7 @@ func TestSaveGroupClassifiers(t *testing.T) {
 		t.Fatalf("one: %q", got)
 	}
 	// several, a repeat and a blank among them
-	g.SetClassifiers([]string{" magpie/b/m", "a/m", "b/m", ""})
+	g.SetClassifiers([]string{" sparrow/b/m", "a/m", "b/m", ""})
 	if err := SaveGroup(g); err != nil {
 		t.Fatal(err)
 	}
@@ -126,7 +126,7 @@ func TestSaveGroupKeepsSwitchedOffClassifier(t *testing.T) {
 
 		// keeping the same classifier with magpie/ prefix and adding a live fallback succeeds
 		g.Routing, g.Note = Ordered, "updated"
-		g.SetClassifiers([]string{"a/m", " magpie/cls/judge "})
+		g.SetClassifiers([]string{"a/m", " sparrow/cls/judge "})
 		if err := SaveGroup(g); err != nil {
 			t.Fatalf("save with kept classifier + live fallback: %v", err)
 		}

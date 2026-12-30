@@ -8,8 +8,8 @@ import (
 	"time"
 )
 
-// A Remote magpie's allowance, for routing (#6708, zzh11223311 on X): a
-// group whose members are two Remote magpies, each with a Claude
+// A Remote sparrow's allowance, for routing (#6708, zzh11223311 on X): a
+// group whose members are two Remote sparrows, each with a Claude
 // subscription signed in there, had every member "not known" (used 0 in
 // the routing log), so Smart and Use before expiry went by the tokens
 // sent lately and stickiness alone. The other magpie already tells its
@@ -100,7 +100,7 @@ var remoteRouteReads struct {
 	m map[string]bool
 }
 
-// RemoteAllowance is what the Remote magpie p has left for model, its id
+// RemoteAllowance is what the Remote sparrow p has left for model, its id
 // there ("claude/claude-sonnet-5-5"), by the card of the provider serving
 // it there ("claude"; "relay" for "relay/strata/m" when no card of
 // relay/strata is told), as last read from p. inner is model as that
@@ -122,7 +122,7 @@ func RemoteAllowance(p Provider, model string, ask bool) (a Allowance, inner str
 // is of is signed in to a free plan there: a subscription's card whose
 // plan FreePlan names free. Free quota by expiry spends it before a paid
 // one, as it does an account of this magpie's own (#6708: weighRouted
-// asked only Account.Plan, which a Remote magpie has none of).
+// asked only Account.Plan, which a Remote sparrow has none of).
 func RemoteSeat(p Provider, model string, ask bool) (a Allowance, inner string, free, ok bool) {
 	if !p.IsRemoteMagpie() || p.Key == "" || p.Anthropic == "" {
 		return nil, "", false, false

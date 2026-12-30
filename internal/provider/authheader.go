@@ -75,7 +75,7 @@ func RetryOneAuth(p Provider, req *http.Request, res *http.Response, do func(*ht
 
 // learnMu is held while magpie carries what it learned of a provider into
 // providers.json (this header, a base's /v1, the picks its new list lacks
-// or a rule takes, its keys' models, the address a Remote magpie moved to):
+// or a rule takes, its keys' models, the address a Remote sparrow moved to):
 // lists are asked several at once (RefreshLists), and one that wrote the
 // file as it read it before another's write lost that one's. Nothing is
 // asked of a vendor under it.

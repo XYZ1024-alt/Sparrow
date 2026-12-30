@@ -46,7 +46,7 @@ func TestRemoteMagpiePrices(t *testing.T) {
 	}
 	gw := httptest.NewServer(lanGuard(New().Handler()))
 	t.Cleanup(gw.Close)
-	id, err := provider.Add(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-office", Chat: strings.TrimPrefix(gw.URL, "http://")})
+	id, err := provider.Add(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-office", Chat: strings.TrimPrefix(gw.URL, "http://")})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -136,7 +136,7 @@ func TestRemoteMagpiePricesTold(t *testing.T) {
 		}
 		if ask {
 			r.Header.Set(provider.PricesHeader, "1")
-			r.Header.Set("User-Agent", "magpie") // as a Remote magpie's list asks
+			r.Header.Set("User-Agent", "sparrow") // as a Remote sparrow's list asks
 		}
 		w := httptest.NewRecorder()
 		lanGuard(New().Handler()).ServeHTTP(w, r)
@@ -145,7 +145,7 @@ func TestRemoteMagpiePricesTold(t *testing.T) {
 		}
 		json.Unmarshal(w.Body.Bytes(), &v)
 		for _, m := range v.Data {
-			if _, ok := m["magpie_price"]; ok {
+			if _, ok := m["sparrow_price"]; ok {
 				return w.Code, true
 			}
 		}

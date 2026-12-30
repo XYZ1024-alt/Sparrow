@@ -51,19 +51,19 @@ const pushTakeMost = 15 * time.Minute
 // accounts. It answers r when not.
 func pushAllowed(w http.ResponseWriter, r *http.Request) bool {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "an update is pushed to magpie from another machine only when it is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key")
+		writeError(w, provider.Chat, http.StatusForbidden, "an update is pushed to sparrow from another machine only when it is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key")
 		return false
 	}
 	if fromBrowser(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie doesn't take an update a web page pushes")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow doesn't take an update a web page pushes")
 		return false
 	}
 	who := access.Caller(r.Context())
 	if who.KeyID == "" || who.ReadOnly {
-		writeError(w, provider.Chat, http.StatusUnauthorized, "pushing an update to magpie takes an enabled magpie gateway key with full access (Gateway → Gateway keys), sent as Authorization: Bearer <key> or x-api-key, from this computer too")
+		writeError(w, provider.Chat, http.StatusUnauthorized, "pushing an update to sparrow takes an enabled sparrow gateway key with full access (Gateway → Gateway keys), sent as Authorization: Bearer <key> or x-api-key, from this computer too")
 		return false
 	}
-	return !refuseHeld(w, r, "this gateway key is held to a budget, models or accounts, so it doesn't push updates to magpie: use a key with full access")
+	return !refuseHeld(w, r, "this gateway key is held to a budget, models or accounts, so it doesn't push updates to sparrow: use a key with full access")
 }
 
 // pushInfo answers GET update.PushPath: the version this magpie runs and
@@ -95,7 +95,7 @@ func (s *Server) takePush(w http.ResponseWriter, r *http.Request) {
 	who := access.Caller(r.Context())
 	p := selfPusher.Load()
 	if p == nil {
-		writeError(w, provider.Chat, http.StatusConflict, "this magpie was built from source, so it doesn't take a release")
+		writeError(w, provider.Chat, http.StatusConflict, "this sparrow was built from source, so it doesn't take a release")
 		return
 	}
 	asset, out := (*p).PushAsset()

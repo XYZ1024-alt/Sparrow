@@ -330,10 +330,10 @@ func readCheckins(path string) (map[string]WorkBuddyCheckin, error) {
 			if err == nil {
 				err = errors.New("it holds null")
 			}
-			err = fmt.Errorf("%s doesn't parse (%v): magpie leaves it as it is and checks in no account of it until it does", path, err)
+			err = fmt.Errorf("%s doesn't parse (%v): sparrow leaves it as it is and checks in no account of it until it does", path, err)
 		}
 	default:
-		err = fmt.Errorf("%s can't be read (%v): magpie leaves it as it is and checks in no account of it until it can", path, err)
+		err = fmt.Errorf("%s can't be read (%v): sparrow leaves it as it is and checks in no account of it until it can", path, err)
 	}
 	checkinsReadMu.Lock()
 	defer checkinsReadMu.Unlock()

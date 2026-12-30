@@ -39,7 +39,7 @@ type Record struct {
 	// ProviderAccount is the subscription account that answered the call,
 	// as the Routing trace names it (provider.Account.User: an email, a
 	// login): the one that took over after a failover, the one pinned by
-	// X-Magpie-Account. Never a token. "" for a key or a provider without
+	// X-Sparrow-Account. Never a token. "" for a key or a provider without
 	// an account, and in a record written before it was kept (#557).
 	ProviderAccount string `json:"providerAccount,omitempty"`
 	CallerKeyID     string `json:"callerKeyId,omitempty"`
@@ -89,7 +89,7 @@ type Record struct {
 	// were.
 	CacheWrite1h int `json:"cache_write_1h,omitempty"`
 	// CacheUnknown: the vendor counted no cache tokens for this call (a
-	// plugin's magpie_cache_unknown: Kiro caches but tells only credits),
+	// plugin's sparrow_cache_unknown: Kiro caches but tells only credits),
 	// so its CacheRead of 0 is not a miss. A hit rate leaves its prompt
 	// out (Totals.CacheUnknown, #3464). A record from before it was kept
 	// has none: its 0 still reads as a miss.
@@ -180,10 +180,10 @@ type Record struct {
 	// upstream's own end_turn or a cut (蓝猫 on Discord).
 	Stop string `json:"stop,omitempty"`
 	// Session is the conversation the call was part of, as its agent names
-	// it (X-Magpie-Session, or the session header Claude Code, Codex or
+	// it (X-Sparrow-Session, or the session header Claude Code, Codex or
 	// OpenCode sends): several sessions on one model told apart
 	Session string `json:"session,omitempty"`
-	// NativeSession retains the client header when X-Magpie-Session overrides it.
+	// NativeSession retains the client header when X-Sparrow-Session overrides it.
 	NativeSession string `json:"native_session,omitempty"`
 	// Subagent is the subagent that made the call, as its agent names it
 	// (Claude Code's x-claude-code-agent-id, the agentId of its
@@ -249,7 +249,7 @@ type Record struct {
 	// the conversation: a Codex subagent's (review, compact, guardian…)
 	Kind string `json:"kind,omitempty"`
 	// Via is the computer whose magpie passed the call on to this one (a
-	// Remote magpie provider there), Agent being the agent's on it; "" when
+	// Remote sparrow provider there), Agent being the agent's on it; "" when
 	// no other magpie forwarded it (including direct LAN/container clients).
 	Via string `json:"via,omitempty"`
 	// Archive is where the request archive keeps the call, "<date>/<id>"
@@ -261,7 +261,7 @@ type Record struct {
 	// call in usage.jsonl is
 	Computer string `json:"computer,omitempty"`
 	// Source is SourceReported for a call a client told magpie of through
-	// POST /v1/magpie/usage/requests (#1874), one that went straight to its
+	// POST /v1/sparrow/usage/requests (#1874), one that went straight to its
 	// vendor and that magpie never saw; "" for the gateway's own. Reported
 	// calls count in the totals and are told apart, and filtered, on the
 	// page.
@@ -281,7 +281,7 @@ type Record struct {
 	// connection gave it (the gateway trusts no forwarding header, so behind
 	// a proxy it is the proxy's): a loopback address for this computer. It
 	// stays on this computer: sync (SharedCalls) and the gateway's
-	// /v1/magpie/usage/requests leave it out. "" for a row kept before it
+	// /v1/sparrow/usage/requests leave it out. "" for a row kept before it
 	// was recorded, a call a client reported, or magpie's own.
 	ClientIP string `json:"client_ip,omitempty"`
 	// ClientFwd is the client the proxy at ClientIP said it passed on (a
@@ -963,7 +963,7 @@ func (t *Totals) countCache(r Record) {
 // CountsNoCache is whether a provider's vendor never counts cache tokens,
 // so a call of it with none recorded was not a miss: Kiro caches but tells
 // only credits. Calls kept before its plugin said so (opencode-kiro-auth
-// 0.1.16's magpie_cache_unknown) carry no CacheUnknown, and are read as
+// 0.1.16's sparrow_cache_unknown) carry no CacheUnknown, and are read as
 // having it (#3464). The provider is the built-in's id, or the plugin's
 // own when it is signed in under that.
 func CountsNoCache(provider string) bool {
@@ -1162,7 +1162,7 @@ func (r Record) ByMagpie() bool {
 	id := AgentOf(r.Agent)
 	// "magpie" as the agents know it; its own User-Agents (magpie-router/1,
 	// magpie-search/1) where they aren't loaded
-	return id == "magpie" || strings.HasPrefix(id, "magpie-")
+	return id == "sparrow" || strings.HasPrefix(id, "sparrow-")
 }
 
 // who is where a subscription's calls went as the account signed in

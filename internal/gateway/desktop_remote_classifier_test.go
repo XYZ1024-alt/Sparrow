@@ -15,7 +15,7 @@ import (
 // A Claude Desktop session on another magpie's Claude model keeps Claude
 // Code's own background requests on the model they name, as served by that
 // magpie: its auto mode's classifier asks for claude-sonnet-5 by Claude's
-// id, which the Remote magpie lists as office/claude/claude-sonnet-5, and
+// id, which the Remote sparrow lists as office/claude/claude-sonnet-5, and
 // went to the session's office/claude/claude-opus-5-5 instead (#2187,
 // SuInk: 9 sonnet calls answered by opus, 480K tokens of 1h cache written).
 // Desktop's title still follows the session, and a model the remote

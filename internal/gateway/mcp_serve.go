@@ -37,7 +37,7 @@ type mcpMessage struct {
 
 func mcpServes(w http.ResponseWriter, r *http.Request, what, server string) bool {
 	if !local(r) && !sharedWith(r) {
-		http.Error(w, what+" is served to another machine only when magpie is shared on the local network and the request carries a gateway key (Authorization: Bearer <key>)", http.StatusForbidden)
+		http.Error(w, what+" is served to another machine only when sparrow is shared on the local network and the request carries a gateway key (Authorization: Bearer <key>)", http.StatusForbidden)
 		return false
 	}
 	if o := r.Header.Get("Origin"); o != "" && !corsAllowed(o) {

@@ -21,7 +21,7 @@ type clientCertKey struct{}
 
 // clientCert is a provider's own TLS identity (#5596, clxsh: a magpie at
 // home behind an Nginx that asks for a client certificate, reached by
-// Remote magpie from the office): the PEM certificate and key it shows
+// Remote sparrow from the office): the PEM certificate and key it shows
 // the server, and the PEM CA its server's certificate may also be signed
 // by (a magpie's own, `magpie mtls`), at the hosts of its own base URLs.
 type clientCert struct {

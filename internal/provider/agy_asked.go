@@ -35,7 +35,7 @@ const agyPrintOnlyMin = "0.1.186"
 
 // errAgyNotAsked is what agy-cli's card and account rows say between the
 // readings the user asks for: keepLast shows the one kept under it.
-var errAgyNotAsked = errors.New("not read yet: magpie reads allowances only when you ask (for agy-cli, refresh the account)")
+var errAgyNotAsked = errors.New("not read yet: sparrow reads allowances only when you ask (for agy-cli, refresh the account)")
 
 // ErrUsageNotAsked is errAgyNotAsked, for the menu bar's tests.
 var ErrUsageNotAsked = errAgyNotAsked
@@ -47,7 +47,7 @@ const agyTUIID = "agy-tui"
 
 // errAgyTUINotAsked is what an agy-tui account's card and row say between
 // the readings the user asks for: keepLast shows the one kept under it.
-var errAgyTUINotAsked = errors.New("not read yet: magpie reads allowances only when you ask (for agy, refresh this account)")
+var errAgyTUINotAsked = errors.New("not read yet: sparrow reads allowances only when you ask (for agy, refresh this account)")
 
 // UsageReadWhenAsked says a usage card's provider (its PluginID) is read
 // only when the user refreshes it: agy-cli's and agy-tui's. The menu bar
@@ -72,7 +72,7 @@ const ErrUsageNotOn = errAgyNotOn
 // errAgyNotOn is a refresh of an account agy isn't signed in to that has
 // no home of its own, with Only switch agy's sign-in on (agyCanRefresh):
 // only the keyring's account is read of those.
-const errAgyNotOn = "agy isn't signed in to this account: magpie reads the usage of the account agy is on only"
+const errAgyNotOn = "agy isn't signed in to this account: sparrow reads the usage of the account agy is on only"
 
 // errAgyPluginOld is a refresh with an agy-cli too old to read with
 // `agy -p /usage` alone.
@@ -164,9 +164,9 @@ func agyOnAmong(ls []Login) (Login, string) {
 		}
 	}
 	if s.On != "" {
-		return Login{}, fmt.Sprintf("agy is signed in to %s, which isn't one of agy-cli's accounts in magpie", s.On)
+		return Login{}, fmt.Sprintf("agy is signed in to %s, which isn't one of agy-cli's accounts in sparrow", s.On)
 	}
-	return Login{}, "agy is signed in to no agy-cli account magpie has"
+	return Login{}, "agy is signed in to no agy-cli account sparrow has"
 }
 
 // agyCardFetches are agy-cli's cards: on a refresh of its card the user

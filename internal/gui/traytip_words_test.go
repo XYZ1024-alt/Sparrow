@@ -41,7 +41,7 @@ func TestTrayTooltipSaysWindowWordsAsTheCard(t *testing.T) {
 		t.Errorf("zh pooled tooltip = %q", tip)
 	}
 
-	// #10969: a Remote magpie key's issuer-limit window translates the
+	// #10969: a Remote sparrow key's issuer-limit window translates the
 	// "issuer" tag too, in every non-English language, keeping model patterns
 	// verbatim and respecting "window: Daily" over the update channel word.
 	issuerWant := map[string][2]string{
@@ -115,7 +115,7 @@ func TestPluginWindowWordsSaidInEveryLanguage(t *testing.T) {
 		"AI Q&A",                       // orcaterm
 		"5 hours", "7 days",
 		"Spending limit", // a ChatGPT workspace seat's (provider.CodexSpendLimit, #8431)
-		"window: issuer", // Remote magpie issued key's issuer-limit tag (#10969)
+		"window: issuer", // Remote sparrow issued key's issuer-limit tag (#10969)
 	}
 	for _, lang := range []string{"zh", "zh-TW", "ja", "de", "ko"} {
 		for _, w := range words {

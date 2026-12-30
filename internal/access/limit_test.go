@@ -142,7 +142,7 @@ func TestLimitSetAndReset(t *testing.T) {
 	Now = func() time.Time { return clock }
 	t.Cleanup(func() { Now = time.Now })
 	// a key as an older magpie kept it
-	old := `[{"id":"k1","name":"Old","secret":"sk-magpie-key-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","limit":{"period":"week","tokens":5000}}]`
+	old := `[{"id":"k1","name":"Old","secret":"sk-sparrow-key-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","limit":{"period":"week","tokens":5000}}]`
 	if err := os.MkdirAll(strings.TrimSuffix(Path(), "caller-keys.json"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -199,7 +199,7 @@ func TestLimitSetAndReset(t *testing.T) {
 		t.Fatalf("reset: %+v", l)
 	}
 	// the store reloads as a restart would
-	if who, ok := Authenticate("sk-magpie-key-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"); !ok || !who.Limit.Since.Equal(clock) {
+	if who, ok := Authenticate("sk-sparrow-key-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"); !ok || !who.Limit.Since.Equal(clock) {
 		t.Fatalf("after a reload: %+v", who.Limit)
 	}
 	set(&Limit{Period: "month", Tokens: 10})
@@ -291,7 +291,7 @@ func TestLimitHoursSetAndReset(t *testing.T) {
 	Now = func() time.Time { return clock }
 	t.Cleanup(func() { Now = time.Now })
 	k := Key{ID: "k2"}
-	keys := `[{"id":"k2","name":"Family","secret":"sk-magpie-key-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]`
+	keys := `[{"id":"k2","name":"Family","secret":"sk-sparrow-key-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]`
 	if err := os.MkdirAll(strings.TrimSuffix(Path(), "caller-keys.json"), 0o755); err != nil {
 		t.Fatal(err)
 	}

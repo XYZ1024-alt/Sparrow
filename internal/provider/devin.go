@@ -646,9 +646,9 @@ func DevinAuthAt(home string) (key, server string, err error) {
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
 			if home != "" {
-				return "", "", errors.New("this Devin account's sign-in is gone; add it again in magpie")
+				return "", "", errors.New("this Devin account's sign-in is gone; add it again in sparrow")
 			}
-			return "", "", errors.New("Devin isn't signed in; sign in from magpie's Providers page or run `devin auth login`")
+			return "", "", errors.New("Devin isn't signed in; sign in from sparrow's Providers page or run `devin auth login`")
 		}
 		return "", "", err
 	}

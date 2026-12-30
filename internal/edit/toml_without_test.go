@@ -32,7 +32,7 @@ y = 2
 
 [features]
 projects_view = true
-[model_providers.magpie]
+[model_providers.sparrow]
 name = "projects"
 `
 	got := string(TOMLWithout([]byte(src), "projects"))

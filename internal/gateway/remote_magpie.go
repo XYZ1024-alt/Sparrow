@@ -19,7 +19,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// A request passed on to another computer's magpie (a Remote magpie
+// A request passed on to another computer's magpie (a Remote sparrow
 // provider) goes as magpie's own, with magpie's User-Agent and the other
 // magpie's key, so that magpie knew it only as "magpie" (Jorben on Discord).
 // It now names the agent it came from (AgentHeader) and the computer
@@ -32,25 +32,25 @@ import (
 // agent by its User-Agent as well. No vendor is ever sent them: they come
 // off every request as it arrives, and go on only to a remote magpie.
 const (
-	AgentHeader = "X-Magpie-Agent"
-	ViaHeader   = "X-Magpie-Via"
+	AgentHeader = "X-Sparrow-Agent"
+	ViaHeader   = "X-Sparrow-Via"
 	// ViaIDHeader is the stable usage.Computer id of the magpie that
 	// originated the forwarded request (#10790), so the serving magpie can
 	// deduplicate synced usage even when the sender's display name was set
 	// by hand or Via fell back to the caller's IP address.
-	ViaIDHeader = "X-Magpie-Via-ID"
+	ViaIDHeader = "X-Sparrow-Via-ID"
 	// HopsHeader is how many magpies a request was passed on through
 	// before it came here. Two magpies each the other's remote (cdredfox
-	// on Discord), or one that is its own (a Remote magpie provider sync
+	// on Discord), or one that is its own (a Remote sparrow provider sync
 	// brought to the computer it names, hanslin1666), could pass a request
 	// round and round, masked again on each pass: one passed on through
 	// catalog.MaxVia magpies is answered 508 Loop Detected instead.
-	HopsHeader = "X-Magpie-Hops"
+	HopsHeader = "X-Sparrow-Hops"
 	// ClientUAHeader is the User-Agent the agent sent, on a request
 	// passed on to a remote magpie as magpie's own: that magpie sends its
 	// key+URL providers the agent's, as this one would have (nb5p on
 	// Discord). Taken, like AgentHeader, only from a magpie's request.
-	ClientUAHeader = "X-Magpie-User-Agent"
+	ClientUAHeader = "X-Sparrow-User-Agent"
 	// ClaudeCacheTTLHeader is how long the prompt cache of a Claude Code
 	// request is to be kept, as the user of the computer Claude Code runs
 	// on picked it: "5m", "1h", or "default" for no pick. Claude Code
@@ -58,23 +58,23 @@ const (
 	// magpie's Claude relay can't tell a pick from its marks
 	// (claudeTTLOf, runTTLFor; linkaww). Taken only from a magpie's
 	// request.
-	ClaudeCacheTTLHeader = "X-Magpie-Claude-Cache-TTL"
+	ClaudeCacheTTLHeader = "X-Sparrow-Claude-Cache-TTL"
 	// MaskedAsHeader says the magpie that passed a request on masked it
 	// already, by the settings masking.Fingerprint names: this one masks
 	// it again only when its own differ (maskedBefore). Taken only from a
 	// magpie's request.
-	MaskedAsHeader = "X-Magpie-Masked-As"
+	MaskedAsHeader = "X-Sparrow-Masked-As"
 	// ViaChainHeader is the computers a request came through before it
 	// reached this one, comma-separated: the agent's first (ViaHeader's),
 	// then each magpie that passed it on. A plugin is told them
 	// (tellCaller). A magpie that sends only ViaHeader is taken as a chain
 	// of that one. Taken only from a magpie's request.
-	ViaChainHeader = "X-Magpie-Via-Chain"
+	ViaChainHeader = "X-Sparrow-Via-Chain"
 )
 
 // caller is who a request is recorded as: its agent, and the computer it
 // was passed on from, "" for this one. session and native are the session
-// the caller named (sessionOf's X-Magpie-Session, and the agent's own
+// the caller named (sessionOf's X-Sparrow-Session, and the agent's own
 // header nativeSessionOf takes, by its name), passed on to a remote magpie
 // with the request (#672).
 type caller struct {
@@ -173,7 +173,7 @@ func remoteHeld(next http.Handler) http.Handler {
 	})
 }
 
-// passOnHold puts on req, a request to the Remote magpie p, the accounts
+// passOnHold puts on req, a request to the Remote sparrow p, the accounts
 // of p's own ctx's caller is held to (access.Identity.RemoteHeld), for p
 // to hold it to them (remoteHeld there), and takes off any it carried.
 // It fails, and nothing may be sent, when the caller is held to some of
@@ -187,7 +187,7 @@ func passOnHold(ctx context.Context, req *http.Request, p provider.Provider) err
 	}
 	if !provider.RemoteHolds(ctx, p) {
 		name := cmp.Or(p.Name, p.ID)
-		return fmt.Errorf("this request is held to some of %s's own accounts, and %s hasn't said it holds a request to them (a magpie from before, or not reached): update magpie there", name, name)
+		return fmt.Errorf("this request is held to some of %s's own accounts, and %s hasn't said it holds a request to them (a sparrow from before, or not reached): update sparrow there", name, name)
 	}
 	req.Header.Set(provider.RemoteHeldHeader, strings.Join(held, ","))
 	return nil
@@ -203,7 +203,7 @@ func withCaller(next http.Handler) http.Handler {
 			return
 		}
 		if c.hops >= catalog.MaxVia {
-			writeError(w, protoOfPath(r.URL.Path), http.StatusLoopDetected, "this request went round magpies that are each other's Remote magpie "+strconv.Itoa(c.hops)+" times: on one of them, turn off or remove the Remote magpie provider that points back")
+			writeError(w, protoOfPath(r.URL.Path), http.StatusLoopDetected, "this request went round sparrows that are each other's Remote sparrow "+strconv.Itoa(c.hops)+" times: on one of them, turn off or remove the Remote sparrow provider that points back")
 			return
 		}
 		ctx := context.WithValue(r.Context(), callerCtx{}, c)
@@ -373,7 +373,7 @@ func boundedSession(v string) string {
 // passOnCaller names, on a request to a remote magpie, the agent it is for
 // and the computer it comes from: the one it was passed on from, else this.
 // The session the caller named goes on too, as it named it — magpie's
-// X-Magpie-Session and the agent's own header (session_id, …) — so the
+// X-Sparrow-Session and the agent's own header (session_id, …) — so the
 // other magpie records the call under it and keeps a conversation on its
 // account by it rather than by its first message (#672). Only a remote
 // magpie is sent them; a vendor never is. It is asked, too, to name the

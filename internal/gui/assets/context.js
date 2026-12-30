@@ -270,7 +270,7 @@
   // of the window. The map is the default; the grid is kept for those who
   // had it.
   let ctxLook = "map";
-  try { if (localStorage.getItem("magpie.ctxLook") === "grid") ctxLook = "grid"; } catch {}
+  try { if (localStorage.getItem("sparrow.ctxLook") === "grid") ctxLook = "grid"; } catch {}
 
   // squarify lays vals ([{v}]) in the rect x, y, w, h as rects whose sides
   // are as near alike as it can (Bruls, Huizing, van Wijk), in vals' order
@@ -408,7 +408,7 @@
   // head alone with how full the window is, so the request list has room
   // (0xBCD18E on X: it took most of the height)
   let ctxShut = false;
-  try { ctxShut = localStorage.getItem("magpie.ctxShut") === "1"; } catch {}
+  try { ctxShut = localStorage.getItem("sparrow.ctxShut") === "1"; } catch {}
   // opts.open: this request was opened to see its context window (the
   // Usage page's Context tab), so it shows unfolded, it alone: the next
   // request drawn in the card takes the reader's choice again
@@ -653,7 +653,7 @@
     const setLook = (k) => {
       if (viz.dataset.look === k) return;
       ctxLook = k;
-      try { localStorage.setItem("magpie.ctxLook", k); } catch {}
+      try { localStorage.setItem("sparrow.ctxLook", k); } catch {}
       const quiet = opts.still || calm();
       const h0 = viz.offsetHeight;
       tip.hidden = true;
@@ -762,7 +762,7 @@
           card.classList.toggle("shut", ctxShut);
           tip.hidden = true;
           e.currentTarget.setAttribute("aria-expanded", String(!ctxShut));
-          try { localStorage.setItem("magpie.ctxShut", ctxShut ? "1" : "0"); } catch {}
+          try { localStorage.setItem("sparrow.ctxShut", ctxShut ? "1" : "0"); } catch {}
           opts.onFold?.(ctxShut);
         };
         title = fold;
@@ -1014,7 +1014,7 @@
 
   const CTX_RANGES = [["1", "Today"], ["7", "7 days"], ["30", "30 days"]];
   let ctxDays = "7";
-  try { const d = localStorage.getItem("magpie.ctxDays"); if (CTX_RANGES.some(([id]) => id === d)) ctxDays = d; } catch {}
+  try { const d = localStorage.getItem("sparrow.ctxDays"); if (CTX_RANGES.some(([id]) => id === d)) ctxDays = d; } catch {}
   let ctxData = null, ctxJSON = "", ctxRead = 0, ctxOpen = "", ctxAgent = "all";
   // the days the pane shows "Reading…" for: a second read before the history
   // answers (the page opened, then the first state's refresh) leaves it be,
@@ -1544,7 +1544,7 @@
     // theirs, so no row of its own stands empty above the pane
     $("#ctxRange")?.replaceChildren(segs(CTX_RANGES.map(([id, n]) => [id, t(n)]), ctxDays, (id) => {
       ctxDays = id;
-      try { localStorage.setItem("magpie.ctxDays", id); } catch {}
+      try { localStorage.setItem("sparrow.ctxDays", id); } catch {}
       loadContext();
     }));
     pane.replaceChildren();

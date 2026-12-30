@@ -46,7 +46,7 @@ func chatDeltaInPlace(data string) (p chatPiece, ok bool) {
 			bit, ok = 8, v[0] == 'n'
 		case `"error"`:
 			bit, ok = 16, v[0] == 'n'
-		case `"magpie_search"`:
+		case `"sparrow_search"`:
 			bit, ok = 32, v[0] == 'n'
 		default:
 			ok = liveOtherKey(k)

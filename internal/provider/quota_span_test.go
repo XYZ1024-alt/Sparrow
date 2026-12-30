@@ -10,7 +10,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
-// A window's runsOutAt reached QuotaWindow, and the card /v1/magpie/quotas
+// A window's runsOutAt reached QuotaWindow, and the card /v1/sparrow/quotas
 // and magpie quota --json tell is made of QuotaSpan: quotaReport built each
 // span field by field without it, so a WorkBuddy account's credits, which
 // end package by package (a free account's with no reset at all), said
@@ -51,7 +51,7 @@ func TestCreditsRunningOutReachTheQuotaReport(t *testing.T) {
 
 // Every field of a window that is sent as JSON is carried onto the span the
 // report tells, or is named here as left out on purpose: a field added to
-// QuotaWindow can't again be dropped on the way to /v1/magpie/quotas
+// QuotaWindow can't again be dropped on the way to /v1/sparrow/quotas
 // without anyone deciding it (#3762 was RunsOutAt).
 func TestQuotaSpanCarriesEveryWindowField(t *testing.T) {
 	leftOut := map[string]string{

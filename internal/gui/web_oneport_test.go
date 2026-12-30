@@ -60,7 +60,7 @@ func onePortCall(t *testing.T, h http.Handler, method, target, peer, host, cooki
 		r.Header.Set(hdr[i], hdr[i+1])
 	}
 	if cookie != "" {
-		r.AddCookie(&http.Cookie{Name: "magpie_web_3430", Value: cookie})
+		r.AddCookie(&http.Cookie{Name: "sparrow_web_3430", Value: cookie})
 	}
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, r)

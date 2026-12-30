@@ -33,7 +33,6 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/klauspost/compress/zstd"
 	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 	"github.com/XYZ1024-alt/Sparrow/internal/bridgesid"
 	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
@@ -42,6 +41,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/klauspost/compress/zstd"
 )
 
 // Tokens is a count of tokens. Input excludes what was read from cache.
@@ -475,7 +475,7 @@ type day struct {
 // (library.RouterSkill). Calling it up only lists the skills behind it,
 // and the one the agent then reads is counted (routedSkill), so it isn't
 // counted as a skill of its own: every routed use would be counted twice.
-const routerSkill = "magpie-skills"
+const routerSkill = "sparrow-skills"
 
 // RouterName is the name the user gave the router's skill in place of
 // routerSkill (library's SkillRouterName, qingnianxiaozhe on X), "" for
@@ -510,9 +510,9 @@ func (s *state) tool(at time.Time, name, skill string) {
 }
 
 // routedSkill is the skill a read of path calls up through magpie's
-// skill router (library's skill_router.go): an agent given magpie-skills
+// skill router (library's skill_router.go): an agent given sparrow-skills
 // (or the name the user gave it) reads a skill's SKILL.md under
-// magpie-skills/.skills/<name>/ with its file tool, not its Skill tool.
+// sparrow-skills/.skills/<name>/ with its file tool, not its Skill tool.
 // "" for any other path.
 func routedSkill(path string) string {
 	p := strings.ReplaceAll(path, `\`, "/")
@@ -2382,7 +2382,7 @@ func List(limit int) []Session {
 // listKeptFor. When that number is made, the listing is still the one
 // the caller had it with, and no copy of it is given (same). The Sessions
 // page asks for every session each 15 s, and an unchanged list was
-// copied, rowed, encoded and hashed again, only to answer X-Magpie-Same.
+// copied, rowed, encoded and hashed again, only to answer X-Sparrow-Same.
 func ListUnless(limit, made int) (out []Session, now int, same bool) {
 	// read before the locks: it reads settings.json
 	alias := provider.UsageAlias()

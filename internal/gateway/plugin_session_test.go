@@ -86,7 +86,7 @@ func TestPluginToldTheSession(t *testing.T) {
 			}
 			for _, h := range sent {
 				for k, vs := range h {
-					if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+					if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 						t.Errorf("the vendor got %s: %q", k, vs)
 					}
 				}
@@ -130,9 +130,9 @@ func TestPluginToldTheSession(t *testing.T) {
 			{"claude code's overlong parent is ignored", map[string]string{"X-Claude-Code-Session-Id": "cc-s1", "X-Claude-Code-Agent-Id": "agent-7", "X-Claude-Code-Parent-Agent-Id": tooLong}, "cc-s1", "agent-7", ""},
 			{"claude code's control-char parent is ignored", map[string]string{"X-Claude-Code-Session-Id": "cc-s1", "X-Claude-Code-Agent-Id": "agent-7", "X-Claude-Code-Parent-Agent-Id": "bad\nid"}, "cc-s1", "agent-7", ""},
 			{"claude code's orphan parent on lead is omitted", map[string]string{"X-Claude-Code-Session-Id": "cc-s1", "X-Claude-Code-Parent-Agent-Id": "agent-7"}, "cc-s1", "", ""},
-			{"claude code's forged X-Magpie-Parent-Subagent on lead is dropped", map[string]string{"X-Claude-Code-Session-Id": "cc-s1", "X-Magpie-Parent-Subagent": "forged"}, "cc-s1", "", ""},
-			{"claude code's forged X-Magpie-Parent-Subagent on direct child is dropped", map[string]string{"X-Claude-Code-Session-Id": "cc-s1", "X-Claude-Code-Agent-Id": "agent-7", "X-Magpie-Parent-Subagent": "forged"}, "cc-s1", "agent-7", ""},
-			{"magpie's own session header first", map[string]string{"X-Magpie-Session": "mine", "X-Claude-Code-Session-Id": "cc-s1"}, "mine", "", ""},
+			{"claude code's forged X-Sparrow-Parent-Subagent on lead is dropped", map[string]string{"X-Claude-Code-Session-Id": "cc-s1", "X-Sparrow-Parent-Subagent": "forged"}, "cc-s1", "", ""},
+			{"claude code's forged X-Sparrow-Parent-Subagent on direct child is dropped", map[string]string{"X-Claude-Code-Session-Id": "cc-s1", "X-Claude-Code-Agent-Id": "agent-7", "X-Sparrow-Parent-Subagent": "forged"}, "cc-s1", "agent-7", ""},
+			{"magpie's own session header first", map[string]string{"X-Sparrow-Session": "mine", "X-Claude-Code-Session-Id": "cc-s1"}, "mine", "", ""},
 			{"opencode", map[string]string{"X-Opencode-Session": "ses_1"}, "ses_1", "", ""},
 			{"grok build", map[string]string{"X-Grok-Session-Id": "01f3b2c8-7d44-4e1a-9c60-5a12edf75ce8", "X-Grok-Conv-Id": "01f3b2c8-7d44-4e1a-9c60-5a12edf75ce8", "X-Grok-Conv-Group-Id": "b6170fa2-4ecd-4f0b-a318-c7d2a12fcef8"}, "01f3b2c8-7d44-4e1a-9c60-5a12edf75ce8", "", ""},
 			{"grok build before a session", map[string]string{"X-Grok-Session-Id": "", "X-Grok-Conv-Id": "", "X-Grok-Conv-Group-Id": "b6170fa2-4ecd-4f0b-a318-c7d2a12fcef8"}, "", "", ""},
@@ -338,11 +338,11 @@ func TestPluginToldTheSession(t *testing.T) {
 				subagent: "codex-grand-1",
 			},
 			{
-				name: "codex subagent with explicit X-Magpie-Session matching child thread keeps subagent",
+				name: "codex subagent with explicit X-Sparrow-Session matching child thread keeps subagent",
 				headers: map[string]string{
 					"User-Agent":               codexUA,
 					"originator":               "codex_exec",
-					"X-Magpie-Session":         "codex-child-1",
+					"X-Sparrow-Session":        "codex-child-1",
 					"session-id":               "codex-root",
 					"thread-id":                "codex-child-1",
 					"x-codex-parent-thread-id": "codex-root",
@@ -353,11 +353,11 @@ func TestPluginToldTheSession(t *testing.T) {
 				subagent: "codex-child-1",
 			},
 			{
-				name: "codex grandchild with explicit X-Magpie-Session matching child thread keeps subagent and parent",
+				name: "codex grandchild with explicit X-Sparrow-Session matching child thread keeps subagent and parent",
 				headers: map[string]string{
 					"User-Agent":               codexUA,
 					"originator":               "codex_exec",
-					"X-Magpie-Session":         "codex-grand-1",
+					"X-Sparrow-Session":        "codex-grand-1",
 					"session-id":               "codex-root",
 					"thread-id":                "codex-grand-1",
 					"x-codex-parent-thread-id": "codex-child-1",
@@ -425,40 +425,40 @@ func TestPluginToldTheSession(t *testing.T) {
 				subagent: "codex-grand-5",
 			},
 			{
-				name: "codex forged X-Magpie-Subagent on lead is dropped",
+				name: "codex forged X-Sparrow-Subagent on lead is dropped",
 				headers: map[string]string{
-					"User-Agent":        codexUA,
-					"originator":        "codex_exec",
-					"session-id":        "codex-root",
-					"thread-id":         "codex-root",
-					"X-Magpie-Subagent": "forged",
-					"x-codex-window-id": "codex-root:0",
+					"User-Agent":         codexUA,
+					"originator":         "codex_exec",
+					"session-id":         "codex-root",
+					"thread-id":          "codex-root",
+					"X-Sparrow-Subagent": "forged",
+					"x-codex-window-id":  "codex-root:0",
 				},
 				session: "codex-root",
 			},
 			{
-				name: "codex forged X-Magpie-Parent-Subagent on lead is dropped",
+				name: "codex forged X-Sparrow-Parent-Subagent on lead is dropped",
 				headers: map[string]string{
-					"User-Agent":               codexUA,
-					"originator":               "codex_exec",
-					"session-id":               "codex-root",
-					"thread-id":                "codex-root",
-					"X-Magpie-Parent-Subagent": "forged",
-					"x-codex-window-id":        "codex-root:0",
+					"User-Agent":                codexUA,
+					"originator":                "codex_exec",
+					"session-id":                "codex-root",
+					"thread-id":                 "codex-root",
+					"X-Sparrow-Parent-Subagent": "forged",
+					"x-codex-window-id":         "codex-root:0",
 				},
 				session: "codex-root",
 			},
 			{
-				name: "codex forged X-Magpie-Parent-Subagent on direct child is dropped",
+				name: "codex forged X-Sparrow-Parent-Subagent on direct child is dropped",
 				headers: map[string]string{
-					"User-Agent":               codexUA,
-					"originator":               "codex_exec",
-					"session-id":               "codex-root",
-					"thread-id":                "codex-child-1",
-					"x-codex-parent-thread-id": "codex-root",
-					"x-openai-subagent":        "collab_spawn",
-					"X-Magpie-Parent-Subagent": "forged",
-					"x-codex-window-id":        "codex-child-1:0",
+					"User-Agent":                codexUA,
+					"originator":                "codex_exec",
+					"session-id":                "codex-root",
+					"thread-id":                 "codex-child-1",
+					"x-codex-parent-thread-id":  "codex-root",
+					"x-openai-subagent":         "collab_spawn",
+					"X-Sparrow-Parent-Subagent": "forged",
+					"x-codex-window-id":         "codex-child-1:0",
 				},
 				session:  "codex-root",
 				subagent: "codex-child-1",
@@ -572,10 +572,10 @@ func TestPluginToldTheSession(t *testing.T) {
 				subagent: "ses_child",
 			},
 			{
-				name: "opencode 1 subagent respects explicit X-Magpie-Session",
+				name: "opencode 1 subagent respects explicit X-Sparrow-Session",
 				headers: map[string]string{
 					"User-Agent":                   oc1UA,
-					"X-Magpie-Session":             "mine",
+					"X-Sparrow-Session":            "mine",
 					"x-opencode-session-id":        "ses_child",
 					"x-opencode-parent-session-id": "ses_root",
 					"x-session-affinity":           "ses_child",
@@ -584,10 +584,10 @@ func TestPluginToldTheSession(t *testing.T) {
 				subagent: "ses_child",
 			},
 			{
-				name: "opencode 1 subagent with explicit X-Magpie-Session matching child keeps subagent",
+				name: "opencode 1 subagent with explicit X-Sparrow-Session matching child keeps subagent",
 				headers: map[string]string{
 					"User-Agent":                   oc1UA,
-					"X-Magpie-Session":             "ses_child",
+					"X-Sparrow-Session":            "ses_child",
 					"x-opencode-session-id":        "ses_child",
 					"x-opencode-parent-session-id": "ses_root",
 					"x-session-affinity":           "ses_child",
@@ -661,7 +661,7 @@ func TestPluginToldTheSession(t *testing.T) {
 		}
 		for _, h := range got {
 			for k, vs := range h {
-				if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+				if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 					t.Errorf("the vendor got %s: %q", k, vs)
 				}
 			}
@@ -703,7 +703,7 @@ func TestPluginToldTheSession(t *testing.T) {
 		}
 		for _, h := range got {
 			for k, vs := range h {
-				if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+				if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 					t.Errorf("the vendor got %s: %q", k, vs)
 				}
 			}
@@ -721,7 +721,7 @@ func TestPluginToldTheSession(t *testing.T) {
 		got = nil
 		mu.Unlock()
 		ctx := context.WithValue(withCodexPluginSubagent(context.Background(), "codex-grand-1", "codex-child-1"), callerCtx{}, caller{agent: "codex"})
-		r := httptest.NewRequestWithContext(ownAsk(magpieChose(ctx)), "POST", "http://magpie/v1/messages", nil)
+		r := httptest.NewRequestWithContext(ownAsk(magpieChose(ctx)), "POST", "http://sparrow/v1/messages", nil)
 		r.Header.Set("Content-Type", "application/json")
 		r.Header.Set("User-Agent", SearchAgent)
 		rec := httptest.NewRecorder()

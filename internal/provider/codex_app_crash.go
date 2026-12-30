@@ -126,12 +126,12 @@ func codexAppCrashStep(ctx context.Context, now time.Time, busy func() (int, tim
 	// came back (its Try again) and is in use, never cut short
 	if busy != nil {
 		if n, last := busy(); n > 0 || last.After(at) {
-			log.Printf("codex: the Codex app showed its error page after magpie restarted its app-server, and has sent since; left as it is")
+			log.Printf("codex: the Codex app showed its error page after sparrow restarted its app-server, and has sent since; left as it is")
 			return
 		}
 	}
 	if codexTurnRunning(home, now, at) {
-		log.Printf("codex: the Codex app showed its error page after magpie restarted its app-server, and a Codex turn runs since; left as it is")
+		log.Printf("codex: the Codex app showed its error page after sparrow restarted its app-server, and a Codex turn runs since; left as it is")
 		return
 	}
 	lctx, cancel := context.WithTimeout(ctx, codexAppListWait)
@@ -149,10 +149,10 @@ func codexAppCrashStep(ctx context.Context, now time.Time, busy func() (int, tim
 		err = CodexAppRelaunch(ctx)
 	}
 	if err == nil {
-		log.Printf("codex: the Codex app showed its error page after magpie restarted its app-server; quit it and opened it again")
+		log.Printf("codex: the Codex app showed its error page after sparrow restarted its app-server; quit it and opened it again")
 		return
 	}
-	log.Printf("codex: the Codex app showed its error page after magpie restarted its app-server; reopening it: %v", err)
+	log.Printf("codex: the Codex app showed its error page after sparrow restarted its app-server; reopening it: %v", err)
 	c.Lock()
 	c.snag, c.snagPids = true, pids
 	c.Unlock()
@@ -166,6 +166,6 @@ func codexAppUnsnag() {
 }
 
 var (
-	errNoRelaunch  = errors.New("magpie doesn't reopen the Codex app here")
-	errRelaunchOff = errors.New("left to the user: Restart the Codex app when magpie switches its account is off")
+	errNoRelaunch  = errors.New("sparrow doesn't reopen the Codex app here")
+	errRelaunchOff = errors.New("left to the user: Restart the Codex app when sparrow switches its account is off")
 )

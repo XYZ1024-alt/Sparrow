@@ -8,12 +8,12 @@ import (
 )
 
 // An update is asked of the other magpies this one uses before it is
-// downloaded (internal/update/upstream.go): each Remote magpie switched
+// downloaded (internal/update/upstream.go): each Remote sparrow switched
 // on, at its address and then its others, with its key. What one sends
 // is checked against the checksum signed for the release.
 func init() { update.Upstreams = updateUpstreams }
 
-// updateUpstreams are the Remote magpies switched on, in the order they
+// updateUpstreams are the Remote sparrows switched on, in the order they
 // were added, each address once.
 func updateUpstreams() []update.Upstream {
 	var out []update.Upstream

@@ -136,10 +136,10 @@ func UsageUnread(agent string) string {
 			// the account agy is on by itself where agy has `agy usage`
 			// (agy_auto_read.go); each account when the user asks
 			// (agy_asked.go)
-			why = "usage read when you ask (magpie quota refresh agy-cli [<account>]), and for the account agy is on every 10 minutes with agy " + agyUsageCmdMin + " or later"
+			why = "usage read when you ask (sparrow quota refresh agy-cli [<account>]), and for the account agy is on every 10 minutes with agy " + agyUsageCmdMin + " or later"
 		case agyTUIID:
 			// read when the user asks, each account (agyTUICardFetches)
-			why = "usage read only when you ask: magpie quota refresh agy-tui <account>"
+			why = "usage read only when you ask: sparrow quota refresh agy-tui <account>"
 		}
 		if pp.ID == agyCLIID && agyAutoSwitching() {
 			why += "; Switch by itself reads the account agy is on, and app.log says why it didn't switch"
@@ -147,7 +147,7 @@ func UsageUnread(agent string) string {
 		return why
 	}
 	if agent == "antigravity" && BuiltinRetired(agent) {
-		return "retired: these sign-ins serve nothing and aren't read; agy's accounts are agy-cli's (magpie accounts agy-cli)"
+		return "retired: these sign-ins serve nothing and aren't read; agy's accounts are agy-cli's (sparrow accounts agy-cli)"
 	}
 	return ""
 }
@@ -186,7 +186,7 @@ func isAgyAutoReadCtx(ctx context.Context) bool {
 }
 
 // errUsageWithheld is a usageWithheld provider's reading asked for anyway.
-const errUsageWithheld = "magpie doesn't read this provider's usage"
+const errUsageWithheld = "sparrow doesn't read this provider's usage"
 
 // signInGone is a plugin's usage saying the account's sign-in is gone.
 var signInGone = lazyre.New(`(?i)sign-in has (expired|lapsed)|sign in again`)

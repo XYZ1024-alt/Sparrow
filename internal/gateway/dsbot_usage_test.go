@@ -15,7 +15,7 @@ func TestDsBotDshSemantics(t *testing.T) {
 		t.Fatal(err)
 	}
 	r := httptest.NewRequest("GET", "/v1/models", nil)
-	r.Header.Set("Authorization", "Bearer magpie-ds-bot")
+	r.Header.Set("Authorization", "Bearer sparrow-ds-bot")
 	r.Header.Set("User-Agent", dshUA)
 	if got := callerOf(r).agent; got != "ds-bot" {
 		t.Fatalf("DS Bot caller = %q", got)
@@ -50,7 +50,7 @@ func TestDshDesktopDshSemantics(t *testing.T) {
 		t.Fatal(err)
 	}
 	r := httptest.NewRequest("GET", "/v1/models", nil)
-	r.Header.Set("Authorization", "Bearer magpie-dsh-desktop")
+	r.Header.Set("Authorization", "Bearer sparrow-dsh-desktop")
 	r.Header.Set("User-Agent", dshUA)
 	if got := callerOf(r).agent; got != "dsh-desktop" {
 		t.Fatalf("DSH Desktop caller = %q", got)

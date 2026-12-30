@@ -214,10 +214,10 @@ func dshGatewayProvider(src dshSource) bool {
 		return false
 	}
 	switch p {
-	case "magpie", "magpie-responses", "magpie-anthropic", "magpie-gemini", "dial":
+	case "sparrow", "sparrow-responses", "sparrow-anthropic", "sparrow-gemini", "dial":
 		return true
 	}
 	// a route per provider, written with Provider before model names
 	// (agent.dshByPrefix)
-	return strings.HasPrefix(p, "magpie-by-") && len(p) > len("magpie-by-")
+	return strings.HasPrefix(p, "sparrow-by-") && len(p) > len("sparrow-by-")
 }

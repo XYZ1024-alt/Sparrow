@@ -82,7 +82,7 @@ func TestUsageRowsKeepTheClientsAddress(t *testing.T) {
 
 	// the gateway's API leaves them out, for this computer and another
 	for _, from := range []string{"127.0.0.1:5000", "192.168.1.9:6000"} {
-		c, b := do("GET", "/v1/magpie/usage/requests?period=all", from, nil, "Authorization", "Bearer "+secrets[0])
+		c, b := do("GET", "/v1/sparrow/usage/requests?period=all", from, nil, "Authorization", "Bearer "+secrets[0])
 		var page usageapi.Ledger
 		if c != 200 || json.Unmarshal([]byte(b), &page) != nil || len(page.Rows) != 3 {
 			t.Fatal("requests from", from, c, b)

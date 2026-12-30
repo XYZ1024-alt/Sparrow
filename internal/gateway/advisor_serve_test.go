@@ -475,7 +475,7 @@ func TestAdvisedHere(t *testing.T) {
 }
 
 // Claude Desktop and other agents send the advisor model under their listed
-// aliases or spellings (mythos-magpie-<n>, magpie-<n>.anthropic.<model>,
+// aliases or spellings (mythos-sparrow-<n>, magpie-<n>.anthropic.<model>,
 // anthropic/magpie-<n>, desktopTierAlias, flat ~, dashed Claude versions,
 // :effort, [1m], un-restarted DesktopTiers picks, and auto/ refs with auto
 // groups off): advisedHere, readAdvised and translate resolve it via
@@ -506,7 +506,7 @@ func TestAdvisorDesktopAliasServed(t *testing.T) {
 			relayOpusAlias = DesktopID(e)
 		}
 	}
-	if !strings.HasPrefix(execAlias, "anthropic/magpie-") || !strings.HasPrefix(advAlias, "mythos-magpie-") || !strings.HasPrefix(relayOpusAlias, "magpie-") {
+	if !strings.HasPrefix(execAlias, "anthropic/magpie-") || !strings.HasPrefix(advAlias, "mythos-sparrow-") || !strings.HasPrefix(relayOpusAlias, "magpie-") {
 		t.Fatalf("unexpected desktop aliases: exec=%q adv=%q relayOpus=%q", execAlias, advAlias, relayOpusAlias)
 	}
 

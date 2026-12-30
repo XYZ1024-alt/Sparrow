@@ -336,7 +336,7 @@ func AccountNames() map[string]string {
 			out[p.ID+"/"+a.ID] = p.ID + "/" + a.Shown(p)
 		}
 	}
-	// a Remote magpie's own accounts, as last read (RemoteAccountNames)
+	// a Remote sparrow's own accounts, as last read (RemoteAccountNames)
 	for k, v := range RemoteAccountNames() {
 		out[k] = v
 	}

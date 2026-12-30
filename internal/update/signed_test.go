@@ -30,7 +30,7 @@ func signedRelease(t *testing.T, v string, files map[string]string) *Release {
 		sums.WriteString(hex.EncodeToString(h[:]) + "  " + name + "\n")
 		rel.Assets[name] = Asset{URL: "https://x/" + name, SHA256: hex.EncodeToString(h[:])}
 	}
-	sig := ed25519.Sign(priv, []byte("magpie release "+v+"\n"+sums.String()))
+	sig := ed25519.Sign(priv, []byte("sparrow release "+v+"\n"+sums.String()))
 	rel.Signed = &Signed{Sums: sums.String(), Sig: base64.StdEncoding.EncodeToString(sig)}
 	return rel
 }

@@ -123,7 +123,7 @@ func IssueKey(in Issue) (Issued, error) {
 		}
 		p := keys[i]
 		if !p.Issues || p.Issuer != "" {
-			return Issued{}, errors.New("This gateway key can't issue keys: turn it on with magpie gateway-key issuer <id> on")
+			return Issued{}, errors.New("This gateway key can't issue keys: turn it on with sparrow gateway-key issuer <id> on")
 		}
 		if !p.Expires.IsZero() && expires.After(p.Expires) {
 			expires = p.Expires // never outlives its issuer
@@ -186,7 +186,7 @@ func IssueKey(in Issue) (Issued, error) {
 // issued under it (Key.IssuerSum). It is not the sha256 a key is proven by
 // (ProveSecret).
 func secretSum(secret string) string {
-	sum := sha256.Sum256([]byte("magpie issuer\x00" + secret))
+	sum := sha256.Sum256([]byte("sparrow issuer\x00" + secret))
 	return hex.EncodeToString(sum[:12])
 }
 
@@ -354,7 +354,7 @@ func ScopeBrowser(id string) error {
 	}
 	k := &keys[i]
 	if k.LAN || k.ID == settings.Ref().LANKeyID {
-		return errors.New("The sharing key is given to magpie's own agents, so it can't be held to Magpie Browser")
+		return errors.New("The sharing key is given to sparrow's own agents, so it can't be held to Sparrow Browser")
 	}
 	if k.Browser && k.ReadOnly && !k.Issues {
 		return nil
@@ -379,12 +379,12 @@ func identityOf(k Key, keys []Key, now time.Time) (Identity, error) {
 	}
 	accounts, err := expandGroups(k.Accounts, readGroups)
 	if err != nil {
-		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q names an account group, and magpie can't read its account groups now: %v", k.Name, err)}
+		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q names an account group, and sparrow can't read its account groups now: %v", k.Name, err)}
 	}
 	k.Accounts = accounts
 	efforts, err := effortsOf(k)
 	if err != nil {
-		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q is held to thinking levels magpie can't read: %v", k.Name, err)}
+		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q is held to thinking levels sparrow can't read: %v", k.Name, err)}
 	}
 	who := Identity{KeyID: k.ID, KeyName: k.Name, Limit: k.Limit, More: k.More, Models: HeldModels(k.Models, k.Accounts), Aliases: k.Aliases, AccountModels: len(k.Models) == 0 && picksAccounts(k.Accounts), Accounts: k.Accounts, MCP: k.MCP, Quotas: k.Quotas, ReadOnly: k.ReadOnly, Browser: k.Browser, Admin: adminOf(k), Memory: memoryOf(k), Library: libraryOf(k), Usage: usageOf(k), Kinds: k.Kinds, Expires: k.Expires, Issues: k.Issues && k.Issuer == "" && !k.Browser, MaxConcurrency: k.MaxConcurrency, NoQueue: k.NoQueue, MaxSessions: k.MaxSessions, SkydiveMinutes: k.SkydiveMinutes, ServiceTier: k.ServiceTier, Efforts: efforts, Redact: k.Redact, Routing: k.Routing}
 	// the default key as Default tells it: marked LAN, or the id the
@@ -407,7 +407,7 @@ func identityOf(k Key, keys []Key, now time.Time) (Identity, error) {
 		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q was issued under a key that has been rotated since, so it no longer works: ask for a new one", k.Name)}
 	}
 	if p.Accounts, err = expandGroups(p.Accounts, readGroups); err != nil {
-		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q was issued under a key that names an account group, and magpie can't read its account groups now: %v", k.Name, err)}
+		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q was issued under a key that names an account group, and sparrow can't read its account groups now: %v", k.Name, err)}
 	}
 	pModels := HeldModels(p.Models, p.Accounts)
 	who.AccountModels = len(k.Models) == 0 && len(p.Models) == 0 && (picksAccounts(k.Accounts) || picksAccounts(p.Accounts))
@@ -434,7 +434,7 @@ func identityOf(k Key, keys []Key, now time.Time) (Identity, error) {
 	who.ServiceTier = tierWithin(who.ServiceTier, p.ServiceTier)
 	held, err := effortsOf(p)
 	if err != nil {
-		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q was issued under a key that is held to thinking levels magpie can't read: %v", k.Name, err)}
+		return Identity{}, &Refused{Why: fmt.Sprintf("the gateway key %q was issued under a key that is held to thinking levels sparrow can't read: %v", k.Name, err)}
 	}
 	who.Efforts = who.Efforts.Within(held)
 	if !p.Expires.IsZero() && (who.Expires.IsZero() || p.Expires.Before(who.Expires)) {

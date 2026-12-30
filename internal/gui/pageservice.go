@@ -32,7 +32,7 @@ import (
 
 // pageServicePath is where a page's service is, under the page's token:
 // pluginPagePrefix + token + "/" + pageServicePath + the service's path.
-const pageServicePath = "_magpie/service/"
+const pageServicePath = "_sparrow/service/"
 
 // pageServicePolicy is added to everything the service sends: whatever
 // it serves runs sandboxed, in an origin of its own, as the page's frame

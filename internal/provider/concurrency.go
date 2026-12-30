@@ -358,7 +358,7 @@ func (p *Provider) QuotaRestFor() time.Duration {
 // when the vendor doesn't say when they are back, 0 for the gateway's own.
 func SetQuotaRest(id string, minutes int) error {
 	if minutes < 0 || minutes > MaxQuotaRest {
-		return fmt.Errorf("a rest out of quota is from 0 (magpie's own) to %d minutes (8 days), not %d", MaxQuotaRest, minutes)
+		return fmt.Errorf("a rest out of quota is from 0 (sparrow's own) to %d minutes (8 days), not %d", MaxQuotaRest, minutes)
 	}
 	p, err := Find(id)
 	if err != nil {
@@ -488,7 +488,7 @@ func (p *Provider) RestCapOr(def time.Duration) time.Duration {
 // gateway's own, RestCapOff for no rest after an unknown failure.
 func SetRestCap(id string, minutes int) error {
 	if minutes != RestCapOff && (minutes < 0 || minutes > MaxQuotaRest) {
-		return fmt.Errorf("the longest rest is from 0 (magpie's own) to %d minutes (8 days), or off, not %d", MaxQuotaRest, minutes)
+		return fmt.Errorf("the longest rest is from 0 (sparrow's own) to %d minutes (8 days), or off, not %d", MaxQuotaRest, minutes)
 	}
 	p, err := Find(id)
 	if err != nil {

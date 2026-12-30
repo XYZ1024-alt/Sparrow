@@ -49,7 +49,7 @@ func nativeAsk(t *testing.T, model, body string) (int, string) {
 // #1099: a provider set to compact natively is asked Codex's
 // compaction_trigger as Codex sent it, and the compaction it seals goes
 // back to Codex unchanged; the next turn carries it to the same provider
-// as it is. One not set to keeps magpie's summary (magpie1:).
+// as it is. One not set to keeps magpie's summary (sparrow1:).
 func TestNativeCompactionPassesTheTrigger(t *testing.T) {
 	f := &fake{t: t, reply: nativeSealedReply("gAAAAB-sealed-by-relay")}
 	setup(t, provider.Responses, f)
@@ -1136,7 +1136,7 @@ func beforeSealedCompactions(body []byte) []string {
 // did; %u is a \u escape.
 var sealedCompactionBodies = []string{
 	`{"input":[{"type":"compaction","encrypted_content":"gAAA1"}]}`,
-	`{"model":"m","input":[{"type":"message","content":"compaction"},{"type":"compaction_summary","encrypted_content":"gAAA2"},{"type":"compaction","encrypted_content":"magpie1:text"},{"type":"compaction","encrypted_content":""}]}`,
+	`{"model":"m","input":[{"type":"message","content":"compaction"},{"type":"compaction_summary","encrypted_content":"gAAA2"},{"type":"compaction","encrypted_content":"sparrow1:text"},{"type":"compaction","encrypted_content":""}]}`,
 	`{"input":[{"encrypted_content":"before type","type":"compaction"},{"type":"compaction","encrypted_content":1},{"type":"compaction"}]}`,
 	`{"input":[{"type":"c%u006fmpaction","encrypted_content":"esc"},{"type":"compaction_trigger"}]}`,
 	`{"input":[{"t%u0079pe":"compaction","encrypted%u005fcontent":"esc key"}],"x":"compaction"}`,
@@ -1170,7 +1170,7 @@ var sealedCompactionBodies = []string{
 // length too (#8033).
 func TestSealedCompactionsSameAsBefore(t *testing.T) {
 	long := `{"model":"gpt-6","input":[` + strings.Repeat(`{"type":"message","role":"user","content":[{"type":"input_image","image_url":"data:image/png;base64,`+strings.Repeat("A", 4096)+`"}]},`, 12) +
-		`{"type":"compaction","encrypted_content":"gAAA-long"},{"type":"compaction_summary","encrypted_content":"magpie1:x"}],"stream":true}`
+		`{"type":"compaction","encrypted_content":"gAAA-long"},{"type":"compaction_summary","encrypted_content":"sparrow1:x"}],"stream":true}`
 	bodies := []string{long, long[:len(long)-1], strings.Replace(long, `"stream"`, `"input":[],"stream"`, 1)}
 	for _, b := range sealedCompactionBodies {
 		bodies = append(bodies, strings.ReplaceAll(b, "%u", `\u`))

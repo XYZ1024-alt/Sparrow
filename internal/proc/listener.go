@@ -90,7 +90,7 @@ func IsMagpie(path string) bool {
 	n = strings.TrimSuffix(n, ".new")
 	n = strings.TrimSuffix(n, ".exe")
 	n = strings.TrimSuffix(n, ".real")
-	for _, name := range []string{"sparrow", "magpie", "dial"} {
+	for _, name := range []string{"sparrow", "sparrow", "dial"} {
 		if n == name || strings.HasPrefix(n, name+"-") || strings.HasPrefix(n, name+"_") {
 			return true
 		}

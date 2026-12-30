@@ -56,7 +56,7 @@ func (n modelNames) or(pid, model string) string {
 // model of a provider (provider/model, through magpie/ or not) or this
 // call's model by its bare id; "" for a routing group, or one with no name.
 func (n modelNames) asked(req, pid, model string) string {
-	req = strings.TrimPrefix(req, "magpie/")
+	req = strings.TrimPrefix(req, "sparrow/")
 	if req == "" {
 		return ""
 	}

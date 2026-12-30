@@ -144,7 +144,7 @@ func (r *AgyRunning) Error() string {
 type AgyUnlistedError struct{ Err error }
 
 func (e *AgyUnlistedError) Error() string {
-	return fmt.Sprintf("magpie couldn't tell whether agy or the Antigravity app is running (%v); nothing was changed", e.Err)
+	return fmt.Sprintf("sparrow couldn't tell whether agy or the Antigravity app is running (%v); nothing was changed", e.Err)
 }
 
 func (e *AgyUnlistedError) Unwrap() error { return e.Err }
@@ -295,9 +295,9 @@ func nextAgyLogin(ctx context.Context) (from, to string, ok bool, why string) {
 	}
 	if from == "" {
 		if s.On != "" {
-			return "", "", false, fmt.Sprintf("agy is signed in to %s, which isn't one of agy-cli's accounts in magpie", s.On)
+			return "", "", false, fmt.Sprintf("agy is signed in to %s, which isn't one of agy-cli's accounts in sparrow", s.On)
 		}
-		return "", "", false, "agy is signed in to no agy-cli account magpie has"
+		return "", "", false, "agy is signed in to no agy-cli account sparrow has"
 	}
 	if len(spares) == 0 {
 		return "", "", false, fmt.Sprintf("%s is the only agy-cli account that is on and signed in", from)

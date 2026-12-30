@@ -48,7 +48,7 @@ func sourceDigestsPath() string {
 	return appdir.Join(filepath.Dir(sessions.CachePath()), "heat-digests.bin")
 }
 
-const sourceDigestsMagic = "magpie-heat-digests-2\n"
+const sourceDigestsMagic = "sparrow-heat-digests-2\n"
 
 // digestList is serials and their digests, each 8+32 bytes, in the
 // serials' order.

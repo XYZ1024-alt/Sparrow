@@ -7,7 +7,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// addresses= gives a Remote magpie its other addresses (evjohnicu on X),
+// addresses= gives a Remote sparrow its other addresses (evjohnicu on X),
 // and a provider added with its own base URL its backups (acezan on
 // Discord), comma or space apart; empty clears them; a preset is told it
 // has none to take.

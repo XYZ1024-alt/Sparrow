@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/tidwall/gjson"
 )
 
 // A model can also loop across turns: it asks for the same tool call, the
@@ -657,9 +657,9 @@ func (l toolLoop) called() string {
 // why is what the Routing, Usage and Sessions views say of the turn.
 func (l toolLoop) why() string {
 	if l.refusal != "" {
-		return fmt.Sprintf("tool loop: the client refused the call %d turns in a row (%s; %s); answered by magpie, sent nowhere", l.turns, l.refusal, l.called())
+		return fmt.Sprintf("tool loop: the client refused the call %d turns in a row (%s; %s); answered by sparrow, sent nowhere", l.turns, l.refusal, l.called())
 	}
-	return fmt.Sprintf("tool loop: the same tool call got the same result %d turns in a row (%s); answered by magpie, sent nowhere", l.turns, l.called())
+	return fmt.Sprintf("tool loop: the same tool call got the same result %d turns in a row (%s); answered by sparrow, sent nowhere", l.turns, l.called())
 }
 
 // notice is what the agent shows the user, as the turn's answer, in lang
@@ -840,9 +840,9 @@ func withNote(v json.RawMessage, note, part string) (json.RawMessage, bool) {
 // a stream as it asked: a finished assistant turn with no call in it.
 func writeLocalText(w http.ResponseWriter, from provider.Protocol, req *Request, text string) {
 	events := make(chan Event, 4)
-	events <- Event{Kind: KStart, MsgID: fmt.Sprintf("msg_magpie_%d", time.Now().UnixNano()), Model: req.Model}
+	events <- Event{Kind: KStart, MsgID: fmt.Sprintf("msg_sparrow_%d", time.Now().UnixNano()), Model: req.Model}
 	events <- Event{Kind: KText, Text: text}
 	events <- Event{Kind: KStop, Stop: "stop"}
 	close(events)
-	relayStatus(w, from, "magpie", req, events, &Usage{}, func() {})
+	relayStatus(w, from, "sparrow", req, events, &Usage{}, func() {})
 }

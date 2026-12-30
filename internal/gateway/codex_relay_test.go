@@ -196,7 +196,7 @@ func TestCodexRelayTellsExtensionToOpenMagpie(t *testing.T) {
 	h := CodexRelay()
 	for _, origin := range []string{"chrome-extension://abcdefghijklmnopabcdefghijklmnop", "moz-extension://1234", "https://evil.example", "null"} {
 		for _, p := range []string{"/v1/chat/completions", "/chat/completions", "/v1/responses", "/v1/models"} {
-			for _, auth := range []string{"", "Bearer sk-magpie-key"} {
+			for _, auth := range []string{"", "Bearer sk-sparrow-key"} {
 				hdr := map[string]string{"Origin": origin, "Content-Type": "application/json"}
 				if auth != "" {
 					hdr["Authorization"] = auth

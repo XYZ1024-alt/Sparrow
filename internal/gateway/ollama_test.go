@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/access"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/tidwall/gjson"
 )
 
 // ollamaPlan is a provider with a model that sees, thinks and has a
@@ -239,7 +239,7 @@ func TestOllamaRoutesGuarded(t *testing.T) {
 	_, secrets := newCaller(t, "Visual Studio")
 	for _, rt := range routes {
 		at := rt.method + " " + rt.path
-		for _, hdr := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"Authorization", "Bearer sk-magpie-wrong"}} {
+		for _, hdr := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"Authorization", "Bearer sk-sparrow-wrong"}} {
 			resetAuthThrottle()
 			refused(at+" from the LAN with "+strings.Join(hdr, " "), do(rt.method, rt.path, rt.body, "192.168.1.9:5000", "192.168.1.2:3425", hdr...), http.StatusUnauthorized)
 		}

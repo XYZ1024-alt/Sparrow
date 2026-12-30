@@ -73,7 +73,7 @@ func TestRouteEventsTold(t *testing.T) {
 		{"this computer, read-only key", here, gw, display, routeEventsPath, 409},
 		{"another machine, no key", lan, "192.168.1.10:3425", "", routeSnapshotPath, 401},
 		{"another machine, no key, stream", lan, "192.168.1.10:3425", "", routeEventsPath, 401},
-		{"another machine, a wrong key", lan, "192.168.1.10:3425", "sk-magpie-wrong", routeSnapshotPath, 401},
+		{"another machine, a wrong key", lan, "192.168.1.10:3425", "sk-sparrow-wrong", routeSnapshotPath, 401},
 		{"held key, LAN", lan, "192.168.1.10:3425", held, routeSnapshotPath, 403},
 		{"held key, LAN, stream", lan, "192.168.1.10:3425", held, routeEventsPath, 403},
 		{"held key, this computer", here, gw, held, routeSnapshotPath, 403},
@@ -106,7 +106,7 @@ func TestRouteEventsTold(t *testing.T) {
 	// the read-only key reaches nothing else it didn't before
 	for _, tc := range []struct{ method, path string }{
 		{"POST", "/v1/chat/completions"}, {"POST", "/v1/responses"}, {"POST", "/v1/messages"},
-		{"GET", "/v1/models"}, {"GET", "/v1/magpie/trace"}, {"POST", "/mcp/magpie/web-search"},
+		{"GET", "/v1/models"}, {"GET", "/v1/sparrow/trace"}, {"POST", "/mcp/magpie/web-search"},
 	} {
 		if w := do(tc.method, tc.path, lan, "192.168.1.10:3425", display); w.Code != http.StatusForbidden || !strings.Contains(w.Body.String(), ReadOnlyCode) {
 			t.Errorf("read-only key: %s %s: %d %.200s", tc.method, tc.path, w.Code, w.Body)

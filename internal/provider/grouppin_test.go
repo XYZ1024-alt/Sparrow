@@ -145,7 +145,7 @@ func TestPinGroup(t *testing.T) {
 	}
 
 	// one magpie found is the catalog's: it says how to make it yours
-	if err := PinGroup("auto-x", true); err == nil || !strings.Contains(err.Error(), "found by magpie") {
+	if err := PinGroup("auto-x", true); err == nil || !strings.Contains(err.Error(), "found by sparrow") {
 		t.Fatalf("a found group pinned: %v", err)
 	}
 	if err := PinGroup("nope", true); err == nil {

@@ -38,9 +38,9 @@ func TestCodexApartInDisplayNameOnly(t *testing.T) {
 	}
 	want := [][2]string{
 		{"GPT-6.1-Sol · Codex · codex", "Frontier agentic coding model."},
-		{"GPT-6.1-Sol · Codex · codex-b", "GPT-6.1-Sol · Codex via magpie"},
-		{"GPT-6.1-Sol · Relay · relay", "Frontier agentic coding model. via magpie"},
-		{"GLM-5.3 · OpenRouter", "GLM-5.3 · OpenRouter via magpie"},
+		{"GPT-6.1-Sol · Codex · codex-b", "GPT-6.1-Sol · Codex via sparrow"},
+		{"GPT-6.1-Sol · Relay · relay", "Frontier agentic coding model. via sparrow"},
+		{"GLM-5.3 · OpenRouter", "GLM-5.3 · OpenRouter via sparrow"},
 	}
 	for i, m := range got.Models {
 		if [2]string{m.Name, m.Desc} != want[i] {
@@ -71,10 +71,10 @@ func TestCodexShownInDisplayNameOnly(t *testing.T) {
 		t.Fatalf("%v %v", err, got)
 	}
 	for i, want := range []string{
-		"GPT-6 Luna · Copilot via magpie",
-		"Fast via magpie",
-		"GPT-6 Luna · Copilot (text only: Accepts images is in its provider's Model settings in magpie) via magpie",
-		"GPT-6 Luna · Copilot via magpie",
+		"GPT-6 Luna · Copilot via sparrow",
+		"Fast via sparrow",
+		"GPT-6 Luna · Copilot (text only: Accepts images is in its provider's Model settings in sparrow) via sparrow",
+		"GPT-6 Luna · Copilot via sparrow",
 	} {
 		e := got.Models[i]
 		if e["display_name"] != "GPT-6 Luna · C" || e["description"] != want {

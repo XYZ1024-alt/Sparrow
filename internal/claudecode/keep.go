@@ -48,7 +48,7 @@ func KeepCurrent(ctx context.Context) {
 		case <-t.C:
 		}
 		if said, err := keepOnce(ctx); err != nil {
-			log.Printf("Claude Code: keeping magpie's download current: %v", err)
+			log.Printf("Claude Code: keeping sparrow's download current: %v", err)
 		} else if said != "" {
 			log.Print(said)
 		}
@@ -107,13 +107,13 @@ func keepOnce(ctx context.Context) (string, error) {
 	_, now := Downloaded()
 	switch {
 	case bad && now == v:
-		return fmt.Sprintf("Claude Code: magpie's download %s doesn't load magpie's tap (#9445), and no release that does could be had, so its replies come whole", v), nil
+		return fmt.Sprintf("Claude Code: sparrow's download %s doesn't load sparrow's tap (#9445), and no release that does could be had, so its replies come whole", v), nil
 	case bad:
-		return fmt.Sprintf("Claude Code: magpie's download %s doesn't load magpie's tap (#9445), so its replies came whole and safeguards weren't set; it was replaced by %s", v, now), nil
+		return fmt.Sprintf("Claude Code: sparrow's download %s doesn't load sparrow's tap (#9445), so its replies came whole and safeguards weren't set; it was replaced by %s", v, now), nil
 	case now != r.Version:
-		return fmt.Sprintf("Claude Code: %s doesn't load magpie's tap (#9445), so magpie's download stays at %s", r.Version, now), nil
+		return fmt.Sprintf("Claude Code: %s doesn't load sparrow's tap (#9445), so sparrow's download stays at %s", r.Version, now), nil
 	}
-	return fmt.Sprintf("Claude Code: magpie's download updated from %s to %s", v, r.Version), nil
+	return fmt.Sprintf("Claude Code: sparrow's download updated from %s to %s", v, r.Version), nil
 }
 
 // keepFor downloads a Claude Code that loads the helper's tap for the
@@ -131,7 +131,7 @@ func keepFor(ctx context.Context, mine string) (string, error) {
 	}
 	if p := loadingDownload(); p != "" {
 		_, now := Downloaded()
-		return fmt.Sprintf("Claude Code: this machine's own (%s) doesn't load magpie's tap (#9445), so the Claude subscription's replies came whole and auto mode's review never came back; magpie downloaded %s, which its runs start", mine, now), nil
+		return fmt.Sprintf("Claude Code: this machine's own (%s) doesn't load sparrow's tap (#9445), so the Claude subscription's replies came whole and auto mode's review never came back; sparrow downloaded %s, which its runs start", mine, now), nil
 	}
-	return fmt.Sprintf("Claude Code: this machine's own (%s) doesn't load magpie's tap (#9445), and no release that does could be had, so the Claude subscription's replies come whole", mine), nil
+	return fmt.Sprintf("Claude Code: this machine's own (%s) doesn't load sparrow's tap (#9445), and no release that does could be had, so the Claude subscription's replies come whole", mine), nil
 }

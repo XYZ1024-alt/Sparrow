@@ -891,7 +891,7 @@ const I18N = {
     "An existing private GitHub repository, in owner/repo form.": "已有的私有 GitHub 仓库，格式为 owner/repo。",
     "Empty uses the repository's default branch. Empty repositories are initialized by the first sync; other branches must already exist.": "留空使用仓库默认分支。空仓库会在首次同步时初始化；其他分支必须已存在。",
     "The GitHub repository is empty: leave Branch empty or use its default branch for the first sync": "GitHub 仓库为空：首次同步请将分支留空，或使用仓库默认分支",
-    "The encrypted backup goes in <folder>/sparrow/sparrow.magpie-backup. Each update creates a commit.": "加密备份保存在 <folder>/sparrow/sparrow.magpie-backup。每次更新会创建一次提交。",
+    "The encrypted backup goes in <folder>/sparrow/sparrow.sparrow-backup. Each update creates a commit.": "加密备份保存在 <folder>/sparrow/sparrow.sparrow-backup。每次更新会创建一次提交。",
     "A fine-grained token for this repository with Contents: read and write. Kept on this computer, separately from the library's GitHub token.": "为此仓库配置细粒度 Token，授予 Contents 读写权限。仅保存在本机，与资源库的 GitHub Token 分开。",
     "Name the GitHub repository as owner/repo": "请按 owner/repo 格式填写 GitHub 仓库",
     "Enter a GitHub token with Contents read and write permission": "请输入具有 Contents 读写权限的 GitHub Token",
@@ -929,7 +929,7 @@ const I18N = {
     "Model name in replies": "回复里的模型名",
     "Concise output": "简短回答",
     "Ask for a shorter final answer without changing the model, route, reasoning or provider settings": "要求模型把最终回答写得更短",
-    "What a reply's model says when the request went out under another name than the agent asked for. The X-Magpie-Model header names the member to an agent on this computer, not to a caller with a gateway key or on another computer, and a request's X-Magpie-Response-Model (asked, member or vendor) picks for itself": "实际使用的模型与请求的不同时，回复中写哪个",
+    "What a reply's model says when the request went out under another name than the agent asked for. The X-Sparrow-Model header names the member to an agent on this computer, not to a caller with a gateway key or on another computer, and a request's X-Sparrow-Response-Model (asked, member or vendor) picks for itself": "实际使用的模型与请求的不同时，回复中写哪个",
     "The model asked for": "请求的模型",
     "The group, alias or provider/model the agent asked for. A reply the vendor named as asked keeps the vendor's name": "Agent 请求的路由组、别名或 provider/model",
     "The member that answered": "实际使用的模型",
@@ -1676,7 +1676,7 @@ const I18N = {
     "applies to": "适用范围",
     "All of Codex": "整个 Codex",
     "codex -p sparrow only": "仅 codex -p sparrow",
-    "sparrow writes magpie.config.toml and nothing else; plain codex keeps its own provider and models": "sparrow 只写入 magpie.config.toml；直接运行 codex 仍用它自己的供应商和模型",
+    "sparrow writes sparrow.config.toml and nothing else; plain codex keeps its own provider and models": "sparrow 只写入 sparrow.config.toml；直接运行 codex 仍用它自己的供应商和模型",
     "disconnect Codex from sparrow first, then change what it applies to": "先断开 Codex 与 sparrow 的连接，再更改适用范围",
     "Start Codex with codex -p sparrow; plain codex keeps its own provider.": "用 codex -p sparrow 启动 Codex；直接运行 codex 仍用它自己的供应商。",
     "as ChatGPT, but while the Codex app blocks its account (out of allowance, no credits left) sparrow is Codex's provider, so the app still sends; back on ChatGPT once the account has room": "同 ChatGPT，但当 Codex 应用拦下该账号（额度用尽且没有剩余积分）时，sparrow 临时作为 Codex 的供应商，让 Codex 应用仍能发送；账号恢复额度后回到 ChatGPT",
@@ -6846,7 +6846,7 @@ const I18N = {
     "{agent}'s deploymentMode (Claude-3p/claude_desktop_config.json) is 1p now, so it signs in with Anthropic rather than using sparrow.": "{agent} 的 deploymentMode（Claude-3p/claude_desktop_config.json）现为 1p，因此会登录 Anthropic，而不使用 sparrow。",
     "{agent}'s daemon (pid {pid}) was started without sparrow's gateway (its window starts its own when none runs); sparrow starts its own in its place once no session runs in it.": "{agent} 的后台进程（pid {pid}）启动时未使用 sparrow 的网关（没有后台进程运行时，它的窗口会自行启动一个）。待其中没有会话运行，sparrow 会启动自己的来替换它。",
     "{agent}'s daemon was started for the gateway at {url}.": "{agent} 的后台进程启动时使用的网关是 {url}。",
-    "Codex's config names sparrow as its model_provider but has no [model_providers.magpie], so Codex can't load its config (\"Model provider `sparrow` not found\"): sparrow writes it back when it next syncs, or connect Codex again.": "Codex 的配置将 model_provider 设为 sparrow，但缺少 [model_providers.magpie]，因此 Codex 无法加载配置（「Model provider `sparrow` not found」）。sparrow 会在下次同步时写回，也可重新接入 Codex。",
+    "Codex's config names sparrow as its model_provider but has no [model_providers.sparrow], so Codex can't load its config (\"Model provider `sparrow` not found\"): sparrow writes it back when it next syncs, or connect Codex again.": "Codex 的配置将 model_provider 设为 sparrow，但缺少 [model_providers.sparrow]，因此 Codex 无法加载配置（「Model provider `sparrow` not found」）。sparrow 会在下次同步时写回，也可重新接入 Codex。",
     "Codex's profile {profile} sets its own {key} ({value}), which Codex takes over sparrow's.": "Codex 的 profile {profile} 自行设置了 {key}（{value}），Codex 会优先使用它，而不是 sparrow 的设置。",
     "Codex's model_catalog_json is no longer sparrow's list.": "Codex 的 model_catalog_json 不再是 sparrow 的模型列表。",
     "sparrow's model list for Codex ({path}) is gone.": "sparrow 为 Codex 准备的模型列表（{path}）已不存在。",
@@ -7335,7 +7335,7 @@ const I18N = {
     "a base URL is for an API key: Google credentials are sent only to Google's own address": "API 地址只能配合 API 密钥使用：Google 凭据只发给 Google 自己的地址",
     "provider id must be lowercase letters, digits and dashes, not \"{id}\"": "供应商 ID 只能包含小写字母、数字和短横线，不能是「{id}」",
     "a provider's id must be lowercase letters, digits and dashes, not \"{id}\"": "供应商 ID 只能包含小写字母、数字和短横线，不能是「{id}」",
-    "\"magpie\" is what agents call the gateway itself; pick another id": "「magpie」是 Agent 对网关本身的称呼，请换一个 ID",
+    "\"sparrow\" is what agents call the gateway itself; pick another id": "「sparrow」是 Agent 对网关本身的称呼，请换一个 ID",
     "\"group\" starts the ids of routing groups; pick another id": "「group」是路由组 ID 的开头，请换一个 ID",
     "\"auto\" starts the ids of the groups sparrow finds (auto/<model>); pick another id": "「auto」是 sparrow 自动找到的组的 ID 开头（auto/<模型>），请换一个 ID",
     "\"{id}\" is the id of the {sub} subscription; pick another name": "「{id}」是订阅 {sub} 的 ID，请换一个名字",
@@ -7670,7 +7670,7 @@ const NOTICES = [
   "{agent}'s deploymentMode (Claude-3p/claude_desktop_config.json) is 1p now, so it signs in with Anthropic rather than using sparrow.",
   "{agent}'s daemon (pid {pid}) was started without sparrow's gateway (its window starts its own when none runs); sparrow starts its own in its place once no session runs in it.",
   "{agent}'s daemon was started for the gateway at {url}.",
-  "Codex's config names sparrow as its model_provider but has no [model_providers.magpie], so Codex can't load its config (\"Model provider `sparrow` not found\"): sparrow writes it back when it next syncs, or connect Codex again.",
+  "Codex's config names sparrow as its model_provider but has no [model_providers.sparrow], so Codex can't load its config (\"Model provider `sparrow` not found\"): sparrow writes it back when it next syncs, or connect Codex again.",
   "Codex's profile {profile} sets its own {key} ({value}), which Codex takes over sparrow's.",
   "Codex's model_catalog_json is no longer sparrow's list.",
   "sparrow's model list for Codex ({path}) is gone.",
@@ -7856,7 +7856,7 @@ function tEl(tag, cls, s) { const e = el(tag, cls, s); e._own = s; return e; }
 // winWord is a window's name in the reader's language. A word with a
 // window's sense of its own is kept as "window: <word>": "Daily" is a
 // day's allowance (每日), not the update channel (每日版, Axel Burks on
-// Discord), and "issuer" is a Remote magpie key's issuer-limit tag (#10969).
+// Discord), and "issuer" is a Remote sparrow key's issuer-limit tag (#10969).
 // Tail parts after " · " look up only "window: <part>", so model or pool
 // names that happen to match general UI words stay untouched.
 // A window counting one model's tokens is named with that model's id,
@@ -7940,7 +7940,7 @@ const REFUSALS = [
   "a base URL is for an API key: Google credentials are sent only to Google's own address",
   "provider id must be lowercase letters, digits and dashes, not \"{id}\"",
   "a provider's id must be lowercase letters, digits and dashes, not \"{id}\"",
-  "\"magpie\" is what agents call the gateway itself; pick another id",
+  "\"sparrow\" is what agents call the gateway itself; pick another id",
   "\"group\" starts the ids of routing groups; pick another id",
   "\"auto\" starts the ids of the groups sparrow finds (auto/<model>); pick another id",
   "\"{id}\" is the id of the {sub} subscription; pick another name",

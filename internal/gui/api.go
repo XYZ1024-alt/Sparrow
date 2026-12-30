@@ -3598,8 +3598,8 @@ func writeJSON(rw http.ResponseWriter, v any) {
 }
 
 // writeJSONSame is writeJSON for a read the page asks for again and again:
-// the answer's X-Magpie-Tag is a hash of its bytes, and a request whose
-// X-Magpie-Had is that tag gets X-Magpie-Same and no body, which the page
+// the answer's X-Sparrow-Tag is a hash of its bytes, and a request whose
+// X-Sparrow-Had is that tag gets X-Sparrow-Same and no body, which the page
 // reads as the answer it has (api in app.js). The Sessions tab read a long
 // history's ~8 MB list and ~0.7 MB of stats every 15 s, and parsed and
 // compared them whole to find them the same. Not an ETag and a 304:
@@ -3621,9 +3621,9 @@ func writeSame(rw http.ResponseWriter, r *http.Request, write func(w io.Writer) 
 		return ""
 	}
 	tag := hex.EncodeToString(h.Sum(nil)[:16])
-	rw.Header().Set("X-Magpie-Tag", tag)
-	if r.Header.Get("X-Magpie-Had") == tag {
-		rw.Header().Set("X-Magpie-Same", "1")
+	rw.Header().Set("X-Sparrow-Tag", tag)
+	if r.Header.Get("X-Sparrow-Had") == tag {
+		rw.Header().Set("X-Sparrow-Same", "1")
 		rw.WriteHeader(http.StatusOK)
 		return tag
 	}
@@ -3705,7 +3705,7 @@ func rowFinder(was []uint64) func(s uint64, next int) int {
 
 // writeJSONRows is writeJSONSame for an answer that is a long list, key,
 // beside the fields of rest: one asked with the tag of a list sent before
-// that changed since gets X-Magpie-Delta: key, and its list holds only the
+// that changed since gets X-Sparrow-Delta: key, and its list holds only the
 // rows not in that one, each run of rows that was, in its order, written
 // [from, count] of the list the page has. While an agent works, its
 // session's row changes every poll, and the Sessions tab read all ~5000
@@ -3749,10 +3749,10 @@ func writeJSONRows(rw http.ResponseWriter, r *http.Request, key string, rows jso
 	whole.Write(block)
 	whole.Write(end)
 	tag := hex.EncodeToString(whole.Sum(nil)[:16])
-	rw.Header().Set("X-Magpie-Tag", tag)
-	had := r.Header.Get("X-Magpie-Had")
+	rw.Header().Set("X-Sparrow-Tag", tag)
+	had := r.Header.Get("X-Sparrow-Had")
 	if had == tag {
-		rw.Header().Set("X-Magpie-Same", "1")
+		rw.Header().Set("X-Sparrow-Same", "1")
 		rw.WriteHeader(http.StatusOK)
 		return tag
 	}
@@ -3807,7 +3807,7 @@ func writeJSONRows(rw http.ResponseWriter, r *http.Request, key string, rows jso
 		out.Write(end)
 		return tag
 	}
-	rw.Header().Set("X-Magpie-Delta", key)
+	rw.Header().Set("X-Sparrow-Delta", key)
 	from, n := 0, 0
 	run := func() {
 		if n > 0 {
@@ -4067,10 +4067,10 @@ func countClient(m map[string]string, client, as string) (map[string]string, err
 		delete(out, strings.ToLower(client))
 		return out, nil
 	}
-	if usage.IsAgent(client) || client == "other" || usage.AgentOf(client) == "magpie" || strings.HasPrefix(strings.ToLower(client), "magpie") {
+	if usage.IsAgent(client) || client == "other" || usage.AgentOf(client) == "sparrow" || strings.HasPrefix(strings.ToLower(client), "sparrow") {
 		return nil, fmt.Errorf("%s is counted on its own", client)
 	}
-	if !usage.IsAgent(as) || as == "magpie" {
+	if !usage.IsAgent(as) || as == "sparrow" {
 		return nil, fmt.Errorf("%s is not an agent sparrow knows", as)
 	}
 	out[strings.ToLower(client)] = as
@@ -4090,7 +4090,7 @@ func lookClient(m map[string]settings.ClientLook, client, name, icon string) (ma
 	if client == "" {
 		return nil, fmt.Errorf("no client to name")
 	}
-	if usage.IsAgent(client) || usage.IsAgent(strings.ToLower(client)) || usage.AgentOf(client) == "magpie" || strings.HasPrefix(strings.ToLower(client), "magpie") {
+	if usage.IsAgent(client) || usage.IsAgent(strings.ToLower(client)) || usage.AgentOf(client) == "sparrow" || strings.HasPrefix(strings.ToLower(client), "sparrow") {
 		return nil, fmt.Errorf("%s is named by sparrow", client)
 	}
 	out := maps.Clone(m)

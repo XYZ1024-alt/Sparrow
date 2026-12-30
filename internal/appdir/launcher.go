@@ -8,7 +8,7 @@ import (
 )
 
 // Launcher is the path a record the system keeps — the autostart entry,
-// the desktop entry that opens magpie:// links, the service, a link on the
+// the desktop entry that opens sparrow:// links, the service, a link on the
 // PATH — should start this magpie by, when the running file is not that
 // path; "" when it is.
 //

@@ -16,7 +16,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
-// A Remote magpie's list is followed (KaCli on Discord): the magpie
+// A Remote sparrow's list is followed (KaCli on Discord): the magpie
 // serving the gateway here waits at the other magpie's list for it to
 // change (ListWaitHeader), and fetches it again the moment it has, through
 // the same RefetchTaking as KeepListsFresh, so the agents' configs written
@@ -24,14 +24,14 @@ import (
 // provider changed there within seconds rather than on the next
 // RemoteMagpieEvery. The schedule stays, for a magpie from before that
 // doesn't wait (it answers its list at once, with no ETag), which is then
-// asked to wait again only after followOldAgain. A Remote magpie whose
+// asked to wait again only after followOldAgain. A Remote sparrow whose
 // user set its list to be fetched only when asked ("off") is not
 // followed either.
 
 // ListWaitHeader asks a magpie's model list to be answered once it is
 // other than the one If-None-Match names, waiting up to the seconds it
 // says; at the end of the wait, 304 says it is the same.
-const ListWaitHeader = "X-Magpie-List-Wait"
+const ListWaitHeader = "X-Sparrow-List-Wait"
 
 // listWaitAsk is how many seconds a follower asks the other magpie to
 // wait, which holds it under a minute (the gateway's listWaitMost).
@@ -58,9 +58,9 @@ var (
 // doesn't say it waited: a magpie that tags every list, reached through a
 // proxy that dropped ListWaitHeader, which asked again would be asked
 // each followGap.
-var errListNotWaited = errors.New("its magpie doesn't wait for its list to change; fetched on its schedule")
+var errListNotWaited = errors.New("its sparrow doesn't wait for its list to change; fetched on its schedule")
 
-// KeepRemoteListsFollowed follows the list of each Remote magpie the user
+// KeepRemoteListsFollowed follows the list of each Remote sparrow the user
 // has, while ctx lasts: run by the magpie serving the gateway, beside
 // KeepListsFresh.
 func KeepRemoteListsFollowed(ctx context.Context) {
@@ -112,7 +112,7 @@ func KeepRemoteListsFollowed(ctx context.Context) {
 	}
 }
 
-// followedMagpies are the Remote magpies whose lists are followed: on,
+// followedMagpies are the Remote sparrows whose lists are followed: on,
 // listing, not this magpie itself, with a schedule (their user's, or
 // RemoteMagpieEvery when none is set).
 //
@@ -123,7 +123,7 @@ func KeepRemoteListsFollowed(ctx context.Context) {
 func followedMagpies() []Provider {
 	var out []Provider
 	for _, p := range storedFile().Providers {
-		// a Remote magpie's preset is as saved (normalize never makes
+		// a Remote sparrow's preset is as saved (normalize never makes
 		// one), so every other provider is passed by before normalize,
 		// which built each one's maps again on every look
 		if p.Preset != RemoteMagpiePreset || strings.TrimSpace(p.Anthropic) == "" {
@@ -151,7 +151,7 @@ var followed = struct {
 	n map[string]int
 }{n: map[string]int{}}
 
-// followList waits at the Remote magpie id's list for its change, and
+// followList waits at the Remote sparrow id's list for its change, and
 // fetches it again each time it changed, until ctx ends. The list it has
 // first is fetched once too: it may have changed since it was fetched.
 func followList(ctx context.Context, id string) {
@@ -221,7 +221,7 @@ func followList(ctx context.Context, id string) {
 	}
 }
 
-// followedOne is the Remote magpie id as it is saved now, if it is still
+// followedOne is the Remote sparrow id as it is saved now, if it is still
 // followed.
 func followedOne(id string) *Provider {
 	for _, p := range followedMagpies() {
@@ -244,7 +244,7 @@ func waitRemoteList(ctx context.Context, p Provider, tag string) (string, error)
 		return "", err
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "magpie")
+	req.Header.Set("User-Agent", "sparrow")
 	for k, v := range p.listHeaders() {
 		catalog.PutUserHeader(req.Header, k, v)
 	}

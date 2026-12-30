@@ -11,7 +11,7 @@ import (
 
 // A Kiro account whose month is used up while a bonus (a promotion's
 // re:Invent credits) has credits left goes on answering: Kiro spends the
-// bonus. magpie quota --json and /v1/magpie/quotas say so on the month
+// bonus. magpie quota --json and /v1/sparrow/quotas say so on the month
 // (credits), magpie quota wait doesn't wait for the month's reset, and
 // a Codex account set not to spend credits under the same e-mail doesn't
 // make the card read the account as stopped.

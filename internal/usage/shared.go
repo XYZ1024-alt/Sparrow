@@ -114,7 +114,7 @@ func validID(id string) bool {
 }
 
 // HostName returns this computer's OS host name up to its first dot
-// (matching gateway's X-Magpie-Via), or "" if unavailable. Swapped in tests.
+// (matching gateway's X-Sparrow-Via), or "" if unavailable. Swapped in tests.
 var HostName = func() string {
 	h, _ := os.Hostname()
 	h, _, _ = strings.Cut(strings.TrimSpace(h), ".")
@@ -312,7 +312,7 @@ type sharedSource struct {
 
 // sharedSources are the days kept from day since on (all for zero), and
 // whether any is kept at all, of any day; this computer's id is never among
-// them. A day both synced and read through a Remote magpie is there once,
+// them. A day both synced and read through a Remote sparrow is there once,
 // by the copy that counts (remote_kept.go).
 func sharedSources(since time.Time) (out []sharedSource, some bool) {
 	out, some = syncedSources(since)
@@ -332,7 +332,7 @@ func sharedSources(since time.Time) (out []sharedSource, some bool) {
 }
 
 // syncedSources are sharedSources' days that a sync brought: what is known
-// of a call by its upstream key or repository, which no Remote magpie tells,
+// of a call by its upstream key or repository, which no Remote sparrow tells,
 // is read from them alone.
 func syncedSources(since time.Time) (out []sharedSource, some bool) {
 	return sourcesIn(OthersDir(), since)

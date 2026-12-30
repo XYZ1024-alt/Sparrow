@@ -160,7 +160,7 @@ func TestDoctorCmdUnasked(t *testing.T) {
 		}
 	}
 	const (
-		magpie = `{"name":"magpie","version":"0.1.1","pid":7,"serves":"serve"}`
+		magpie = `{"name":"sparrow","version":"0.1.1","pid":7,"serves":"serve"}`
 		older  = "the running gateway is older than this command: restart sparrow"
 		fine   = `{"object":"list","data":[{"check":"accounts","about":"kelvarn","state":"ok","why":"kelvarn"},{"check":"addresses","about":"kelvarn","state":"ok"}]}`
 	)
@@ -175,7 +175,7 @@ func TestDoctorCmdUnasked(t *testing.T) {
 		"another program's list":     {magpie, false, 200, fine, older},
 		"another program's 404":      {magpie, false, 404, `{"error":{"message":"kelvarn"}}`, older},
 		"another program's error":    {magpie, false, 502, `{"error":{"message":"kelvarn"}}`, "the running gateway answered 502 Bad Gateway, and not with its checks: restart sparrow"},
-		"one that says no version":   {`{"title":"magpie"}`, false, 200, fine, older},
+		"one that says no version":   {`{"title":"sparrow"}`, false, 200, fine, older},
 		"doctor's own, cut off":      {magpie, true, 200, `{"object":"list","data":[{"check":"acc`, "the running sparrow's answer can't be read"},
 		"doctor's own, of a refusal": {magpie, true, 403, `{"error":{"message":"this key is held"}}`, "the running sparrow wouldn't say: this key is held"},
 	} {
@@ -185,7 +185,7 @@ func TestDoctorCmdUnasked(t *testing.T) {
 				return
 			}
 			if x.marked {
-				w.Header().Set("X-Magpie-Doctor", "1")
+				w.Header().Set("X-Sparrow-Doctor", "1")
 			}
 			w.WriteHeader(x.status)
 			w.Write([]byte(x.body))

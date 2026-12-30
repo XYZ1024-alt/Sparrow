@@ -434,7 +434,7 @@ func aliAskUsage(ctx context.Context, token string, c aliConsole) ([]byte, error
 		} `json:"data"`
 	}
 	if json.Unmarshal(raw, &env) != nil {
-		return nil, fmt.Errorf("%s answered in a form magpie doesn't know: %s", c.who, volcHead(raw))
+		return nil, fmt.Errorf("%s answered in a form sparrow doesn't know: %s", c.who, volcHead(raw))
 	}
 	if env.Data.Success != nil && !*env.Data.Success && len(env.Data.ErrorCode) > 0 {
 		code := strings.Trim(string(env.Data.ErrorCode), `"`)

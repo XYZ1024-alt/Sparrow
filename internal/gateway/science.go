@@ -47,7 +47,7 @@ const scienceSurface = "operon"
 
 // scienceAlias is the prefix of the id a model is listed to Claude Science
 // by: claude-magpie-<number>, the number a hash of magpie's id.
-const scienceAlias = "claude-magpie-"
+const scienceAlias = "claude-sparrow-"
 
 // isClaudeScience is a request from Claude Science's own client.
 func isClaudeScience(r *http.Request) bool {

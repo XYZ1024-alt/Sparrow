@@ -58,7 +58,7 @@ func setModelTier(ref, tier string) (bool, error) {
 	key := p.ID + "/" + model
 	if tier != "" {
 		if !CanFast(*p, model) {
-			return false, fmt.Errorf("%s has no fast mode magpie can ask for", key)
+			return false, fmt.Errorf("%s has no fast mode sparrow can ask for", key)
 		}
 		if tier == "ultrafast" && !CanUltra(*p, model) {
 			return false, fmt.Errorf("no account offers Ultrafast on %s", key)

@@ -148,7 +148,7 @@ func followRemote(t *testing.T, f *followFake, every string) string {
 	return id
 }
 
-// A list changed on the Remote magpie is fetched here at once (KaCli), not
+// A list changed on the Remote sparrow is fetched here at once (KaCli), not
 // on the next RemoteMagpieEvery: the follower waits at the list and fetches
 // it again the moment its tag moves.
 func TestRemoteMagpieListFollowed(t *testing.T) {
@@ -203,7 +203,7 @@ func TestRemoteMagpieStrippedWaitNotAskedOver(t *testing.T) {
 	}
 }
 
-// A Remote magpie whose user set its list to be fetched only when asked
+// A Remote sparrow whose user set its list to be fetched only when asked
 // is not followed: magpie's default never overrides the user's "off".
 func TestRemoteMagpieOffNotFollowed(t *testing.T) {
 	f := &followFake{model: "own/m1", changed: make(chan struct{}), waits: true}

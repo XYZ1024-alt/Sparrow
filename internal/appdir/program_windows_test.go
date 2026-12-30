@@ -148,7 +148,7 @@ func TestProgramOnAnotherDrive(t *testing.T) {
 	}
 
 	// an update, and its removal
-	f, err := CreateProgram(dir, ".magpie-install-*")
+	f, err := CreateProgram(dir, ".sparrow-install-*")
 	if err != nil {
 		t.Fatal(err)
 	}

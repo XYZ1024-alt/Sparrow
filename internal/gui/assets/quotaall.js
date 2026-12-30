@@ -348,7 +348,7 @@ function quotaAll(cards, cls = "", max = Infinity) {
 // read on first use: loading this file touches nothing of app.js's
 let allFolded;
 const allFolds = () => (allFolded ||= new Set(kept("usageAllFolded", [])));
-globalThis.addEventListener?.("storage", (e) => { if (e.key === "magpie.usageAllFolded") { allFolded = null; renderQuotas(); } });
+globalThis.addEventListener?.("storage", (e) => { if (e.key === "sparrow.usageAllFolded") { allFolded = null; renderQuotas(); } });
 const quotaAllFolded = (p) => allFolds().has(p);
 // setQuotaAllFolded: one provider's, or several's; true when any changed
 function setQuotaAllFolded(p, fold) {

@@ -196,7 +196,7 @@ func (c *codexSpawns) save(path string, now time.Time) {
 	if err != nil {
 		return
 	}
-	tmp := path + ".magpie-tmp"
+	tmp := path + ".sparrow-tmp"
 	if os.WriteFile(tmp, b, 0o600) != nil {
 		return
 	}

@@ -140,7 +140,7 @@ func TestProgramNotInstalledInAnotherAccountsFolder(t *testing.T) {
 }
 
 // A portable magpie on another drive writes scripts beside itself a
-// terminal runs as the user: magpie.cmd, and claude-magpie.cmd. Only the
+// terminal runs as the user: magpie.cmd, and claude-sparrow.cmd. Only the
 // user may change them. One another account wrote, magpie's own text in it
 // or not, is that account's to change after, and is written anew.
 func TestProgramScriptsOnAnotherDrive(t *testing.T) {

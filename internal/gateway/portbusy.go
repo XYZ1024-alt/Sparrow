@@ -155,7 +155,7 @@ func (b PortHeld) Sentence() string {
 	}
 	s := fmt.Sprintf("port %s is held by %s", b.Port, who)
 	if b.Tailscale {
-		s += fmt.Sprintf(": its serve or funnel is set to that port. Point it at magpie from another port: tailscale serve --https=%s http://127.0.0.1:%s (tailscale serve status lists what it serves now)", b.Alt, b.Port)
+		s += fmt.Sprintf(": its serve or funnel is set to that port. Point it at sparrow from another port: tailscale serve --https=%s http://127.0.0.1:%s (tailscale serve status lists what it serves now)", b.Alt, b.Port)
 	}
 	return s
 }

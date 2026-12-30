@@ -550,7 +550,7 @@ func qianwenWait(ctx context.Context, id, clientID, token, verifier string, ever
 		default:
 			var ok bool
 			if r, ok = readQianwenReply(raw); !ok {
-				return fmt.Errorf("the Qwen AI platform answered in a form magpie doesn't know: %s", volcHead(raw))
+				return fmt.Errorf("the Qwen AI platform answered in a form sparrow doesn't know: %s", volcHead(raw))
 			}
 			status = r.status
 		}

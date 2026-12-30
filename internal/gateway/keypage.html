@@ -359,7 +359,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 // reverse proxy that serves magpie under a path keeps it
 const BASE = location.origin + location.pathname.replace(/\/(me|join)\/?$/, "");
 const PLACEHOLDER = "YOUR_GATEWAY_KEY";
-const STORE = "magpie-key";
+const STORE = "sparrow-key";
 let key = "", data = null, model = "", tab = "claude";
 const store = {
   get() { try { return sessionStorage.getItem(STORE) || ""; } catch { return ""; } },
@@ -372,7 +372,7 @@ const total = (u) => (u.input || 0) + (u.output || 0) + (u.cache_read || 0) + (u
 const when = (s) => new Date(s).toLocaleString(LANG, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
 async function load(k) {
-  const res = await fetch(BASE + "/v1/magpie/me", { headers: { Authorization: "Bearer " + k }, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+  const res = await fetch(BASE + "/v1/sparrow/me", { headers: { Authorization: "Bearer " + k }, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
   if (res.ok) return { ok: true, body: await res.json() };
   return { ok: false, status: res.status };
 }
@@ -419,7 +419,7 @@ $("joinForm").addEventListener("submit", async (e) => {
   $("joinErr").hidden = true;
   const fail = (m) => { $("joinErr").textContent = m; $("joinErr").hidden = false; };
   try {
-    const res = await fetch(BASE + "/v1/magpie/join", { method: "POST", headers: { "Content-Type": "application/json" },
+    const res = await fetch(BASE + "/v1/sparrow/join", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ password: pw, name: $("device").value.trim() }), cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
     if (!res.ok) return fail(res.status === 401 ? t("wrongPw") : res.status === 404 ? t("joinOff") : why(res.status));
     const j = await res.json();
@@ -540,7 +540,7 @@ function drawUsage() {
   if (!top.children.length) top.append(el("li", "empty", data.unread ? "—" : t("none")));
 }
 
-const TABS = [["claude", "Claude Code"], ["codex", "Codex"], ["magpie", "sparrow"], ["openai", null], ["curl", null]];
+const TABS = [["claude", "Claude Code"], ["codex", "Codex"], ["sparrow", "sparrow"], ["openai", null], ["curl", null]];
 function drawTabs() {
   const box = $("tabs");
   box.replaceChildren();
@@ -602,15 +602,15 @@ function drawSetup() {
     // the header is what Codex gives its image tool for: without it the
     // model is never offered image_gen (agent.codexProviderTable)
     block("~/.codex/config.toml", [
-      "model = " + q(m), 'model_provider = "magpie"', "",
-      "[model_providers.magpie]", 'name = "magpie"', "base_url = " + q(v1), 'wire_api = "responses"', "experimental_bearer_token = " + q(k),
-      'http_headers = { "x-openai-actor-authorization" = "magpie" }',
+      "model = " + q(m), 'model_provider = "sparrow"', "",
+      "[model_providers.sparrow]", 'name = "sparrow"', "base_url = " + q(v1), 'wire_api = "responses"', "experimental_bearer_token = " + q(k),
+      'http_headers = { "x-openai-actor-authorization" = "sparrow" }',
     ].join("\n"));
-  } else if (tab === "magpie") {
+  } else if (tab === "sparrow") {
     // another computer's magpie takes this one as a provider, Remote
     // magpie, and wires its own agents to it
     $("tabNote").textContent = t("magpieNote");
-    block("", "sparrow provider add remote-magpie " + sh(k) + " url=" + sh(BASE));
+    block("", "sparrow provider add remote-sparrow " + sh(k) + " url=" + sh(BASE));
   } else if (tab === "openai") {
     $("tabNote").textContent = t("oaiNote");
     const kv = el("div", "kv");
@@ -653,7 +653,7 @@ function drawModels() {
     signedOut();
     // whether a password is set to join with; a key this tab already
     // holds is shown below as on /me
-    fetch(BASE + "/v1/magpie/join", { cache: "no-store", credentials: "omit" })
+    fetch(BASE + "/v1/sparrow/join", { cache: "no-store", credentials: "omit" })
       .then((r) => r.ok ? r.json() : { open: r.status !== 403 && r.status !== 404, status: r.status })
       .then((j) => {
         if (j.open) return;

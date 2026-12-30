@@ -232,7 +232,7 @@ func TestRemoteOpensTheOtherMagpie(t *testing.T) {
 		t.Fatal(err)
 	}
 	if runtime.GOOS != "windows" && fi.Mode().Perm() != 0o600 {
-		t.Fatalf("remote-magpie.json is %v", fi.Mode().Perm())
+		t.Fatalf("remote-sparrow.json is %v", fi.Mode().Perm())
 	}
 	mux := http.NewServeMux()
 	remoteRoutes(mux, w)

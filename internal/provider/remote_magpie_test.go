@@ -36,7 +36,7 @@ func TestRemoteMagpie(t *testing.T) {
 		t.Errorf("custom: %+v", p)
 	}
 
-	if err := Save(Provider{ID: "office", Preset: RemoteMagpiePreset, Key: "sk-magpie-x", Chat: "http://192.168.1.20:3425"}); err != nil {
+	if err := Save(Provider{ID: "office", Preset: RemoteMagpiePreset, Key: "sk-sparrow-x", Chat: "http://192.168.1.20:3425"}); err != nil {
 		t.Fatal(err)
 	}
 	var ms []catalog.Model
@@ -53,7 +53,7 @@ func TestRemoteMagpie(t *testing.T) {
 	if n := len(p.Exposed()); n != len(ms) {
 		t.Errorf("exposed %d of %d", n, len(ms))
 	}
-	if !p.Ready() || p.Icon != "magpie" {
+	if !p.Ready() || p.Icon != "sparrow" {
 		t.Errorf("%+v", p)
 	}
 }

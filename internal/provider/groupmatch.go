@@ -180,7 +180,7 @@ func compilePattern(p string) (matcher, error) {
 		// is never read this way, so its matches stay what they were.
 		y, err2 := regexp2.Compile("(?i)^(?:"+re+")\\z", regexp2.None)
 		if err2 != nil {
-			return nil, fmt.Errorf("%q is not a regular expression magpie can read: %v", p, err)
+			return nil, fmt.Errorf("%q is not a regular expression sparrow can read: %v", p, err)
 		}
 		y.MatchTimeout = patternTimeout
 		return backtracking{match: y.MatchString, tail: patternTail(re)}, nil
@@ -254,9 +254,9 @@ func (e NotPatternError) Error() string {
 // magpie can't read it. The group editor asks it of what is typed
 // (groups/patterns), so it reads a pattern as the gateway will.
 func CleanPattern(p string) (string, error) {
-	p = strings.TrimPrefix(strings.TrimSpace(p), "magpie/")
+	p = strings.TrimPrefix(strings.TrimSpace(p), "sparrow/")
 	if scope, ok := strings.CutPrefix(p, FreePrefix); ok {
-		p = FreePrefix + strings.TrimPrefix(strings.TrimSpace(scope), "magpie/")
+		p = FreePrefix + strings.TrimPrefix(strings.TrimSpace(scope), "sparrow/")
 	}
 	if p == "" {
 		return "", nil

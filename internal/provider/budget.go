@@ -113,7 +113,7 @@ func setBudget(id, period string, tokens bool, c *SpendCap) error {
 		return err
 	}
 	if p.Account != nil {
-		return fmt.Errorf("%s is a subscription: a budget is for a provider of API keys (an account's cap is a share of its usage windows, magpie provider account-cap)", p.Name)
+		return fmt.Errorf("%s is a subscription: a budget is for a provider of API keys (an account's cap is a share of its usage windows, sparrow provider account-cap)", p.Name)
 	}
 	out := slices.DeleteFunc(slices.Clone(p.Budgets), func(b SpendCap) bool { return b.Period == per && b.IsTokens() == tokens })
 	if c == nil && len(out) == len(p.Budgets) {

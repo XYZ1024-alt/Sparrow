@@ -53,8 +53,8 @@ var (
 
 var fnMu sync.Mutex
 
-func fnOpen(name string) string  { return "# >>> magpie " + name + " >>>" }
-func fnClose(name string) string { return "# <<< magpie " + name + " <<<" }
+func fnOpen(name string) string  { return "# >>> sparrow " + name + " >>>" }
+func fnClose(name string) string { return "# <<< sparrow " + name + " <<<" }
 
 // ShellFunction puts the function name, as body gives it for each shell,
 // in the profile of every shell the user has, or brings one there up to

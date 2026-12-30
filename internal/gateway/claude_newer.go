@@ -248,7 +248,7 @@ func (t *claudeTooOld) answer(ctx context.Context, a newerAsk, ran claudeCLI, ve
 	once := redo == "" && !begun && ctx.Err() == nil
 	if redo == newerCode {
 		log.Printf("claude: Anthropic refused %s as made by too old a Claude Code again, on %s", a.what(t), version)
-		return false, http.StatusBadRequest, msg + " (magpie: this turn was asked again on a newer Claude Code already, and refused there too.)"
+		return false, http.StatusBadRequest, msg + " (sparrow: this turn was asked again on a newer Claude Code already, and refused there too.)"
 	}
 	wait := newerWait
 	if !once {
@@ -268,7 +268,7 @@ func (t *claudeTooOld) answer(ctx context.Context, a newerAsk, ran claudeCLI, ve
 	}
 	// Anthropic's words, which name the status: a reply that breaks off
 	// with them rests no account
-	return false, http.StatusBadRequest, msg + " (magpie: " + why + ".)"
+	return false, http.StatusBadRequest, msg + " (sparrow: " + why + ".)"
 }
 
 // what is what t refused of a, in a log line's words.
@@ -298,14 +298,14 @@ func (t *claudeTooOld) fetch(ctx context.Context, n claudecode.Need, ran claudeC
 	case errors.Is(err, claudecode.ErrNewerDownloading):
 		// as with no Claude Code here at all (claudeMissing): no account
 		// rests for it, and another provider is asked
-		return http.StatusServiceUnavailable, "A new enough " + claudeMissingSaid + ": " + t.asks() + " " + n.String() + ". magpie is downloading Anthropic's newest build, about 240 MB; try again in a minute or two"
+		return http.StatusServiceUnavailable, "A new enough " + claudeMissingSaid + ": " + t.asks() + " " + n.String() + ". sparrow is downloading Anthropic's newest build, about 240 MB; try again in a minute or two"
 	case errors.Is(err, claudecode.ErrDownloadOff):
 		return code, needs + ", and yours is older: run `claude update`, or turn \"Download Claude Code automatically\" on in the Claude subscription's Advanced, then ask again"
 	case errors.As(err, &newest):
 		return code, needs + ", and Anthropic's newest build is " + newest.Newest + ": ask again once a newer one is out"
 	}
 	log.Printf("claude: a newer Claude Code couldn't be had: %v", err)
-	return code, needs + ", and magpie's download of one failed (its log says why): it is tried again in a few minutes, or run `claude update`"
+	return code, needs + ", and sparrow's download of one failed (its log says why): it is tried again in a few minutes, or run `claude update`"
 }
 
 // ClaudeNewer is a model whose replies come whole: Model as the user's list

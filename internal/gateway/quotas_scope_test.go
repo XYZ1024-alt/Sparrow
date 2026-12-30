@@ -99,7 +99,7 @@ func TestHeldKeyToldItsOwnQuotas(t *testing.T) {
 		// key's (Linka on Discord), so alpha's cards are not its
 		"BetaKey": {"beta:"},
 	}
-	for _, path := range []string{"/v1/magpie/quotas?kept=1", provider.RemoteCardsPath} {
+	for _, path := range []string{"/v1/sparrow/quotas?kept=1", provider.RemoteCardsPath} {
 		for i, s := range secrets {
 			name := keys[i].Name
 			c, b := do("GET", path, s)
@@ -139,7 +139,7 @@ func TestHeldKeyToldItsOwnQuotas(t *testing.T) {
 		}
 	}
 	// the history and the report read afresh go by the same cards
-	for _, path := range []string{"/v1/magpie/quotas", "/v1/magpie/quotas/history"} {
+	for _, path := range []string{"/v1/sparrow/quotas", "/v1/sparrow/quotas/history"} {
 		for i, s := range secrets[1:5] {
 			name := keys[i+1].Name
 			c, b := do("GET", path, s)
@@ -310,7 +310,7 @@ func TestRemoteMagpieShowsHeldKeyItsQuotas(t *testing.T) {
 		t.Errorf("a key held to alpha's Two: %v", got)
 	}
 	if got := shown(secrets[1]); len(got) != 2 || got[0] != "office/~keys:" ||
-		!strings.HasPrefix(got[1], "office::remote magpie tells this key none of its quotas") {
+		!strings.HasPrefix(got[1], "office::remote sparrow tells this key none of its quotas") {
 		t.Errorf("a key told no card: %v", got)
 	}
 }
@@ -410,9 +410,9 @@ func TestHeldKeyQuotasForUnlistedProviderInRoutingGroup(t *testing.T) {
 	}
 	quotaProviders := func(secret string) []string {
 		t.Helper()
-		c, b := do("/v1/magpie/limit", secret)
+		c, b := do("/v1/sparrow/limit", secret)
 		if c != 200 {
-			t.Fatalf("/v1/magpie/limit: %d %s", c, b)
+			t.Fatalf("/v1/sparrow/limit: %d %s", c, b)
 		}
 		var out struct {
 			QuotaProviders []string `json:"quotaProviders"`

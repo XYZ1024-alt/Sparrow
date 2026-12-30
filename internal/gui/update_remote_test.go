@@ -12,7 +12,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
-// nnlrl_75403 on Discord: the magpie using this one as its Remote magpie
+// nnlrl_75403 on Discord: the magpie using this one as its Remote sparrow
 // updated, and asks this one to follow. It updates as its own automatic
 // update would, restarting once nothing is in flight, or says why not:
 // already there, the user's updates off, a container, a package
@@ -97,7 +97,7 @@ func TestUpdateAskedByAnotherMagpie(t *testing.T) {
 	}
 }
 
-// The row of a Remote magpie says what its last ask came to, in words
+// The row of a Remote sparrow says what its last ask came to, in words
 // the page translates: updating for a while, or why it didn't, with the
 // command a container or a package manager is updated by.
 func TestRemoteUpdateNote(t *testing.T) {

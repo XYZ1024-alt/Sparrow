@@ -24,7 +24,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
 )
 
-// Zhangzhangi on X: a Remote magpie on a domain of its own with a
+// Zhangzhangi on X: a Remote sparrow on a domain of its own with a
 // self-signed certificate. Its editor peeks at the certificate, the user
 // trusts it (ServerPin), and then its models and its test go through;
 // before, both fail on the certificate. A pin of another certificate is

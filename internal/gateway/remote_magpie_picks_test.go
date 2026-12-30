@@ -13,7 +13,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// A magpie added as a Remote magpie lists here what its user picked there,
+// A magpie added as a Remote sparrow lists here what its user picked there,
 // and no more (GokoShiki on Discord: 24 picked on the remote, 51 here, the
 // extra ones OpenRouter's). The remote's list for another magpie carried
 // every OpenRouter decision model, picked or not, so each one came here as
@@ -62,7 +62,7 @@ func TestRemoteMagpieListsThePicks(t *testing.T) {
 
 	// the list it gives another magpie, asked as one asks
 	req := httptest.NewRequest("GET", "/v1/models", nil)
-	req.Header.Set("User-Agent", "magpie")
+	req.Header.Set("User-Agent", "sparrow")
 	for _, h := range []string{provider.DrawersHeader, provider.VideomakersHeader, provider.PricesHeader, provider.DecidersHeader} {
 		req.Header.Set(h, "1")
 	}

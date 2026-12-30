@@ -11,10 +11,10 @@ import (
 
 // AccountsPath lists every account and key of every provider, whether or
 // not its vendor tells a quota (@tmr11235 on X: a plugin testing whether
-// an account works could find only the accounts /v1/magpie/quotas has a
+// an account works could find only the accounts /v1/sparrow/quotas has a
 // card for, never an API key or a ChatGPT API account). Each is named by
 // its identifiers alone, never a key or a token, with the value
-// X-Magpie-Account takes to pin a request to it (pin).
+// X-Sparrow-Account takes to pin a request to it (pin).
 //
 // ?models=1 adds each one's models: every model it can be asked for, as
 // "<provider>/<model>" takes them, not the first 24 a provider with no
@@ -32,7 +32,7 @@ type listedAccount struct {
 	// it (#905): a signed-in account's login id, a key's fingerprint
 	// (provider.KeyID, a hash, never the key)
 	ID string `json:"id"`
-	// Pin is "<provider>/<id>", for X-Magpie-Account
+	// Pin is "<provider>/<id>", for X-Sparrow-Account
 	Pin   string `json:"pin"`
 	Kind  string `json:"kind"`           // "account" or "key"
 	Label string `json:"label"`          // the name it is shown by: the user's name for it, its email or login, a key's name or its masked self
@@ -64,7 +64,7 @@ type listedAccount struct {
 // the accounts it may use (scopeQuotas).
 func (s *Server) accountsList(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's accounts are told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's accounts are told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	scope, ok := scopeQuotas(w, r)
@@ -191,7 +191,7 @@ func accountsOnNow(p provider.Provider) map[string]bool {
 	return on
 }
 
-// pinTarget is an account or key X-Magpie-Account names by its stable id
+// pinTarget is an account or key X-Sparrow-Account names by its stable id
 // (a listed account's pin, "<provider>/<id>", or its id alone): the
 // provider, and the account's user or the key's fingerprint.
 type pinTarget struct {

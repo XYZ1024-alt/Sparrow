@@ -14,13 +14,13 @@ cap.onclick = (e) => {
   const b = e.target.closest("button[data-cap]");
   if (b) winRuntime.then((w) => w && act[b.dataset.cap](w.Window));
 };
-window.magpieCaption = (m) => {
+window.sparrowCaption = (m) => {
   const b = cap.querySelector('[data-cap="max"]');
   b.textContent = m ? "\uE923" : "\uE922";
   b.dataset.enTitle = m ? "Restore Down" : "Maximize";
   b.title = t(b.dataset.enTitle);
 };
-if (window.magpieMaximised !== undefined) window.magpieCaption(window.magpieMaximised);
+if (window.sparrowMaximised !== undefined) window.sparrowCaption(window.sparrowMaximised);
 document.addEventListener("dblclick", (e) => {
   if (e.button !== 0 || !(e.target instanceof Element) || e.target.closest("button, a, input, textarea, select, nav, [contenteditable]")) return;
   if (getComputedStyle(e.target).getPropertyValue("--wails-draggable").trim() === "drag") winRuntime.then((w) => w?.Window.ToggleMaximise());

@@ -129,9 +129,9 @@ func TestDshCallsKept(t *testing.T) {
 // a route of the user's named like one is not taken for it.
 func TestDshGatewayProviderTakesEveryRouteOfMagpies(t *testing.T) {
 	for p, want := range map[string]bool{
-		"magpie": true, "magpie-responses": true, "magpie-anthropic": true, "magpie-gemini": true, "dial": true,
-		"magpie-by-deepseek": true, "magpie-by-openai--responses": true,
-		"magpie-mine": false, "magpie-by-": false, "jieyue": false, "": false,
+		"magpie": true, "sparrow-responses": true, "sparrow-anthropic": true, "sparrow-gemini": true, "dial": true,
+		"sparrow-by-deepseek": true, "sparrow-by-openai--responses": true,
+		"magpie-mine": false, "sparrow-by-": false, "jieyue": false, "": false,
 	} {
 		if got := dshGatewayProvider(dshSource{Provider: p}); got != want {
 			t.Errorf("%q: %v, want %v", p, got, want)

@@ -9,12 +9,12 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// Two magpies each the other's Remote magpie, each with a model of one
+// Two magpies each the other's Remote sparrow, each with a model of one
 // name, each found the other's into its own auto/ group of it: a request
 // one passed on to the other's group could be passed back to it, the
 // way it came (@eachg0 on X), and on through any ring of three or more.
-// magpie_via keeps a model that comes back out of a list (catalog's
-// magpie_via.go), but a group's own way names only the remote groups in
+// sparrow_via keeps a model that comes back out of a list (catalog's
+// sparrow_via.go), but a group's own way names only the remote groups in
 // it (viaOf, #8889), so the group was taken, and its members were each
 // asked as they came.
 //
@@ -46,7 +46,7 @@ func selvesOf(v string) []string {
 
 // cameBack reports whether a request that came through selves was here
 // before: this magpie named before the last (the last, the one that
-// passed it here, is this one itself only when a Remote magpie points
+// passed it here, is this one itself only when a Remote sparrow points
 // back at its own computer, which is asked once), a magpie twice (one
 // of them this one before a restart), or more of them than MaxVia.
 func cameBack(selves []string) bool {
@@ -93,7 +93,7 @@ func notBack(cands []candidate, pl planned, selves []string) ([]candidate, plann
 }
 
 // cameBackError is what a request that came back is answered.
-const cameBackError = "this request came back to a magpie it was passed on through: two or more magpies are each other's Remote magpie, and every way left goes back. On one of them, take the model that comes back out of its routing group, or turn off the Remote magpie provider that points back"
+const cameBackError = "this request came back to a sparrow it was passed on through: two or more sparrows are each other's Remote sparrow, and every way left goes back. On one of them, take the model that comes back out of its routing group, or turn off the Remote sparrow provider that points back"
 
 // listedBack reports whether e, a row of a model list for the magpie
 // named (its asker), goes back to it: a remote's model that came from

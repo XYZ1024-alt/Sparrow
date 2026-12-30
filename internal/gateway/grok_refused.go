@@ -67,7 +67,7 @@ const convRefused = "refused this conversation: "
 // conversation there (refusedError, xaiHeldError): "magpie: xAI refused
 // this conversation (permission-denied) via Grok", its code prefixed
 // "safety filter: " when xAI's sentence said it was about the content.
-var xaiConvLine = lazyre.New(`(?:^|\n)magpie: xAI refused this conversation \((safety filter: )?([^)\s]+)\) via `)
+var xaiConvLine = lazyre.New(`(?:^|\n)sparrow: xAI refused this conversation \((safety filter: )?([^)\s]+)\) via `)
 
 // xaiContent is what xAI says of a request whose content it refuses: Grok
 // Build's and the API's sentences, as their users' reports have them.
@@ -624,7 +624,7 @@ func xaiHeldNote(m xaiMark, all bool, now time.Time) string {
 	if all {
 		who = "xAI"
 	}
-	return fmt.Sprintf("This conversation isn't sent to %s again before %s: start a new conversation, use another provider's model, or press Try now in magpie's Providers page", who, heldClock(m.until, now))
+	return fmt.Sprintf("This conversation isn't sent to %s again before %s: start a new conversation, use another provider's model, or press Try now in sparrow's Providers page", who, heldClock(m.until, now))
 }
 
 // xaiHeldError answers a request of a refused conversation in xAI's place,

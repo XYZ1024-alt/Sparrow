@@ -37,7 +37,7 @@ func Restart(exe string, args, env []string, end func()) error {
 		log.Printf("update: the plugins haven't ended after %s; restarting into %s without waiting for them", restartEnds, exe)
 	}
 	stuck := time.AfterFunc(restartStarts, func() {
-		log.Printf("update: %s hasn't started after %s; ending, so magpie can be started again", exe, restartStarts)
+		log.Printf("update: %s hasn't started after %s; ending, so sparrow can be started again", exe, restartStarts)
 		restartExit(1)
 	})
 	defer stuck.Stop()

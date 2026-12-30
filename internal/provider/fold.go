@@ -64,7 +64,7 @@ func foldable(p Provider, stepfun map[string]stepfunSession) bool {
 	if p.Account != nil || p.Hidden || p.Key == "" || !hasEndpoint(p) || p.IsVertex() {
 		return false
 	}
-	if slices.Contains(accountIDs, p.ID) || subscriptionID(p.ID) || p.ID == "magpie" {
+	if slices.Contains(accountIDs, p.ID) || subscriptionID(p.ID) || p.ID == "sparrow" {
 		return false
 	}
 	_, signed := stepfun[p.ID]
@@ -120,7 +120,7 @@ func modelPrefs(s *settings.Settings, id string) string {
 func foldRefs(f file, s *settings.Settings) map[string][]string {
 	out := map[string][]string{}
 	note := func(where, ref string) {
-		r := strings.TrimPrefix(ref, "magpie/")
+		r := strings.TrimPrefix(ref, "sparrow/")
 		id, model, ok := strings.Cut(r, "/")
 		if !ok {
 			id, model = r, ""
@@ -470,8 +470,8 @@ func cmpOr(a, b string) string {
 // with its provider as to names it now.
 func foldedRef(ref string, to func(string) string) string {
 	pre, rest := "", ref
-	if r, ok := strings.CutPrefix(ref, "magpie/"); ok {
-		pre, rest = "magpie/", r
+	if r, ok := strings.CutPrefix(ref, "sparrow/"); ok {
+		pre, rest = "sparrow/", r
 	}
 	id, m, ok := strings.Cut(rest, "/")
 	if !ok {

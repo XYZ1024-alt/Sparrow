@@ -37,7 +37,7 @@ import (
 // signature as any other release is.
 
 // releaseRepo is where releases are published.
-const releaseRepo = "yetone/magpie-releases"
+const releaseRepo = "XYZ1024-alt/Sparrow"
 
 // feedWait is how long the feed has to answer when GitHub stands behind
 // it: a network that drops usemagpie.ai's packets would otherwise hold
@@ -54,7 +54,7 @@ const maxSmall = 1 << 20
 // <channel>.json ({"version": "0.1.5000", "urgent": false}) on that
 // branch. Vars for tests.
 var (
-	channelsRepo = "yetone/magpie"
+	channelsRepo = "XYZ1024-alt/Sparrow"
 	channelsRef  = "channels"
 )
 

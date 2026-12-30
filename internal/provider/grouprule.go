@@ -340,7 +340,7 @@ func (w *TimeWindow) clean() error {
 	}
 	w.Zone = strings.TrimSpace(w.Zone)
 	if !ValidZone(w.Zone) {
-		return fmt.Errorf("the time zone %q is not one magpie knows: an IANA name such as Asia/Shanghai or America/New_York", w.Zone)
+		return fmt.Errorf("the time zone %q is not one sparrow knows: an IANA name such as Asia/Shanghai or America/New_York", w.Zone)
 	}
 	return nil
 }

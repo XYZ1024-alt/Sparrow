@@ -51,7 +51,7 @@ func isPDF(p Part) bool {
 
 // takesPDF is whether the model p serves as model is one its source says
 // takes PDF (Entry.Inputs, as takesAudio reads it): only such a plugin or
-// remote-magpie model is sent an inline PDF as a Chat file part (Request.pdfOn).
+// remote-sparrow model is sent an inline PDF as a Chat file part (Request.pdfOn).
 func takesPDF(id, model string) bool {
 	for _, e := range provider.Served() {
 		if e.Group == "" && e.Provider.ID == id && e.Model == model {
@@ -63,10 +63,10 @@ func takesPDF(id, model string) bool {
 
 // chatPDFOn is whether an inline PDF goes as a Chat file part to a model of
 // p's that takes PDF on proto (Request.pdfOn). Limited to Chat plugins and
-// remote magpies whose model list explicitly advertises magpie_chat_pdf:
+// remote magpies whose model list explicitly advertises sparrow_chat_pdf:
 // third-party Chat endpoints' file part support is uneven (#934), while a
 // Chat-only plugin declares capabilities.input.pdf for the Chat route it
-// serves and a remote magpie only sets magpie_chat_pdf when its own backend
+// serves and a remote magpie only sets sparrow_chat_pdf when its own backend
 // safely handles Chat file parts.
 func chatPDFOn(p provider.Provider, proto provider.Protocol, model string) bool {
 	if proto != provider.Chat {
@@ -76,7 +76,7 @@ func chatPDFOn(p provider.Provider, proto provider.Protocol, model string) bool 
 }
 
 // entryChatPDF reports whether this magpie can safely receive inline PDFs as
-// Chat Completions file parts for e (advertised as magpie_chat_pdf to other
+// Chat Completions file parts for e (advertised as sparrow_chat_pdf to other
 // magpies). Regular third-party Chat upstreams that relay Chat requests raw
 // return false (#934). hasPDF looks up whether a non-group member model takes
 // PDF input (built once per /v1/models response to avoid rescanning).

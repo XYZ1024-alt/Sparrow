@@ -18,7 +18,7 @@ import (
 // way its own update does: on a Mac or Linux it hands the gateway to the
 // new version, so the request that ran the update, and every other,
 // goes on. Loopback only, from a program, never a page.
-const RestartPath = "/v1/magpie/restart"
+const RestartPath = "/v1/sparrow/restart"
 
 // RestartReply is what RestartPath answers.
 type RestartReply struct {
@@ -78,11 +78,11 @@ func SetForceRestarter(f func(version string) RestartReply) {
 func restartRefused(r *http.Request) string {
 	switch {
 	case !local(r):
-		return "magpie restarts to update only when a program on this computer asks, over loopback: run magpie update there"
+		return "sparrow restarts to update only when a program on this computer asks, over loopback: run sparrow update there"
 	case fromBrowser(r):
-		return "magpie doesn't restart when a web page asks: run magpie update in a terminal"
+		return "sparrow doesn't restart when a web page asks: run sparrow update in a terminal"
 	case !loopbackHost(r.Host):
-		return "magpie restarts to update only on a call to localhost or a loopback address, not " + r.Host + ": run magpie update"
+		return "sparrow restarts to update only on a call to localhost or a loopback address, not " + r.Host + ": run sparrow update"
 	}
 	return ""
 }

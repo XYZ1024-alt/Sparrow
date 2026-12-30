@@ -2,7 +2,7 @@ package update
 
 // An update pushed from another magpie (KaCli on Discord: "本机网络质量好
 // 但是上游网络不太行…从本地推给远程一个升级包"). A magpie whose own link
-// to GitHub is good downloads the release file a Remote magpie installs
+// to GitHub is good downloads the release file a Remote sparrow installs
 // from, for that computer's system, and sends it there with the release's
 // signed checksum list, its signature and the GitHub build attestation
 // bundles it found.
@@ -35,7 +35,7 @@ import (
 // PushPath is where a magpie takes an update pushed to it: GET says what
 // it runs and which file it installs from, POST takes a release and that
 // file (gateway's update_push.go).
-const PushPath = "/v1/magpie/update-push"
+const PushPath = "/v1/sparrow/update-push"
 
 // PushMetaMax bounds the release part of a push; PushFileMax its file,
 // as upstreamMax bounds one fetched from another magpie.

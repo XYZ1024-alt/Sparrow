@@ -37,7 +37,7 @@ func TestHideWordsAreTheUsersOwn(t *testing.T) {
 		{"a custom provider named after a preset, at its address", provider.Provider{ID: "openai-2", Name: "OpenAI", Chat: "https://api.openai.com/v1"}, nil},
 		{"a local server, nameless", provider.Provider{ID: "custom", Name: "custom", Chat: "http://localhost:11434/v1"}, nil},
 		{"a local server by its address", provider.Provider{ID: "custom-2", Name: "Mine", Chat: "http://127.0.0.1:8080/v1"}, []string{"Mine"}},
-		{"a preset pointed at the user's own server", provider.Provider{ID: "remote-magpie", Name: "Remote magpie", Preset: provider.RemoteMagpiePreset, Chat: "http://10.0.0.7:3425/v1", Addresses: []string{"http://home.example.net:3425"}},
+		{"a preset pointed at the user's own server", provider.Provider{ID: "remote-sparrow", Name: "Remote sparrow", Preset: provider.RemoteMagpiePreset, Chat: "http://10.0.0.7:3425/v1", Addresses: []string{"http://home.example.net:3425"}},
 			[]string{"http://10.0.0.7:3425/v1", "10.0.0.7:3425", "http://home.example.net:3425", "home.example.net:3425"}},
 		// magpie's own name is on every page (chen on Discord)
 		{"another magpie, by its name", provider.Provider{ID: "magpie", Name: "magpie", Chat: "http://192.168.1.9:3425/v1"},

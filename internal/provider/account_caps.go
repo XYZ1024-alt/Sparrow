@@ -544,7 +544,7 @@ func SetAccountCap(id, ref string, cap float64) error {
 		return err
 	}
 	if !p.TakesUsageCap() {
-		return fmt.Errorf("%s has keys with no usage windows magpie reads, not subscription accounts with windows to cap", p.Name)
+		return fmt.Errorf("%s has keys with no usage windows sparrow reads, not subscription accounts with windows to cap", p.Name)
 	}
 	r, ok := p.accountRef(ref)
 	if !ok {

@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// What a Remote magpie's answer about its usage means (#6211): the key may
+// What a Remote sparrow's answer about its usage means (#6211): the key may
 // not see it there, the magpie there is too old, the computer isn't
 // reached; each its own error, since each has its own way out. The first
 // key that may is the one used, and one that may not outweighs one that

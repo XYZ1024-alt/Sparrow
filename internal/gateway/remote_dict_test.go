@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/klauspost/compress/zstd"
 	"github.com/XYZ1024-alt/Sparrow/internal/access"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/klauspost/compress/zstd"
 )
 
 func freshDicts(t *testing.T) {
@@ -294,7 +294,7 @@ func TestRemoteMagpieBodyGoesAgainstTheOneBefore(t *testing.T) {
 		}
 		sameMessages(t, []byte(vendor.raw(i)), body)
 		for k := range vendor.header(i) {
-			if strings.HasPrefix(strings.ToLower(k), "x-magpie-") || strings.EqualFold(k, availableDictHeader) {
+			if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") || strings.EqualFold(k, availableDictHeader) {
 				t.Fatalf("vendor sent %s", k)
 			}
 		}
@@ -368,7 +368,7 @@ func TestRemoteMagpieFromBeforeIsSentBodiesAsTheyWere(t *testing.T) {
 func keptRequest(body []byte, key, addr string, header map[string]string) *http.Request {
 	r := httptest.NewRequest("POST", "/v1/messages", bytes.NewReader(body))
 	r.RemoteAddr = addr
-	r.Header.Set("User-Agent", "magpie/0.1.9999")
+	r.Header.Set("User-Agent", "sparrow/0.1.9999")
 	for k, v := range header {
 		r.Header.Set(k, v)
 	}

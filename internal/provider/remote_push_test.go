@@ -16,7 +16,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
-// pushPeer is a Remote magpie taking pushed updates: what it was asked,
+// pushPeer is a Remote sparrow taking pushed updates: what it was asked,
 // in order, and what it answers each.
 type pushPeer struct {
 	mu     sync.Mutex
@@ -108,7 +108,7 @@ func TestPushRemoteUpdate(t *testing.T) {
 	peer := func(f *pushPeer) Provider {
 		srv := httptest.NewServer(f)
 		t.Cleanup(srv.Close)
-		return Provider{ID: "office", Name: "Office", Preset: RemoteMagpiePreset, Key: "sk-magpie-office", Chat: srv.URL + "/v1", Anthropic: srv.URL}
+		return Provider{ID: "office", Name: "Office", Preset: RemoteMagpiePreset, Key: "sk-sparrow-office", Chat: srv.URL + "/v1", Anthropic: srv.URL}
 	}
 	ready := `{"state":"ready","version":"0.1.6200","asset":"` + asset + `"}`
 	ctx := context.Background()
@@ -132,7 +132,7 @@ func TestPushRemoteUpdate(t *testing.T) {
 		t.Fatalf("sent %+v, file %q", f.meta, f.file)
 	}
 	for _, a := range f.auth {
-		if !strings.Contains(a, "sk-magpie-office") {
+		if !strings.Contains(a, "sk-sparrow-office") {
 			t.Fatalf("asked with %q", a)
 		}
 	}

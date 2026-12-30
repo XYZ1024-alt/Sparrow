@@ -90,7 +90,7 @@ func TestDeleteGroupInUseSpellings(t *testing.T) {
 		}
 	}
 	for ref, id := range map[string]string{
-		"group/pool": "pool", "group/pool:high": "pool", "magpie/group/pool": "pool",
+		"group/pool": "pool", "group/pool:high": "pool", "sparrow/group/pool": "pool",
 		"auto/x": "auto-x", "group/auto-x": "auto-x",
 	} {
 		set(ref, nil)
@@ -177,7 +177,7 @@ func TestDeleteProviderInUseSpellings(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for _, ref := range []string{"a/x", "a/x:high", "magpie/a/x", "a/gone"} {
+	for _, ref := range []string{"a/x", "a/x:high", "sparrow/a/x", "a/gone"} {
 		set(ref)
 		if err := providerInUse("a"); err == nil || !strings.Contains(err.Error(), "Image recognition") {
 			t.Errorf("%s: %v", ref, err)

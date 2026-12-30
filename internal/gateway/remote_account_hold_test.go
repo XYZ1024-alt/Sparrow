@@ -13,7 +13,7 @@ import (
 )
 
 // equinox0253 on Discord, A's side: B sends a request held to some of
-// A's own accounts (X-Magpie-Held-Accounts), and A serves it from those
+// A's own accounts (X-Sparrow-Held-Accounts), and A serves it from those
 // alone, within what A's key for B allows: B's hold narrows A's key and
 // never widens it, a kept-out account stays out, the header isn't sent
 // on, and A's reply says it held.
@@ -79,14 +79,14 @@ func TestRemoteHoldNarrowsAKey(t *testing.T) {
 	}
 }
 
-// fakeRemoteA is a Remote magpie A that lists two Codex accounts and
+// fakeRemoteA is a Remote sparrow A that lists two Codex accounts and
 // records the hold each request carries; holds says whether it answers
 // that it holds them (one from before doesn't).
 type fakeRemoteA struct {
 	*httptest.Server
 	mu    sync.Mutex
 	holds bool
-	held  []string // each POST's X-Magpie-Held-Accounts
+	held  []string // each POST's X-Sparrow-Held-Accounts
 }
 
 func newFakeRemoteA(t *testing.T, holds bool) *fakeRemoteA {
@@ -136,7 +136,7 @@ func (f *fakeRemoteA) sent() []string {
 func TestRemoteHoldPassedOn(t *testing.T) {
 	fresh(t)
 	a := newFakeRemoteA(t, true)
-	if err := provider.Save(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-a",
+	if err := provider.Save(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-a",
 		Chat: a.URL + "/v1", Models: []string{"codex/gpt-5.5"}}); err != nil {
 		t.Fatal(err)
 	}
@@ -190,13 +190,13 @@ func TestRemoteHoldPassedOn(t *testing.T) {
 	}
 }
 
-// A Remote magpie from before doesn't say it holds: a key held to its
+// A Remote sparrow from before doesn't say it holds: a key held to its
 // accounts is sent nothing there, rather than served on any account B's
 // key for it allows; a key not held to them is served as ever.
 func TestRemoteHoldRefusedByAnOldRemote(t *testing.T) {
 	fresh(t)
 	a := newFakeRemoteA(t, false)
-	if err := provider.Save(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-old",
+	if err := provider.Save(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-old",
 		Chat: a.URL + "/v1", Models: []string{"codex/gpt-5.5"}}); err != nil {
 		t.Fatal(err)
 	}

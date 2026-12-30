@@ -61,7 +61,7 @@ func KimiCodeDir() string {
 func kimiSessions() string { return filepath.Join(KimiCodeDir(), "sessions") }
 
 // kimiGateway is how the model of a call to magpie's entry begins.
-const kimiGateway = "magpie/"
+const kimiGateway = "sparrow/"
 
 // kimiCallFiles are every agent's wire.jsonl of every session. A session
 // migrated from the Python kimi-cli (a ses_* folder) is read too: one Kimi

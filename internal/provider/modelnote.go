@@ -41,7 +41,7 @@ func setModelNote(ref, text string) (bool, error) {
 	text = strings.Join(strings.Fields(text), " ")
 	if text != "" {
 		if !p.serves(model) {
-			return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+			return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 		}
 		if n := len([]rune(text)); n > maxModelNote {
 			return false, fmt.Errorf("a model's note is at most %d characters", maxModelNote)

@@ -9,7 +9,7 @@ import (
 )
 
 // Provider or namespace prefixes containing image/video keywords (such as
-// a Remote magpie upstream provider named "tokenflux") must not misclassify
+// a Remote sparrow upstream provider named "tokenflux") must not misclassify
 // chat models as image or video models (#10826).
 func TestPrefixKeywordsDoNotMisclassify(t *testing.T) {
 	chatPrefixed := []string{
@@ -63,7 +63,7 @@ func TestPrefixKeywordsDoNotMisclassify(t *testing.T) {
 	}
 }
 
-// When fetching from another magpie (X-Magpie-Drawers: 1), trust upstream's
+// When fetching from another magpie (X-Sparrow-Drawers: 1), trust upstream's
 // explicit kind field rather than re-running DrawsID/FilmsID heuristics on
 // provider-prefixed IDs (#10826). Duplicate chat + kind:"image" rows (e.g.
 // hybrid Google models) still retain Draws: true after Unique.
@@ -81,7 +81,7 @@ func TestFetchRemoteMagpieTrustsKind(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	ms, err := FetchURL(context.Background(), srv.URL+"/v1/models", "", false, map[string]string{"X-Magpie-Drawers": "1"})
+	ms, err := FetchURL(context.Background(), srv.URL+"/v1/models", "", false, map[string]string{"X-Sparrow-Drawers": "1"})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -395,7 +395,7 @@ func restartCodexDaemon(ctx context.Context, home string) error {
 func codexDaemonCommand(ctx context.Context, home, verb string) (*exec.Cmd, error) {
 	exe := codexExecutable()
 	if exe == "" {
-		return nil, errors.New("the codex CLI isn't installed, or magpie can't find it")
+		return nil, errors.New("the codex CLI isn't installed, or sparrow can't find it")
 	}
 	cmd := proc.CommandContext(ctx, exe, "app-server", "daemon", verb)
 	env := slices.DeleteFunc(codexDaemonEnv(os.Environ()), func(kv string) bool { return strings.HasPrefix(kv, "CODEX_HOME=") })

@@ -24,7 +24,7 @@ func CodexSmallModel() string {
 func SetCodexSmallModel(id string) error {
 	id = strings.TrimSpace(id)
 	if pid, model, ok := strings.Cut(id, "/"); id != "" && (!ok || pid == "" || model == "") {
-		return fmt.Errorf("%q can't stand in for Codex's small model: pick one of magpie's models (provider/model)", id)
+		return fmt.Errorf("%q can't stand in for Codex's small model: pick one of sparrow's models (provider/model)", id)
 	}
 	s := settings.Load()
 	if s.CodexSmallModel == id {

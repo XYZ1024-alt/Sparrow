@@ -32,7 +32,7 @@ var requestHeadersNever = map[string]bool{
 // Proxy-Authorization and the rest; Sec- fetch metadata; and magpie's own,
 // which carry who asked and the conversation to a plugin or another
 // magpie.
-var requestHeadersNeverPrefix = []string{"Content-", "Proxy-", "Sec-", "X-Magpie-"}
+var requestHeadersNeverPrefix = []string{"Content-", "Proxy-", "Sec-", "X-Sparrow-"}
 
 // RequestHeaderPassable says whether a header of the agent's request may be
 // passed on to the vendor at all.

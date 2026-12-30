@@ -63,12 +63,12 @@ static int tintPanel(void *w, int r, int g, int b, int a, int ms) {
 		}
 		NSView *tint = nil;
 		for (NSView *v in host.subviews) {
-			if ([v.identifier isEqualToString:@"magpie-tint"]) tint = v;
+			if ([v.identifier isEqualToString:@"sparrow-tint"]) tint = v;
 		}
 		CGColorRef colour = CGColorCreateSRGB(r / 255.0, g / 255.0, b / 255.0, a / 255.0);
 		if (tint == nil) {
 			tint = [[NSView alloc] initWithFrame:host.bounds];
-			tint.identifier = @"magpie-tint";
+			tint.identifier = @"sparrow-tint";
 			tint.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
 			// a layer of its own, which AppKit leaves alone
 			tint.layer = [CALayer layer];

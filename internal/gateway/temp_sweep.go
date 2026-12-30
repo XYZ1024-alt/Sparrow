@@ -14,9 +14,9 @@ import (
 // killed, left its files there, whole requests and replies as they were
 // sent, their secrets not masked, and nothing removed them.
 var gatewayTemps = []string{
-	"magpie-archive-*", "magpie-conversation-*", "magpie-whole-*", "magpie-hook-*",
-	"magpie-prevresp-*", "magpie-remoteturn-*",
-	"magpie-send-*.txt", "magpie-send-agy-*.json",
+	"sparrow-archive-*", "sparrow-conversation-*", "sparrow-whole-*", "sparrow-hook-*",
+	"sparrow-prevresp-*", "sparrow-remoteturn-*",
+	"sparrow-send-*.txt", "sparrow-send-agy-*.json",
 }
 
 func init() { WhileServing = append(WhileServing, keepTempsSwept) }

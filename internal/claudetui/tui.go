@@ -140,7 +140,7 @@ func Run(args []string) error {
 	// core and 14-15 threads, on one P 0.40% and 10.
 	runtime.GOMAXPROCS(1)
 	if len(args) < 1 {
-		return errors.New("usage: magpie " + Command + " <claude> [claude -p's arguments]")
+		return errors.New("usage: sparrow " + Command + " <claude> [claude -p's arguments]")
 	}
 	path, pargs := args[0], args[1:]
 	var wsl *WSL
@@ -648,7 +648,7 @@ func (s *shim) ready() error {
 			return fmt.Errorf(EndedEarly+" (%v): %s", s.Exit(), s.LastScreen())
 		case <-deadline:
 			if prompted {
-				return fmt.Errorf("Claude Code showed its prompt, but hadn't listed the tools of magpie's tool server in %s", readyWait)
+				return fmt.Errorf("Claude Code showed its prompt, but hadn't listed the tools of sparrow's tool server in %s", readyWait)
 			}
 			doing, _ := s.doing.Load().(string)
 			return fmt.Errorf("Claude Code %s in %s: %s", doing, readyWait, s.LastScreen())
@@ -1210,7 +1210,7 @@ func (s *shim) dropImages() {
 // swept by dropLeft.
 const (
 	imagesPrefix       = "claude-images-"
-	legacyImagesPrefix = "magpie-claude-images-"
+	legacyImagesPrefix = "sparrow-claude-images-"
 )
 
 // imagesLeft is how long an image or tap folder is left before another

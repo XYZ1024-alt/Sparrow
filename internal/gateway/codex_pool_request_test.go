@@ -131,7 +131,7 @@ func TestCodexPoolTurnSentAsCodexSendsIt(t *testing.T) {
 	heard := heardBackend(t, nil)
 	s := New()
 	rec := codexPoolTurn(t, s)
-	if rec.Header().Get("X-Magpie-Provider") != "codex" {
+	if rec.Header().Get("X-Sparrow-Provider") != "codex" {
 		t.Fatalf("not served on magpie's account: %v", rec.Header())
 	}
 	h, b := heard.last(t)

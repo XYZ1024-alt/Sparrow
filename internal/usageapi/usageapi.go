@@ -1,6 +1,6 @@
 // Package usageapi builds what magpie tells of its usage log: the Usage
 // page's summary and its requests, a page at a time. The GUI's /api/usage
-// and the gateway's /v1/magpie/usage answer the same JSON from here, so an
+// and the gateway's /v1/sparrow/usage answer the same JSON from here, so an
 // app reading one reads the other.
 package usageapi
 
@@ -94,7 +94,7 @@ type Usage struct {
 }
 
 // State is the Usage page's gateway summary of a period: what /api/usage
-// and the gateway's GET /v1/magpie/usage answer. Calls read from agents'
+// and the gateway's GET /v1/sparrow/usage answer. Calls read from agents'
 // own session files are in the request ledger instead (LedgerPage).
 func State(p usage.Period) Usage { return stateOf(usage.Summarize(p)) }
 
@@ -457,7 +457,7 @@ type Ledger struct {
 	Through usage.Totals `json:"through"`
 	Direct  usage.Totals `json:"direct"`
 	// Reported: the calls a client told magpie of through POST
-	// /v1/magpie/usage/requests (#1874), which went straight to their vendor
+	// /v1/sparrow/usage/requests (#1874), which went straight to their vendor
 	Reported usage.Totals `json:"reported"`
 	// Agents, Providers and Purposes: those with calls in the period, for the filters
 	Agents    []Named  `json:"agents"`

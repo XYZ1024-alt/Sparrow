@@ -60,7 +60,7 @@ func TestDefaultKeyRevocationSurvivesDowngrade(t *testing.T) {
 
 func TestReadOnlyMigrationDoesNotRetryCompletedKeyWrite(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
-	s := settings.Settings{LAN: true, LANKey: "sk-magpie-fixture-legacy"}
+	s := settings.Settings{LAN: true, LANKey: "sk-sparrow-fixture-legacy"}
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}
@@ -79,7 +79,7 @@ func TestReadOnlyMigrationDoesNotRetryCompletedKeyWrite(t *testing.T) {
 			t.Fatal("completed key migration retried read-only settings", err)
 		}
 	}
-	if who, ok := Authenticate(s.LANKey); !ok || who.KeyName != "Magpie" {
+	if who, ok := Authenticate(s.LANKey); !ok || who.KeyName != "Sparrow" {
 		t.Fatal("legacy key was not usable after partial migration", who, ok)
 	}
 }
@@ -108,7 +108,7 @@ func TestReadOnlyDefaultKeyMutationExplainsLegacyMirror(t *testing.T) {
 				t.Fatal(err)
 			}
 			_, err = Update(action, Change{Key: s.LANKeyID})
-			if !errors.Is(err, os.ErrPermission) || !strings.Contains(err.Error(), "older Magpie") || !strings.Contains(err.Error(), "writable") || !strings.Contains(err.Error(), "unchanged") {
+			if !errors.Is(err, os.ErrPermission) || !strings.Contains(err.Error(), "older Sparrow") || !strings.Contains(err.Error(), "writable") || !strings.Contains(err.Error(), "unchanged") {
 				t.Fatal("default-key error does not explain the recovery or downgrade risk", err)
 			}
 			after, err := os.ReadFile(Path())

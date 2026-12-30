@@ -58,7 +58,7 @@ patch "$dir/wails/pkg/application/bindings.go" '
 	print "// magpie (build/leandeps.sh): magpie binds no services, and reflect"
 	print "// here keeps every exported method of every type in the binary."
 	print "func getMethods(value any) ([]*BoundMethod, error) {"
-	print "\treturn nil, fmt.Errorf(\"this build of magpie binds no services: %T\", value)"
+	print "\treturn nil, fmt.Errorf(\"this build of sparrow binds no services: %T\", value)"
 	print "}"
 	print ""
 	print "func getMethodsReflect(value any) ([]*BoundMethod, error) {"

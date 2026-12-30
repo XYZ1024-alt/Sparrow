@@ -216,7 +216,7 @@ func reportStarted() {
 	}
 	os.Unsetenv(startedEnv)
 	if err := os.WriteFile(p, []byte(strconv.Itoa(os.Getpid())), 0o644); err != nil {
-		log.Printf("update: couldn't tell the magpie that started this one it is up: %v", err)
+		log.Printf("update: couldn't tell the sparrow that started this one it is up: %v", err)
 	}
 }
 

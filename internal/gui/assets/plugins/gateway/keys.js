@@ -31,8 +31,8 @@ let connectURL = "", connectKeyID = "", connectSecret = null;
 // computer
 let connectWant = "", connectKeyWant = "";
 try {
-  connectWant = localStorage.getItem("magpie.connectAddress") || "";
-  connectKeyWant = localStorage.getItem("magpie.connectKey") || "";
+  connectWant = localStorage.getItem("sparrow.connectAddress") || "";
+  connectKeyWant = localStorage.getItem("sparrow.connectKey") || "";
 } catch {}
 function keepPick(name, v) {
   try { localStorage.setItem(name, v); } catch {}
@@ -716,7 +716,7 @@ function gatewayMemoryTag() {
   return tag;
 }
 // gatewayAdminPick sets how the key may use the management API
-// (/v1/magpie/admin/): not at all, from this computer, or from any
+// (/v1/sparrow/admin/): not at all, from this computer, or from any
 async function gatewayAdminPick(k, anchor) {
   const opts = [
     { v: "", name: "Off" },
@@ -747,7 +747,7 @@ function gatewayLibraryPick(k, anchor) {
 }
 const USAGE_GLYPH = "M3 13.5V8.5M8 13.5v-11M13 13.5v-8";
 // gatewayUsagePick sets whether the key may see every request of this
-// computer, whoever made it, as a Remote magpie on another computer shows
+// computer, whoever made it, as a Remote sparrow on another computer shows
 // them on its Usage page (#6211)
 function gatewayUsagePick(k, anchor) {
   const opts = [
@@ -996,7 +996,7 @@ async function gatewayAccountGroupsEditor() {
         e.preventDefault();
         e.stopPropagation();
         if (pick.classList.contains("open")) return closeProtoMenu();
-        // a Remote magpie's own accounts hold a key, not a group
+        // a Remote sparrow's own accounts hold a key, not a group
         const opts = (accounts || []).filter((a) => !a.remote).map((a) => ({ v: a.id, name: a.name, note: a.plan ? a.providerName + " · " + planName(a.plan) : a.providerName, literalName: true }));
         // one signed out since stays, matching nothing, until it is unticked
         for (const v of g.accounts) if (!opts.some((o) => o.v.toLowerCase() === v.toLowerCase())) opts.push({ v, name: v, note: "Not signed in now", literalName: true });
@@ -1133,7 +1133,7 @@ function gatewayModelsBadge(k) {
     // names (#905): a provider none of whose accounts is picked is used on
     // every one, and its unticked accounts say so (#2077: unticking all of
     // Codex's left Codex's models served)
-    // (a Remote magpie's own account, "<remote>/<provider>/<id>", names
+    // (a Remote sparrow's own account, "<remote>/<provider>/<id>", names
     // "<remote>/<provider>")
     const named = new Set(as.flatMap((v) => v.startsWith("@") ? (groups || []).find((g) => "@" + g.id === v)?.accounts || [] : [v]).map((v) => v.slice(0, v.lastIndexOf("/")).toLowerCase()));
     // a provider the key's models leave out is used on none of its
@@ -1152,7 +1152,7 @@ function gatewayModelsBadge(k) {
           : t("Not used: no {provider} model or account is picked", { provider: a.providerName }))
         : a.plan ? a.providerName + " · " + planName(a.plan) : a.providerName;
       const o = { v: a.id, name: a.name, note, literalName: true };
-      // a Remote magpie's own accounts after that remote's models
+      // a Remote sparrow's own accounts after that remote's models
       const under = a.remote || a.provider;
       ofProvider.set(under, [...(ofProvider.get(under) || []), o]);
     }
@@ -1275,7 +1275,7 @@ function gatewayModelsBadge(k) {
 
 // isKeptOut: an account entry "<provider>/!<id>" keeps that account out
 // (access.ExcludeMark): the key uses every other, those signed in later too
-// (and "<remote>/<provider>/!<id>", one of a Remote magpie's own)
+// (and "<remote>/<provider>/!<id>", one of a Remote sparrow's own)
 const isKeptOut = (a) => /^[^/]+(\/[^/!][^/]*)?\/!./.test(a) || a.startsWith("!@");
 // keptIn is the account a kept-out entry names, "<provider>/<id>"
 const keptIn = (a) => a.startsWith("!@") ? a.slice(1) : a.replace("/!", "/");

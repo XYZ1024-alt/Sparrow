@@ -18,7 +18,7 @@ import (
 // last state served at start (?last=1), which has today's settings.
 func TestStateSendsNoCredentials(t *testing.T) {
 	sandboxHome(t)
-	const pass, lan, bark, gh = "hunter2-proxy-pass", "sk-magpie-statelanstatelanstatelan0123", "bark-state-key-0123", "ghp_statetokenstatetoken0123"
+	const pass, lan, bark, gh = "hunter2-proxy-pass", "sk-sparrow-statelanstatelanstatelan0123", "bark-state-key-0123", "ghp_statetokenstatetoken0123"
 	const tg, dc = "7123:state-telegram-token", "https://discord.com/api/webhooks/1/state-discord-hook"
 	const poToken, poUser = "aStatePushoverTokenForTests001", "uStatePushoverUserKeyForTest01"
 	const ding, dingSec, sck = "https://oapi.dingtalk.com/robot/send?access_token=stateDingTalkToken0123", "SECstateDingTalkSecret0123", "SCT1TstateServerChanKey0123"

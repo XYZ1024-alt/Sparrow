@@ -11,7 +11,7 @@ import (
 )
 
 // #10918: Cindy's /agent/cindy/v1/models path (and legacy /v1/models with
-// Bearer magpie-cindy) both filter models using settings.HiddenModels["cindy"].
+// Bearer sparrow-cindy) both filter models using settings.HiddenModels["cindy"].
 func TestCindyModelsFilteredByHiddenModels(t *testing.T) {
 	fresh(t)
 	t.Setenv("SPARROW_ADDR", "")
@@ -61,8 +61,8 @@ func TestCindyModelsFilteredByHiddenModels(t *testing.T) {
 		name, path, auth string
 	}{
 		{"agent path without key", "/agent/cindy/v1/models", ""},
-		{"agent path with cindy key", "/agent/cindy/v1/models", "Bearer magpie-cindy"},
-		{"legacy /v1/models with cindy key", "/v1/models", "Bearer magpie-cindy"},
+		{"agent path with cindy key", "/agent/cindy/v1/models", "Bearer sparrow-cindy"},
+		{"legacy /v1/models with cindy key", "/v1/models", "Bearer sparrow-cindy"},
 	} {
 		ids := listIDs(tc.path, tc.auth)
 		if !slices.Contains(ids, "relay/gpt-5") || slices.Contains(ids, "relay/gpt-5-mini") {

@@ -37,7 +37,7 @@ func TestWebAppIconsTakeTheAccent(t *testing.T) {
 		t.Helper()
 		r := httptest.NewRequest("GET", path, nil)
 		if signedIn {
-			r.AddCookie(&http.Cookie{Name: "magpie_web_3430", Value: key})
+			r.AddCookie(&http.Cookie{Name: "sparrow_web_3430", Value: key})
 		}
 		rec := httptest.NewRecorder()
 		srv.ServeHTTP(rec, r)

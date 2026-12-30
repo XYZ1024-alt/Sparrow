@@ -49,7 +49,7 @@ const ways = {
   cors: { method: "POST" },
   json: { method: "POST", headers: { "Content-Type": "application/json" } },
   jsonNoCors: { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" } },
-  key: { method: "POST", headers: { "Content-Type": "application/json", "X-Magpie-Window": "guessed" } },
+  key: { method: "POST", headers: { "Content-Type": "application/json", "X-Sparrow-Window": "guessed" } },
 };
 const all = [];
 for (const [how, o] of Object.entries(ways)) {

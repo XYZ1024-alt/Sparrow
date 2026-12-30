@@ -20,7 +20,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
-// magpie quota --json and GET /v1/magpie/quotas tell the same whole as the
+// magpie quota --json and GET /v1/sparrow/quotas tell the same whole as the
 // Usage page (#2333).
 func init() { provider.ReckonHolds = WithWindowHolds }
 

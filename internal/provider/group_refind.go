@@ -65,19 +65,19 @@ func RefindGroup(id string) error {
 		if slices.ContainsFunc(foundGroups(providerEntries()), func(g Group) bool { return g.ID == id }) {
 			return nil // magpie's already
 		}
-		return fmt.Errorf("magpie has no group %q of yours", id)
+		return fmt.Errorf("sparrow has no group %q of yours", id)
 	}
 	name := f.Groups[i].Name
 	if !strings.HasPrefix(id, "auto-") {
-		return fmt.Errorf("%s wasn't found by magpie", name)
+		return fmt.Errorf("%s wasn't found by sparrow", name)
 	}
 	if f.NoAutoGroups {
-		return fmt.Errorf("magpie finds no groups now: turn found groups on first, or %s would be gone", name)
+		return fmt.Errorf("sparrow finds no groups now: turn found groups on first, or %s would be gone", name)
 	}
 	found := foundGroups(providerEntries())
 	j := slices.IndexFunc(found, func(g Group) bool { return g.ID == id })
 	if j < 0 {
-		return fmt.Errorf("magpie doesn't find %s now: no provider it groups serves its model, so it would be gone", name)
+		return fmt.Errorf("sparrow doesn't find %s now: no provider it groups serves its model, so it would be gone", name)
 	}
 	f.Groups = slices.Delete(f.Groups, i, i+1)
 	refinding.Lock()

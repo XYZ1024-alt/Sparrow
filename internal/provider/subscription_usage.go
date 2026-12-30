@@ -190,7 +190,7 @@ type QuotaWindow struct {
 	OwnCap bool `json:"ownCap,omitempty"`
 	// Holds is what the whole window holds, reckoned from magpie's own
 	// calls through the account (usage.WithWindowHolds), for the GUI and,
-	// through ReckonHolds, magpie quota --json and /v1/magpie/quotas
+	// through ReckonHolds, magpie quota --json and /v1/sparrow/quotas
 	// (#2333); nil where that can't be told honestly.
 	Holds *WindowHolds `json:"holds,omitempty"`
 	// HoldsWhy is, where Holds is nil on a window of an account's own card
@@ -459,7 +459,7 @@ type SubscriptionQuota struct {
 	// Routing is, on a card told another magpie (RemoteCardsPath), what
 	// routing reads of each window that its json leaves out (Span, Model)
 	// or an older magpie's did (Aside), in
-	// the windows' order: that magpie weighs its Remote magpie by the card
+	// the windows' order: that magpie weighs its Remote sparrow by the card
 	// (RemoteAllowance, #6708). Set only as cards are told; nil elsewhere.
 	Routing []lastWindow `json:"routing,omitempty"`
 	// ToldOutlasts says a card told another magpie carries its windows'
@@ -1015,7 +1015,7 @@ func fetchUsage(ctx context.Context, pass *usagePass, soon func(out []Subscripti
 		// (copilotLoginList reads both, copilot_accounts.go). Asking only
 		// when copilotLogin found the editors' token left an account magpie
 		// signed in itself without a card on the Usage page, and out of the
-		// gateway's GET /v1/magpie/quotas, however fresh its reading was
+		// gateway's GET /v1/sparrow/quotas, however fresh its reading was
 		// (subscription_usage_test.go, TestCopilotQuotaWithoutEditorsSignIn).
 		if ls := copilotLoginList(); len(ls) > 0 && !hidden["copilot"] {
 			fetches = append(fetches, perLogin(via("copilot"), ls, accountCard("copilot"))...)
@@ -1624,7 +1624,7 @@ func claudeWindows(ctx context.Context, user string, active bool) ([]QuotaWindow
 }
 
 var (
-	errClaudeNotAsked = errors.New("not read yet: magpie reads Claude's usage by running Claude Code's /usage")
+	errClaudeNotAsked = errors.New("not read yet: sparrow reads Claude's usage by running Claude Code's /usage")
 	errClaudeSaved    = errors.New("not read yet: refresh this account's card to have Claude Code's /usage read it")
 )
 

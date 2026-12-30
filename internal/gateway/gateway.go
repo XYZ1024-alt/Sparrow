@@ -49,7 +49,7 @@ const DefaultAddr = "127.0.0.1:3425"
 
 // Token is the bearer token agents are told to use. The gateway only
 // listens on loopback and accepts anything, but agents insist on one.
-const Token = "magpie"
+const Token = "sparrow"
 
 // TokenFor is the token an agent that says nothing of itself in its
 // User-Agent is told to use, so the gateway still knows it: Alma's requests
@@ -326,7 +326,7 @@ func ownFirst(r *http.Request, agent, m string) (string, bool) {
 // offSpreadRefused is the error for a bare model's id several providers
 // serve, none the agent's own, while found groups are off (provider.OffSpread).
 func offSpreadRefused(model string, ids []string) string {
-	return fmt.Sprintf("%q is served by %s in Magpie and auto groups are off, so Magpie picks none of them: ask for one by its provider/model id, or turn auto groups on (magpie group auto on)", model, strings.Join(ids, ", "))
+	return fmt.Sprintf("%q is served by %s in Sparrow and auto groups are off, so Sparrow picks none of them: ask for one by its provider/model id, or turn auto groups on (sparrow group auto on)", model, strings.Join(ids, ", "))
 }
 
 // wiresKey carries the upstream names in force on a request's context: read
@@ -486,13 +486,13 @@ func switchedOff(r *http.Request, p provider.Provider, model string) string {
 		return notServedNow(model)
 	}
 	if p.SelfLeftOut() && !p.Off {
-		return fmt.Sprintf("%s is a Remote magpie that is this magpie itself, so %q is not served through it; ask for the model without %q in front, or tick \"Use it anyway\" on it in Magpie's Providers", p.Name, model, p.ID+"/")
+		return fmt.Sprintf("%s is a Remote sparrow that is this sparrow itself, so %q is not served through it; ask for the model without %q in front, or tick \"Use it anyway\" on it in Sparrow's Providers", p.Name, model, p.ID+"/")
 	}
 	if p.KeptToAgent() {
 		a := p.KeptAgentName()
-		return fmt.Sprintf("%s's accounts are kept to %s's own sign-in in Magpie, so %q is not served; untick \"Only switch %s's sign-in\" under its accounts in Magpie's Providers to use it", p.Name, a, model, a)
+		return fmt.Sprintf("%s's accounts are kept to %s's own sign-in in Sparrow, so %q is not served; untick \"Only switch %s's sign-in\" under its accounts in Sparrow's Providers to use it", p.Name, a, model, a)
 	}
-	return fmt.Sprintf("%s is switched off in Magpie, so %q is not served; switch it on again in Magpie's Providers to use it", p.Name, model)
+	return fmt.Sprintf("%s is switched off in Sparrow, so %q is not served; switch it on again in Sparrow's Providers to use it", p.Name, model)
 }
 
 // groupSwitchedOff is switchedOff for the routing group name, asked for as
@@ -501,7 +501,7 @@ func groupSwitchedOff(r *http.Request, name, model string) string {
 	if sharedWith(r) {
 		return notServedNow(model)
 	}
-	return fmt.Sprintf("the routing group %s is switched off in Magpie, so %q is not served; switch it on again on Magpie's Routing page to use it", name, model)
+	return fmt.Sprintf("the routing group %s is switched off in Sparrow, so %q is not served; switch it on again on Sparrow's Routing page to use it", name, model)
 }
 
 // notServedNow is what a request from another computer is told of a model
@@ -510,7 +510,7 @@ func groupSwitchedOff(r *http.Request, name, model string) string {
 // was replaced names it still. Neither provider nor group is named: the
 // caller is told only what it asked for.
 func notServedNow(model string) string {
-	return fmt.Sprintf("this magpie doesn't serve %q now; pick a model it does (GET /v1/models lists them, and its /me page has the setup to copy again), or ask whoever runs this magpie", model)
+	return fmt.Sprintf("this sparrow doesn't serve %q now; pick a model it does (GET /v1/models lists them, and its /me page has the setup to copy again), or ask whoever runs this sparrow", model)
 }
 
 // Version is set by main.
@@ -606,20 +606,20 @@ func ServedAt(base string) Served {
 		Pid     int    `json:"pid"`
 		Serves  string `json:"serves"`
 	}
-	if decodeJSON(b, &info) != nil || info.Name != "magpie" {
-		return Served{Running: bodyHas(b, `"magpie"`), Window: bodyHas(b, `"window":true`)}
+	if decodeJSON(b, &info) != nil || info.Name != "sparrow" {
+		return Served{Running: bodyHas(b, `"sparrow"`), Window: bodyHas(b, `"window":true`)}
 	}
 	return Served{Running: true, Window: info.Window, Version: info.Version, Pid: info.Pid, Serves: info.Serves}
 }
 
 // ServedBusy is what the magpie serving the gateway has in flight, as its
-// /v1/magpie/concurrency tells it: agent requests (those waiting for a
+// /v1/sparrow/concurrency tells it: agent requests (those waiting for a
 // slot among them) and Claude Code turns waiting on their caller's tools.
 // ok is false when it doesn't say (a magpie from before 3b6ca0557, a
 // refusal, no answer in time): unknown, which is never idle.
 func ServedBusy() (n int, ok bool) {
 	c := SelfClient(700 * time.Millisecond)
-	res, err := c.Get(URL() + "/v1/magpie/concurrency")
+	res, err := c.Get(URL() + "/v1/sparrow/concurrency")
 	if err != nil {
 		return 0, false
 	}
@@ -674,7 +674,7 @@ type Call struct {
 	// a Codex subagent's (callKind) — "" for a turn
 	Kind string `json:"kind,omitempty"`
 	// For: the request a call of magpie's own (a web search) was made for
-	For *CallFor `json:"for,omitempty"`
+	For      *CallFor          `json:"for,omitempty"`
 	Model    string            `json:"model"`
 	Provider string            `json:"provider"`
 	From     provider.Protocol `json:"from"`
@@ -768,9 +768,9 @@ type Server struct {
 	refusedThinking map[string]bool
 	subscription    *subscriptionBridge
 	sessionsSaved   chan struct{} // closed after the predecessor has persisted its Claude sessions
-	debug        bool
-	trace        trace // what routing did with each request, for the Gateway view
-	titlePrompts titlePrompts
+	debug           bool
+	trace           trace // what routing did with each request, for the Gateway view
+	titlePrompts    titlePrompts
 	// compactFails are the summaries each Codex conversation failed to
 	// get in a row, for a compaction that keeps failing to stop being
 	// asked (codex_compact_guard.go, #2274)
@@ -1228,7 +1228,7 @@ func (s *Server) ListenAndServe(ctx context.Context) error {
 		work.Go("provider.KeepAccountsListed", func() { provider.KeepAccountsListed(ctx) })
 		// and fetches the lists of the providers the user asked to keep fresh (#2135)
 		work.Go("provider.KeepListsFresh", func() { provider.KeepListsFresh(ctx) })
-		// and follows a Remote magpie's list as it changes there (KaCli)
+		// and follows a Remote sparrow's list as it changes there (KaCli)
 		work.Go("provider.KeepRemoteListsFollowed", func() { provider.KeepRemoteListsFollowed(ctx) })
 		// and reads the group rate of each key of a relay given a top-up rate (@YIXIE233 on X)
 		work.Go("provider.KeepKeyRatesRead", func() { provider.KeepKeyRatesRead(ctx) })
@@ -1245,7 +1245,7 @@ func (s *Server) ListenAndServe(ctx context.Context) error {
 	letGo := sync.OnceFunc(func() {
 		stopWork()
 		if still := work.end(); len(still) > 0 {
-			log.Printf("gateway: letting go of %s with %s still running %s after its end: the next magpie's work may begin beside it", servingLockFile, strings.Join(still, ", "), loopsEndFor)
+			log.Printf("gateway: letting go of %s with %s still running %s after its end: the next sparrow's work may begin beside it", servingLockFile, strings.Join(still, ", "), loopsEndFor)
 		}
 		releaseServing()
 	})
@@ -1378,7 +1378,7 @@ func (s *Server) routes() *routeMux {
 	// Claude Desktop's third-party gateway looks for one here before it
 	// takes the address
 	mux.HandleFunc("GET /api/hello", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, 200, map[string]any{"name": "magpie", "version": Version})
+		writeJSON(w, 200, map[string]any{"name": "sparrow", "version": Version})
 	})
 	// the Ollama API's model routes, for a client that takes a custom
 	// endpoint only as an Ollama server (ollama.go)
@@ -1389,7 +1389,7 @@ func (s *Server) routes() *routeMux {
 	// (Zed's Ollama provider; ollama_chat.go)
 	mux.HandleFunc("POST /api/chat", s.ollamaChat(false))
 	mux.HandleFunc("POST /api/generate", s.ollamaChat(true))
-	mux.HandleFunc("GET /v1/magpie/quotas", s.quotas)
+	mux.HandleFunc("GET /v1/sparrow/quotas", s.quotas)
 	mux.HandleFunc("POST "+ClaudeCheckPath, s.claudeCheck)
 	// CLIProxyAPI's management API, its usage reads alone, for a reader
 	// of a hub's limits (T3 Code, #7402; cliproxy_mgmt.go)
@@ -1397,20 +1397,20 @@ func (s *Server) routes() *routeMux {
 	mux.HandleFunc(mgmtAPICallPattern, s.mgmtAPICall)
 	mux.HandleFunc(mgmtPattern, s.mgmtNotFound)
 	mux.HandleFunc("GET "+AccountsPath, s.accountsList)
-	mux.HandleFunc("GET /v1/magpie/usage", s.usageSummary)
-	mux.HandleFunc("GET /v1/magpie/usage/requests", s.usageRequests)
+	mux.HandleFunc("GET /v1/sparrow/usage", s.usageSummary)
+	mux.HandleFunc("GET /v1/sparrow/usage/requests", s.usageRequests)
 	mux.HandleFunc("GET "+provider.RemoteUsagePath, s.usageDays)
-	mux.HandleFunc("POST /v1/magpie/usage/requests", s.usageIngest)
-	mux.HandleFunc("GET /v1/magpie/quotas/history", s.quotasHistory)
+	mux.HandleFunc("POST /v1/sparrow/usage/requests", s.usageIngest)
+	mux.HandleFunc("GET /v1/sparrow/quotas/history", s.quotasHistory)
 	mux.HandleFunc("GET "+provider.RemoteCardsPath, s.quotaCards)
 	mux.HandleFunc("GET "+update.UpstreamPath+"{sum}", s.updateFile)
 	mux.HandleFunc("POST "+provider.RemoteRefreshPath, s.quotaCardsRefresh)
 	mux.HandleFunc("POST "+provider.RemoteCodexResetPath, s.codexReset)
-	mux.HandleFunc("GET /v1/magpie/route", s.sessionRoute)
+	mux.HandleFunc("GET /v1/sparrow/route", s.sessionRoute)
 	mux.HandleFunc("GET "+provider.RemotePlanPath, s.remotePlan)
 	mux.HandleFunc("GET "+StatuslinePath, s.statusline)
 	mux.HandleFunc("POST "+StatuslinePath, s.statusline)
-	mux.HandleFunc("GET /v1/magpie/trace", s.gatewayTrace)
+	mux.HandleFunc("GET /v1/sparrow/trace", s.gatewayTrace)
 	mux.HandleFunc("GET "+DoctorPath, s.doctor)
 	// a rest lifted from a magpie here that doesn't serve the gateway
 	// (unrest_owner.go)
@@ -1420,8 +1420,8 @@ func (s *Server) routes() *routeMux {
 	mux.HandleFunc("POST "+ToldPath, s.toldAsked)
 	mux.HandleFunc("GET "+routeSnapshotPath, s.routeSnapshot)
 	mux.HandleFunc("GET "+routeEventsPath, s.routeEvents)
-	mux.HandleFunc("GET /v1/magpie/concurrency", s.concurrency)
-	mux.HandleFunc("GET /v1/magpie/limit", s.keyLimit)
+	mux.HandleFunc("GET /v1/sparrow/concurrency", s.concurrency)
+	mux.HandleFunc("GET /v1/sparrow/limit", s.keyLimit)
 	// the management API, for a key that may manage magpie (admin.go)
 	mux.HandleFunc(AdminPath, s.admin)
 	// short-lived keys, issued by a key let issue them or from loopback
@@ -1496,7 +1496,7 @@ func (s *Server) routes() *routeMux {
 	mux.HandleFunc("POST "+interactionsPath, s.interactions)
 	mux.HandleFunc("POST "+interactionsQuotaPath, s.interactions)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		writeError(w, provider.Chat, http.StatusNotFound, "magpie serves /v1/chat/completions, /v1/responses, /v1/messages, /v1/systemone, /v1/embeddings, /v1/rerank, /v1/decisions, /v1/realtime (WebSocket), /v1beta/models/*, /v1beta/interactions and /v1beta/interactions:createPerUserQuota")
+		writeError(w, provider.Chat, http.StatusNotFound, "sparrow serves /v1/chat/completions, /v1/responses, /v1/messages, /v1/systemone, /v1/embeddings, /v1/rerank, /v1/decisions, /v1/realtime (WebSocket), /v1beta/models/*, /v1beta/interactions and /v1beta/interactions:createPerUserQuota")
 	})
 	return mux
 }
@@ -1509,7 +1509,7 @@ func (s *Server) responsesOverHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if strings.EqualFold(r.Header.Get("Upgrade"), "websocket") {
-		writeError(w, provider.Responses, http.StatusUpgradeRequired, "magpie relays Responses over HTTP only: send POST /v1/responses (streamed as SSE); Responses over a WebSocket is not served")
+		writeError(w, provider.Responses, http.StatusUpgradeRequired, "sparrow relays Responses over HTTP only: send POST /v1/responses (streamed as SSE); Responses over a WebSocket is not served")
 		return
 	}
 	w.Header().Set("Allow", "POST")
@@ -1524,8 +1524,8 @@ func (s *Server) responsesOverHTTP(w http.ResponseWriter, r *http.Request) {
 var catalogSize stamped[struct{}, int]
 
 func (s *Server) info(w http.ResponseWriter, r *http.Request) {
-	out := map[string]any{"name": "magpie", "version": Version, "models": catalogSize.get(struct{}{}, func() int { return len(provider.Catalog()) }), "window": Window,
-		"apis": []string{"/v1/chat/completions", "/v1/responses", "/v1/messages", "/v1/systemone", "/v1beta/models/{model}:generateContent", interactionsPath, interactionsQuotaPath, NativePath + "{provider}/{path}", "/v1/embeddings", "/v1/rerank", "/v1/decisions", "/v1/realtime", "/v1/magpie/quotas", "/v1/magpie/quotas/history", AccountsPath, "/v1/magpie/usage", "/v1/magpie/usage/requests", provider.RemoteUsagePath, "/v1/magpie/route", provider.RemotePlanPath, StatuslinePath, "/v1/magpie/trace", DoctorPath, ToolsMCPPath}}
+	out := map[string]any{"name": "sparrow", "version": Version, "models": catalogSize.get(struct{}{}, func() int { return len(provider.Catalog()) }), "window": Window,
+		"apis": []string{"/v1/chat/completions", "/v1/responses", "/v1/messages", "/v1/systemone", "/v1beta/models/{model}:generateContent", interactionsPath, interactionsQuotaPath, NativePath + "{provider}/{path}", "/v1/embeddings", "/v1/rerank", "/v1/decisions", "/v1/realtime", "/v1/sparrow/quotas", "/v1/sparrow/quotas/history", AccountsPath, "/v1/sparrow/usage", "/v1/sparrow/usage/requests", provider.RemoteUsagePath, "/v1/sparrow/route", provider.RemotePlanPath, StatuslinePath, "/v1/sparrow/trace", DoctorPath, ToolsMCPPath}}
 	// whether this is the magpie that asked (selfproof.go): told to anyone,
 	// as it proves nothing to one without the secret
 	if n := r.URL.Query().Get(SelfParam); n != "" && len(n) <= 128 {
@@ -1560,7 +1560,7 @@ func (s *Server) info(w http.ResponseWriter, r *http.Request) {
 // told its quotas is told those of what it may use (scopeQuotas, #2216).
 func (s *Server) quotas(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's quotas are told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's quotas are told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	scope, ok := scopeQuotas(w, r)
@@ -1586,10 +1586,10 @@ func (s *Server) quotas(w http.ResponseWriter, r *http.Request) {
 // quotasHistory is what was left of each account's windows over time, as
 // this magpie (and the computers sharing usage with it) read them (#651):
 // ?days= back (45 at most), ?provider= and ?user= to pick an account.
-// /v1/magpie/quotas stays the snapshot.
+// /v1/sparrow/quotas stays the snapshot.
 func (s *Server) quotasHistory(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's quotas are told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's quotas are told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	scope, ok := scopeQuotas(w, r)
@@ -1601,11 +1601,11 @@ func (s *Server) quotasHistory(w http.ResponseWriter, r *http.Request) {
 }
 
 // quotaCards is the Usage page's cards as this magpie last read them, for
-// another magpie that has this one as its provider (remote-magpie) to
+// another magpie that has this one as its provider (remote-sparrow) to
 // show: its own cache, however old, and no vendor asked for it.
 func (s *Server) quotaCards(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's quotas are told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's quotas are told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	scope, ok := scopeQuotas(w, r)
@@ -1628,7 +1628,7 @@ var SharedLibrary func() ([]byte, error)
 // (hubSkillsHeldMCP).
 func (s *Server) sharedLibrary(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's Library is told to another machine only when magpie is shared on the local network (Settings → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's Library is told to another machine only when sparrow is shared on the local network (Settings → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	who := access.Caller(r.Context())
@@ -1637,11 +1637,11 @@ func (s *Server) sharedLibrary(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if who.MCPHeld() {
-		writeError(w, provider.Chat, http.StatusForbidden, "this gateway key is held to some MCP servers, so it is told nothing of magpie's Library. A key that may use every MCP server (the key's ··· › MCP servers in magpie's gateway keys) is told it")
+		writeError(w, provider.Chat, http.StatusForbidden, "this gateway key is held to some MCP servers, so it is told nothing of sparrow's Library. A key that may use every MCP server (the key's ··· › MCP servers in sparrow's gateway keys) is told it")
 		return
 	}
 	if SharedLibrary == nil {
-		writeError(w, provider.Chat, http.StatusNotFound, "this magpie has no Library to tell")
+		writeError(w, provider.Chat, http.StatusNotFound, "this sparrow has no Library to tell")
 		return
 	}
 	b, err := SharedLibrary()
@@ -1685,7 +1685,7 @@ var SharedAgentModels func() ([]byte, error)
 // the local network.
 func (s *Server) sharedAgentModels(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's agent models are told to another machine only when magpie is shared on the local network (Settings → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's agent models are told to another machine only when sparrow is shared on the local network (Settings → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	if heldKey(access.Caller(r.Context())) {
@@ -1693,7 +1693,7 @@ func (s *Server) sharedAgentModels(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if SharedAgentModels == nil {
-		writeError(w, provider.Chat, http.StatusNotFound, "this magpie has no agents to tell")
+		writeError(w, provider.Chat, http.StatusNotFound, "this sparrow has no agents to tell")
 		return
 	}
 	b, err := SharedAgentModels()
@@ -1722,7 +1722,7 @@ const remoteRefreshGap = 30 * time.Second
 // is named, then the cards are answered as quotaCards answers them.
 func (s *Server) quotaCardsRefresh(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's quotas are told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's quotas are told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	scope, ok := scopeQuotas(w, r)
@@ -1730,12 +1730,12 @@ func (s *Server) quotaCardsRefresh(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id, user := r.URL.Query().Get("provider"), r.URL.Query().Get("user")
-	// a card this magpie has from a Remote magpie of its own, which it
+	// a card this magpie has from a Remote sparrow of its own, which it
 	// passes on (provider.CachedCards), is read again there; the card
 	// standing for that remote itself, and any other id with a "/", is
 	// none this magpie tells
 	if remote := provider.IsRemoteCard(id); strings.Contains(id, "/") && !remote || remote && !strings.Contains(id, "/") {
-		writeError(w, provider.Chat, http.StatusBadRequest, "this magpie reads again only the cards it tells")
+		writeError(w, provider.Chat, http.StatusBadRequest, "this sparrow reads again only the cards it tells")
 		return
 	}
 	// a key told only some cards (#2216) has only those read again: a
@@ -1788,18 +1788,18 @@ var codexResetsAsked = struct {
 // can't see; ?credit= picks one of its resets.each.
 func (s *Server) codexReset(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's quotas are told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's quotas are told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	who := access.Caller(r.Context())
 	if who.KeyID == "" || who.ReadOnly {
-		writeError(w, provider.Chat, http.StatusUnauthorized, "using a Codex reset can't be undone, so it takes an enabled magpie gateway key with full access (Gateway → Gateway keys), sent as Authorization: Bearer <key> or x-api-key, from this computer too; or use it on this computer's Usage page")
+		writeError(w, provider.Chat, http.StatusUnauthorized, "using a Codex reset can't be undone, so it takes an enabled sparrow gateway key with full access (Gateway → Gateway keys), sent as Authorization: Bearer <key> or x-api-key, from this computer too; or use it on this computer's Usage page")
 		return
 	}
 	// a key held to a budget, models or accounts is someone else's to
 	// use: told some cards (#2216) or none, it spends no reset of the
 	// owner's
-	if refuseHeld(w, r, "this gateway key is held to a budget, models or accounts, so it uses none of this magpie's Codex resets: use a key with full access") {
+	if refuseHeld(w, r, "this gateway key is held to a budget, models or accounts, so it uses none of this sparrow's Codex resets: use a key with full access") {
 		return
 	}
 	q := r.URL.Query()
@@ -1880,7 +1880,7 @@ func modelObject(e provider.Entry) map[string]any {
 	if out := e.PublishedOutput(); out > 0 {
 		m["max_output_tokens"] = out
 	}
-	// for another magpie that has this one as its provider (remote-magpie):
+	// for another magpie that has this one as its provider (remote-sparrow):
 	// the APIs a request for the model goes on as it is, so it sends each
 	// one on an API of these rather than having it translated twice, and
 	// whether it takes images
@@ -1944,7 +1944,7 @@ func ratesTold(m map[string]any, e provider.Entry) {
 type modelRows struct {
 	tiers   map[string][]any
 	priceOf func(provider.Entry) (catalog.Price, bool)
-	// prices: magpie_price as well, for another magpie that asks
+	// prices: sparrow_price as well, for another magpie that asks
 	// (PricesHeader)
 	prices bool
 }
@@ -1977,28 +1977,28 @@ func (rs modelRows) row(e provider.Entry, label string) map[string]any {
 		if pr, ok := rs.priceOf(e); ok {
 			m["pricing"] = catalog.OpenRouterPricing(pr)
 			if rs.prices {
-				m["magpie_price"] = pr
+				m["sparrow_price"] = pr
 			}
 		}
 	}
-	m["magpie_label"] = label
+	m["sparrow_label"] = label
 	return m
 }
 
 // namedForMagpie gives m, e's row in the list another magpie asks for, the
-// names that magpie calls it by: magpie_label, and in magpie_by the
+// names that magpie calls it by: sparrow_label, and in sparrow_by the
 // provider serving it, the first in a chain of magpies, for one that names
 // its models by it (provider.UpstreamNames, lcc580 on X). A subscription is
 // its vendor's in both, as that magpie writes them into what a model reads;
 // the name the user gave it here (provider.Provider.Shown) goes beside
 // them, for its lists.
 func namedForMagpie(m map[string]any, e provider.Entry, vendor, shown string) {
-	m["magpie_label"], m["magpie_by"] = vendor, e.ServedBy()
+	m["sparrow_label"], m["sparrow_by"] = vendor, e.ServedBy()
 	if shown != vendor {
-		m["magpie_label_shown"] = shown
+		m["sparrow_label_shown"] = shown
 	}
 	if by := e.ServedByShown(); by != e.ServedBy() {
-		m["magpie_by_shown"] = by
+		m["sparrow_by_shown"] = by
 	}
 }
 
@@ -2064,7 +2064,7 @@ func cursorLocalModel(m map[string]any, e provider.Entry) {
 }
 
 // mediaNamer names an image, video or retrieval model's row for r: its
-// display_name and magpie_label, name and "name · provider", or with
+// display_name and sparrow_label, name and "name · provider", or with
 // Model IDs as names for the caller (#8645) its provider/model id for
 // both, unless the user named it (provider.ShownName). Another magpie is
 // told the names, as its own user's switch names the models there.
@@ -2144,9 +2144,9 @@ func retrievalObjects(r *http.Request, kind string) []map[string]any {
 		p, m := l.p, l.m
 		name, label := named(p.ID+"/"+m.ID, cmp.Or(m.Name, m.ID), p.Name)
 		o := map[string]any{"id": p.ID + "/" + m.ID, "object": "model", "type": "model", "kind": kind, "created": 0,
-			"owned_by": p.ID, "display_name": name, "magpie_label": label,
+			"owned_by": p.ID, "display_name": name, "sparrow_label": label,
 			"native_endpoints": []string{path},
-			"magpie_via":       catalog.ViaHere(m.Via)}
+			"sparrow_via":      catalog.ViaHere(m.Via)}
 		if ends != nil {
 			o["supported_endpoint_types"] = ends
 		}
@@ -2287,7 +2287,7 @@ func EmbeddingModelsFor(agent string) []EmbeddingModel {
 // A routing group's are those of the remote magpies' groups in it
 // together: a group with a remote magpie's group in it (two magpies each
 // the other's remote, each with an auto/ group of the model) reaches every
-// magpie that one does (catalog's magpie_via.go). A remote's model in it
+// magpie that one does (catalog's sparrow_via.go). A remote's model in it
 // adds nothing: the request for it ends at a provider there or beyond,
 // and the peer leaves out, on its own row, one that comes back to it, so
 // one such member no longer withholds the whole group from the peer
@@ -2483,7 +2483,7 @@ func (s *Server) listModels(w http.ResponseWriter, r *http.Request) {
 			// (#1914). A model with none says nothing (modelRows)
 			rs := newModelRows(r, shown)
 			// each routing group's members, looked up once a list, for
-			// another magpie's magpie_prefers
+			// another magpie's sparrow_prefers
 			var membersOf func(string) []provider.Member
 			var memberHasPDF func(id, model string) bool
 			if magpie {
@@ -2588,34 +2588,34 @@ func (s *Server) listModels(w http.ResponseWriter, r *http.Request) {
 					_ = searches
 					// the magpies it goes through, this one last, so a
 					// magpie that is this one's remote too doesn't take
-					// back its own models (catalog's magpie_via.go)
-					m["magpie_via"] = catalog.ViaHere(viaOf(e))
+					// back its own models (catalog's sparrow_via.go)
+					m["sparrow_via"] = catalog.ViaHere(viaOf(e))
 					// the logo of the server on the user's computer that
 					// runs it (Ollama's), so that magpie draws its models
 					// apart from this one's others (maohy915 on X)
 					if lg := e.LocalServer(); lg != "" {
-						m["magpie_local"] = lg
+						m["sparrow_local"] = lg
 					}
 					// the API it is best asked on here, which
 					// native_endpoints' order doesn't say: that magpie's
 					// agents are wired to it (OoopsHh on X)
 					if pe := provider.PreferredEndpoint(e, membersOf); pe != "" {
-						m["magpie_prefers"] = pe
+						m["sparrow_prefers"] = pe
 					}
 					// a routing group's members' providers, as this
 					// magpie's quota cards go by, for one that shows the
 					// cards of the models it is ticked for (huige545 on
 					// X: a group ticked there showed none of its Codex)
 					if cards, ok := provider.GroupCards(e, membersOf); ok {
-						m["magpie_cards"] = cards
+						m["sparrow_cards"] = cards
 					}
 					// whether this magpie safely takes inline PDFs as Chat
 					// file parts for this model (chatPDFOn), so another
-					// magpie forwarding through remote-magpie preserves PDFs
+					// magpie forwarding through remote-sparrow preserves PDFs
 					// without sending Chat file parts to third-party Chat
 					// upstreams (#934)
 					if entryChatPDF(e, membersOf, memberHasPDF) {
-						m["magpie_chat_pdf"] = true
+						m["sparrow_chat_pdf"] = true
 					}
 				}
 				// for DeepSeek Harness: the same name as its name. Its
@@ -2655,7 +2655,7 @@ func (s *Server) listModels(w http.ResponseWriter, r *http.Request) {
 		data = append(data, videomakerObjects(r)...)
 	}
 	// another magpie asks for the models of every other API at once
-	// (provider.ServingHeader), so its Remote magpie provider has them for
+	// (provider.ServingHeader), so its Remote sparrow provider has them for
 	// those routes and their pickers, as it has the image and video ones
 	serving := r.Header.Get(provider.ServingHeader) != ""
 	if kinds.embedding || serving {
@@ -2705,7 +2705,7 @@ func (s *Server) listModels(w http.ResponseWriter, r *http.Request) {
 			m["kind"] = "decision"
 			namedForMagpie(m, e, vendors[i], labels[i])
 			m["native_endpoints"] = []string{"/v1/systemone"}
-			m["magpie_via"] = catalog.ViaHere(viaOf(e))
+			m["sparrow_via"] = catalog.ViaHere(viaOf(e))
 			data = append(data, m)
 		}
 	}
@@ -3514,7 +3514,7 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 	}
 	capture := &captureResponseWriter{ResponseWriter: w}
 	if wholeBodies {
-		capture.whole = &spool{limit: wholeBodyLimit, pattern: "magpie-whole-*"}
+		capture.whole = &spool{limit: wholeBodyLimit, pattern: "sparrow-whole-*"}
 	}
 	w = capture
 	// the agent it is recorded as, the one on the computer it was passed
@@ -3881,7 +3881,7 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 			// that one is gone: name it, not the one the client asked for,
 			// which magpie serves (#6719: "magpie knows no model X; did
 			// you mean X?")
-			msg = unknownModel(r, asked, fmt.Sprintf(" (magpie sent this request for %q there)", call.Model))
+			msg = unknownModel(r, asked, fmt.Sprintf(" (sparrow sent this request for %q there)", call.Model))
 		}
 		if name, ok := disabledGroupOf(asked); ok && told {
 			call.Error = "group switched off"
@@ -4293,7 +4293,7 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 		had := len(cands) > 0
 		var left bool
 		if cands, pl, left = notBack(cands, pl, selves); left && had && len(cands) == 0 && len(pl.held) == 0 && len(pl.capped) == 0 {
-			call.Status, call.Error = http.StatusLoopDetected, "every way goes back to a magpie it came through"
+			call.Status, call.Error = http.StatusLoopDetected, "every way goes back to a sparrow it came through"
 			writeError(w, from, http.StatusLoopDetected, cameBackError)
 			turnedAway()
 			return
@@ -4434,7 +4434,7 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 		} else {
 			msg, back = cappedError(call.Model, toldTo(withKey(r.Context()), held), time.Now())
 			if strictHeld != nil {
-				msg += ". The conversation stays strictly on that account (Stays: Strict), so magpie doesn't move it to another"
+				msg += ". The conversation stays strictly on that account (Stays: Strict), so sparrow doesn't move it to another"
 			}
 			record = cappedRecord(held)
 			call.CapHeld = capHeldOne(held)
@@ -5088,7 +5088,7 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 			convoLeave = nil
 		}
 		c := cands[i]
-		// a Remote magpie saved at another address since the request read
+		// a Remote sparrow saved at another address since the request read
 		// it is asked there, a retry of it too (le13ure on X), its
 		// overload at the old address forgotten
 		if c.readdress() {
@@ -5103,7 +5103,7 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 			continue
 		}
 		if i < len(cands)-1 && lanUnreachable(c.p) {
-			// a Remote magpie on a network this computer isn't on now
+			// a Remote sparrow on a network this computer isn't on now
 			// (AlanWang1027713 on X): the next is asked at once, and
 			// nothing is held against this one (lan_reach.go)
 			skipped = append(skipped, c.label()+": "+unreachableSaid)
@@ -7346,7 +7346,7 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request, from provider.Pro
 			continue
 		}
 		if !last && hw.failed() && lanUnreached(&c, hw.code(), hw.errBody()) {
-			// a Remote magpie on a LAN took no connection: the network's
+			// a Remote sparrow on a LAN took no connection: the network's
 			// doing, not its own, so it doesn't rest; it is passed over
 			// while it can't be reached (lan_reach.go)
 			if other == nil {
@@ -8663,7 +8663,7 @@ func (s *Server) attempt(w http.ResponseWriter, r *http.Request, from provider.P
 		relay, ownAPI = false, true
 	}
 	// an inline PDF translated into a Chat file part by another magpie
-	// (magpie_chat_pdf, e.g. for a mixed routing group) must not be relayed
+	// (sparrow_chat_pdf, e.g. for a mixed routing group) must not be relayed
 	// raw to a third-party Chat upstream (#934) or a non-PDF plugin model:
 	// drop out of relay so buildFor downgrades it back to attachmentText.
 	if relay && from == provider.Chat && translatedFromRemoteMagpie(r) &&
@@ -8884,7 +8884,7 @@ func (s *Server) forward(ctx context.Context, p provider.Provider, to provider.P
 			noteWireModel(ctx, p, res)
 			notePluginShape(p, res)
 			s.network.heardNet() // the network is up (offline.go)
-			// a Remote magpie on a LAN answered (lan_reach.go)
+			// a Remote sparrow on a LAN answered (lan_reach.go)
 			noteReach(p, true)
 		}
 	}()
@@ -8944,7 +8944,7 @@ func (s *Server) forward(ctx context.Context, p provider.Provider, to provider.P
 	}
 	res, err = s.forwardOnce(ctx, p, to, path, body, in)
 	if err != nil {
-		// a Remote magpie whose computer came back at another address
+		// a Remote sparrow whose computer came back at another address
 		// is asked there (provider's remote_moved.go)
 		if q, ok := provider.SeekMoved(ctx, p, err); ok {
 			p = q
@@ -8954,7 +8954,7 @@ func (s *Server) forward(ctx context.Context, p provider.Provider, to provider.P
 			// nobody took the connection: a group passes it over on
 			// this network until it is reachable again (lan_reach.go)
 			noteReach(p, false)
-			// and a Remote magpie's failure says what to check on its
+			// and a Remote sparrow's failure says what to check on its
 			// computer, after Go's words (provider's remote_reach.go;
 			// EKvan on Discord)
 			err = provider.WithRemoteReachHint(p, err)
@@ -9507,7 +9507,7 @@ func (s *Server) forwardOnce(ctx context.Context, p provider.Provider, to provid
 	}
 	if p.IsRemoteMagpie() {
 		// as magpie, whatever a copy above put on (Claude Code's or
-		// Codex's own, #179): the other magpie takes X-Magpie-* — the
+		// Codex's own, #179): the other magpie takes X-Sparrow-* — the
 		// agent, the computer, the hops that stop a loop, the cache
 		// lifetime, the agent's User-Agent — only from a magpie's request
 		// (magpieAsks; linkaww)
@@ -12425,7 +12425,7 @@ func (s *Server) forwardTranslated(ctx context.Context, p provider.Provider, to 
 		fctx := ctx
 		if p.IsPlugin() && req.Effort != "" {
 			// the effort picked, which a plugin's model with variants is
-			// told in X-Magpie-Effort: the body says only what Gemini's
+			// told in X-Sparrow-Effort: the body says only what Gemini's
 			// thinkingConfig can, and loses minimal and xhigh
 			fctx = provider.WithEffort(ctx, req.Effort)
 		}
@@ -14839,7 +14839,7 @@ func dshCompacts(h http.Header) bool {
 // SessionHeader names the session a call is part of, for the usage log to
 // tell several sessions on one model apart; without it, the session an
 // agent names itself in sessionHeaders is taken.
-const SessionHeader = "X-Magpie-Session"
+const SessionHeader = "X-Sparrow-Session"
 
 // AccountHeader pins a request to one of a subscription's accounts or one
 // of a provider's keys, by its user (an email, a login), a key's name, its
@@ -14849,7 +14849,7 @@ const SessionHeader = "X-Magpie-Session"
 // than another account answering — a probe of one account needs that one.
 // One the user turned off is reached too (pinOff), from this machine or
 // by a gateway key held to nothing. It goes no further than magpie.
-const AccountHeader = "X-Magpie-Account"
+const AccountHeader = "X-Sparrow-Account"
 
 // sessionOf is the session a request names, "" when it names none.
 func sessionOf(in http.Header) string {
@@ -14891,11 +14891,11 @@ func nativeSessionOf(in http.Header) string {
 }
 
 // affinityID is the conversation a turn's account is kept for: an agent's
-// own session (conversationID), else the caller's X-Magpie-Session, else
+// own session (conversationID), else the caller's X-Sparrow-Session, else
 // the conversation's hash. Two callers that send the same opening with
-// their own X-Magpie-Session are two conversations (#5242). It is magpie's
+// their own X-Sparrow-Session are two conversations (#5242). It is magpie's
 // own key and never goes upstream: conversationID, which a vendor or a
-// plugin is sent (Kilo, ConversationHeader), doesn't read X-Magpie-Session.
+// plugin is sent (Kilo, ConversationHeader), doesn't read X-Sparrow-Session.
 func affinityID(in http.Header, body []byte) string {
 	return affinityIDOf(in, func() string { return conversationID(in, body) })
 }
@@ -14978,7 +14978,7 @@ func conversationID(in http.Header, body []byte) string {
 		}
 		w.Flush()
 	}
-	return "magpie-" + hex.EncodeToString(h.Sum(nil)[:12])
+	return "sparrow-" + hex.EncodeToString(h.Sum(nil)[:12])
 }
 
 // dshLastConvs are the ids of the user messages a dsh request's turn
@@ -15039,7 +15039,7 @@ func dshLastConvs(agent string, body []byte) []string {
 			t = c
 		}
 		sum := sha256.Sum256(joinBytes(`{"role":"user","content":`, t, `}`))
-		out = append(out, "magpie-"+hex.EncodeToString(sum[:12]))
+		out = append(out, "sparrow-"+hex.EncodeToString(sum[:12]))
 	}
 	return out
 }

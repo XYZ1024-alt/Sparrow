@@ -68,7 +68,7 @@ func CommandCodeSessionValue(raw string) string {
 		return v
 	}
 	sum := sha256.Sum256([]byte("commandcode-session\x00" + v))
-	return "magpie-" + hex.EncodeToString(sum[:16])
+	return "sparrow-" + hex.EncodeToString(sum[:16])
 }
 
 func isPrintableASCII(s string) bool {
@@ -97,5 +97,5 @@ func CommandCodeSession(h http.Header, p Provider, u string) {
 			return
 		}
 	}
-	h.Set(CommandCodeSessionHeader, OwnConversation("magpie-").Session)
+	h.Set(CommandCodeSessionHeader, OwnConversation("sparrow-").Session)
 }

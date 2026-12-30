@@ -63,7 +63,7 @@ func plistDict(t *testing.T, name string) map[string]string {
 // runtime a signed app sends them only with the apple-events entitlement
 // and an NSAppleEventsUsageDescription; without either, every event fails
 // with -1743 (errAEEventNotPermitted) and no prompt is shown (ppt-mcp
-// driving PowerPoint on v0.1.5326). yetone/magpie-releases signs
+// driving PowerPoint on v0.1.5326). XYZ1024-alt/Sparrow signs
 // magpie.app with magpie.entitlements.
 func TestAppSendsAppleEvents(t *testing.T) {
 	ent := plistDict(t, "sparrow.entitlements")
@@ -106,4 +106,3 @@ func TestEntitlementsKnown(t *testing.T) {
 		}
 	}
 }
-

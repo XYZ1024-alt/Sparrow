@@ -1,6 +1,6 @@
 package gateway
 
-// What GET /v1/magpie/route tells of a route beside its tries, for someone
+// What GET /v1/sparrow/route tells of a route beside its tries, for someone
 // asking why a request went where it did (#10922): every account, key or
 // provider it was weighed on, in the order they were to be tried, those left
 // out and why, who was resting, whether the conversation was kept where it
@@ -23,7 +23,7 @@ import (
 type RouteSeat struct {
 	Model string `json:"model"` // provider/model
 	// Name, Who and Kind are a try's (RouteTry); Account its pin,
-	// "<provider>/<id>", as GET /v1/magpie/accounts lists it: the same
+	// "<provider>/<id>", as GET /v1/sparrow/accounts lists it: the same
 	// from one request to the next and no one's name or email
 	Name    string `json:"name,omitempty"`
 	Who     string `json:"who,omitempty"`

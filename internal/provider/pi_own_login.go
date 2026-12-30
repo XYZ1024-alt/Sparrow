@@ -177,7 +177,7 @@ func codexFetchIDToken(ctx context.Context, user string) error {
 		return fmt.Errorf("getting %s ready for Codex: %w", user, err)
 	}
 	if codexNeedsIDToken(user) {
-		return fmt.Errorf("%s was signed in from Pi, and OpenAI gave no ID token for it, which Codex needs: sign in to it again in magpie first", user)
+		return fmt.Errorf("%s was signed in from Pi, and OpenAI gave no ID token for it, which Codex needs: sign in to it again in sparrow first", user)
 	}
 	return nil
 }

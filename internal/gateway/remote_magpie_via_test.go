@@ -34,8 +34,8 @@ func TestRemoteMagpieListLoopsNoMore(t *testing.T) {
 	peer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, `{"object":"list","data":[
-		  {"id":"up/m1","object":"model","magpie_via":["peer"]},
-		  {"id":"back/own/m1","object":"model","magpie_via":["`+self+`","peer"]}]}`)
+		  {"id":"up/m1","object":"model","sparrow_via":["peer"]},
+		  {"id":"back/own/m1","object":"model","sparrow_via":["`+self+`","peer"]}]}`)
 	}))
 	t.Cleanup(peer.Close)
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
@@ -75,7 +75,7 @@ func TestRemoteMagpieListLoopsNoMore(t *testing.T) {
 	var list struct {
 		Data []struct {
 			ID  string   `json:"id"`
-			Via []string `json:"magpie_via"`
+			Via []string `json:"sparrow_via"`
 		} `json:"data"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&list); err != nil {
@@ -121,8 +121,8 @@ func TestRemoteMagpieGroupInGroupStillLoops(t *testing.T) {
 	peer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, `{"object":"list","data":[
-		  {"id":"up/m1","object":"model","magpie_via":["peer"]},
-		  {"id":"group/fast","object":"model","magpie_by":"routing group","magpie_via":["far","peer"]}]}`)
+		  {"id":"up/m1","object":"model","sparrow_via":["peer"]},
+		  {"id":"group/fast","object":"model","sparrow_by":"routing group","sparrow_via":["far","peer"]}]}`)
 	}))
 	t.Cleanup(peer.Close)
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
@@ -173,7 +173,7 @@ func TestRemoteMagpieGroupInGroupStillLoops(t *testing.T) {
 	var list struct {
 		Data []struct {
 			ID  string   `json:"id"`
-			Via []string `json:"magpie_via"`
+			Via []string `json:"sparrow_via"`
 		} `json:"data"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&list); err != nil {
@@ -253,7 +253,7 @@ func TestRemoteMagpieRequestLoopStops(t *testing.T) {
 	if code := ask("rem/up/m1", "curl/8", ""); code != http.StatusOK {
 		t.Fatalf("an agent's request to the remote: %d", code)
 	}
-	if code := ask("rem/up/m1", "magpie/test", "3"); code != http.StatusOK {
+	if code := ask("rem/up/m1", "sparrow/test", "3"); code != http.StatusOK {
 		t.Fatalf("another magpie's request to the remote: %d", code)
 	}
 	if !slices.Equal(hops, []string{"1", "4"}) {
@@ -261,7 +261,7 @@ func TestRemoteMagpieRequestLoopStops(t *testing.T) {
 	}
 	// one that has gone round as many as a list may name is stopped here
 	before := vendor
-	if code := ask("own/m1", "magpie/test", strconv.Itoa(catalog.MaxVia)); code != http.StatusLoopDetected {
+	if code := ask("own/m1", "sparrow/test", strconv.Itoa(catalog.MaxVia)); code != http.StatusLoopDetected {
 		t.Errorf("a request passed on through %d magpies: %d, want 508", catalog.MaxVia, code)
 	}
 	if vendor != before {

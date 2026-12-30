@@ -100,7 +100,7 @@ func (r *Rule) InZoneHere() {
 
 // zoneErr is what a time zone magpie doesn't know is answered with.
 func zoneErr(v string) error {
-	return fmt.Errorf("tz: %q is not a time zone magpie knows: an IANA name such as Asia/Shanghai, Europe/Berlin or America/New_York", v)
+	return fmt.Errorf("tz: %q is not a time zone sparrow knows: an IANA name such as Asia/Shanghai, Europe/Berlin or America/New_York", v)
 }
 
 // UnknownRuleWord starts the error for a word ParseRule doesn't know.
@@ -304,7 +304,7 @@ func ParseRule(g Group, words []string) (r Rule, at int, classifier string, err 
 // effort fixed on the member ("m:high") or, when only one member is of
 // that model, without it.
 func GroupMember(g Group, in string) (string, error) {
-	in = strings.TrimPrefix(strings.TrimSpace(in), "magpie/")
+	in = strings.TrimPrefix(strings.TrimSpace(in), "sparrow/")
 	plain := func(m string) string { model, _ := MemberEffort(m); return model }
 	for _, match := range []func(string) bool{
 		func(m string) bool { return m == in },

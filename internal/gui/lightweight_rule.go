@@ -150,5 +150,5 @@ func mainClosingHides(gone bool, isMain func() bool) bool {
 // it loads url.
 func goJS(url string) string {
 	u, _ := json.Marshal(url)
-	return "window.magpieGo ? magpieGo(" + string(u) + ") : location.replace(" + string(u) + ")"
+	return "window.sparrowGo ? sparrowGo(" + string(u) + ") : location.replace(" + string(u) + ")"
 }

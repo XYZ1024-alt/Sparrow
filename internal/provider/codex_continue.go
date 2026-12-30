@@ -54,8 +54,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/coder/websocket"
 	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
+	"github.com/coder/websocket"
 )
 
 // CodexContinueWord is what magpie sends when the CLI turns the option on
@@ -155,7 +155,7 @@ func SetCodexContinue(id, word string) error {
 		return err
 	}
 	if p.ID != "codex" || p.Account == nil || p.Account.Agent != "codex" {
-		return fmt.Errorf("magpie goes on with no task of %s's", p.Name)
+		return fmt.Errorf("sparrow goes on with no task of %s's", p.Name)
 	}
 	word = strings.TrimSpace(word)
 	if len(word) > 200 || strings.ContainsAny(word, "\r\n") {

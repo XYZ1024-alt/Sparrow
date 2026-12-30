@@ -158,7 +158,7 @@ func SkydiveLeft(who Identity) (*SkydiveTime, error) {
 		}
 		used, err := SkydiveUsed(id.KeyID)
 		if err != nil {
-			return nil, fmt.Errorf("magpie can't read how long the Skydive sessions of the gateway key %q went on today: %w", id.KeyName, err)
+			return nil, fmt.Errorf("sparrow can't read how long the Skydive sessions of the gateway key %q went on today: %w", id.KeyName, err)
 		}
 		t := SkydiveTime{id.KeyName, id.SkydiveMinutes, max(time.Duration(id.SkydiveMinutes)*time.Minute-used, 0)}
 		if least == nil || t.Left < least.Left {

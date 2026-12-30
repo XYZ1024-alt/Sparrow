@@ -100,7 +100,7 @@ func StepFunSignInURL(site string) string {
 }
 
 // stepfunPaste starts what the bookmarklet copies, the JSON of a session.
-const stepfunPaste = "magpie-stepfun:"
+const stepfunPaste = "sparrow-stepfun:"
 
 // StepFunBookmarklet is the bookmarklet the user runs on a StepFun platform
 // page they are signed in on: it renews the session as the page does, on
@@ -119,8 +119,8 @@ func StepFunBookmarklet() string {
 		`const c=a?JSON.parse(atob(a.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))):{};` +
 		`if(!c.activated||!f){alert("Sign in to StepFun first / 请先登录 StepFun");return}` +
 		`const t="` + stepfunPaste + `"+JSON.stringify({site:s[0],access:a,refresh:f,webId:w});` +
-		`try{await navigator.clipboard.writeText(t);alert("Copied: paste it into magpie / 已复制，回 magpie 粘贴")}` +
-		`catch{prompt("Copy this and paste it into magpie / 复制这段，回 magpie 粘贴",t)}` +
+		`try{await navigator.clipboard.writeText(t);alert("Copied: paste it into sparrow / 已复制，回 sparrow 粘贴")}` +
+		`catch{prompt("Copy this and paste it into sparrow / 复制这段，回 sparrow 粘贴",t)}` +
 		`}catch(e){alert(String(e))}})()`
 }
 

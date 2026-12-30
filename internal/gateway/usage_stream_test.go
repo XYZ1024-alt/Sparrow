@@ -114,7 +114,7 @@ func TestUsageStreamTellsEachRowOnceWritten(t *testing.T) {
 	s := New()
 	srv := httptest.NewServer(lanGuard(s.Handler()))
 	t.Cleanup(srv.Close) // after each stream's body is closed
-	feedURL := srv.URL + "/v1/magpie/usage/requests"
+	feedURL := srv.URL + "/v1/sparrow/usage/requests"
 	chat := func(model string, want int) {
 		t.Helper()
 		res, err := http.Post(srv.URL+"/v1/chat/completions", "application/json", strings.NewReader(`{"model":"`+model+`","messages":[{"role":"user","content":"hi"}]}`))
@@ -166,7 +166,7 @@ func TestUsageStreamTellsEachRowOnceWritten(t *testing.T) {
 	}
 
 	// another machine, magpie not shared: refused, as the usage API is
-	r := httptest.NewRequest("GET", "/v1/magpie/usage/requests?cursor=now&stream=1", nil)
+	r := httptest.NewRequest("GET", "/v1/sparrow/usage/requests?cursor=now&stream=1", nil)
 	r.RemoteAddr = "192.168.1.20:5000"
 	w := httptest.NewRecorder()
 	lanGuard(s.Handler()).ServeHTTP(w, r)
@@ -184,7 +184,7 @@ func TestUsageStreamEndsWithTheGateway(t *testing.T) {
 	s := New()
 	srv := httptest.NewServer(lanGuard(s.Handler()))
 	t.Cleanup(srv.Close)
-	res := openUsageStream(t, srv.URL+"/v1/magpie/usage/requests?cursor=now", "", "Accept", "text/event-stream")
+	res := openUsageStream(t, srv.URL+"/v1/sparrow/usage/requests?cursor=now", "", "Accept", "text/event-stream")
 	if res.StatusCode != 200 {
 		t.Fatal(res.Status)
 	}

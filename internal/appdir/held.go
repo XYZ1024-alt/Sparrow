@@ -53,7 +53,7 @@ type HeldError struct {
 
 func (e *HeldError) Error() string {
 	if len(e.Holders) == 0 {
-		return fmt.Sprintf("%s can't be moved while something has a file in it open (%v): quit the agents that use magpie's MCP servers, then move again", e.Dir, e.Err)
+		return fmt.Sprintf("%s can't be moved while something has a file in it open (%v): quit the agents that use sparrow's MCP servers, then move again", e.Dir, e.Err)
 	}
 	names := make([]string, len(e.Holders))
 	for i, h := range e.Holders {
@@ -226,5 +226,5 @@ func movable(dir string) error {
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
-	return fmt.Errorf("magpie's folder is at %s: it was renamed to check it can move and couldn't be renamed back (%w); rename it to %s", aside, err, dir)
+	return fmt.Errorf("sparrow's folder is at %s: it was renamed to check it can move and couldn't be renamed back (%w); rename it to %s", aside, err, dir)
 }

@@ -20,7 +20,7 @@ var anthropicNoCredit = lazyre.New(`(?i)credit balance is too low to access the 
 // Anthropic's own API, and where a Claude plan goes in magpie instead. It
 // says only what Anthropic's reply and its billing do, and nothing of
 // what a plan includes.
-const AnthropicNoCreditHint = "Anthropic pays an API key's requests from the API credit of the key's Console organization, which it says is too low for this request; credit is bought under Plans & Billing in the Console. A Claude Pro or Max plan is used in magpie as the Claude subscription (Add a provider › Claude, signed in in magpie), not as an API key"
+const AnthropicNoCreditHint = "Anthropic pays an API key's requests from the API credit of the key's Console organization, which it says is too low for this request; credit is bought under Plans & Billing in the Console. A Claude Pro or Max plan is used in sparrow as the Claude subscription (Add a provider › Claude, signed in in sparrow), not as an API key"
 
 // anthropicOwnHosts are the hosts of Anthropic's own API, where a key's
 // requests are paid from its organization's credit: a var, for a test's

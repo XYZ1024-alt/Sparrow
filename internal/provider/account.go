@@ -466,7 +466,7 @@ func Excluded() []Exclusion {
 		if forgot[a.ID] {
 			continue
 		}
-		x := Exclusion{Agent: a.Account.Agent, Provider: a.ID, Why: "You removed it from magpie.", Quiet: a.Quiet, Tucked: a.Tucked}
+		x := Exclusion{Agent: a.Account.Agent, Provider: a.ID, Why: "You removed it from sparrow.", Quiet: a.Quiet, Tucked: a.Tucked}
 		if a.IsPlugin() {
 			x.Name = a.Name
 		}
@@ -1984,7 +1984,7 @@ func (a copilotApp) trade(ctx context.Context) (copilotSession, error) {
 	if a.User != "" {
 		who = " for " + CopilotAccountName(a.User, a.Host)
 	}
-	msg := strings.TrimSuffix(err.Error(), "; sign in to Copilot again") + ": the GitHub token Copilot's editors keep in " + a.src + who + " was refused, and it is read before any other sign-in; sign in to Copilot again in your editor or in magpie, or move that file aside"
+	msg := strings.TrimSuffix(err.Error(), "; sign in to Copilot again") + ": the GitHub token Copilot's editors keep in " + a.src + who + " was refused, and it is read before any other sign-in; sign in to Copilot again in your editor or in sparrow, or move that file aside"
 	if ok {
 		msg += " (the Copilot CLI is signed in to " + CopilotAccountName(cli.User, cli.Host) + ", another account, so it isn't used in its place)"
 	}
@@ -2118,7 +2118,7 @@ func copilotToken(ctx context.Context, app copilotApp) (copilotSession, error) {
 		// only GitHub refusing the token signs it out; a 429, a 5xx or a
 		// reply that can't be read is a trade to try again, the sign-in kept
 		if res.StatusCode != http.StatusUnauthorized && res.StatusCode != http.StatusForbidden {
-			return copilotSession{}, errors.New("Copilot couldn't renew its session (" + APIError(b, res.Status) + "); magpie tries again on the next request")
+			return copilotSession{}, errors.New("Copilot couldn't renew its session (" + APIError(b, res.Status) + "); sparrow tries again on the next request")
 		}
 		err := errors.New("Copilot is signed out (" + APIError(b, res.Status) + "); sign in to Copilot again")
 		copilotRefuseSaying(github, res.StatusCode, err)

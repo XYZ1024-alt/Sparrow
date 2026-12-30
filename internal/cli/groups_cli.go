@@ -355,7 +355,7 @@ func memberResolver(keep []string) func(string) (string, error) {
 	}
 	var resolve func(string) (string, error)
 	resolve = func(in string) (string, error) {
-		id := strings.TrimPrefix(strings.TrimSpace(in), "magpie/")
+		id := strings.TrimPrefix(strings.TrimSpace(in), "sparrow/")
 		if slices.Contains(keep, id) {
 			return id, nil
 		}
@@ -597,7 +597,7 @@ func applyGroupPairs(g *provider.Group, pairs []string, resolve func(string) (st
 		case "models-", "members-", "model-":
 			for _, m := range splitIDs(v, inGroup(g.Members)) {
 				if provider.IsPattern(m) {
-					m = strings.TrimPrefix(strings.TrimSpace(m), "magpie/")
+					m = strings.TrimPrefix(strings.TrimSpace(m), "sparrow/")
 					i := slices.Index(g.Match, m)
 					if i < 0 {
 						return fmt.Errorf("%s is not one of the group's patterns (%s)", m, orNone(g.Match))
@@ -605,7 +605,7 @@ func applyGroupPairs(g *provider.Group, pairs []string, resolve func(string) (st
 					g.Match = slices.Delete(g.Match, i, i+1)
 					continue
 				}
-				m, _ = provider.MemberFast(strings.TrimPrefix(m, "magpie/"))
+				m, _ = provider.MemberFast(strings.TrimPrefix(m, "sparrow/"))
 				i := slices.IndexFunc(g.Members, func(x string) bool { return strings.EqualFold(x, m) })
 				if i < 0 { // a bare model id, as models= takes it
 					i = slices.IndexFunc(g.Members, func(x string) bool {
@@ -866,7 +866,7 @@ func applyGroupPairs(g *provider.Group, pairs []string, resolve func(string) (st
 // pickMember is the group's member the user named: its id, or a bare
 // model id one member has.
 func pickMember(members []string, v string) (string, error) {
-	v = strings.TrimPrefix(strings.TrimSpace(v), "magpie/")
+	v = strings.TrimPrefix(strings.TrimSpace(v), "sparrow/")
 	if i := slices.IndexFunc(members, func(x string) bool { return strings.EqualFold(x, v) }); i >= 0 {
 		return members[i], nil
 	}
@@ -888,7 +888,7 @@ func pickMember(members []string, v string) (string, error) {
 // findGroup looks a group up by its id, its catalog id or its name.
 func findGroup(ref string) (provider.Group, error) {
 	all := provider.Groups()
-	ref = strings.TrimPrefix(provider.CanonicalRef(strings.TrimPrefix(strings.TrimSpace(ref), "magpie/")), provider.GroupPrefix)
+	ref = strings.TrimPrefix(provider.CanonicalRef(strings.TrimPrefix(strings.TrimSpace(ref), "sparrow/")), provider.GroupPrefix)
 	for _, match := range []func(provider.Group) bool{
 		func(g provider.Group) bool { return g.ID == ref },
 		func(g provider.Group) bool { return strings.EqualFold(g.ID, ref) },
@@ -1126,7 +1126,7 @@ func setGroup(ref string, pairs []string) (provider.Group, error) {
 // removedOnly is a removed found group magpie doesn't find now (its model
 // is down to one provider): only its record is left, to keep it removed.
 func removedOnly(ref string) (string, bool) {
-	ref = strings.TrimPrefix(provider.CanonicalRef(strings.TrimPrefix(strings.TrimSpace(ref), "magpie/")), provider.GroupPrefix)
+	ref = strings.TrimPrefix(provider.CanonicalRef(strings.TrimPrefix(strings.TrimSpace(ref), "sparrow/")), provider.GroupPrefix)
 	for _, id := range provider.RemovedGroups() {
 		if strings.EqualFold(id, ref) {
 			return id, true

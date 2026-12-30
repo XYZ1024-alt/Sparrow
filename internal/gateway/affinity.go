@@ -174,7 +174,7 @@ type Affinity struct {
 	// compacted: it goes on from a plain summary on the ChatGPT account
 	// put first, whatever Why it is there for (stayCompacted)
 	compacted bool
-	// pin is the account the gone one named by X-Magpie-Account, for the
+	// pin is the account the gone one named by X-Sparrow-Account, for the
 	// refusal of a strict group set to refuse it (goneError)
 	pin string
 	// Spread is, for a new conversation ("first") a session kept whole put
@@ -222,7 +222,7 @@ type stick struct {
 	// cached ("measured"). Kept on disk too
 	probed bool
 	// pin is the account its member named on another magpie by its own
-	// X-Magpie-Account header when it answered (pinOf): under Stays:
+	// X-Sparrow-Account header when it answered (pinOf): under Stays:
 	// Strict the member pinned to another since is that account gone,
 	// not the same one (Anifalak on Discord). Kept on disk too
 	pin string
@@ -518,7 +518,7 @@ func saveSticks() {
 	if err != nil {
 		return
 	}
-	tmp := path + ".magpie-tmp"
+	tmp := path + ".sparrow-tmp"
 	if writeSticks(tmp, ks) != nil {
 		os.Remove(tmp)
 		return
@@ -1060,7 +1060,7 @@ func strictCounts(scope string, in http.Header, body []byte, cs []candidate) []c
 }
 
 // pinOf is the account p names on another magpie by its own
-// X-Magpie-Account header (a Remote Magpie provider added once per
+// X-Sparrow-Account header (a Remote Sparrow provider added once per
 // account there), "" where it names none.
 func pinOf(p provider.Provider) string {
 	for k, v := range p.Headers {
@@ -1072,7 +1072,7 @@ func pinOf(p provider.Provider) string {
 }
 
 // pinned is whether c names the account st was answered on, as far as
-// its X-Magpie-Account header says: a member pinned to another account
+// its X-Sparrow-Account header says: a member pinned to another account
 // since is that account gone under Stays: Strict, not the same one
 // (Anifalak on Discord: a key's member re-pinned from an expired account
 // went on with its conversations on the new one). A stick kept before
@@ -1092,7 +1092,7 @@ func goneError(group string, a *Affinity) string {
 		who += " (" + AccountHeader + ": " + a.pin + ")"
 	}
 	return "This conversation stays on " + who + " (Stays: Strict), which is no longer in " + group +
-		": switched off, deleted, signed out, taken out of the group, or pinned to another account. magpie doesn't move the conversation to another account, as the group is set to refuse it. Start a new conversation to go on; a new one is routed as usual."
+		": switched off, deleted, signed out, taken out of the group, or pinned to another account. sparrow doesn't move the conversation to another account, as the group is set to refuse it. Start a new conversation to go on; a new one is routed as usual."
 }
 
 // historyID is the hash of how a conversation's history begins: its turns
@@ -1139,7 +1139,7 @@ func historyID(body []byte) string {
 		if r.Role != "user" {
 			if n > 1 { // with n 1, a history cut by its client: no opening to name
 				w.Flush()
-				id = "magpie-history-" + hex.EncodeToString(h.Sum(nil)[:12])
+				id = "sparrow-history-" + hex.EncodeToString(h.Sum(nil)[:12])
 			}
 			return false
 		}
@@ -1881,7 +1881,7 @@ func withSession(scope, key string, named bool, a *Affinity, own stick, had bool
 }
 
 // sessionNamed reports whether the request names its session in a header
-// (sessionHeaders or X-Magpie-Session), where affinityID would otherwise
+// (sessionHeaders or X-Sparrow-Session), where affinityID would otherwise
 // be the hash of how the conversation opens.
 func sessionNamed(in http.Header) bool {
 	for _, h := range sessionHeaders {

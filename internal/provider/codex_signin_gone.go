@@ -166,7 +166,7 @@ func setCodexGone(dir, hash string) {
 		return
 	}
 	if hash != "" {
-		log.Printf("codex: OpenAI refused the sign-in in %s for good; magpie takes Codex as signed out until it is signed in again", dir)
+		log.Printf("codex: OpenAI refused the sign-in in %s for good; sparrow takes Codex as signed out until it is signed in again", dir)
 	}
 	if k == filepath.Clean(codexHome()) {
 		codexWasGone.Store(hash != "")

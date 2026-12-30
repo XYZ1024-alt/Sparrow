@@ -34,9 +34,9 @@ func TestETagTag(t *testing.T) {
 		t.Fatalf("tags %q %q", a, b)
 	}
 	for etag, want := range map[string]string{
-		`W/"abc"`: `W/"abc+magpie-` + a + `"`,
-		`"abc"`:   `"abc+magpie-` + a + `"`,
-		"":        "+magpie-" + a,
+		`W/"abc"`: `W/"abc+sparrow-` + a + `"`,
+		`"abc"`:   `"abc+sparrow-` + a + `"`,
+		"":        "+sparrow-" + a,
 	} {
 		if got := WithTag(etag, a); got != want || !Tagged(got, a) || Tagged(got, b) {
 			t.Errorf("WithTag(%q) = %q, want %q", etag, got, want)

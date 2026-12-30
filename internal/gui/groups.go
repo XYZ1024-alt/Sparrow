@@ -198,7 +198,7 @@ var groupCorrections = gateway.GroupCorrections
 // Providers; "unready", not set up (no key or sign-in, a Vertex project
 // missing); "kept", its accounts kept to its agent's own sign-in
 // (Provider.KeptToAgent, "Only switch agy's sign-in"; agent names that
-// agent), whose switch in Providers stays on; "self", a Remote magpie that
+// agent), whose switch in Providers stays on; "self", a Remote sparrow that
 // is this one (Provider.SelfLeftOut). Kelen_Yc on X saw an Antigravity CLI
 // member said as switched off while its switch was on and it had allowance.
 func offWhy(p provider.Provider) (why, agent string) {
@@ -254,7 +254,7 @@ type memberJSON struct {
 	// "<provider>/<id>" as Accounts has them ("provider/model#<id>",
 	// EastonXvii on X); "" for every one the group allows
 	Account string `json:"account,omitempty"`
-	// Cards, on a member a Remote magpie serves, is the id here of the
+	// Cards, on a member a Remote sparrow serves, is the id here of the
 	// cards of the provider serving it there (provider.RemoteCardOf,
 	// "office/codex"), which the Routing page draws its plan bar from as
 	// it does a provider's own (baranwang on X); "" for any other member

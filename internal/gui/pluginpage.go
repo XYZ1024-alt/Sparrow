@@ -41,12 +41,12 @@ import (
 
 // pluginPagePrefix is where a plugin's page's files are served:
 // pluginPagePrefix + token + "/" + the file's path in the page's folder.
-const pluginPagePrefix = "/_magpie/plugin/"
+const pluginPagePrefix = "/_sparrow/plugin/"
 
 // pluginBridgePath is the window's side of the page's messages, served
 // beside every page's files: a page loads it as
-// <script src="_magpie/bridge.js">.
-const pluginBridgePath = "_magpie/bridge.js"
+// <script src="_sparrow/bridge.js">.
+const pluginBridgePath = "_sparrow/bridge.js"
 
 //go:embed pagebridge.js
 var pageBridgeJS []byte
@@ -441,7 +441,7 @@ func servePluginPage(rw http.ResponseWriter, r *http.Request, web bool) {
 	// origin of its own, its own files are another origin's, and
 	// same-origin (or same-site) would block every one of them
 	h.Set("Cache-Control", "no-cache")
-	if rel == pluginBridgePath {
+	if rel == pluginBridgePath || rel == "_magpie/bridge.js" {
 		h.Set("Content-Type", "text/javascript; charset=utf-8")
 		http.ServeContent(rw, r, "bridge.js", time.Time{}, strings.NewReader(string(pageBridgeJS)))
 		return

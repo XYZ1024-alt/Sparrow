@@ -118,7 +118,7 @@ func CallHook(ctx context.Context, h Hook, version, current string) error {
 		return &HookError{Host: host, Detail: "the address can't be asked"}
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "magpie/"+strings.TrimPrefix(current, "v"))
+	req.Header.Set("User-Agent", "sparrow/"+strings.TrimPrefix(current, "v"))
 	if h.Token != "" {
 		req.Header.Set("Authorization", "Bearer "+h.Token)
 	}

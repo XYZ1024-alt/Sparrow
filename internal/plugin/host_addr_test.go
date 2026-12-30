@@ -148,10 +148,10 @@ export default { id: "key-probe", server: async () => ({}) }
 		t.Errorf("a key asked here, the plugin was told SPARROW_KEY=%s", got)
 	}
 	// a key of the user's own, in magpie's env, stays theirs
-	t.Setenv("SPARROW_KEY", "sk-magpie-mine")
+	t.Setenv("SPARROW_KEY", "sk-sparrow-mine")
 	Restart()
-	if got := told(); got != "sk-magpie-mine" {
-		t.Errorf("under SPARROW_KEY=sk-magpie-mine the plugin was told SPARROW_KEY=%s", got)
+	if got := told(); got != "sk-sparrow-mine" {
+		t.Errorf("under SPARROW_KEY=sk-sparrow-mine the plugin was told SPARROW_KEY=%s", got)
 	}
 	t.Setenv("SPARROW_KEY", "")
 	os.Unsetenv("SPARROW_KEY")

@@ -36,7 +36,7 @@ func TestRename(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for _, bad := range []string{"other", "Not A Slug", "magpie", "group", "codex"} {
+	for _, bad := range []string{"other", "Not A Slug", "sparrow", "group", "codex"} {
 		if err := Rename("relay", bad); err == nil {
 			t.Fatalf("renamed to %q", bad)
 		}
@@ -99,7 +99,7 @@ func TestRename(t *testing.T) {
 	if _, err := os.Stat(catalog.LivePath("fast")); err != nil {
 		t.Fatal("the fetched list stayed behind")
 	}
-	if got := RenamedRef("magpie/relay/m1"); got != "magpie/fast/m1" {
+	if got := RenamedRef("sparrow/relay/m1"); got != "sparrow/fast/m1" {
 		t.Fatal(got)
 	}
 	// a save that doesn't say keeps what it was

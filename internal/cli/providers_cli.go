@@ -252,7 +252,7 @@ const providerUsage = `usage:
   e.g. sparrow provider add "My Relay" url=https://relay.example.com/v1 key=sk-…
        sparrow provider add "Own Claude" anthropic=https://gw.example.com key=sk-… catalog=anthropic
        sparrow provider add "My Relay" url=https://relay.example.com/v1 key=sk-… header.X-Org-Id=acme
-       sparrow provider add remote-magpie sk-magpie-… url=http://192.168.1.20:3425 id=office
+       sparrow provider add remote-sparrow sk-sparrow-… url=http://192.168.1.20:3425 id=office
                                    (another computer's sparrow, shared on its network: its models and routing
                                     groups as office/…, each request sent on in the API the agent spoke)
        sparrow provider add bailian-decision sk-… workspace=<workspace id>   (or region= ap-southeast-1, us-east-1, eu-central-1,
@@ -1038,7 +1038,7 @@ func providerCmd(args []string) error {
 		ctx, keys := provider.CountKeysRead(ctx)
 		ms, dropped, taken, err := p.RefetchTaking(ctx)
 		if err != nil {
-			// a Remote magpie not connected to: what to check there
+			// a Remote sparrow not connected to: what to check there
 			return provider.WithRemoteReachHint(*p, err)
 		}
 		// and how the list differs from the one before (chen on Discord)
@@ -1188,7 +1188,7 @@ func announce(id string) error {
 		fmt.Println(green.Render("✓"), len(ms), "models from", fetchedFrom(*saved))
 	} else if !saved.DecideOnly() {
 		// the URLs asked and what they said; the base stays as given,
-		// and a Remote magpie not connected to says what to check on
+		// and a Remote sparrow not connected to says what to check on
 		// its computer (provider's remote_reach.go)
 		fmt.Println(amber.Render("!"), muted.Render(provider.WithRemoteReachHint(*saved, err).Error()))
 	}
@@ -1688,7 +1688,7 @@ func applyPairs(p *provider.Provider, pairs []string) error {
 				return fmt.Errorf("flex=on|off, not %q", v)
 			}
 		case "addresses":
-			// a Remote magpie's other addresses (Provider.Addresses,
+			// a Remote sparrow's other addresses (Provider.Addresses,
 			// evjohnicu on X), or the backup base URLs of a provider added
 			// with a base URL of the user's own (acezan on Discord); empty
 			// clears them. A preset's, a subscription's and a plugin's
@@ -1698,7 +1698,7 @@ func applyPairs(p *provider.Provider, pairs []string) error {
 			}
 			p.Addresses = strings.FieldsFunc(v, func(r rune) bool { return r == ',' || r == ' ' || r == '\n' })
 		case "upstream-providers":
-			// on: a Remote magpie's models named by the provider serving
+			// on: a Remote sparrow's models named by the provider serving
 			// each there (Provider.UpstreamProviders, lcc580 on X)
 			if !p.IsRemoteMagpie() {
 				return fmt.Errorf("upstream-providers is a Remote sparrow's; %s is not one", p.ID)
@@ -2423,7 +2423,7 @@ func serve() error {
 		go follow.run(ctx)
 	}
 	// another magpie using this one updated (serve_update.go), and this
-	// one's own Remote magpies follow it
+	// one's own Remote sparrows follow it
 	gateway.SetUpdater(serveUpdateAsked(follow))
 	gateway.SetPusher(servePusher{follow}) // an update pushed to it
 	go provider.KeepRemotesUpdated(ctx, version)
@@ -2447,7 +2447,7 @@ func serve() error {
 	return err
 }
 
-// importCmd adds the provider a magpie://import link describes, after
+// importCmd adds the provider a sparrow://import link describes, after
 // showing it: magpie import [-y] <link>.
 func importCmd(args []string) error {
 	yes := false
@@ -2461,7 +2461,7 @@ func importCmd(args []string) error {
 		}
 	}
 	if link == "" {
-		return errors.New("sparrow import [-y] 'magpie://import?…'")
+		return errors.New("sparrow import [-y] 'sparrow://import?…'")
 	}
 	// a plugin link installs nothing by itself, here too: it says how
 	if plugin.IsLink(link) {
@@ -2768,7 +2768,7 @@ func parseWindowCap(s string) (float64, error) {
 // accountConcurrencyCmd shows, or sets, the limit on requests at once of a
 // provider's accounts or keys (#892): each one's own, else the provider's
 // Concurrency. What runs and waits now is the gateway's, at GET
-// /v1/magpie/concurrency and on the app's account rows.
+// /v1/sparrow/concurrency and on the app's account rows.
 func accountConcurrencyCmd(rest []string) error {
 	if len(rest) < 1 {
 		return fmt.Errorf("sparrow provider account-concurrency <id> [account|key [n|off|default]]")

@@ -19,13 +19,13 @@
   };
   let period = "30d";
   try {
-    const p = localStorage.getItem("magpie.savedPeriod");
+    const p = localStorage.getItem("sparrow.savedPeriod");
     if (PERIODS.some(([id]) => id === p)) period = p;
   } catch {}
   // folded: the page's card is one row, the sum and the percent (chen on
   // Discord, 12-04: the card took too much of the page); kept as the period is
   let folded = false;
-  try { folded = localStorage.getItem("magpie.savedFolded") === "1"; } catch {}
+  try { folded = localStorage.getItem("sparrow.savedFolded") === "1"; } catch {}
   const got = {}, at = {};
   // inSum: what a sum across providers says in Settings' currency, its
   // sign and the figure in it, as app.js's costInYuan() with no provider
@@ -345,7 +345,7 @@
   // starts (magpie.savedSideFolded). The card and its × sit side by side
   // in a box, the × on the card's corner, out of its rows
   let side = null, sideBox = null, sideFolded = false, sideChev = null;
-  try { sideFolded = localStorage.getItem("magpie.savedSideFolded") === "1"; } catch {}
+  try { sideFolded = localStorage.getItem("sparrow.savedSideFolded") === "1"; } catch {}
   function drawSide() {
     if (mode !== "window") return;
     const foot = $("#side .side-foot");
@@ -363,7 +363,7 @@
       go.type = "button";
       go.onclick = (e) => {
         sideFolded = !sideFolded;
-        try { sideFolded ? localStorage.setItem("magpie.savedSideFolded", "1") : localStorage.removeItem("magpie.savedSideFolded"); } catch {}
+        try { sideFolded ? localStorage.setItem("sparrow.savedSideFolded", "1") : localStorage.removeItem("sparrow.savedSideFolded"); } catch {}
         glide(side, sideFolded, drawSide);
         // a key keeps focus on the card; a pointer leaves none behind
         if (e.detail === 0) go.focus({ preventScroll: true });
@@ -527,7 +527,7 @@
         b.onclick = () => {
           if (id === period) return;
           period = id;
-          try { localStorage.setItem("magpie.savedPeriod", id); } catch {}
+          try { localStorage.setItem("sparrow.savedPeriod", id); } catch {}
           draw();
           read(id);
         };
@@ -662,7 +662,7 @@
   function foldButton() {
     fold ||= folder(() => folded, () => {
       folded = !folded;
-      try { folded ? localStorage.setItem("magpie.savedFolded", "1") : localStorage.removeItem("magpie.savedFolded"); } catch {}
+      try { folded ? localStorage.setItem("sparrow.savedFolded", "1") : localStorage.removeItem("sparrow.savedFolded"); } catch {}
       glide(hero, folded, drawHero);
     });
     return fold.say();
@@ -816,7 +816,7 @@
   window.routingSavedShown = sync;
   // Settings' currency or the rate changed: said again in it, as the
   // Usage page's costs are (renderCosts)
-  document.addEventListener("magpie-costs-changed", () => { if (drawnIn && drawnIn !== sumIn()) draw(); });
+  document.addEventListener("sparrow-costs-changed", () => { if (drawnIn && drawnIn !== sumIn()) draw(); });
   if (mode === "window" || mode === "panel") {
     // a moment after the window opens, as the gateway's line at the foot is
     setTimeout(() => tick(), 800);

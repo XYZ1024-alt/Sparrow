@@ -123,7 +123,7 @@ func (c claudeCLI) proxied(choice string, env []string) ([]string, error) {
 func startClaudeSignIn(s *signInFlow) error {
 	cli, ok := findClaudeCLI()
 	if !ok {
-		return errors.New("install Claude Code first, the `claude` command line (the Claude desktop app is not it): magpie signs in to Claude through it; " + claudecode.Hint())
+		return errors.New("install Claude Code first, the `claude` command line (the Claude desktop app is not it): sparrow signs in to Claude through it; " + claudecode.Hint())
 	}
 	if err := os.MkdirAll(claudeDirsRoot(), 0o700); err != nil {
 		return err
@@ -382,7 +382,7 @@ func isLoopback(host string) bool {
 func claudeSignedIn(cli claudeCLI, dir, proxy string) (savedLogin, error) {
 	c, ok := readClaudeDir(dir)
 	if !ok {
-		return savedLogin{}, errors.New("Claude Code signed in, but kept no sign-in magpie can read")
+		return savedLogin{}, errors.New("Claude Code signed in, but kept no sign-in sparrow can read")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
@@ -509,7 +509,7 @@ func (s *signInFlow) claudePaste(raw string) error {
 	select {
 	case <-s.done:
 	case <-time.After(time.Minute):
-		return errors.New("the sign-in is still finishing; magpie shows the account when it's done")
+		return errors.New("the sign-in is still finishing; sparrow shows the account when it's done")
 	}
 	switch st := s.status(); st.State {
 	case "done":

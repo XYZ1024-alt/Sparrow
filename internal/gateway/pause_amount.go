@@ -216,9 +216,9 @@ func amountCounted(paused []provider.Paused) string {
 	case !some:
 		return ""
 	case reads:
-		return ". An amount counts the model's uncached input, output, cache writes and cache reads in magpie's usage"
+		return ". An amount counts the model's uncached input, output, cache writes and cache reads in sparrow's usage"
 	}
-	return ". An amount counts the model's uncached input, output and cache writes in magpie's usage"
+	return ". An amount counts the model's uncached input, output and cache writes in sparrow's usage"
 }
 
 // pausedError tells an agent that every model of the group it asked for
@@ -228,14 +228,14 @@ func pausedError(asked string, paused []provider.Paused, now time.Time) string {
 	for _, p := range paused {
 		bits = append(bits, pausedBy(p, now))
 	}
-	return fmt.Sprintf("every model of %s is paused now by its rules: %s; change the rules on Magpie's Routing page, or ask again when they end%s", asked, strings.Join(bits, ", "), amountCounted(paused))
+	return fmt.Sprintf("every model of %s is paused now by its rules: %s; change the rules on Sparrow's Routing page, or ask again when they end%s", asked, strings.Join(bits, ", "), amountCounted(paused))
 }
 
 // pausedLast is pausedError where the others of the group are out for
 // reasons of their own, and p, the last left to ask, by its amount.
 func pausedLast(asked string, p provider.Paused, keyed bool, now time.Time) string {
 	ps := pausedToldTo(keyed, []provider.Paused{p})
-	return fmt.Sprintf("no model of %s is left to ask, the last is paused now by a rule: %s; change the rule on Magpie's Routing page, or ask again when it ends%s", asked, pausedBy(ps[0], now), amountCounted(ps))
+	return fmt.Sprintf("no model of %s is left to ask, the last is paused now by a rule: %s; change the rule on Sparrow's Routing page, or ask again when it ends%s", asked, pausedBy(ps[0], now), amountCounted(ps))
 }
 
 // pausedBy names a model paused, by which rule, when, and why now.

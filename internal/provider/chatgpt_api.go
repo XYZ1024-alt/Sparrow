@@ -60,7 +60,7 @@ const (
 	siwcResource = "https://api.openai.com/v1"
 	// siwcDynamicClient registers the app on its first sign-in
 	siwcDynamicClient = "dynamic_agent_client"
-	siwcAgentName     = "magpie"
+	siwcAgentName     = "sparrow"
 	// siwcDirectScope lets the token be sent to api.openai.com itself
 	siwcDirectScope = "chatgpt.tokens.use.direct"
 	siwcScopes      = "openid profile email offline_access resource.invoke " + siwcDirectScope
@@ -78,7 +78,7 @@ var siwcClient = &http.Client{Timeout: 30 * time.Second, CheckRedirect: KeepsCre
 // API tells no plan usage, and Codex's backend does. It used to send the
 // user to add the account again as ChatGPT (tmr11235 on X: signed in to
 // Codex with it already); a Codex sign-in is found by itself now.
-const siwcNoUsage = "a ChatGPT API account's usage isn't told through OpenAI's API, only at " + SIWCUsageURL + "; magpie shows it here while Codex is signed in to the same ChatGPT account"
+const siwcNoUsage = "a ChatGPT API account's usage isn't told through OpenAI's API, only at " + SIWCUsageURL + "; sparrow shows it here while Codex is signed in to the same ChatGPT account"
 
 // ErrSIWCSignIn is an account OpenAI no longer refreshes: it must be
 // signed in again.
@@ -290,7 +290,7 @@ func (s *signInFlow) siwcDone(ctx context.Context, w http.ResponseWriter, q url.
 		return
 	}
 	s.finish(SignInState{State: "done", User: user, Plan: plan, Using: strings.EqualFold(activeOf(siwcSide()), user)})
-	signInPage(w, true, "You're signed in", fmt.Sprintf("%s is added to magpie. You can close this tab.", user))
+	signInPage(w, true, "You're signed in", fmt.Sprintf("%s is added to sparrow. You can close this tab.", user))
 }
 
 // siwcSignedIn trades the code for the account's tokens and keeps it.
@@ -298,7 +298,7 @@ func (s *signInFlow) siwcDone(ctx context.Context, w http.ResponseWriter, q url.
 // signed in in the browser keeps nothing.
 func siwcSignedIn(ctx context.Context, code, clientID, verifier, redirect, nonce, hostID, subject string) (user, plan string, err error) {
 	if clientID == "" {
-		return "", "", errors.New("ChatGPT sign-in: OpenAI didn't finish registering magpie (no client id came back); start it again")
+		return "", "", errors.New("ChatGPT sign-in: OpenAI didn't finish registering sparrow (no client id came back); start it again")
 	}
 	tok, err := siwcPostToken(ctx, url.Values{"grant_type": {"authorization_code"}, "client_id": {clientID},
 		"code": {code}, "code_verifier": {verifier}, "redirect_uri": {redirect}, "resource": {siwcResource}})
@@ -458,7 +458,7 @@ func siwcFromToken(tok siwcTokenReply, c siwcCreds) (siwcCreds, error) {
 	}
 	scopes := strings.Fields(tok.Scope)
 	if !slices.Contains(scopes, siwcDirectScope) {
-		return c, errors.New("OpenAI didn't grant magpie the use of the subscription through its API (" + siwcDirectScope + "): this ChatGPT account may not be eligible")
+		return c, errors.New("OpenAI didn't grant sparrow the use of the subscription through its API (" + siwcDirectScope + "): this ChatGPT account may not be eligible")
 	}
 	c.Access, c.Refresh, c.Scopes = tok.Access, tok.Refresh, scopes
 	c.Expires = time.Now().Add(time.Duration(tok.ExpiresIn * float64(time.Second))).UTC()
@@ -539,7 +539,7 @@ func siwcFresh(ctx context.Context, user string, force bool) (siwcCreds, error) 
 		return siwcCreds{}, fmt.Errorf("%s: %w", user, ErrSIWCSignIn)
 	}
 	if errors.As(err, &te) && te.Code == "invalid_client" {
-		return siwcCreds{}, fmt.Errorf("ChatGPT: OpenAI no longer knows the client magpie registered for %s (%s) — sign in again", user, te.Error())
+		return siwcCreds{}, fmt.Errorf("ChatGPT: OpenAI no longer knows the client sparrow registered for %s (%s) — sign in again", user, te.Error())
 	}
 	if err != nil {
 		if !force && time.Until(c.Expires) > 0 {

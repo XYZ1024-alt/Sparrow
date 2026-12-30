@@ -1,8 +1,8 @@
 package provider
 
-// A Remote magpie whose computer came back at another address
+// A Remote sparrow whose computer came back at another address
 // (luckymanjc on Discord): computer A's router hands it a new IP now and
-// then, a boot often enough, and B's Remote magpie, saved at the old
+// then, a boot often enough, and B's Remote sparrow, saved at the old
 // one, reached nothing until the user typed the new one in. So when B
 // can't connect to it at all, B looks for it on the networks it shares
 // with it: every address of the old one's /24 and of each of B's own
@@ -21,7 +21,7 @@ package provider
 // one without the route, and anything else answer nothing B can check,
 // and are passed over without a keyed request. An address that proved
 // is then asked its model list with the key; one whose list this magpie
-// made (its magpie_via ends with catalog.Self, remote_self.go) is this
+// made (its sparrow_via ends with catalog.Self, remote_self.go) is this
 // magpie and is passed over. The address found is saved as the
 // provider's, as if the user had typed it, and the request or list that
 // failed is asked there.
@@ -75,7 +75,7 @@ const seekNets = 4
 var seekMu sync.Mutex
 var seekLast = map[string]time.Time{}
 
-// seekAt is the addresses (host:port) a Remote magpie last at host:port
+// seekAt is the addresses (host:port) a Remote sparrow last at host:port
 // may be at now, nearest first. Tests give their own. Whatever takes the
 // connection at one is sent nothing keyed until it proves it holds the
 // key (isRemote, proves).
@@ -102,7 +102,7 @@ func SeekHere(ats []string) (restore func()) {
 // computer that moved, or is off, leaves behind.
 var unconnected = lazyre.New(`dial tcp |connectex|no route to host|host is down|network is unreachable`)
 
-// SeekMoved is p, a Remote magpie a request found no one at (err), at
+// SeekMoved is p, a Remote sparrow a request found no one at (err), at
 // the address it was found at on this computer's network, saved there:
 // the request is made again at it. Requests failing at once wait for one
 // look, and one is made at most every seekEvery.
@@ -126,7 +126,7 @@ func SeekMoved(ctx context.Context, p Provider, err error) (Provider, bool) {
 	return p, true
 }
 
-// Readdressed is p, a Remote magpie, at the address it is saved at now,
+// Readdressed is p, a Remote sparrow, at the address it is saved at now,
 // when that is another than p's: the user typed the new one in, or a look
 // (seekMoved) found it there, while a request held p as it read it (le13ure
 // on X: a request asked the old address again and again, through its
@@ -245,7 +245,7 @@ func seekMoved(ctx context.Context, id string) (*Provider, bool) {
 	return nil, false
 }
 
-// movedTo saves Remote magpie id at base, when it is still at was.
+// movedTo saves Remote sparrow id at base, when it is still at was.
 func movedTo(id, was, base string) (bool, error) {
 	learnMu.Lock()
 	defer learnMu.Unlock()
@@ -277,7 +277,7 @@ func isRemote(ctx context.Context, p Provider, scheme, at string) bool {
 	}
 	var list struct {
 		Data []struct {
-			Via []string `json:"magpie_via"`
+			Via []string `json:"sparrow_via"`
 		} `json:"data"`
 	}
 	if json.Unmarshal(b, &list) != nil {
@@ -285,7 +285,7 @@ func isRemote(ctx context.Context, p Provider, scheme, at string) bool {
 	}
 	for _, m := range list.Data {
 		if len(m.Via) > 0 {
-			// a test's own gateway serves its Remote magpie (LeaveOutSelf)
+			// a test's own gateway serves its Remote sparrow (LeaveOutSelf)
 			return !LeaveOutSelf || m.Via[len(m.Via)-1] != catalog.Self()
 		}
 	}
@@ -297,7 +297,7 @@ func isRemote(ctx context.Context, p Provider, scheme, at string) bool {
 // is answered {"proof": hex of RemoteProof(key, nonce, the address it was
 // reached at)}, or 404 when no enabled gateway key there has that id
 // (the gateway's remote_prove.go).
-const RemoteProvePath = "/v1/magpie/prove"
+const RemoteProvePath = "/v1/sparrow/prove"
 
 // RemoteKeyID is the id a proof names key by: its sha256, in hex.
 func RemoteKeyID(key string) string {
@@ -311,7 +311,7 @@ func RemoteKeyID(key string) string {
 // magpie elsewhere gets a proof for that magpie's address, not its own.
 func RemoteProof(key, nonce, at string) []byte {
 	m := hmac.New(sha256.New, []byte(key))
-	io.WriteString(m, "magpie-prove-v1\n"+nonce+"\n"+proofAt(at))
+	io.WriteString(m, "sparrow-prove-v1\n"+nonce+"\n"+proofAt(at))
 	return m.Sum(nil)
 }
 
@@ -347,7 +347,7 @@ func proves(ctx context.Context, scheme, at, key string) bool {
 }
 
 // provesVia is proves with the ask made through do, at the magpie's root
-// path under at (a Remote magpie's address may have one).
+// path under at (a Remote sparrow's address may have one).
 func provesVia(ctx context.Context, scheme, at, path, key string, do func(*http.Request) (*http.Response, error)) bool {
 	if key == "" {
 		return false

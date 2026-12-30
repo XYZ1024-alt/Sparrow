@@ -129,5 +129,5 @@ func reachSaid(err error, choice string) error {
 	if name := ProxyNamed(choice); name != "" {
 		via = " through the proxy " + name
 	}
-	return fmt.Errorf("magpie couldn't reach %s%s: %w", host, via, ue.Err)
+	return fmt.Errorf("sparrow couldn't reach %s%s: %w", host, via, ue.Err)
 }

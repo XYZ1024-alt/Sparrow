@@ -29,7 +29,7 @@ func stubLookup(t *testing.T, m map[string]string) {
 	t.Cleanup(func() { lanLookup = old; clear(lanCache.m) })
 }
 
-// #982: with a proxy set, a Remote magpie on the user's network is asked
+// #982: with a proxy set, a Remote sparrow on the user's network is asked
 // directly; a vendor still goes through the proxy, and so does a provider
 // with a proxy of its own.
 func TestLANGoesAroundTheProxy(t *testing.T) {
@@ -79,7 +79,7 @@ func TestLANModelListNotThroughProxy(t *testing.T) {
 		t.Skip("can't listen on", lan, err)
 	}
 	remote := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") != "Bearer sk-magpie-key" {
+		if r.Header.Get("Authorization") != "Bearer sk-sparrow-key" {
 			http.Error(w, "no API key was sent", http.StatusUnauthorized)
 			return
 		}
@@ -94,7 +94,7 @@ func TestLANModelListNotThroughProxy(t *testing.T) {
 	clear(lanCache.m)
 	c := &http.Client{Transport: Dispatch(&http.Transport{Proxy: Func})}
 	req, _ := http.NewRequest("GET", remote.URL+"/v1/models", nil)
-	req.Header.Set("Authorization", "Bearer sk-magpie-key")
+	req.Header.Set("Authorization", "Bearer sk-sparrow-key")
 	res, err := c.Do(req)
 	if err != nil {
 		t.Fatal(err)

@@ -331,7 +331,7 @@ func setModelID(ref, id string) (string, bool, error) {
 		if local, ok := ids.local[model]; ok {
 			cur = local
 		} else if !raw[model] {
-			return "", false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+			return "", false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 		}
 	}
 	if id == "" {
@@ -444,8 +444,8 @@ func moveModelRefs(pid, from, to string, account bool) error {
 	}
 	ref := func(m string) string {
 		pre, rest := "", m
-		if r, ok := strings.CutPrefix(m, "magpie/"); ok {
-			pre, rest = "magpie/", r
+		if r, ok := strings.CutPrefix(m, "sparrow/"); ok {
+			pre, rest = "sparrow/", r
 		}
 		if rest == pid+"/"+from {
 			return pre + pid + "/" + to

@@ -21,7 +21,7 @@ func dialErr(addr string, why error) error {
 }
 
 // EKvan on Discord: `dial tcp 192.168.1.159:3425: i/o timeout` from a
-// Remote magpie on a mini host said nothing of what to check there. Each
+// Remote sparrow on a mini host said nothing of what to check there. Each
 // way a connection isn't had is told what to check, with the host and
 // port Go dialled, on macOS's, Linux's and Windows' words alike.
 func TestRemoteReachHintByKind(t *testing.T) {
@@ -71,7 +71,7 @@ func TestRemoteReachHintByKind(t *testing.T) {
 	}
 }
 
-// Only a connection never made to a Remote magpie is told so: one that
+// Only a connection never made to a Remote sparrow is told so: one that
 // broke after it was made reached the other magpie, a proxy's failure is
 // the proxy's, and another provider's is its own.
 func TestRemoteReachHintOnlyNeverConnected(t *testing.T) {

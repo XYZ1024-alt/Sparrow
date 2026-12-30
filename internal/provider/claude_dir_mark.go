@@ -18,7 +18,7 @@ import (
 	"strings"
 )
 
-func claudeDirMarkPath(dir string) string { return filepath.Join(dir, ".magpie-sign-in") }
+func claudeDirMarkPath(dir string) string { return filepath.Join(dir, ".sparrow-sign-in") }
 
 func newClaudeDirMark() string {
 	b := make([]byte, 8)

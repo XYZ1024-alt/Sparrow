@@ -353,7 +353,7 @@ func TestRouteTellsItsPrompt(t *testing.T) {
 	if _, ok := itemOf(p, PartMemory, "/home/dev/proj/CLAUDE.md"); !ok {
 		t.Fatalf("memory %+v", p.Parts)
 	}
-	if rs[0].Conv == "" || !strings.HasPrefix(rs[0].Conv, "magpie-") {
+	if rs[0].Conv == "" || !strings.HasPrefix(rs[0].Conv, "sparrow-") {
 		t.Fatalf("conversation %q", rs[0].Conv)
 	}
 }

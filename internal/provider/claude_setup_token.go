@@ -70,7 +70,7 @@ var errClaudeSetupToken = errors.New("unknown: a setup-token can't read the allo
 // setup-token account (SetKeepLoginAs), or to putting one in its sign-in
 // store: Claude Code is switched to it in its settings.json alone
 // (claude_token_env.go), when the user picks it.
-const errClaudeTokenSwitch = "%s was added by a setup-token: Use switches Claude Code itself to it, but magpie can't keep Claude Code on it, as it can't read its allowance"
+const errClaudeTokenSwitch = "%s was added by a setup-token: Use switches Claude Code itself to it, but sparrow can't keep Claude Code on it, as it can't read its allowance"
 
 // checkClaudeSetupToken is token trimmed, or why it isn't a setup-token.
 func checkClaudeSetupToken(token string) (string, error) {

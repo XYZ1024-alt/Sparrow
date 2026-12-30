@@ -13,7 +13,7 @@ import (
 )
 
 // equinox0253 on Discord: the accounts a key can be held to list a
-// Remote magpie's own accounts, as it lists them to its key here, each
+// Remote sparrow's own accounts, as it lists them to its key here, each
 // "<remote>/<provider>/<id>" under the remote; one that doesn't hold a
 // request to them (a magpie from before) lists none, nor one off.
 func TestCallerKeyModelsListRemoteAccounts(t *testing.T) {
@@ -35,9 +35,9 @@ func TestCallerKeyModelsListRemoteAccounts(t *testing.T) {
 	}
 	newer, older, off := remote(true), remote(false), remote(true)
 	for _, p := range []provider.Provider{
-		{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-a", Chat: newer.URL + "/v1", Models: []string{"codex/gpt-5.5"}},
-		{ID: "old", Name: "Old", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-b", Chat: older.URL + "/v1", Models: []string{"codex/gpt-5.5"}},
-		{ID: "away", Name: "Away", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-c", Chat: off.URL + "/v1", Models: []string{"codex/gpt-5.5"}, Off: true},
+		{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-a", Chat: newer.URL + "/v1", Models: []string{"codex/gpt-5.5"}},
+		{ID: "old", Name: "Old", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-b", Chat: older.URL + "/v1", Models: []string{"codex/gpt-5.5"}},
+		{ID: "away", Name: "Away", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-c", Chat: off.URL + "/v1", Models: []string{"codex/gpt-5.5"}, Off: true},
 	} {
 		if err := provider.Save(p); err != nil {
 			t.Fatal(err)

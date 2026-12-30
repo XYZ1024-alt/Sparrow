@@ -28,8 +28,8 @@ func modelIDMoved(from, to string) error {
 // preserving an agent's magpie/ prefix and leaving patterns as written
 func MovedModelRef(ref, from, to string) string {
 	pre, rest := "", ref
-	if r, ok := strings.CutPrefix(ref, "magpie/"); ok {
-		pre, rest = "magpie/", r
+	if r, ok := strings.CutPrefix(ref, "sparrow/"); ok {
+		pre, rest = "sparrow/", r
 	}
 	if rest == from {
 		return pre + to

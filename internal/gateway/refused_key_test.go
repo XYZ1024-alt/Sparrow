@@ -10,7 +10,7 @@ import (
 // is not an enabled magpie gateway key". It says where that magpie's keys
 // are, so the user knows where to turn one on or copy one.
 func TestRefusedKeySaysWhereKeysAre(t *testing.T) {
-	msg := refusedKey("sk-magpie-key-0123456789abcdef521d")
+	msg := refusedKey("sk-sparrow-key-0123456789abcdef521d")
 	if !strings.Contains(msg, "ending in 521d") || !strings.Contains(msg, "Gateway → Gateway keys") {
 		t.Fatalf("refusal: %q", msg)
 	}

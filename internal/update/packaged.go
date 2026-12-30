@@ -212,9 +212,9 @@ func aliases(p string) []string {
 // magpieFirst orders names with those starting "magpie" first: the package
 // owning magpie is all but always one of them (magpie-bin, magpie-cli-bin,
 // magpie-git), so the rest are read only when none is.
-func magpieFirst(names []string) []string {
+func sparrowFirst(names []string) []string {
 	slices.SortStableFunc(names, func(a, b string) int {
-		ma, mb := strings.HasPrefix(a, "magpie"), strings.HasPrefix(b, "magpie")
+		ma, mb := strings.HasPrefix(a, "sparrow"), strings.HasPrefix(b, "sparrow")
 		switch {
 		case ma && !mb:
 			return -1
@@ -245,7 +245,7 @@ func pacmanOwner(root, p string) (string, bool) {
 	for i := range want {
 		want[i] = strings.TrimPrefix(want[i], "/")
 	}
-	for _, n := range magpieFirst(names) {
+	for _, n := range sparrowFirst(names) {
 		if listed(filepath.Join(dir, n, "files"), want) {
 			return pacmanName(filepath.Join(dir, n), n), true
 		}
@@ -288,7 +288,7 @@ func dpkgOwner(root, p string) (string, bool) {
 		}
 	}
 	want := aliases(p)
-	for _, n := range magpieFirst(names) {
+	for _, n := range sparrowFirst(names) {
 		if listed(filepath.Join(dir, n), want) {
 			name, _, _ := strings.Cut(strings.TrimSuffix(n, ".list"), ":")
 			return name, true

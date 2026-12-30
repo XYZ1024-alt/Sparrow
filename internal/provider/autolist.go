@@ -55,13 +55,13 @@ func ParseRefreshEvery(s string) (time.Duration, error) {
 	if n, ok := strings.CutSuffix(s, "d"); ok {
 		days, err := strconv.ParseFloat(n, 64)
 		if err != nil {
-			return 0, fmt.Errorf("%q is not a time magpie can read: write it as 30m, 6h or 1d", s)
+			return 0, fmt.Errorf("%q is not a time sparrow can read: write it as 30m, 6h or 1d", s)
 		}
 		d = time.Duration(days * float64(24*time.Hour))
 	} else {
 		var err error
 		if d, err = time.ParseDuration(s); err != nil {
-			return 0, fmt.Errorf("%q is not a time magpie can read: write it as 30m, 6h or 1d", s)
+			return 0, fmt.Errorf("%q is not a time sparrow can read: write it as 30m, 6h or 1d", s)
 		}
 	}
 	if d < MinRefreshEvery {
@@ -71,7 +71,7 @@ func ParseRefreshEvery(s string) (time.Duration, error) {
 }
 
 // RemoteMagpieEvery is how often, as RefreshEvery writes it, the gateway
-// fetches a Remote magpie's list when its user set no RefreshEvery. Its list is the other magpie's
+// fetches a Remote sparrow's list when its user set no RefreshEvery. Its list is the other magpie's
 // models as they are now: a model that comes there later (a ZCode gift
 // plan's GLM-5.3-Trial, listed once its plugin read the gift; a provider,
 // plugin or routing group added there) reached this magpie only when
@@ -113,7 +113,7 @@ const KeptListEvery = "6h"
 const AwayListEvery = "30m"
 
 // RefreshSchedule is the schedule the provider's list is fetched on, as
-// written: its user's, or else a Remote magpie's default
+// written: its user's, or else a Remote sparrow's default
 // (RemoteMagpieEvery), one whose picks are all off its list's
 // (AwayListEvery), a live filter's (LiveFilterEvery), an OpenCode
 // Go or Zen provider's (OpenCodeListEvery), one whose list holds the
@@ -144,7 +144,7 @@ func (p *Provider) RefreshSchedule() string {
 }
 
 // ListFollowed says the provider's list is fetched again in the
-// background, with no one asking: a Remote magpie's, a plugin's, or one
+// background, with no one asking: a Remote sparrow's, a plugin's, or one
 // on a schedule (RefreshInterval). A pick it sets aside there is still
 // held by an editor opened before, whose Save or Fetch models must not
 // pick it again (goneKeptAside).
@@ -172,7 +172,7 @@ func (p *Provider) followsByRule() bool {
 
 // RefreshInterval is how often the gateway fetches the provider's list by
 // itself: 0 for only when asked, and for one RefreshEvery can't be read.
-// A Remote magpie with none set is fetched every RemoteMagpieEvery, one
+// A Remote sparrow with none set is fetched every RemoteMagpieEvery, one
 // under Free only or Best in family every LiveFilterEvery.
 func (p *Provider) RefreshInterval() time.Duration {
 	if !p.ownList() {
@@ -194,7 +194,7 @@ func (p *Provider) ownList() bool {
 // errNotOwnList is why an account's or a plugin's provider takes neither
 // setting.
 func errNotOwnList(p Provider) error {
-	return fmt.Errorf("%s's list is fetched for it by magpie (or by its plugin): a schedule and rules are for a provider of your own", p.Name)
+	return fmt.Errorf("%s's list is fetched for it by sparrow (or by its plugin): a schedule and rules are for a provider of your own", p.Name)
 }
 
 // SetRefreshEvery sets how often the gateway fetches the provider's list by
@@ -232,7 +232,7 @@ func CleanAutoInclude(in []string) ([]string, error) {
 			continue
 		}
 		if !isIDPattern(p) {
-			return nil, fmt.Errorf("%q is a model's id, not a rule: a rule has a * in it, or starts with %s (magpie provider models <id> +%s picks that one)", p, RegexpPrefix, p)
+			return nil, fmt.Errorf("%q is a model's id, not a rule: a rule has a * in it, or starts with %s (sparrow provider models <id> +%s picks that one)", p, RegexpPrefix, p)
 		}
 		if _, err := compilePattern(p); err != nil {
 			return nil, err

@@ -70,7 +70,7 @@ func vouchOnLoopback(t *testing.T) {
 	})
 }
 
-// A Remote magpie at home's address, asked from a café: whatever answers
+// A Remote sparrow at home's address, asked from a café: whatever answers
 // at that address there is sent nothing keyed, the remote's other
 // address, which proves it holds the key, is asked, and the impostor
 // isn't asked first from then on.
@@ -78,7 +78,7 @@ func TestRemoteMagpieAddressProvesBeforeItsKey(t *testing.T) {
 	azureHome(t)
 	dialsOut(t)
 	vouchOnLoopback(t)
-	const key = "sk-magpie-office"
+	const key = "sk-sparrow-office"
 	impostor, real := newKeyedSeen(t, ""), newKeyedSeen(t, key)
 	if err := Save(Provider{ID: "office", Name: "Office", Preset: RemoteMagpiePreset, Key: key, Chat: impostor.srv.URL, Addresses: []string{real.srv.URL}}); err != nil {
 		t.Fatal(err)
@@ -107,7 +107,7 @@ func TestRemoteMagpieNameProvesAtItsAddress(t *testing.T) {
 	azureHome(t)
 	dialsOut(t)
 	vouchOnLoopback(t)
-	const key = "sk-magpie-office"
+	const key = "sk-sparrow-office"
 	real, old := newKeyedSeen(t, key), newKeyedSeen(t, "")
 	_, port, _ := net.SplitHostPort(strings.TrimPrefix(real.srv.URL, "http://"))
 	vouchLookup = func(context.Context, string) ([]string, error) { return []string{"127.0.0.1"}, nil }

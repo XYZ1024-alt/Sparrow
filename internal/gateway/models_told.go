@@ -4,19 +4,19 @@ import "net/http"
 
 // A model list tells an agent on this computer everything magpie knows of
 // a model, much of it for another magpie that has this one as its
-// provider: the magpies it goes through (magpie_via), the provider behind
-// a group or a chain (magpie_by), the API it is best asked on and the ones
-// it goes on untranslated (magpie_prefers, native_endpoints), how it
+// provider: the magpies it goes through (sparrow_via), the provider behind
+// a group or a chain (sparrow_by), the API it is best asked on and the ones
+// it goes on untranslated (sparrow_prefers, native_endpoints), how it
 // searches the web, the price the owner's Usage page counts it at in
-// magpie's words (magpie_price), the Codex tiers the owner's subscription
+// magpie's words (sparrow_price), the Codex tiers the owner's subscription
 // is offered (service_tiers), the most its window may be raised to
 // (max_context_window) and its name with the owner's name for its provider
-// (magpie_label). A caller the gateway is shared with, as routingUntold
+// (sparrow_label). A caller the gateway is shared with, as routingUntold
 // knows it (a gateway key, or another computer: the LAN, Tailscale, a
 // tunnel), is told a model in the fields clients read and nothing else
 // (an X user sharing magpie, after the routing headers came off, asked
 // that /v1/models give a key only what it needs). Another magpie is still
-// told all of it, as it is told the routing: its Remote magpie provider
+// told all of it, as it is told the routing: its Remote sparrow provider
 // reads every one of them (magpieLists).
 //
 // listedFields are those fields, by the clients that read them:
@@ -55,12 +55,12 @@ func listTrimmed(r *http.Request) bool {
 	return !ownCaller(r) && !magpieLists(r)
 }
 
-// magpieLists is whether r is another magpie asking for its Remote magpie
+// magpieLists is whether r is another magpie asking for its Remote sparrow
 // provider's list, by its User-Agent: the list is fetched as every list
 // is (catalog's fetchPage), as "magpie" with no version, and its requests
 // as "magpie/<version>" (magpieAsks).
 func magpieLists(r *http.Request) bool {
-	return r.Header.Get("User-Agent") == "magpie" || magpieAsks(r)
+	return r.Header.Get("User-Agent") == "sparrow" || magpieAsks(r)
 }
 
 // toldModels takes every field but listedFields off rows, the models a

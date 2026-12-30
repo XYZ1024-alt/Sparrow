@@ -20,7 +20,7 @@ import (
 const KeyPagePath = "/me"
 
 // keyPageData is the key page's own route.
-const keyPageData = "/v1/magpie/me"
+const keyPageData = "/v1/sparrow/me"
 
 //go:embed keypage.html
 var keyPageHTML []byte

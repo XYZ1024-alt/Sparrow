@@ -157,7 +157,7 @@ func TestSourceGitHubRefusesWhatIsNotSigned(t *testing.T) {
 			switch bad {
 			case "wrong key":
 				_, priv, _ := ed25519.GenerateKey(nil)
-				w.sig = base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("magpie release 0.1.4000\n"+w.sums)))
+				w.sig = base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("sparrow release 0.1.4000\n"+w.sums)))
 			case "other sums":
 				h := sha256.Sum256([]byte("evil"))
 				w.sums = hex.EncodeToString(h[:]) + "  " + w.asset + "\n"

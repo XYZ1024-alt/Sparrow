@@ -243,7 +243,7 @@
     const canvas = savedCard(s, when);
     savedCard.said = canvas.said;
     const png = pngOf(canvas);
-    const name = "magpie-saved-" + new Date().toISOString().slice(0, 10);
+    const name = "sparrow-saved-" + new Date().toISOString().slice(0, 10);
     const ed = el("div", "editor sv-sheet");
     const head = el("div", "ehead");
     head.append(el("b", "", t("Share what routing saved")));

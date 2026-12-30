@@ -243,7 +243,7 @@ func modelRef(s string) (*provider.Provider, string, error) {
 // able to name is one whose provider may be gone: the key a price is
 // stored at outlives the provider it was set for.
 func splitModelRef(s string) (string, string, error) {
-	ref := strings.TrimPrefix(strings.TrimSpace(s), "magpie/")
+	ref := strings.TrimPrefix(strings.TrimSpace(s), "sparrow/")
 	pid, model, ok := strings.Cut(ref, "/")
 	if !ok || model == "" {
 		return "", "", fmt.Errorf("name a model as provider/model, not %q (sparrow models lists them)", s)
@@ -444,7 +444,7 @@ func modelPrice(args []string) error {
 	// provider: what prices a session's model whose provider is gone, or one
 	// that never went through magpie
 	every := false
-	if r := strings.TrimPrefix(strings.TrimSpace(ref), "magpie/"); r != "" && !strings.Contains(r, "/") {
+	if r := strings.TrimPrefix(strings.TrimSpace(ref), "sparrow/"); r != "" && !strings.Contains(r, "/") {
 		ref, every = settings.AnyProvider+r, true
 	} else {
 		every = strings.HasPrefix(r, settings.AnyProvider)
@@ -614,7 +614,7 @@ func tokenSize(n int) string {
 // own applies — its provider gone, the model no longer listed by it, or a
 // model models.dev doesn't price.
 func anyModelPrice(ref string, rest []string) error {
-	key := provider.AnyPriceKey(strings.TrimPrefix(strings.TrimPrefix(strings.TrimSpace(ref), "magpie/"), settings.AnyProvider))
+	key := provider.AnyPriceKey(strings.TrimPrefix(strings.TrimPrefix(strings.TrimSpace(ref), "sparrow/"), settings.AnyProvider))
 	if key == settings.AnyProvider || key == settings.AnyProvider+"*" {
 		return fmt.Errorf("name one model, such as %s", typedRef("*/claude-opus-4.6"))
 	}
@@ -667,7 +667,7 @@ func priceLike(model string, rest []string) error {
 		return fmt.Errorf("name one model to count %s at the price of, such as %s", model, typedRef("gemini-4-neon"))
 	}
 	if len(rest) == 1 {
-		like := strings.TrimPrefix(strings.TrimSpace(rest[0]), "magpie/")
+		like := strings.TrimPrefix(strings.TrimSpace(rest[0]), "sparrow/")
 		if err := provider.SetPriceLike(model, like); err != nil {
 			return err
 		}

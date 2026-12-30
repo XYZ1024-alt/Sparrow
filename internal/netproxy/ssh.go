@@ -172,7 +172,7 @@ func openTunnel(p settings.NamedProxy, save bool) (*sshTunnel, error) {
 	if err != nil {
 		return nil, fmt.Errorf("the SSH proxy's local end didn't start: %w", err)
 	}
-	t := &sshTunnel{ln: ln, cfg: p, user: "magpie", pass: randomHex(16), save: save}
+	t := &sshTunnel{ln: ln, cfg: p, user: "sparrow", pass: randomHex(16), save: save}
 	t.addr = (&url.URL{Scheme: "socks5h", User: url.UserPassword(t.user, t.pass), Host: ln.Addr().String()}).String()
 	go func() {
 		for {
@@ -360,7 +360,7 @@ func SSHForwardWhy(p settings.NamedProxy, msg string) *Why {
 	w := &Why{Addr: addr, Err: textErr(msg)}
 	switch {
 	case strings.Contains(msg, "not allowed by ruleset"):
-		w.Why = "the SSH server at {addr} let magpie log in but won't forward connections: its sshd_config needs AllowTcpForwarding yes"
+		w.Why = "the SSH server at {addr} let sparrow log in but won't forward connections: its sshd_config needs AllowTcpForwarding yes"
 	case strings.Contains(msg, "connection refused"), strings.Contains(msg, "unreachable"):
 		w.Why = "the SSH server at {addr} couldn't reach the site: check that the server itself reaches the internet"
 	default:

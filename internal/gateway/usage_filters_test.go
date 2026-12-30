@@ -66,28 +66,28 @@ func TestUsageFiltersCombine(t *testing.T) {
 		{"", 6, 1125, 2, 3},
 	} {
 		var sum usageapi.Usage
-		c, body := get("/v1/magpie/usage?period=all&" + tc.query)
+		c, body := get("/v1/sparrow/usage?period=all&" + tc.query)
 		if c != 200 || json.Unmarshal(body, &sum) != nil || sum.Calls != tc.calls || sum.Input != tc.input || len(sum.Agents) != tc.agents || len(sum.CallerKeys) != tc.kss {
 			t.Errorf("summary %s: %d calls=%d input=%d agents=%d keys=%d, want %+v", tc.query, c, sum.Calls, sum.Input, len(sum.Agents), len(sum.CallerKeys), tc)
 		}
 		var page usageapi.Ledger
-		c, body = get("/v1/magpie/usage/requests?period=all&" + tc.query)
+		c, body = get("/v1/sparrow/usage/requests?period=all&" + tc.query)
 		if c != 200 || json.Unmarshal(body, &page) != nil || page.Total != tc.calls {
 			t.Errorf("requests %s: %d total=%d, want %d", tc.query, c, page.Total, tc.calls)
 		}
 	}
 	// a parameter the summary doesn't take is still named
-	if c, _ := get("/v1/magpie/usage?period=all&agents=Infinitary"); c != http.StatusBadRequest {
+	if c, _ := get("/v1/sparrow/usage?period=all&agents=Infinitary"); c != http.StatusBadRequest {
 		t.Error("agents= answered", c)
 	}
 
 	// the held key: no summary, and its own calls alone for any filter
-	if c, _ := get("/v1/magpie/usage?period=all&callerKey="+held, "x-api-key", secrets[2]); c != http.StatusForbidden {
+	if c, _ := get("/v1/sparrow/usage?period=all&callerKey="+held, "x-api-key", secrets[2]); c != http.StatusForbidden {
 		t.Error("held key's own summary answered", c)
 	}
 	for _, q := range []string{"agent=Infinitary&callerKey=" + a, "agent=Infinitary&agent=codex", "callerKey=none&agent=codex"} {
 		var page usageapi.Ledger
-		c, body := get("/v1/magpie/usage/requests?period=all&"+q, "x-api-key", secrets[2])
+		c, body := get("/v1/sparrow/usage/requests?period=all&"+q, "x-api-key", secrets[2])
 		if c != 200 || json.Unmarshal(body, &page) != nil {
 			t.Fatal(q, c, string(body))
 		}

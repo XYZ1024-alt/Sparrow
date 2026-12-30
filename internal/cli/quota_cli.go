@@ -32,7 +32,7 @@ const quotaUsage = `usage: sparrow quota [<provider>…] [--json]
   when it starts again, and each key's balance, asked of the vendors now (or less than
   a minute ago). --json is for scripts and agents, each entry with lastServedAt, when it
   last answered through the gateway, and last: true on the latest; the gateway answers the same at
-  GET http://127.0.0.1:3425/v1/magpie/quotas (on the port in Settings' Gateway address), and to another machine only while sparrow is
+  GET http://127.0.0.1:3425/v1/sparrow/quotas (on the port in Settings' Gateway address), and to another machine only while sparrow is
   shared on the local network, with its key as the API key (Authorization: Bearer or x-api-key)
   A plugin's card that holds resets of its own (MiniMax's reset cards) says how many
   too; quota reset minimax-code[/<account>] uses the one that runs out first, asking
@@ -96,7 +96,7 @@ const quotaUsage = `usage: sparrow quota [<provider>…] [--json]
   quota history is what sparrow has read of each subscription's and plan's windows
   over time, kept 45 days (UTC times, a reading only when it changed, each window's
   runs apart by when they reset): the latest readings of each window, or with --json
-  every one since --days days ago, as GET /v1/magpie/quotas/history?days=&provider=&user=
+  every one since --days days ago, as GET /v1/sparrow/quotas/history?days=&provider=&user=
   answers. A provider, an account's email or login, or <provider>/<account> narrows it.
   A reading is kept at the time it was read: a Claude account's, which Claude Code
   tells only as it answers or runs /usage, isn't written again each time it is shown.
@@ -232,7 +232,7 @@ func printQuotas(qs []provider.Quota) {
 		// a balance) can't drive the terminal; magpie's colours stay
 		fmt.Println(termsafe.Frame(line))
 	}
-	fmt.Println(faint.Render("  % is how much of a window is used · ↻ when it starts again · --json for scripts, or GET /v1/magpie/quotas on the gateway"))
+	fmt.Println(faint.Render("  % is how much of a window is used · ↻ when it starts again · --json for scripts, or GET /v1/sparrow/quotas on the gateway"))
 }
 
 // balanceCell is what an account holds in a line: "1.2K credits left",
@@ -1040,7 +1040,7 @@ func quotaHistoryCmd(args []string) error {
 			fmt.Println("  " + l.Name + "  " + quotaPointsCell(l.Points, 8))
 		}
 	}
-	fmt.Println(faint.Render("  % is how much was left · ↻ a new run of the window · --json for every reading, or GET /v1/magpie/quotas/history on the gateway"))
+	fmt.Println(faint.Render("  % is how much was left · ↻ a new run of the window · --json for every reading, or GET /v1/sparrow/quotas/history on the gateway"))
 	return nil
 }
 

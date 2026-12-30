@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// AskRemoteRoute asks a Remote magpie for one of its routes with the key
+// AskRemoteRoute asks a Remote sparrow for one of its routes with the key
 // the try went with, found by its fingerprint among the provider's keys,
 // off ones too; what the remote answers instead of a route is an error
 // that says why, never an empty route (enocxzlw on X).
@@ -50,7 +50,7 @@ func TestAskRemoteRoute(t *testing.T) {
 		{200, `not json`, errRemoteNoRoute},
 		{403, `{}`, errRemoteNotShared},
 		{401, `{}`, errRemoteKey},
-		{502, `{}`, "remote magpie answered 502"},
+		{502, `{}`, "remote sparrow answered 502"},
 	} {
 		status, body = c.status, c.body
 		if got, err := AskRemoteRoute(context.Background(), p, KeyID("sk-main"), 42, at); err == nil || err.Error() != c.want {

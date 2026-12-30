@@ -67,8 +67,8 @@ func TestClaudeRemoteCallerToldItsOwnFolder(t *testing.T) {
 		{"its address", "192.0.2.7:51000", nil},
 		{"an IPv6 address", "[2001:db8::7]:51000", nil},
 		{"a proxy or tunnel here", "127.0.0.1:51000", []string{"X-Forwarded-For", "192.0.2.7"}},
-		{"its own magpie", "192.0.2.7:51000", []string{"User-Agent", "magpie/1", AgentHeader, "opencode", ViaHeader, "other", ViaIDHeader, foreignComputer}},
-		{"its own magpie, through a forwarded port", "127.0.0.1:51000", []string{"User-Agent", "magpie/1", AgentHeader, "opencode", ViaHeader, "other", ViaIDHeader, foreignComputer}},
+		{"its own magpie", "192.0.2.7:51000", []string{"User-Agent", "sparrow/1", AgentHeader, "opencode", ViaHeader, "other", ViaIDHeader, foreignComputer}},
+		{"its own magpie, through a forwarded port", "127.0.0.1:51000", []string{"User-Agent", "sparrow/1", AgentHeader, "opencode", ViaHeader, "other", ViaIDHeader, foreignComputer}},
 	}
 	for i, b := range bodies {
 		for j, w := range ways {
@@ -114,7 +114,7 @@ func TestClaudeCallerHereKeepsItsFolder(t *testing.T) {
 			ownAndWSL(t)
 			var header []string
 			if c.via {
-				header = []string{"User-Agent", "magpie/1", AgentHeader, "opencode", ViaHeader, "here", ViaIDHeader, ""}
+				header = []string{"User-Agent", "sparrow/1", AgentHeader, "opencode", ViaHeader, "here", ViaIDHeader, ""}
 			}
 			var dir string
 			dirs, work, _, _, told := claudeWorkDirsBody(t, c.from, nil, func(home string) string {
@@ -235,7 +235,7 @@ func TestAgentElsewhere(t *testing.T) {
 	ownAndWSL(t)
 	id, _ := usage.Computer()
 	via := func(id string) []string {
-		return []string{"User-Agent", "magpie/1", AgentHeader, "opencode", ViaHeader, "x", ViaIDHeader, id}
+		return []string{"User-Agent", "sparrow/1", AgentHeader, "opencode", ViaHeader, "x", ViaIDHeader, id}
 	}
 	dir := t.TempDir()
 	for _, c := range []struct {

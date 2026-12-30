@@ -17,7 +17,7 @@ package gui
 // this one. Run before WebKit's own handler; the event goes on to it.
 static gboolean side_press(GtkWidget *wv, GdkEventButton *e, gpointer data) {
 	if (e->type == GDK_BUTTON_PRESS && (e->button == 8 || e->button == 9)) {
-		const char *js = e->button == 8 ? "window.magpieSide={b:3,at:performance.now()}" : "window.magpieSide={b:4,at:performance.now()}";
+		const char *js = e->button == 8 ? "window.sparrowSide={b:3,at:performance.now()}" : "window.sparrowSide={b:4,at:performance.now()}";
 		webkit_web_view_evaluate_javascript(WEBKIT_WEB_VIEW(wv), js, -1, NULL, NULL, NULL, NULL, NULL);
 	}
 	return FALSE;
@@ -35,8 +35,8 @@ static GtkWidget *find_webview(GtkWidget *w) {
 
 static void side_buttons(void *w) {
 	GtkWidget *wv = find_webview(GTK_WIDGET(w));
-	if (wv == NULL || g_object_get_data(G_OBJECT(wv), "magpie-side") != NULL) return;
-	g_object_set_data(G_OBJECT(wv), "magpie-side", wv);
+	if (wv == NULL || g_object_get_data(G_OBJECT(wv), "sparrow-side") != NULL) return;
+	g_object_set_data(G_OBJECT(wv), "sparrow-side", wv);
 	g_signal_connect(wv, "button-press-event", G_CALLBACK(side_press), NULL);
 }
 

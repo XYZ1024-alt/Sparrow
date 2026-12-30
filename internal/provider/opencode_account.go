@@ -289,7 +289,7 @@ func StartOpenCodeSignIn(ctx context.Context) (page, code string, err error) {
 	base, _ := url.Parse(server + "/")
 	pu, err := base.Parse(r.Page)
 	if err != nil || pu.Scheme != "https" && pu.Scheme != "http" {
-		return "", "", fmt.Errorf("OpenCode gave a sign-in page magpie won't open: %s", volcHead([]byte(r.Page)))
+		return "", "", fmt.Errorf("OpenCode gave a sign-in page sparrow won't open: %s", volcHead([]byte(r.Page)))
 	}
 	life := time.Duration(r.ExpiresIn) * time.Second
 	if life <= 0 || life > 30*time.Minute {

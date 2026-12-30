@@ -35,14 +35,14 @@ func TestSummaryCountsMagpiesOwnCallsApart(t *testing.T) {
 	recs := []Record{
 		{Time: now, Agent: "codex_cli_rs/0.50", Provider: "cx", Model: "gpt-5", Host: "chatgpt.com as a@example.com", ProviderAccount: "a@example.com", Input: 1000, Output: 100, Status: 200},
 		// the classifier's two asks of the turn, on the same account
-		{Time: now, Agent: "magpie-router/1", Kind: "routing", Provider: "cx", Model: "gpt-5", Host: "chatgpt.com as a@example.com", ProviderAccount: "a@example.com", Input: 300, Output: 2, Status: 200},
-		{Time: now, Agent: "magpie-router/1", Kind: "routing", Provider: "cx", Model: "gpt-5", Host: "chatgpt.com as a@example.com", ProviderAccount: "a@example.com", Input: 200, Output: 1, Status: 200},
+		{Time: now, Agent: "sparrow-router/1", Kind: "routing", Provider: "cx", Model: "gpt-5", Host: "chatgpt.com as a@example.com", ProviderAccount: "a@example.com", Input: 300, Output: 2, Status: 200},
+		{Time: now, Agent: "sparrow-router/1", Kind: "routing", Provider: "cx", Model: "gpt-5", Host: "chatgpt.com as a@example.com", ProviderAccount: "a@example.com", Input: 200, Output: 1, Status: 200},
 		// a try of it handed on: its tokens, not a request
-		{Time: now, Agent: "magpie-router/1", Kind: "routing", Provider: "cx", Model: "gpt-5", Host: "chatgpt.com as a@example.com", ProviderAccount: "a@example.com", Input: 10, Status: 429, HandedOn: true},
+		{Time: now, Agent: "sparrow-router/1", Kind: "routing", Provider: "cx", Model: "gpt-5", Host: "chatgpt.com as a@example.com", ProviderAccount: "a@example.com", Input: 10, Status: 429, HandedOn: true},
 		// another account: the agent's alone
 		{Time: now, Agent: "codex_cli_rs/0.50", Provider: "cx", Model: "gpt-5", Host: "chatgpt.com as b@example.com", ProviderAccount: "b@example.com", Input: 50, Output: 5, Status: 200},
 		// a web search magpie made, on a key
-		{Time: now, Agent: "magpie-search/1", Kind: "web_search", Provider: "relay", Model: "gpt-5", Host: "relay.example", ProviderKeyID: key, Input: 40, Output: 4, Status: 200},
+		{Time: now, Agent: "sparrow-search/1", Kind: "web_search", Provider: "relay", Model: "gpt-5", Host: "relay.example", ProviderKeyID: key, Input: 40, Output: 4, Status: 200},
 		{Time: now, Agent: "claude-cli/2.1", Provider: "relay", Model: "gpt-5", Host: "relay.example", ProviderKeyID: key, Input: 60, Output: 6, Status: 200},
 	}
 	s := summarize(Month, now, recs)
@@ -109,7 +109,7 @@ func TestSummaryCountsMagpiesOwnCallsApart(t *testing.T) {
 // Every request magpie sends by itself is magpie's own: the classifier, the
 // search, the image description; an agent's is not.
 func TestByMagpie(t *testing.T) {
-	for ua, want := range map[string]bool{"magpie-router/1": true, "magpie-search/1": true, "magpie-vision/1": true, "magpie": true, "claude-cli/2.1": false, "codex_cli_rs/0.50": false, "": false} {
+	for ua, want := range map[string]bool{"sparrow-router/1": true, "sparrow-search/1": true, "sparrow-vision/1": true, "sparrow": true, "claude-cli/2.1": false, "codex_cli_rs/0.50": false, "": false} {
 		if got := (Record{Agent: ua}).ByMagpie(); got != want {
 			t.Errorf("%q: %v, want %v", ua, got, want)
 		}

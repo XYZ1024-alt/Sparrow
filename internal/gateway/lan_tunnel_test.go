@@ -94,12 +94,12 @@ func TestTunnelsAnsweredWithTheKey(t *testing.T) {
 	setTunnels(t, true)
 	for _, peer := range []string{here, v6} {
 		for name, hdr := range tunnels {
-			for _, bad := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"x-api-key", "sk-magpie-wrong"}, {"Authorization", "Bearer sk-magpie-" + strings.Repeat("0", 32)}} {
+			for _, bad := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"x-api-key", "sk-sparrow-wrong"}, {"Authorization", "Bearer sk-sparrow-" + strings.Repeat("0", 32)}} {
 				if c, body := call(peer, append(append([]string{}, bad...), hdr...)...); c != http.StatusUnauthorized || reached != "" {
 					t.Fatalf("on, %s %s with %v: %d %q reached=%q", peer, name, bad, c, body, reached)
 				}
 			}
-			if c, body := call(peer, append([]string{"Authorization", "Bearer " + secret}, hdr...)...); c != 200 || reached != id+"|Bearer magpie" || !shared {
+			if c, body := call(peer, append([]string{"Authorization", "Bearer " + secret}, hdr...)...); c != 200 || reached != id+"|Bearer sparrow" || !shared {
 				t.Fatalf("on, %s %s with the key: %d %q reached=%q shared=%v", peer, name, c, body, reached, shared)
 			}
 			if c, _ := call(peer, append([]string{"x-api-key", secret}, hdr...)...); c != 200 || !strings.HasPrefix(reached, id+"|") {
@@ -179,13 +179,13 @@ func TestTunnelsReachTheRoutes(t *testing.T) {
 	}
 	cf := []string{"Cf-Connecting-IP", "203.0.113.9", "X-Forwarded-For", "203.0.113.9", "Host", "magpie.example.com"}
 	id, secret := tunnelKey(t, "Capy")
-	for _, p := range []string{"/v1/magpie/quotas", "/v1/models"} {
+	for _, p := range []string{"/v1/sparrow/quotas", "/v1/models"} {
 		if c, _ := call(h, "GET", p, append([]string{"x-api-key", secret}, cf...)...); c != http.StatusForbidden {
 			t.Fatal(p, "through a tunnel, tunnels off:", c)
 		}
 	}
 	setTunnels(t, true)
-	for _, p := range []string{"/v1/magpie/quotas", "/v1/models"} {
+	for _, p := range []string{"/v1/sparrow/quotas", "/v1/models"} {
 		if c, _ := call(h, "GET", p, cf...); c != http.StatusUnauthorized {
 			t.Fatal(p, "through a tunnel without the key:", c)
 		}
@@ -193,13 +193,12 @@ func TestTunnelsReachTheRoutes(t *testing.T) {
 			t.Fatal(p, "through a tunnel with the key:", c, body)
 		}
 	}
-	if c, _ := call(h, "GET", "/v1/magpie/omarchy", append([]string{"x-api-key", secret}, cf...)...); c != http.StatusForbidden {
+	if c, _ := call(h, "GET", "/v1/sparrow/omarchy", append([]string{"x-api-key", secret}, cf...)...); c != http.StatusForbidden {
 		t.Fatal("the Omarchy theme is this machine's only:", c)
 	}
 	if c, _ := call(h, "POST", "/mcp/docs", cf...); c != http.StatusUnauthorized {
 		t.Fatal("MCP through a tunnel without the key:", c)
 	}
-
 
 	// callerGuard, with no lanGuard before it, names the key
 	got := ""

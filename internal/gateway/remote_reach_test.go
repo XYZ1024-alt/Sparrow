@@ -13,7 +13,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// EKvan on Discord: a WorkBuddy model through a Remote magpie on a mini
+// EKvan on Discord: a WorkBuddy model through a Remote sparrow on a mini
 // host failed with Go's words only, `远程迷你主机: Post
 // "http://192.168.1.159:3425/v1/chat/completions": dial tcp
 // 192.168.1.159:3425: i/o timeout`. The agent is now told what to check on
@@ -27,7 +27,7 @@ func TestRemoteMagpieUnreachedSaysWhatToCheck(t *testing.T) {
 		c.Close()
 		t.Skip("something listens on port 1 here")
 	}
-	if err := provider.Save(provider.Provider{ID: "mini", Name: "Mini", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-mini", Chat: "http://127.0.0.1:1", Models: []string{"auto/deepseek-v4.1-flash-max"}}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "mini", Name: "Mini", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-mini", Chat: "http://127.0.0.1:1", Models: []string{"auto/deepseek-v4.1-flash-max"}}); err != nil {
 		t.Fatal(err)
 	}
 	h := New().Handler()

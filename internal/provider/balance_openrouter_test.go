@@ -79,7 +79,7 @@ func TestOpenRouterBalanceSaysGrantsLeftOut(t *testing.T) {
 	if w := "grants not included"; SplitWords(q.BalanceSplit) != w {
 		t.Fatalf("openrouter's words = %q, want %q", SplitWords(q.BalanceSplit), w)
 	}
-	// /v1/magpie/quotas and `magpie quota` carry it too
+	// /v1/sparrow/quotas and `magpie quota` carry it too
 	var found bool
 	for _, x := range quotaReport(nil, nil, []SubscriptionQuota{q}, time.Now()) {
 		found = found || SplitWords(x.BalanceSplit) == "grants not included"

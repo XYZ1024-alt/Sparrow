@@ -35,7 +35,7 @@ import (
 // instructions and skills reaches nothing else here, and managing magpie
 // doesn't reach them, since what they write goes into every agent's
 // prompt here.
-const AdminPath = "/v1/magpie/admin/"
+const AdminPath = "/v1/sparrow/admin/"
 
 // AdminLibrary reports whether rest, a path under AdminPath with its
 // prefix taken off, is one of the Library's routes, read as the router
@@ -65,12 +65,12 @@ func (s *Server) admin(w http.ResponseWriter, r *http.Request) {
 	// a page, whatever it says it is: its headers aren't its script's to drop
 	if r.Header.Get("Origin") != "" || r.Header.Get("Sec-Fetch-Site") != "" || r.Header.Get("Sec-Fetch-Mode") != "" {
 		log.Printf("refused %s %s: the management API answers no web page (Origin %q)", r.Method, r.URL.Path, r.Header.Get("Origin"))
-		adminRefuse(w, http.StatusForbidden, "admin_browser_refused", "magpie's management API is for scripts, not web pages: a request that carries Origin or Sec-Fetch headers is refused, with a key or without")
+		adminRefuse(w, http.StatusForbidden, "admin_browser_refused", "sparrow's management API is for scripts, not web pages: a request that carries Origin or Sec-Fetch headers is refused, with a key or without")
 		return
 	}
 	who := access.Caller(r.Context())
 	if who.KeyID == "" {
-		adminRefuse(w, http.StatusUnauthorized, "admin_key_required", "the management API needs a gateway key that may manage magpie, even from this computer: send it as Authorization: Bearer <key>, after `magpie gateway-key admin <id> local`")
+		adminRefuse(w, http.StatusUnauthorized, "admin_key_required", "the management API needs a gateway key that may manage sparrow, even from this computer: send it as Authorization: Bearer <key>, after `sparrow gateway-key admin <id> local`")
 		return
 	}
 	rest := "/" + strings.TrimPrefix(r.URL.Path, AdminPath)
@@ -80,11 +80,11 @@ func (s *Server) admin(w http.ResponseWriter, r *http.Request) {
 	}
 	if level == "" {
 		log.Printf("refused %s %s: gateway key %q may not reach it", r.Method, r.URL.Path, who.KeyName)
-		msg := "this gateway key may not manage magpie: allow it with `magpie gateway-key admin <id> local` (or `any` for other machines)"
+		msg := "this gateway key may not manage sparrow: allow it with `sparrow gateway-key admin <id> local` (or `any` for other machines)"
 		if cmd == "library" {
-			msg = "this gateway key may not write the Library's instructions and skills: allow it with `magpie gateway-key library <id> local` (or `any` for other machines)"
+			msg = "this gateway key may not write the Library's instructions and skills: allow it with `sparrow gateway-key library <id> local` (or `any` for other machines)"
 		} else if who.Library != "" {
-			msg = "this gateway key may write the Library's instructions and skills (/library/) and nothing else of magpie's"
+			msg = "this gateway key may write the Library's instructions and skills (/library/) and nothing else of sparrow's"
 		}
 		adminRefuse(w, http.StatusForbidden, AdminCode, msg)
 		return
@@ -92,17 +92,17 @@ func (s *Server) admin(w http.ResponseWriter, r *http.Request) {
 	if local(r) {
 		if !ownHost(r.Host) {
 			log.Printf("refused %s %s: reached loopback as %q", r.Method, r.URL.Path, r.Host)
-			adminRefuse(w, http.StatusForbidden, "admin_host_refused", "magpie's management API doesn't answer a request that reached this computer under the name "+r.Host+": call it as localhost or 127.0.0.1")
+			adminRefuse(w, http.StatusForbidden, "admin_host_refused", "sparrow's management API doesn't answer a request that reached this computer under the name "+r.Host+": call it as localhost or 127.0.0.1")
 			return
 		}
 	} else if level != access.AdminAny {
 		log.Printf("refused %s %s from another machine: gateway key %q may reach it from this computer only", r.Method, r.URL.Path, who.KeyName)
-		adminRefuse(w, http.StatusForbidden, AdminCode, "this gateway key may reach it from this computer only: allow other machines with `magpie gateway-key "+cmd+" <id> any`")
+		adminRefuse(w, http.StatusForbidden, AdminCode, "this gateway key may reach it from this computer only: allow other machines with `sparrow gateway-key "+cmd+" <id> any`")
 		return
 	}
 	hp := adminHandler.Load()
 	if hp == nil {
-		adminRefuse(w, http.StatusServiceUnavailable, "admin_unavailable", "this magpie serves no management API")
+		adminRefuse(w, http.StatusServiceUnavailable, "admin_unavailable", "this sparrow serves no management API")
 		return
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, 4<<20)

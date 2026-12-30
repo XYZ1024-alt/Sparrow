@@ -156,13 +156,13 @@ func TestDesktopNumber(t *testing.T) {
 		t.Errorf("an effort Claude model: DesktopNumber = %q, listed as %s", n, claudeLooking(opus))
 	}
 	for _, e := range []provider.Entry{
-		// mythos-magpie-<n>, named by display_name
+		// mythos-sparrow-<n>, named by display_name
 		{ID: "a/glm-5.3", Model: "glm-5.3", Efforts: []string{"low"}},
 		// anthropic/magpie-<n>, named by display_name
 		{ID: "a/glm-5.3", Model: "glm-5.3"},
 		// its own id, which carries no number
 		{ID: "a/claude-opus-5-5", Model: "claude-opus-5-5"},
-		// a group led by a Claude model keeps its own name (mythos-magpie-<n>)
+		// a group led by a Claude model keeps its own name (mythos-sparrow-<n>)
 		{ID: "group/opus", Model: "claude-opus-5-5", Group: "opus", Efforts: []string{"low"}},
 	} {
 		if got := DesktopNumber(e); got != "" {

@@ -253,9 +253,9 @@ func TestThirdPartyBareMarksPickNothing(t *testing.T) {
 		{name: "a desktop assistant naming 5m", ua: "CherryStudio/1.6.0", want: "5m"},
 		{name: "opted in", ua: "CherryStudio/1.6.0", bare: true, optedIn: true, want: "5m"},
 		{name: "Claude Code from another computer", ua: claudeCodeTestUA, bare: true, want: "5m"},
-		{name: "Claude Code named by another magpie", ua: "magpie/0.1.5245", who: &caller{agent: "claude"}, bare: true, want: "5m"},
-		{name: "Claude Code's User-Agent relayed by another magpie", ua: "magpie/0.1.5245", who: &caller{agent: "pi", ua: claudeCodeTestUA, relayed: true}, bare: true, want: "5m"},
-		{name: "another agent relayed by another magpie", ua: "magpie/0.1.5245", who: &caller{agent: "opencode", ua: "opencode/1.2.3", relayed: true}, bare: true, want: "1h"},
+		{name: "Claude Code named by another magpie", ua: "sparrow/0.1.5245", who: &caller{agent: "claude"}, bare: true, want: "5m"},
+		{name: "Claude Code's User-Agent relayed by another magpie", ua: "sparrow/0.1.5245", who: &caller{agent: "pi", ua: claudeCodeTestUA, relayed: true}, bare: true, want: "5m"},
+		{name: "another agent relayed by another magpie", ua: "sparrow/0.1.5245", who: &caller{agent: "opencode", ua: "opencode/1.2.3", relayed: true}, bare: true, want: "1h"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			r := httptest.NewRequest("POST", "/v1/messages", nil)

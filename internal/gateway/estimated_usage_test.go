@@ -11,11 +11,11 @@ import (
 
 // The Cursor plugin's "Estimate tool steps" option (plugins#1615): a tool
 // step Cursor sends no count for tells the client an estimate of its
-// prompt, marked magpie_estimated, so a client that compacts by
+// prompt, marked sparrow_estimated, so a client that compacts by
 // prompt_tokens (OpenCode) sees how full its context is. magpie books
-// only Cursor's real counts, which come later as a step's magpie_deferred.
+// only Cursor's real counts, which come later as a step's sparrow_deferred.
 
-const estimatedJSON = `{"id":"c","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":1100,"completion_tokens":0,"total_tokens":1100,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"magpie_native":{"accounting":"pending"},"magpie_estimated":{"prompt_tokens":1100,"completion_tokens":0}}}`
+const estimatedJSON = `{"id":"c","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":1100,"completion_tokens":0,"total_tokens":1100,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"magpie_native":{"accounting":"pending"},"sparrow_estimated":{"prompt_tokens":1100,"completion_tokens":0}}}`
 
 func TestEstimatedUsageToldNotBooked(t *testing.T) {
 	s := newSniffer(provider.Chat, "text/event-stream")
@@ -60,7 +60,7 @@ func TestEstimatedUsageKeepsTheRealRest(t *testing.T) {
 
 // A 3-step turn (two tool steps, then the answer) as the plugin sends it,
 // with the option off and on, on its native path (a retained Run: the
-// final step bills both tool steps as magpie_deferred) and its stateless
+// final step bills both tool steps as sparrow_deferred) and its stateless
 // path (each step collects the one before). The ledger's totals are
 // Cursor's real counts either way; with the option on the client is told
 // the estimate on each tool step.
@@ -69,13 +69,13 @@ func TestEstimatedUsageThreeStepTurnBooksTheSame(t *testing.T) {
 	const (
 		zero  = `"prompt_tokens":0,"completion_tokens":0,"total_tokens":0,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0}`
 		real3 = `"prompt_tokens":1400,"completion_tokens":70,"total_tokens":1470,"prompt_tokens_details":{"cached_tokens":1200,"cache_write_tokens":0}`
-		def1  = `"magpie_deferred":{"prompt_tokens":1000,"completion_tokens":50,"cached_tokens":800,"cache_write_tokens":0}`
-		def2  = `"magpie_deferred":{"prompt_tokens":1200,"completion_tokens":60,"cached_tokens":1000,"cache_write_tokens":0}`
-		def12 = `"magpie_deferred":{"prompt_tokens":2200,"completion_tokens":110,"cached_tokens":1800,"cache_write_tokens":0}`
+		def1  = `"sparrow_deferred":{"prompt_tokens":1000,"completion_tokens":50,"cached_tokens":800,"cache_write_tokens":0}`
+		def2  = `"sparrow_deferred":{"prompt_tokens":1200,"completion_tokens":60,"cached_tokens":1000,"cache_write_tokens":0}`
+		def12 = `"sparrow_deferred":{"prompt_tokens":2200,"completion_tokens":110,"cached_tokens":1800,"cache_write_tokens":0}`
 		pend  = `"magpie_native":{"accounting":"pending"}`
 	)
 	est := func(n string) string {
-		return `"prompt_tokens":` + n + `,"completion_tokens":0,"total_tokens":` + n + `,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"magpie_estimated":{"prompt_tokens":` + n + `,"completion_tokens":0}`
+		return `"prompt_tokens":` + n + `,"completion_tokens":0,"total_tokens":` + n + `,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"sparrow_estimated":{"prompt_tokens":` + n + `,"completion_tokens":0}`
 	}
 	turns := map[string]map[bool][3]string{
 		"native": {

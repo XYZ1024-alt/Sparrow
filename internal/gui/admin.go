@@ -20,7 +20,7 @@ import (
 // The management API (gateway.AdminPath, ljayic on X) serves the app's own
 // handlers for providers, accounts and gateway keys, so that what a script
 // does and what the pages do can't drift. adminRoutes lists, by the path
-// under /v1/magpie/admin/, what is served and which of the app's /api route
+// under /v1/sparrow/admin/, what is served and which of the app's /api route
 // answers it; a route not listed is a 404, whatever the app has, and
 // TestAdminRoutesEveryAPIRoute fails when the list holds a route that is
 // not the app's.
@@ -288,7 +288,7 @@ func adminKeptKey(k access.Key) string {
 // (groupsState), by its id or by the ref agents pick it by (group/<id>,
 // auto/<model>).
 func adminGroup(id string) (groupJSON, bool) {
-	id = strings.ToLower(strings.TrimSpace(strings.TrimPrefix(id, "magpie/")))
+	id = strings.ToLower(strings.TrimSpace(strings.TrimPrefix(id, "sparrow/")))
 	for _, g := range groupsState().Groups {
 		if g.ID == id || g.Ref == id {
 			return g, true

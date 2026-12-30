@@ -19,7 +19,7 @@ const TeleAgentRisk = "TeleAgent has banned an account used through a plugin, na
 // against and lists what gets an account banned (chen on Discord, 12-26, who
 // asked for the warning on all of them, not one author's). XINGCHI_RISK in
 // riskmark.js.
-const XingchiRisk = "Xingchi's own notice advises against connecting through a local gateway such as magpie, and says converting between protocols, rotating keys or leaving out session ids gets an account banned automatically. Use an account you can afford to lose."
+const XingchiRisk = "Xingchi's own notice advises against connecting through a local gateway such as sparrow, and says converting between protocols, rotating keys or leaving out session ids gets an account banned automatically. Use an account you can afford to lose."
 
 // xingchi is Xingchi's key in pluginRisks.
 const xingchi = "xingchi"
@@ -42,8 +42,8 @@ func pluginRiskOf(id string) string {
 // providers, known before one is installed (PLUGIN_OF in riskmark.js),
 // beside those riskyPackage tells by their name.
 var riskyPackages = map[string]string{
-	"opencode-teleagent-auth":    "teleagent",
-	"@johorion/magpie-teleagent": "teleagent",
+	"opencode-teleagent-auth":     "teleagent",
+	"@johorion/sparrow-teleagent": "teleagent",
 	// Xingchi among other sites
 	"magpie-plugin-freemodel": xingchi,
 	"magpie-plugin-gateways":  xingchi,

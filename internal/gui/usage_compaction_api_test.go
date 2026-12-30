@@ -42,7 +42,7 @@ func TestUsageRequestAPIsReturnCodexCompactionStates(t *testing.T) {
 		"gateway": httptest.NewRecorder(),
 	}
 	guiMux.ServeHTTP(responses["GUI"], httptest.NewRequest("GET", "/api/usage/requests?period=all", nil))
-	gatewayRequest := httptest.NewRequest("GET", "/v1/magpie/usage/requests?period=all", nil)
+	gatewayRequest := httptest.NewRequest("GET", "/v1/sparrow/usage/requests?period=all", nil)
 	gatewayRequest.RemoteAddr = "127.0.0.1:5000"
 	gateway.New().Handler().ServeHTTP(responses["gateway"], gatewayRequest)
 	for name, response := range responses {

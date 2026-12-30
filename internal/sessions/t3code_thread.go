@@ -87,7 +87,7 @@ func t3ThreadSessions(thread string) ([]string, error) {
 			// other tables; V2 copies them on its first start
 			old := filepath.Join(dir, "state.sqlite")
 			if _, err := os.Stat(old); err == nil {
-				failed = errors.Join(failed, fmt.Errorf("%s is from before T3 Code V2, which magpie can't look in", old))
+				failed = errors.Join(failed, fmt.Errorf("%s is from before T3 Code V2, which sparrow can't look in", old))
 			}
 			continue
 		}

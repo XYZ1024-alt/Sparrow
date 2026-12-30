@@ -13,7 +13,7 @@ import (
 )
 
 // desktopPickSetup is a provider serving m1 and claude-sonnet-5-5, both
-// with reasoning levels (so Desktop lists them as mythos-magpie-<n> and
+// with reasoning levels (so Desktop lists them as mythos-sparrow-<n> and
 // magpie-<n>.anthropic.claude-sonnet-5-5), on a fake Anthropic upstream
 // that notes the model of the last request.
 func desktopPickSetup(t *testing.T) *desktopSubagentUpstream {
@@ -224,7 +224,7 @@ func TestDesktopTierSharedPick(t *testing.T) {
 			t.Fatal("haiku has no row")
 		}
 		alias, _ := haiku["id"].(string)
-		if !regexp.MustCompile(`^mythos-magpie-\d{10}$`).MatchString(alias) || alias == DesktopID(m1) {
+		if !regexp.MustCompile(`^mythos-sparrow-\d{10}$`).MatchString(alias) || alias == DesktopID(m1) {
 			t.Fatalf("haiku's row: %v", haiku)
 		}
 		as, ok := DesktopBehavesAs()
@@ -318,7 +318,7 @@ func TestDesktopTierSharedPick(t *testing.T) {
 }
 
 // A routing group led by a Claude model, picked for a tier, is shown to
-// Desktop by its mythos-magpie-<n> (claudeLooking: never as the model
+// Desktop by its mythos-sparrow-<n> (claudeLooking: never as the model
 // itself), which Claude Code doesn't know; its entry had no behavesAs, as
 // the group's model is a Claude model, so the tier ran on Claude Code's
 // generic prompt and defaults. It runs as the group's model.

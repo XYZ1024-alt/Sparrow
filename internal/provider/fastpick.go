@@ -136,7 +136,7 @@ func SetFastTier(agent, id, tier string) error {
 	switch tier {
 	case "", "priority", "ultrafast":
 	default:
-		return fmt.Errorf("magpie knows no tier %q", tier)
+		return fmt.Errorf("sparrow knows no tier %q", tier)
 	}
 	if tier != "" {
 		if IsGroupRef(id) {
@@ -144,13 +144,13 @@ func SetFastTier(agent, id, tier string) error {
 		}
 		p, model, ok := Resolve(id)
 		if !ok {
-			return fmt.Errorf("magpie knows no model %q", id)
+			return fmt.Errorf("sparrow knows no model %q", id)
 		}
 		if p.ID+"/"+model != id {
 			return fmt.Errorf("%s is not a model as <provider>/<model>", id)
 		}
 		if !CanFast(p, model) {
-			return fmt.Errorf("%s has no fast mode magpie can ask for", id)
+			return fmt.Errorf("%s has no fast mode sparrow can ask for", id)
 		}
 		if tier == "ultrafast" && !CanUltra(p, model) {
 			return fmt.Errorf("no account offers Ultrafast on %s", id)

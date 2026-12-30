@@ -110,7 +110,7 @@ func TestAdvisorDesktopAliasHeldToTheKeysModels(t *testing.T) {
 			advAlias = DesktopID(e)
 		}
 	}
-	if !strings.HasPrefix(advAlias, "mythos-magpie-") {
+	if !strings.HasPrefix(advAlias, "mythos-sparrow-") {
 		t.Fatalf("unexpected adv alias %q", advAlias)
 	}
 	secret := advisorKey(t, "v/*")

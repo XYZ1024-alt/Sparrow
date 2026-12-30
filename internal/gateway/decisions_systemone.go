@@ -115,7 +115,7 @@ func systemOneAudio(body []byte) (bool, string) {
 // noAudioError is the 400 a System One request with audio gets from
 // magpie, sent nowhere, when the model it asked can't take audio.
 func noAudioError(asked string) string {
-	return fmt.Sprintf("%s can't take audio: magpie's System One carries \"audio\" only to Google's decision models (gemini-decision-2, gemini-decision-1), Cloudflare's Clef Omni and another magpie. Ask one of those, or send the request without audio", asked)
+	return fmt.Sprintf("%s can't take audio: sparrow's System One carries \"audio\" only to Google's decision models (gemini-decision-2, gemini-decision-1), Cloudflare's Clef Omni and another sparrow. Ask one of those, or send the request without audio", asked)
 }
 
 func (t systemOneTarget) String() string { return t.p.ID + "/" + t.model }

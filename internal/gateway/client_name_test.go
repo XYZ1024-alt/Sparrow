@@ -34,7 +34,7 @@ func TestRouteSaysWhichComputer(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := settings.Load()
-	s.LAN, s.LANKey = true, "sk-magpie-test-lan-client"
+	s.LAN, s.LANKey = true, "sk-sparrow-test-lan-client"
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}

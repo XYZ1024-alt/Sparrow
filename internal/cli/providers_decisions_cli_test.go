@@ -65,7 +65,7 @@ func TestProviderDecisionsPair(t *testing.T) {
 
 // A provider that would never be asked there refuses decisions= rather
 // than keep or drop it without a word: a sign-in, a plugin's, Azure (its
-// url= given in the same command, in either order) and a Remote magpie.
+// url= given in the same command, in either order) and a Remote sparrow.
 // An empty one is taken by all of them.
 func TestProviderDecisionsRefusedWhereNeverAsked(t *testing.T) {
 	azure, err := provider.FromPreset(provider.AzurePreset)
@@ -86,7 +86,7 @@ func TestProviderDecisionsRefusedWhereNeverAsked(t *testing.T) {
 		{"a plugin's", provider.PluginForTest("cursor", "cursor"), []string{dec}},
 		{"Azure", azure, []string{az, dec}},
 		{"Azure, its url last", azure, []string{dec, az}},
-		{"a Remote magpie", remote, []string{"url=http://10.0.0.7:3425", dec}},
+		{"a Remote sparrow", remote, []string{"url=http://10.0.0.7:3425", dec}},
 	} {
 		p := c.p
 		if err := applyPairs(&p, c.pairs); err == nil || !strings.Contains(err.Error(), "decisions=: ") || !strings.Contains(err.Error(), "at its own address") {

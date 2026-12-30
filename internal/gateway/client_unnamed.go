@@ -144,7 +144,7 @@ func extensionOf(origin string) string {
 func clientWord(s string) string {
 	n := usage.ClientWord(s)
 	l := strings.ToLower(n)
-	if n == "" || l == "other" || l == "mozilla" || strings.HasPrefix(l, "magpie") ||
+	if n == "" || l == "other" || l == "mozilla" || strings.HasPrefix(l, "sparrow") ||
 		usage.IsLibrary(n) || usage.IsAgent(n) || usage.AgentOf(n) != n {
 		return ""
 	}

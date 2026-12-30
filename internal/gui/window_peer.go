@@ -36,7 +36,7 @@ func ownWindow(next http.Handler) http.Handler {
 // key the app's own page puts on its writes (windowPage).
 const (
 	windowNameHeader = "x-wails-window-name"
-	windowKeyHeader  = "X-Magpie-Window"
+	windowKeyHeader  = "X-Sparrow-Window"
 )
 
 // appPageOnly keeps the app's own address (wails://localhost, on Windows

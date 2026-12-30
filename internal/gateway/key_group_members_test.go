@@ -15,7 +15,7 @@ import (
 // A routing group listing alone (Group.Unlists) stands in for its
 // members in the lists, so its members are left out of them. A gateway
 // key that may use those members and not the group is given neither:
-// luckymanjc on Discord (11-05) held his Remote magpie's key to every
+// luckymanjc on Discord (11-05) held his Remote sparrow's key to every
 // Codex model ("codex/*", his three accounts), and his other computer
 // was offered GPT-6-Luna alone, the one Codex model no group of his
 // listed alone; the key's picker offered it alone too. The group stands
@@ -100,7 +100,7 @@ func TestKeyNotGivenTheGroupIsListedItsMembers(t *testing.T) {
 		t.Fatalf("key given the group: %v", ids)
 	}
 
-	// the other computer: a Remote magpie on the reporter's key is
+	// the other computer: a Remote sparrow on the reporter's key is
 	// offered every Codex model
 	hold([]string{"codex/*", "codex/gpt-6-luna"}, accts)
 	remote := httptest.NewServer(New().Handler())

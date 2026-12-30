@@ -15,7 +15,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// #2077: a magpie that uses another computer's (a Remote magpie provider)
+// #2077: a magpie that uses another computer's (a Remote sparrow provider)
 // was told by it that Claude Code was out of its session limit, and
 // rested its key to that magpie: a request for one of the other magpie's
 // Qoder models was refused here with Claude Code's 429, never asked
@@ -50,7 +50,7 @@ func TestRemoteMagpieRestsTheModel(t *testing.T) {
 	}
 	remote := httptest.NewServer(New().Handler())
 	t.Cleanup(remote.Close)
-	id, err := provider.Add(provider.Provider{ID: "office", Name: "Remote magpie", Preset: provider.RemoteMagpiePreset, Chat: strings.TrimPrefix(remote.URL, "http://")})
+	id, err := provider.Add(provider.Provider{ID: "office", Name: "Remote sparrow", Preset: provider.RemoteMagpiePreset, Chat: strings.TrimPrefix(remote.URL, "http://")})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -106,7 +106,7 @@ func TestRemoteMagpieKeyLimitRestsTheKey(t *testing.T) {
 }
 
 // lagrangepoint1813 on Discord: another computer's magpie added as an
-// OpenAI-compatible provider of its own name, not the Remote magpie
+// OpenAI-compatible provider of its own name, not the Remote sparrow
 // preset, said its Claude Code was out of its session limit, and every
 // model of it was refused here with that 429 for the five hours it
 // named, whichever one Pi was switched to. A reply that came from a
@@ -149,7 +149,7 @@ func anotherMagpieAddedByHand(t *testing.T, held bool) {
 	t.Cleanup(remote.Close)
 	// as it is added by hand: an OpenAI-compatible endpoint, a key, the
 	// other magpie's model ids
-	if err := provider.Save(provider.Provider{ID: "rm", Name: "Remote Magpie", Key: "k3", Chat: remote.URL + "/v1",
+	if err := provider.Save(provider.Provider{ID: "rm", Name: "Remote Sparrow", Key: "k3", Chat: remote.URL + "/v1",
 		Models: []string{"cc/claude-opus-5-5", "qd/fast"}}); err != nil {
 		t.Fatal(err)
 	}

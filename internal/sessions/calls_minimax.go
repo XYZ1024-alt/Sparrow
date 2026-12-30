@@ -38,7 +38,7 @@ func MiniMaxDir() string { return expandHome(appdir.MiniMaxDir()) }
 func minimaxSessions() string { return filepath.Join(MiniMaxDir(), "v2", "sessions") }
 
 // mcodeGateway is the provider MiniMax Code names a call to magpie's entry by.
-const mcodeGateway = "custom_provider:magpie"
+const mcodeGateway = "custom_provider:sparrow"
 
 // minimaxCallFiles are each session's messages files: messages.jsonl, and
 // any other generation of it the session's history-catalog.json keeps

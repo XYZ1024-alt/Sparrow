@@ -159,7 +159,7 @@ func TestAdvisorLeftOutOnTranslation(t *testing.T) {
 }
 
 // Claude Desktop sends its advisor model under the alias /v1/models gave it
-// (magpie-<n>.anthropic.<model>, mythos-magpie-<n>, anthropic/magpie-<n>,
+// (magpie-<n>.anthropic.<model>, mythos-sparrow-<n>, anthropic/magpie-<n>,
 // desktopTierAlias, with or without :effort and [1m]), or under Claude's own
 // tier id before Desktop restarts into a new DesktopTiers pick: advisorTools
 // resolves it to the upstream's wire name on the same Anthropic provider, and

@@ -79,7 +79,7 @@ func readOpenCodeAuth(path string) ([]AppImport, error) {
 		skip := ""
 		switch {
 		case e.Type == "oauth" || e.Type == "wellknown":
-			skip = "it is a sign-in, not a key; add the subscription in magpie"
+			skip = "it is a sign-in, not a key; add the subscription in sparrow"
 		case e.Type != "api":
 			continue
 		case pr == nil:

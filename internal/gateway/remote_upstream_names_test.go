@@ -15,17 +15,17 @@ import (
 // upstreamList is what another magpie, its own Provider in model names
 // Off, lists for this one: DeepSeek Chat from two of its relays, each
 // labelled by its name alone, so the agents here saw two "DeepSeek Chat ·
-// Remote magpie" (lcc580 on X). magpie_by names the provider serving each
+// Remote sparrow" (lcc580 on X). sparrow_by names the provider serving each
 // there.
 const upstreamList = `{"object":"list","data":[` +
-	`{"id":"relaya/deepseek-chat","object":"model","owned_by":"relaya","display_name":"DeepSeek Chat","magpie_label":"DeepSeek Chat","magpie_by":"Relay A","native_endpoints":["/v1/chat/completions"],"context_length":128000},` +
-	`{"id":"relayb/deepseek-chat","object":"model","owned_by":"relayb","display_name":"DeepSeek Chat","magpie_label":"DeepSeek Chat","magpie_by":"Relay B","native_endpoints":["/v1/chat/completions"],"context_length":128000},` +
-	`{"id":"group/fast","object":"model","owned_by":"relaya","display_name":"Fast","magpie_label":"Fast","magpie_by":"routing group","context_length":128000}]}`
+	`{"id":"relaya/deepseek-chat","object":"model","owned_by":"relaya","display_name":"DeepSeek Chat","sparrow_label":"DeepSeek Chat","sparrow_by":"Relay A","native_endpoints":["/v1/chat/completions"],"context_length":128000},` +
+	`{"id":"relayb/deepseek-chat","object":"model","owned_by":"relayb","display_name":"DeepSeek Chat","sparrow_label":"DeepSeek Chat","sparrow_by":"Relay B","native_endpoints":["/v1/chat/completions"],"context_length":128000},` +
+	`{"id":"group/fast","object":"model","owned_by":"relaya","display_name":"Fast","sparrow_label":"Fast","sparrow_by":"routing group","context_length":128000}]}`
 
 type listed struct {
 	ID    string `json:"id"`
-	Label string `json:"magpie_label"`
-	By    string `json:"magpie_by"`
+	Label string `json:"sparrow_label"`
+	By    string `json:"sparrow_by"`
 }
 
 func listFor(t *testing.T, asMagpie bool) map[string]listed {
@@ -47,11 +47,11 @@ func listFor(t *testing.T, asMagpie bool) map[string]listed {
 	return got
 }
 
-// A Remote magpie's upstream names name each of its models by the
+// A Remote sparrow's upstream names name each of its models by the
 // provider serving it there, whatever either magpie's Provider in model
 // names is, and its ids stay as they were. Off, the default, they are
 // named as before. Listed on to a third magpie, a model names the provider
-// at the start of the chain, not the Remote magpie it came through.
+// at the start of the chain, not the Remote sparrow it came through.
 func TestRemoteMagpieUpstreamNames(t *testing.T) {
 	fresh(t)
 	remote := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -96,16 +96,16 @@ func TestRemoteMagpieUpstreamNames(t *testing.T) {
 		if a.Label != c.a || b.Label != c.b || g.Label != c.group {
 			t.Errorf("upstream names %v, %s: %q, %q, %q; want %q, %q, %q", c.on, c.mode, a.Label, b.Label, g.Label, c.a, c.b, c.group)
 		}
-		// an agent's list is told no magpie_by; another magpie's is
+		// an agent's list is told no sparrow_by; another magpie's is
 		if a.By != "" {
-			t.Errorf("an agent's list has magpie_by %q", a.By)
+			t.Errorf("an agent's list has sparrow_by %q", a.By)
 		}
 	}
 	// a third magpie is told the provider at the start of the chain
 	got := listFor(t, true)
 	for id, want := range map[string]string{"office/relaya/deepseek-chat": "Relay A", "office/relayb/deepseek-chat": "Relay B", "office/group/fast": "routing group"} {
 		if got[id].By != want {
-			t.Errorf("%s: magpie_by %q, want %q", id, got[id].By, want)
+			t.Errorf("%s: sparrow_by %q, want %q", id, got[id].By, want)
 		}
 	}
 	// a request still names the model by its id, which goes to the remote

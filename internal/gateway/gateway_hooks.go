@@ -16,7 +16,7 @@ import (
 // them. The caller runs done after middleware has finished writing its reply.
 func gatewayResponse(w http.ResponseWriter, r *http.Request, proto provider.Protocol, body []byte, run *plugin.GatewayRun) (http.ResponseWriter, func()) {
 	capture := &conversationWriter{captureResponseWriter: &captureResponseWriter{
-		ResponseWriter: w, full: &spool{limit: conversationBodyMax, pattern: "magpie-hook-*"},
+		ResponseWriter: w, full: &spool{limit: conversationBodyMax, pattern: "sparrow-hook-*"},
 	}}
 	// asked while the request is served: once it is answered nothing is known
 	// of its body, and all of it was checked again for this one field

@@ -76,7 +76,7 @@ func readHistory() (historyFile, error) {
 		return h, err
 	}
 	if err := json.Unmarshal(bytes.TrimPrefix(b, utf8BOM), &h); err != nil {
-		return h, fmt.Errorf("%s can't be read (%v); magpie left it unchanged", historyPath(), err)
+		return h, fmt.Errorf("%s can't be read (%v); sparrow left it unchanged", historyPath(), err)
 	}
 	if h.Groups == nil {
 		h.Groups = map[string][]GroupVersion{}

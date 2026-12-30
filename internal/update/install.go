@@ -229,7 +229,7 @@ func keepProgram(exe, app string) {
 		beside = append(beside, LauncherFile("windows", name))
 	}
 	if err := appdir.KeepProgram(exe, app != "" && samePath(exe, app), beside...); err != nil {
-		log.Println("magpie's own program:", err)
+		log.Println("sparrow's own program:", err)
 	}
 }
 
@@ -424,7 +424,7 @@ func installFresh(exe, to string) error {
 	if err := installCLI(to, dir); err != nil {
 		// the app runs the same without the command; Settings' Command
 		// line says it isn't there and offers it again
-		log.Println("install: the magpie command:", err)
+		log.Println("install: the sparrow command:", err)
 	}
 	return nil
 }
@@ -451,7 +451,7 @@ func copyBeside(exe, to string) (string, error) {
 		return "", err
 	}
 	defer src.Close()
-	f, err := appdir.CreateProgram(filepath.Dir(to), ".magpie-install-*")
+	f, err := appdir.CreateProgram(filepath.Dir(to), ".sparrow-install-*")
 	if err != nil {
 		return "", err
 	}
@@ -475,7 +475,7 @@ func copyBeside(exe, to string) (string, error) {
 // once the installed one has said it. When to can't be started, this one
 // runs on.
 func Forward(from, to string) error {
-	marker := markerPath(fmt.Sprintf("magpie-installed-%d", os.Getpid()), to)
+	marker := markerPath(fmt.Sprintf("sparrow-installed-%d", os.Getpid()), to)
 	defer os.Remove(marker)
 	var env []string
 	for _, e := range os.Environ() {

@@ -7,7 +7,7 @@ package cli
 // (#1257) reach it only while it is signed in to claude.ai itself, and
 // tell only the one account that answered. This asks the running gateway
 // for what it already holds — the session's latest route and every
-// account's windows as last read (/v1/magpie/quotas?kept=1) — and asks no
+// account's windows as last read (/v1/sparrow/quotas?kept=1) — and asks no
 // vendor itself, so it never waits on one.
 
 import (
@@ -90,7 +90,7 @@ func statusline(stdin io.Reader, only []string, base string, now time.Time) stri
 	var quotas struct {
 		Data []provider.Quota `json:"data"`
 	}
-	if !getJSON(client, base+"/v1/magpie/quotas?kept=1&holds=0", &quotas) {
+	if !getJSON(client, base+"/v1/sparrow/quotas?kept=1&holds=0", &quotas) {
 		return ""
 	}
 	if in.KimiSession != "" {
@@ -104,7 +104,7 @@ func statusline(stdin io.Reader, only []string, base string, now time.Time) stri
 				Model string `json:"model"`
 			} `json:"route"`
 		}
-		if getJSON(client, base+"/v1/magpie/route?session="+url.QueryEscape(in.SessionID), &route) && route.Route != nil {
+		if getJSON(client, base+"/v1/sparrow/route?session="+url.QueryEscape(in.SessionID), &route) && route.Route != nil {
 			model = cmp.Or(route.Route.Model, route.Route.Asked)
 		}
 	}

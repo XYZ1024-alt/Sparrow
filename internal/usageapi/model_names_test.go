@@ -35,7 +35,7 @@ func TestUsageNamesModelsAsProvidersDo(t *testing.T) {
 		t.Fatal(err)
 	}
 	now := time.Now()
-	for i, c := range []struct{ req, model string }{{"qx/jmodel", "jmodel"}, {"magpie/qx/qmodel_latest", "qmodel_latest"}, {"plain-1", "plain-1"}} {
+	for i, c := range []struct{ req, model string }{{"qx/jmodel", "jmodel"}, {"sparrow/qx/qmodel_latest", "qmodel_latest"}, {"plain-1", "plain-1"}} {
 		for j := range 2 {
 			usage.Append(usage.Record{Time: now.Add(-time.Duration(i*2+j+1) * time.Minute), Agent: "codex", Provider: "qx", Model: c.model, Requested: c.req, Served: c.model, Status: 200, Input: 10, Output: 500, TTFT: 2000, Millis: 12000})
 		}

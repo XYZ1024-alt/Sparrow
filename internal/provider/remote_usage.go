@@ -15,25 +15,25 @@ import (
 
 // RemoteUsagePath is the gateway's answer of this computer's calls by day
 // (GET ?from=&to=), for a key whose owner let it see them
-// (access.Key.Usage): what a Remote magpie's Usage here is drawn from
+// (access.Key.Usage): what a Remote sparrow's Usage here is drawn from
 // (#6211).
-const RemoteUsagePath = "/v1/magpie/usage/days"
+const RemoteUsagePath = "/v1/sparrow/usage/days"
 
 // KeyUsageCode is the error code a gateway answers a key with that may not
 // see its computer's usage.
 const KeyUsageCode = "gateway_key_no_usage"
 
-// Why a Remote magpie's usage wasn't read.
+// Why a Remote sparrow's usage wasn't read.
 var (
 	// ErrRemoteUsageOff: the key may not see it there.
-	ErrRemoteUsageOff = errors.New("this key may not see the remote magpie's usage")
+	ErrRemoteUsageOff = errors.New("this key may not see the remote sparrow's usage")
 	// ErrRemoteUsageOld: the magpie there is too old to tell it.
-	ErrRemoteUsageOld = errors.New("the remote magpie is too old to share its usage")
+	ErrRemoteUsageOld = errors.New("the remote sparrow is too old to share its usage")
 	// ErrRemoteUsageAway: the computer isn't reached.
 	ErrRemoteUsageAway = errors.New(errRemoteUnreachable)
 )
 
-// RemoteMagpies are the Remote magpies set up here, turned off or not, but
+// RemoteMagpies are the Remote sparrows set up here, turned off or not, but
 // for this magpie itself.
 func RemoteMagpies() []Provider {
 	var out []Provider
@@ -45,7 +45,7 @@ func RemoteMagpies() []Provider {
 	return out
 }
 
-// RemoteMagpieGone is whether id surely isn't a Remote magpie set up here
+// RemoteMagpieGone is whether id surely isn't a Remote sparrow set up here
 // any more: not while providers.json can't be read.
 func RemoteMagpieGone(id string) bool {
 	f, err := read()
@@ -55,12 +55,12 @@ func RemoteMagpieGone(id string) bool {
 // remoteUsageMost is the most bytes read of one answer.
 const remoteUsageMost = 64 << 20
 
-// RemoteUsage asks p, a Remote magpie, for the calls of the days from to to
+// RemoteUsage asks p, a Remote sparrow, for the calls of the days from to to
 // (YYYY-MM-DD), with the first of its keys that may see them. The answer
 // is a usage.RemoteAnswer, as the remote sent it.
 func RemoteUsage(ctx context.Context, p Provider, from, to string) (json.RawMessage, error) {
 	if !p.IsRemoteMagpie() {
-		return nil, fmt.Errorf("%s isn't a Remote magpie", p.Name)
+		return nil, fmt.Errorf("%s isn't a Remote sparrow", p.Name)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
@@ -103,7 +103,7 @@ func readRemoteUsage(ctx context.Context, p Provider, secret, from, to string) (
 	}
 	switch {
 	case len(b) > remoteUsageMost:
-		return nil, errors.New("the remote magpie's answer is too large")
+		return nil, errors.New("the remote sparrow's answer is too large")
 	case res.StatusCode == http.StatusForbidden && bytes.Contains(b, []byte(KeyUsageCode)):
 		return nil, ErrRemoteUsageOff
 	case res.StatusCode == http.StatusForbidden && bytes.Contains(b, []byte(KeyReadOnlyCode)):
@@ -117,7 +117,7 @@ func readRemoteUsage(ctx context.Context, p Provider, secret, from, to string) (
 	case res.StatusCode == http.StatusNotFound || res.StatusCode == http.StatusMethodNotAllowed:
 		return nil, ErrRemoteUsageOld
 	case res.StatusCode < 200 || res.StatusCode >= 300:
-		return nil, fmt.Errorf("remote magpie answered %d", res.StatusCode)
+		return nil, fmt.Errorf("remote sparrow answered %d", res.StatusCode)
 	}
 	var got struct {
 		Computer string            `json:"computer"`

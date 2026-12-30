@@ -52,9 +52,9 @@ func CleanGroup(name string) (string, error) {
 func groupRefusal(k Key, defaultKey bool) string {
 	switch {
 	case defaultKey:
-		return "The sharing key is the one magpie gives agents that reach it from elsewhere, so it can't be in a group: add a key of its own for that"
+		return "The sharing key is the one sparrow gives agents that reach it from elsewhere, so it can't be in a group: add a key of its own for that"
 	case k.Browser || k.ReadOnly:
-		return "A read-only key, or the Magpie Browser extension's, uses no model, so it can't be in a group"
+		return "A read-only key, or the Sparrow Browser extension's, uses no model, so it can't be in a group"
 	case k.Issuer != "" || !k.Expires.IsZero():
 		return "An issued key keeps what its issuer gave it, so it can't be in a group"
 	}

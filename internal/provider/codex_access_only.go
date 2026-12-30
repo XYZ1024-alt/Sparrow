@@ -26,12 +26,12 @@ import (
 
 // errCodexAccessOnlySwitch: Codex is never signed in to an account kept
 // access token only, which it would refresh.
-const errCodexAccessOnlySwitch = "%s is kept access token only: magpie's requests use it, but Codex itself isn't signed in to it, as Codex would renew its sign-in"
+const errCodexAccessOnlySwitch = "%s is kept access token only: sparrow's requests use it, but Codex itself isn't signed in to it, as Codex would renew its sign-in"
 
 // accessOnlyLapse is what an account kept access token only says once
 // its access token has run out, or ChatGPT turned it away.
 func accessOnlyLapse(user string) string {
-	return user + "'s access token has expired, and it is kept access token only, so magpie doesn't renew it — import it again, or sign in to it again"
+	return user + "'s access token has expired, and it is kept access token only, so sparrow doesn't renew it — import it again, or sign in to it again"
 }
 
 // accessOnlyExpired says the access token of the Codex sign-in auth has
@@ -65,7 +65,7 @@ func accessOnlyToken(user, lapsed string, a codexAuth, accountID string, force b
 	}
 	if stale == "" && !accessTokenRunOut(tok, time.Now()) {
 		if force {
-			return "", "", fmt.Errorf("%s is kept access token only: magpie doesn't renew its sign-in", user)
+			return "", "", fmt.Errorf("%s is kept access token only: sparrow doesn't renew its sign-in", user)
 		}
 		return tok, accountID, nil
 	}

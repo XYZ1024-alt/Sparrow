@@ -1,6 +1,6 @@
 package gateway
 
-// A Remote magpie on a network this computer isn't on now (AlanWang1027713
+// A Remote sparrow on a network this computer isn't on now (AlanWang1027713
 // on X: two Wi-Fi networks, 192.168.51.x and 192.168.31.x, a magpie on a
 // computer in each, both in one routing group): on A's network the group
 // still sent requests to B's magpie. Each such try waited for a connection
@@ -9,7 +9,7 @@ package gateway
 // for it, longer each time, and was asked again when the rest ended. Back
 // on B's network, the same went the other way, with B maybe still resting.
 //
-// So a Remote magpie at an address on a private network (a private or
+// So a Remote sparrow at an address on a private network (a private or
 // link-local IP, a .local name) is dialled first, briefly, once for each
 // network this computer is on (netPrint, its interfaces' addresses), and
 // a group passes over one that took no connection while another member is
@@ -19,7 +19,7 @@ package gateway
 // connection failed). The members' order is the routing's as before; one
 // that can't be reached is only passed over, and the last one left is
 // always asked, so a request that reaches no one gets the real error.
-// A cloud provider, a public address or a name, a Remote magpie through
+// A cloud provider, a public address or a name, a Remote sparrow through
 // its own proxy, and one on this computer are never judged here.
 
 import (
@@ -34,7 +34,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// reachWait is how long the dial that tells whether a Remote magpie is
+// reachWait is how long the dial that tells whether a Remote sparrow is
 // reachable is waited for: one on the same network takes it within
 // milliseconds, one through a router or a VPN within a few hundred.
 var reachWait = 1500 * time.Millisecond
@@ -135,7 +135,7 @@ var reachSeenOf = struct {
 	m map[string]*reachSeen // host:port and the print it was judged on
 }{m: map[string]*reachSeen{}}
 
-// reachAddr is the host:port the Remote magpie p is reached at, when it
+// reachAddr is the host:port the Remote sparrow p is reached at, when it
 // is one judged here, else "".
 func reachAddr(p provider.Provider) string {
 	if !p.IsRemoteMagpie() || p.Proxy != "" || len(p.Resolve) > 0 || len(p.Addresses) > 0 {
@@ -154,7 +154,7 @@ func reachAddr(p provider.Provider) string {
 	return hosts[0]
 }
 
-// lanUnreachable says the Remote magpie p took no connection on the networks
+// lanUnreachable says the Remote sparrow p took no connection on the networks
 // this computer is on now. The first ask on a network dials it, briefly;
 // after that the verdict is answered at once, and checked again behind
 // the request once it is reachFresh old.

@@ -1,6 +1,6 @@
 package gateway
 
-// GET /v1/magpie/route: where a session's turn went, for an agent's UI to
+// GET /v1/sparrow/route: where a session's turn went, for an agent's UI to
 // show while the reply is still on its way (#405). Routing decides the
 // member, and a group's decision model the effort, before the vendor is
 // asked; each fallback is in the trace as it happens. This tells one
@@ -140,8 +140,8 @@ func sessionRouteOf(r Route) SessionRoute {
 	return out
 }
 
-// sessionRoute answers GET /v1/magpie/route?session=<id>, or with the
-// session in X-Magpie-Session (or the agent's own session header): the
+// sessionRoute answers GET /v1/sparrow/route?session=<id>, or with the
+// session in X-Sparrow-Session (or the agent's own session header): the
 // session's latest route, null before it has one. With after=<seq> and
 // wait=<seconds> it waits, up to a minute, for the route to change past
 // seq. Like the quotas, it answers this machine, and another only with the
@@ -150,7 +150,7 @@ func sessionRouteOf(r Route) SessionRoute {
 // secret the key can be trusted to lack.
 func (s *Server) sessionRoute(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's routes are told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's routes are told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	q := r.URL.Query()
@@ -202,7 +202,7 @@ func toldRoute(r Route, held, redact bool) SessionRoute {
 	return out
 }
 
-// routeByID answers GET /v1/magpie/route?id=<route id>[&at=<unix
+// routeByID answers GET /v1/sparrow/route?id=<route id>[&at=<unix
 // seconds>][&redact=1]: that route, live from the trace or else from the
 // history, with everything it was weighed on; 404 when neither has it. at
 // is when it was, where the caller knows: that day and the days beside it
@@ -212,7 +212,7 @@ func (s *Server) routeByID(w http.ResponseWriter, r *http.Request, held string) 
 	q := r.URL.Query()
 	id, err := strconv.ParseInt(q.Get("id"), 10, 64)
 	if err != nil || id <= 0 {
-		writeError(w, provider.Chat, http.StatusBadRequest, "name the route: ?id=<its id>, as a request's route_id (/v1/magpie/usage/requests) or a reply's "+routeHeader+" header says it")
+		writeError(w, provider.Chat, http.StatusBadRequest, "name the route: ?id=<its id>, as a request's route_id (/v1/sparrow/usage/requests) or a reply's "+routeHeader+" header says it")
 		return
 	}
 	w.Header().Set(routeHeader, strconv.FormatInt(id, 10)) // RouteAnswered

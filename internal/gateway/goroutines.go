@@ -1,6 +1,6 @@
 package gateway
 
-// GET /v1/magpie/goroutines: every goroutine of the process serving the
+// GET /v1/sparrow/goroutines: every goroutine of the process serving the
 // gateway, with its stack and how long it has waited, for a report of
 // magpie stuck at something while it goes on running. An app that kept
 // the partner list it had for three days could only be read by killing
@@ -30,10 +30,10 @@ import (
 )
 
 // GoroutinesPath is where the gateway answers a goroutine dump.
-const GoroutinesPath = "/v1/magpie/goroutines"
+const GoroutinesPath = "/v1/sparrow/goroutines"
 
 // GoroutineStatsHeader carries GoroutineStats, as JSON, beside the dump.
-const GoroutineStatsHeader = "X-Magpie-Goroutine-Stats"
+const GoroutineStatsHeader = "X-Sparrow-Goroutine-Stats"
 
 // GoroutineStats says which process the dump is of.
 type GoroutineStats struct {
@@ -48,7 +48,7 @@ type GoroutineStats struct {
 // goroutinesRefused says why r may not have the goroutine dump, "" when it
 // may: the same callers as the heap profile (heapRefused).
 func goroutinesRefused(r *http.Request) string {
-	return profileRefused(r, "goroutine dump", "magpie goroutines")
+	return profileRefused(r, "goroutine dump", "sparrow goroutines")
 }
 
 // dumpFirst answers the goroutine dump ahead of next, for every caller
@@ -108,7 +108,7 @@ func (s *Server) goroutineDump(w http.ResponseWriter, r *http.Request) {
 	})
 	h := w.Header()
 	h.Set("Content-Type", "text/plain; charset=utf-8")
-	h.Set("Content-Disposition", `attachment; filename="magpie-goroutines.txt"`)
+	h.Set("Content-Disposition", `attachment; filename="sparrow-goroutines.txt"`)
 	h.Set("Cache-Control", "no-store")
 	h.Set(GoroutineStatsHeader, string(stats))
 	w.Write(buf.Bytes())

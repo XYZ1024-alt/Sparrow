@@ -89,7 +89,7 @@ const (
 	qianfanPackPath = "/api/qianfan/charge/tokenPlanPersonal/pack/list"
 	qianfanPlanHost = "qianfan.baidubce.com"
 	// qianfanPaste starts what the bookmarklet copies, the JSON of a session
-	qianfanPaste = "magpie-qianfan:"
+	qianfanPaste = "sparrow-qianfan:"
 	// qianfanUA is a browser's: the console is a page's API
 	qianfanUA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
 )
@@ -121,8 +121,8 @@ func QianfanBookmarklet() string {
 		`try{const r=await fetch("` + qianfanResourcePath + `",{credentials:"include",redirect:"manual",headers:{"x-requested-with":"XMLHttpRequest"}});` +
 		`const j=r.ok?await r.json():{};if(j.success!==true){alert("Sign in to the Baidu Cloud console first / 请先登录百度智能云控制台");return}` +
 		`const t="` + qianfanPaste + `"+JSON.stringify({cookie:document.cookie});` +
-		`try{await navigator.clipboard.writeText(t);alert("Copied: paste it into magpie / 已复制，回 magpie 粘贴")}` +
-		`catch{prompt("Copy this and paste it into magpie / 复制这段，回 magpie 粘贴",t)}` +
+		`try{await navigator.clipboard.writeText(t);alert("Copied: paste it into sparrow / 已复制，回 sparrow 粘贴")}` +
+		`catch{prompt("Copy this and paste it into sparrow / 复制这段，回 sparrow 粘贴",t)}` +
 		`}catch(e){alert(String(e))}})()`
 }
 
@@ -651,7 +651,7 @@ func readQianfanPlan(raw []byte, now time.Time) (plan string, until *time.Time, 
 		Items []qianfanItem `json:"items"`
 	}
 	if json.Unmarshal(raw, &r) != nil {
-		return "", nil, "", w, fmt.Errorf("Baidu's console answered a plan magpie can't read: %s", volcHead(raw))
+		return "", nil, "", w, fmt.Errorf("Baidu's console answered a plan sparrow can't read: %s", volcHead(raw))
 	}
 	type held struct {
 		it  qianfanItem
@@ -750,7 +750,7 @@ func readQianfanPacks(raw []byte, now time.Time, aside bool) (ws []QuotaWindow, 
 		Items []qianfanPack `json:"items"`
 	}
 	if json.Unmarshal(raw, &r) != nil {
-		return nil, false, fmt.Errorf("Baidu's console answered credit packs magpie can't read: %s", volcHead(raw))
+		return nil, false, fmt.Errorf("Baidu's console answered credit packs sparrow can't read: %s", volcHead(raw))
 	}
 	type sum struct {
 		total, left float64

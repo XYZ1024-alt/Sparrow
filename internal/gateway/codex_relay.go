@@ -52,7 +52,7 @@ func CodexRelay() http.Handler {
 			return
 		}
 		if strings.EqualFold(r.Header.Get("Upgrade"), "websocket") {
-			http.Error(w, "magpie speaks HTTP", http.StatusUpgradeRequired)
+			http.Error(w, "sparrow speaks HTTP", http.StatusUpgradeRequired)
 			return
 		}
 		rest := strings.TrimPrefix(r.URL.Path, CodexPath)
@@ -96,7 +96,7 @@ func CodexRelay() http.Handler {
 		provider.CodexCompressed(req, body)
 		res, err := client.Do(req)
 		if err != nil {
-			relayError(w, http.StatusBadGateway, "OpenAI can't be reached ("+err.Error()+"). magpie isn't running, so this thread goes to OpenAI on Codex's own sign-in.")
+			relayError(w, http.StatusBadGateway, "OpenAI can't be reached ("+err.Error()+"). sparrow isn't running, so this thread goes to OpenAI on Codex's own sign-in.")
 			return
 		}
 		defer res.Body.Close()
@@ -120,11 +120,11 @@ func CodexRelay() http.Handler {
 }
 
 // relayGone is the relay's answer to anything but Codex's own turns.
-const relayGone = "magpie isn't running: only Codex threads open when it quit are passed on, on Codex's own ChatGPT sign-in. Open magpie for everything else."
+const relayGone = "sparrow isn't running: only Codex threads open when it quit are passed on, on Codex's own ChatGPT sign-in. Open sparrow for everything else."
 
 // relayNoPages is its answer to a web page's or an extension's call on
 // Codex's path, or one at a name other than this computer's.
-const relayNoPages = "magpie isn't running: only Codex threads on this computer that were open when it quit are passed on, never a web page's or a browser extension's call. Open magpie for everything else."
+const relayNoPages = "sparrow isn't running: only Codex threads on this computer that were open when it quit are passed on, never a web page's or a browser extension's call. Open sparrow for everything else."
 
 // relayRefuses says why a turn can't be passed on with magpie gone, ""
 // when it can: what only the running gateway serves, and a turn masking
@@ -132,10 +132,10 @@ const relayNoPages = "magpie isn't running: only Codex threads on this computer 
 func relayRefuses(r *http.Request, body []byte) string {
 	model := modelOf(body)
 	if strings.Contains(model, "/") {
-		return model + " is one of magpie's models, and magpie isn't running. Open magpie to go on with this thread, or pick one of Codex's own models."
+		return model + " is one of sparrow's models, and sparrow isn't running. Open sparrow to go on with this thread, or pick one of Codex's own models."
 	}
 	if r.Header.Get(AccountHeader) != "" {
-		return AccountHeader + " names one of magpie's Codex accounts, and magpie isn't running. Open magpie to go on with this thread."
+		return AccountHeader + " names one of sparrow's Codex accounts, and sparrow isn't running. Open sparrow to go on with this thread."
 	}
 	return ""
 }

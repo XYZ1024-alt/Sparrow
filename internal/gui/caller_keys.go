@@ -49,7 +49,7 @@ type keyModelJSON struct {
 	// a key held to some models reaches it at /v1/systemone, and another
 	// magpie lists it, only when it is picked (Kautism on Discord)
 	Decides bool `json:"decides,omitempty"`
-	// Remote is the Remote magpie whose own account this is
+	// Remote is the Remote sparrow whose own account this is
 	// ("<remote>/<provider>/<id>", equinox0253 on Discord), listed after
 	// that remote's models; Provider is then "<remote>/<provider>"
 	Remote string `json:"remote,omitempty"`
@@ -89,7 +89,7 @@ func callerKeyRoutes(mux *http.ServeMux) {
 			return
 		}
 		if namesRemote(keys) {
-			// a Remote magpie's accounts' names, for the next read: none
+			// a Remote sparrow's accounts' names, for the next read: none
 			// is waited for here
 			go remoteAccountsJSON(context.Background())
 		}
@@ -525,7 +525,7 @@ func groupRefs(pid string) []access.GroupRef {
 	return out
 }
 
-// remoteAccountsJSON are the accounts and keys each Remote magpie that is
+// remoteAccountsJSON are the accounts and keys each Remote sparrow that is
 // on lists to its key here (equinox0253 on Discord: A's ChatGPT accounts,
 // shown on B's Usage, which B shares on by account), "<remote>/<its
 // provider>/<id>", read at once and waited for a few seconds at most. A
@@ -568,7 +568,7 @@ func remoteAccountsJSON(ctx context.Context) []keyModelJSON {
 	return out
 }
 
-// namesRemote says some key's accounts name a Remote magpie's own account,
+// namesRemote says some key's accounts name a Remote sparrow's own account,
 // "<remote>/<provider>/<id>".
 func namesRemote(keys []access.Key) bool {
 	for _, k := range keys {

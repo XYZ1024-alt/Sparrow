@@ -176,17 +176,17 @@ html, body { height: 100%; }
 :root:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
 /* Wails' macOS Hide orders the window out; WebKit may keep the page marked
    visible there, so pause its infinite CSS animations until it is shown. */
-html.magpie-out-of-sight,
-html.magpie-out-of-sight *,
-html.magpie-out-of-sight *::before,
-html.magpie-out-of-sight *::after { animation-play-state: paused !important; }
+html.sparrow-out-of-sight,
+html.sparrow-out-of-sight *,
+html.sparrow-out-of-sight *::before,
+html.sparrow-out-of-sight *::after { animation-play-state: paused !important; }
 /* but a view's entrance plays: held, a view shown then stays transparent
    at its first frame until the page hears it is back, and a window shown
    without that word was a blank pane (WaiooT on X) */
-html.magpie-out-of-sight .view { animation-play-state: running !important; }
+html.sparrow-out-of-sight .view { animation-play-state: running !important; }
 /* out of sight a while: nothing is drawn, so WebKit lets go of every
    layer's buffers, which it keeps for a hidden window (#5530) */
-html.magpie-asleep body { content-visibility: hidden; }
+html.sparrow-asleep body { content-visibility: hidden; }
 body {
   font: var(--ui-style, normal) var(--ui-weight, 400) 13px/1.4 var(--ui-font, var(--font)); font-stretch: var(--ui-stretch, 100%);
   color: var(--fg);
@@ -2788,7 +2788,7 @@ body.panel .profiles #save { height: 25px; } /* the field's: the line keeps its 
 /* ---- the panel's usage tab: accounts under their vendor, windows as rings -- */
 .panel-quota { flex: none; display: flex; flex-direction: column; gap: 14px; }
 .pq-group { display: flex; flex-direction: column; gap: 8px; }
-/* a Remote magpie's groups, under its name and a hairline (panelFrom) */
+/* a Remote sparrow's groups, under its name and a hairline (panelFrom) */
 .pq-remote { display: flex; flex-direction: column; gap: 14px; }
 .pq-rh::after { content: ""; flex: 1 1 auto; min-width: 12px; height: 1px; background: var(--line); }
 .pq-gh { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: calc(600 + var(--ui-shift, 0)); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
@@ -7490,7 +7490,7 @@ body .row.agent :is(.ag-prefs, .own-fields) .row.pref .who { display: block; }
 .server-pin .hint.err { color: var(--red); overflow-wrap: anywhere; }
 .server-pin .pin-acts { display: flex; flex-wrap: wrap; gap: 12px; }
 .server-pin .pin-peek.busy { pointer-events: none; opacity: .6; }
-/* a Remote magpie's Update row (remotemagpie.js) */
+/* a Remote sparrow's Update row (remotesparrow.js) */
 .push-update, .taken-out { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
 .push-update .push-go.busy, .taken-out .taken-back.busy { pointer-events: none; opacity: .6; }
 /* WebKitGTK draws without accelerated compositing (webkit_linux.go), or on

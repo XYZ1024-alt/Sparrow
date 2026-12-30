@@ -73,7 +73,7 @@ func (f *compactFails) held(key, model string) (string, bool) {
 		return "", false
 	}
 	left := (compactHeldFor - time.Since(c.last)).Round(time.Second)
-	return fmt.Sprintf("Couldn't compact the conversation: %s failed %d times in a row (last: %s). magpie waits %s before asking it again. To compact now, switch this conversation to another model.",
+	return fmt.Sprintf("Couldn't compact the conversation: %s failed %d times in a row (last: %s). sparrow waits %s before asking it again. To compact now, switch this conversation to another model.",
 		model, c.n, c.why, left), true
 }
 

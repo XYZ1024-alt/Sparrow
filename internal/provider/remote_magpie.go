@@ -37,7 +37,7 @@ import (
 // Its video models come the same way (VideomakersHeader), marked "kind":
 // "video", and go on to its videos API (#545). One of either its own
 // Automatic never picks (a WorkBuddy plan's, which costs the plan's
-// credits) says "magpie_picked_only", and this magpie's doesn't pick it
+// credits) says "sparrow_picked_only", and this magpie's doesn't pick it
 // either: it is drawn with when picked or named (hxy920830 on X).
 
 // Its models made for the other APIs come the same way (ServingHeader):
@@ -64,26 +64,26 @@ import (
 // whose names aren't Jev's.
 
 // DrawersHeader asks a magpie's model list for its image models as well.
-const DrawersHeader = "X-Magpie-Drawers"
+const DrawersHeader = "X-Sparrow-Drawers"
 
 // VideomakersHeader asks a magpie's model list for its video models as
 // well: a magpie that doesn't send it would take grok-imagine-video, whose
 // id says "imagine", for an image model.
-const VideomakersHeader = "X-Magpie-Videomakers"
+const VideomakersHeader = "X-Sparrow-Videomakers"
 
 // ServingHeader asks a magpie's model list for its models made for the
 // other APIs as well: embedding, rerank, speech and transcription. A
 // magpie that doesn't send it is told none of them, as before; one from
 // before it, asked, tells none.
-const ServingHeader = "X-Magpie-Serving"
+const ServingHeader = "X-Sparrow-Serving"
 
 // PricesHeader asks a magpie's model list for what each model costs
-// there ("magpie_price"): a magpie that doesn't send it is told nothing
+// there ("sparrow_price"): a magpie that doesn't send it is told nothing
 // more than before.
-const PricesHeader = "X-Magpie-Prices"
+const PricesHeader = "X-Sparrow-Prices"
 
 // DecidersHeader asks a magpie's model list for its decision models too.
-const DecidersHeader = "X-Magpie-Deciders"
+const DecidersHeader = "X-Sparrow-Deciders"
 
 // SelvesHeader names magpies by their catalog.Self, comma-separated. On
 // a model list it asks for, it is the magpie asking: the list it gets
@@ -95,10 +95,10 @@ const DecidersHeader = "X-Magpie-Deciders"
 // last: the remote passes over a member that goes back to one of them,
 // and a magpie that finds itself in it before the last answers 508
 // (the gateway's withCaller). Only a remote magpie is sent it.
-const SelvesHeader = "X-Magpie-Selves"
+const SelvesHeader = "X-Sparrow-Selves"
 
 // RemoteMagpiePreset is the preset's id.
-const RemoteMagpiePreset = "remote-magpie"
+const RemoteMagpiePreset = "remote-sparrow"
 
 // IsRemoteMagpie reports whether the provider is another magpie.
 func (p *Provider) IsRemoteMagpie() bool { return p.Preset == RemoteMagpiePreset }
@@ -156,7 +156,7 @@ func magpieRoot(u string) string {
 }
 
 // TakesAddresses is whether the provider may have other addresses
-// (Addresses): a Remote magpie, and one the user added with a base URL
+// (Addresses): a Remote sparrow, and one the user added with a base URL
 // of their own (TakesInsecureTLS: acezan on Discord, a relay reached at
 // more than one address). A preset's, a subscription's and a plugin's
 // never do: their vendor's address is the vendor's.
@@ -376,7 +376,7 @@ func (p *Provider) listHeadersAt(u string) map[string]string {
 			if h == nil {
 				h = map[string]string{}
 			}
-			h[CommandCodeSessionHeader] = OwnConversation("magpie-").Session
+			h[CommandCodeSessionHeader] = OwnConversation("sparrow-").Session
 		}
 	}
 	if !OpenCodeURL(u) {
@@ -425,7 +425,7 @@ func (p *Provider) RemotePriced(model string) bool {
 }
 
 // RemoteVia is the magpies a remote magpie's model passes through to its
-// vendor, as its list said, that magpie last (catalog's magpie_via.go);
+// vendor, as its list said, that magpie last (catalog's sparrow_via.go);
 // nil for another provider's, or a list from a magpie from before.
 func (p *Provider) RemoteVia(model string) []string {
 	if !p.IsRemoteMagpie() {
@@ -440,7 +440,7 @@ func (p *Provider) RemoteVia(model string) []string {
 }
 
 // RemoteGroupModel reports whether model is one of a remote magpie's
-// routing groups, as its list said (magpie_by), not a model it serves:
+// routing groups, as its list said (sparrow_by), not a model it serves:
 // a group here that holds one takes on its way (the gateway's viaOf).
 func (p *Provider) RemoteGroupModel(model string) bool {
 	if !p.IsRemoteMagpie() {
@@ -455,7 +455,7 @@ func (p *Provider) RemoteGroupModel(model string) bool {
 }
 
 // RemotePrefers is the API a remote magpie's list says it asks the model
-// on best (magpie_prefers, PreferredEndpoint there); "" for another
+// on best (sparrow_prefers, PreferredEndpoint there); "" for another
 // provider's model, or one from a magpie from before it said.
 func (p *Provider) RemotePrefers(model string) Protocol {
 	if !p.IsRemoteMagpie() {
@@ -470,7 +470,7 @@ func (p *Provider) RemotePrefers(model string) Protocol {
 }
 
 // RemoteChatPDF reports whether a remote magpie's list says it safely accepts
-// inline PDFs as Chat Completions file parts for model (magpie_chat_pdf).
+// inline PDFs as Chat Completions file parts for model (sparrow_chat_pdf).
 func (p *Provider) RemoteChatPDF(model string) bool {
 	if !p.IsRemoteMagpie() {
 		return false

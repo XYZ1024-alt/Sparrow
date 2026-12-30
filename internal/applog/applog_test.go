@@ -55,7 +55,7 @@ func TestStartWritesTheLog(t *testing.T) {
 	}
 	log.Println("gateway: a line the app logged")
 	got := read(t, path)
-	for _, want := range []string{"magpie 0.1.test started (app, pid", "this log: " + path, "gateway: a line the app logged"} {
+	for _, want := range []string{"sparrow 0.1.test started (app, pid", "this log: " + path, "gateway: a line the app logged"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("the log has no %q:\n%s", want, got)
 		}

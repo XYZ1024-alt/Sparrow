@@ -131,7 +131,7 @@ func Keep(path string, valid Valid, perm fs.FileMode) error {
 // and not left all zero by a crash, and doesn't parse: an edit made
 // outside magpie, half done, or saved with a slip in it. It is theirs,
 // never written over with what magpie had in memory.
-var ErrEdited = errors.New("edited outside magpie and doesn't parse")
+var ErrEdited = errors.New("edited outside sparrow and doesn't parse")
 
 // EditedError says which file, and why it doesn't parse.
 type EditedError struct {
@@ -140,7 +140,7 @@ type EditedError struct {
 }
 
 func (e *EditedError) Error() string {
-	return fmt.Sprintf("%s doesn't parse (%s), as edited outside magpie; magpie left it as it is and runs on its last good copy until it is fixed: fix it, or move it aside", e.Path, e.Why)
+	return fmt.Sprintf("%s doesn't parse (%s), as edited outside sparrow; sparrow left it as it is and runs on its last good copy until it is fixed: fix it, or move it aside", e.Path, e.Why)
 }
 
 func (e *EditedError) Unwrap() error { return ErrEdited }

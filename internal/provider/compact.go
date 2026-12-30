@@ -125,7 +125,7 @@ func ClaudeGroup(id string) bool {
 // Claude Code's [1m] mark taken off, a found group's auto/<model> as
 // group/auto-<slug> (CanonicalRef).
 func catalogID(id string) string {
-	return CanonicalRef(strings.TrimSuffix(strings.TrimPrefix(strings.TrimSpace(id), "magpie/"), "[1m]"))
+	return CanonicalRef(strings.TrimSuffix(strings.TrimPrefix(strings.TrimSpace(id), "sparrow/"), "[1m]"))
 }
 
 func compactSet(s *settings.Settings, id string, find func(string) (Group, []Member, bool)) int {
@@ -201,7 +201,7 @@ func SetModelCompacts(providerID string, cs map[string]int) error {
 			return err
 		}
 		if model != "*" && n > 0 && s.ModelCompacts[p.ID+"/"+model] != n && !p.serves(model) {
-			return errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+			return errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 		}
 	}
 	changed := false
@@ -236,7 +236,7 @@ func SetModelCompacts(providerID string, cs map[string]int) error {
 // agent follows that one again.
 func SetAgentCompact(agent string, c *settings.AgentCompact) error {
 	if !slices.Contains(settings.CompactAgents, agent) {
-		return errorf("%q writes no compaction window magpie sets", agent)
+		return errorf("%q writes no compaction window sparrow sets", agent)
 	}
 	if c != nil && c.At < 0 {
 		return errorf("a compaction threshold is a number of tokens, not %d", c.At)
@@ -313,7 +313,7 @@ func SetAgentCompactPct(agent string, pct int) error {
 // n tokens, Full window turned off; 0 is magpie's default again
 // (settings.CompactAt). A typed 272K is kept as 272000, apart from that
 // default: it was kept as 0, and a model the default gives way to (a
-// Remote magpie's GPT-6.1 Sol at the remote's 500K) ran past the 272K the
+// Remote sparrow's GPT-6.1 Sol at the remote's 500K) ran past the 272K the
 // user picked (Brian and cxzlw on Discord).
 func SetCompactAt(n int) error {
 	if n < 0 {

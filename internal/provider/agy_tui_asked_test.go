@@ -86,7 +86,7 @@ func agyTUIAskedWorld(t *testing.T) (ctx context.Context, a, b string, reads fun
 // swag15183972801 on X asked where agy-tui's quota is: it had no card,
 // as magpie read none of Antigravity's usage on its own. agy-tui runs
 // each account's agy in a home of its own, so a refresh the user asks
-// for, of one account's card or row (or `magpie quota refresh agy-tui
+// for, of one account's card or row (or `sparrow quota refresh agy-tui
 // <account>`), reads that account and no other; one naming no account
 // reads each. Between refreshes each account's card and row show the
 // reading kept, as of its refresh, or that a refresh reads it; nothing
@@ -142,10 +142,10 @@ func TestAgyTUIUsageReadWhenAsked(t *testing.T) {
 
 	// the CLI's refresh of b reads b alone
 	if qs := RefreshReport(ctx, card, b, time.Now()); len(qs) != 1 {
-		t.Fatalf("magpie quota refresh agy-tui %s answered %+v", b, qs)
+		t.Fatalf("sparrow quota refresh agy-tui %s answered %+v", b, qs)
 	}
 	if got := reads(); !slices.Equal(got, []string{a, b}) {
-		t.Fatalf("magpie quota refresh agy-tui %s read %q", b, got)
+		t.Fatalf("sparrow quota refresh agy-tui %s read %q", b, got)
 	}
 
 	// a refresh naming no account reads each
@@ -166,7 +166,7 @@ func TestAgyTUIUsageReadWhenAsked(t *testing.T) {
 	if !UsageReadWhenAsked(card) || UsageReadWhenAsked(PluginID("antigravity")) {
 		t.Fatal("UsageReadWhenAsked doesn't tell agy-tui's card")
 	}
-	if why := UsageUnread("plugin:" + agyTUIID); !strings.Contains(why, "magpie quota refresh agy-tui") {
+	if why := UsageUnread("plugin:" + agyTUIID); !strings.Contains(why, "sparrow quota refresh agy-tui") {
 		t.Fatalf("UsageUnread for agy-tui: %q", why)
 	}
 }

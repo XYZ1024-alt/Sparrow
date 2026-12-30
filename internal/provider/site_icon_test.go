@@ -190,7 +190,7 @@ func TestSiteAskedThroughProxy(t *testing.T) {
 		mu.Unlock()
 		for name, v := range r.Header {
 			switch {
-			case name == "User-Agent" && slices.Equal(v, []string{"magpie"}), name == "Accept", name == "Accept-Encoding":
+			case name == "User-Agent" && slices.Equal(v, []string{"sparrow"}), name == "Accept", name == "Accept-Encoding":
 			case name == "Referer" && r.Host == "www.example.com" && slices.Equal(v, []string{"https://example.com/"}): // Go's, of the site's own redirect
 			default:
 				t.Errorf("%s%s was sent %s: %q", r.Host, r.URL, name, v)

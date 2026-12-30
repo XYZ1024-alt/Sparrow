@@ -22,7 +22,7 @@ import (
 // already read sessions keeps reading them all.
 
 // ErrNotRead: the session's agent is one magpie may not read.
-var ErrNotRead = errors.New("magpie is not allowed to read this agent's sessions (Settings, Sessions)")
+var ErrNotRead = errors.New("sparrow is not allowed to read this agent's sessions (Settings, Sessions)")
 
 // settled is the decision SettleReads made this run, so a fresh install
 // that couldn't save it (settings.json unreadable) still reads nothing,

@@ -767,11 +767,11 @@ func codexShapeOf(raw []byte) codexItemShape {
 func codexInputWhence(s *codexTurnShape, n int, rebuilt bool) string {
 	switch {
 	case s.placed && placedNoReasoning(s.input[n]):
-		return "the item a placeholder magpie put in, not the client's"
+		return "the item a placeholder sparrow put in, not the client's"
 	case rebuilt:
-		return "the input rebuilt by magpie"
+		return "the input rebuilt by sparrow"
 	case s.placed:
-		return "the client's input with placeholder reasoning magpie put in"
+		return "the client's input with placeholder reasoning sparrow put in"
 	}
 	return "the input as the client sent it"
 }

@@ -106,7 +106,7 @@ func mistralKeyKind(ctx context.Context, key string) (string, error) {
 // (@magpie-community/opencode-mistral-vibe-auth) serves the plan through
 // vibe-acp, on the Vibe month.
 const (
-	mistralDirectName = "Requests from magpie"
+	mistralDirectName = "Requests from sparrow"
 	mistralDirectSays = "Count toward API · Month from 12-01"
 	// the row's link to the plugin (QuotaWindow.Plugin), for a user who
 	// has the Vibe month to spend and no way to it yet

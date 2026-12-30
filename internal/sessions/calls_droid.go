@@ -42,7 +42,7 @@ import (
 
 // droidGateway is how the id of a model magpie wrote into droid's
 // settings begins.
-const droidGateway = "custom:magpie/"
+const droidGateway = "custom:sparrow/"
 
 // droidCallSettings are a session's settings as its calls are read.
 type droidCallSettings struct {

@@ -17,7 +17,7 @@ import (
 // A remote magpie's gateway keys (#1547, PennyVibe): a computer that uses
 // another magpie with a gateway key that magpie gave it saw the other
 // magpie's subscriptions on its Usage page, but not what the key itself
-// may still spend there. Each key of a remote-magpie provider now has a
+// may still spend there. Each key of a remote-sparrow provider now has a
 // card of its own: its limit, what it used and has left of it, the period
 // and when it resets, or "no limit".
 //
@@ -27,7 +27,7 @@ import (
 // a key never sees another key's numbers, here or there.
 
 // RemoteKeyLimitPath is the gateway's answer of the calling key's limit.
-const RemoteKeyLimitPath = "/v1/magpie/limit"
+const RemoteKeyLimitPath = "/v1/sparrow/limit"
 
 // remoteKeyCard is the card id the keys' cards go under, after the
 // remote's ("office/~keys"): no provider id has a "~", so it never meets
@@ -35,7 +35,7 @@ const RemoteKeyLimitPath = "/v1/magpie/limit"
 const remoteKeyCard = "~keys"
 
 // errRemoteNoKeyLimit is a remote magpie too old to tell a key its limit.
-const errRemoteNoKeyLimit = "remote magpie is too old to tell this key's limit; update magpie on that computer"
+const errRemoteNoKeyLimit = "remote sparrow is too old to tell this key's limit; update sparrow on that computer"
 
 // GatewayKeyLimit is a remote gateway key's limit as its card carries it.
 // Windows on the card show each cap; this says what they don't.
@@ -180,7 +180,7 @@ func remoteKeyCardOf(ctx context.Context, p Provider, name, key string, fresh bo
 		c.Unlock()
 	}
 	from := remoteName(p)
-	q := SubscriptionQuota{Provider: p.ID + "/" + remoteKeyCard, Name: from, Icon: "magpie", User: name, Kind: "plan", From: from, Windows: []QuotaWindow{}}
+	q := SubscriptionQuota{Provider: p.ID + "/" + remoteKeyCard, Name: from, Icon: "sparrow", User: name, Kind: "plan", From: from, Windows: []QuotaWindow{}}
 	if r.got == nil {
 		q.Error = r.err
 		return q
@@ -409,7 +409,7 @@ func askRemoteKeyLimit(ctx context.Context, p Provider, key string) (*remoteKeyA
 	if err := json.Unmarshal(b, &a); err != nil || a.Limited == nil {
 		// not the answer of a magpie's keyLimit: something else at that
 		// address, or a reply cut short
-		return nil, fmt.Errorf("%s answered its key's limit in a form magpie doesn't read", remoteName(p))
+		return nil, fmt.Errorf("%s answered its key's limit in a form sparrow doesn't read", remoteName(p))
 	}
 	return &a, nil
 }
@@ -417,7 +417,7 @@ func askRemoteKeyLimit(ctx context.Context, p Provider, key string) (*remoteKeyA
 // RemoteKeyFull is whether every key p uses may use all of the magpie it
 // reaches, as that magpie's owner does (the gateway's fullCaller): no
 // budget, models, accounts or MCP servers it is held to, not read-only,
-// issued or expiring. A Remote magpie added with such keys is the user's
+// issued or expiring. A Remote sparrow added with such keys is the user's
 // own hub, and takes its MCP servers, skills and prompts at once
 // (library.AddedRemote; starballl on X). A magpie that can't say, or
 // can't be reached, is not: unknown is not full.

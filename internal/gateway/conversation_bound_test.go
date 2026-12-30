@@ -89,7 +89,7 @@ func boundMaps() []boundMap {
 	inRules := func(f func()) { locked(&turnRules, turnRules.Unlock, f) }
 	inSeals := func(f func()) { locked(&refusedSeals, refusedSeals.Unlock, f) }
 	inOverflow := func(f func()) { locked(&overflowLearned, overflowLearned.Unlock, f) }
-	forkAt := func(i int) string { return fmt.Sprintf("cc/m|magpie-history-%06d", i) }
+	forkAt := func(i int) string { return fmt.Sprintf("cc/m|sparrow-history-%06d", i) }
 	return []boundMap{
 		{
 			name: "sticks", key: stickAt,
@@ -114,7 +114,7 @@ func boundMaps() []boundMap {
 					sticks.m[stickAt(i)] = stick{rest: "a", who: c.who(), model: "m", turn: 1, at: time.Now()}
 				})
 				in := http.Header{}
-				in.Set("X-Magpie-Session", fmt.Sprintf("ses-%06d", i))
+				in.Set("X-Sparrow-Session", fmt.Sprintf("ses-%06d", i))
 				strictStick("cc/m", in, stickAt(i), fmt.Appendf(nil, `{"messages":[{"role":"user","content":"open %d"},{"role":"assistant","content":"reply"},{"role":"user","content":"next"}]}`, i))
 			},
 			// strictStick names the history by its own hash

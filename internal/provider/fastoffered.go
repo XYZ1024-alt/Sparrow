@@ -48,7 +48,7 @@ func setModelFastOffered(ref string, on bool) (bool, error) {
 	}
 	key := p.ID + "/" + model
 	if on && !FastOfferable(*p) {
-		return false, fmt.Errorf("%s is not asked on an OpenAI API of an address magpie was given, so magpie can't offer Fast on it", key)
+		return false, fmt.Errorf("%s is not asked on an OpenAI API of an address sparrow was given, so sparrow can't offer Fast on it", key)
 	}
 	s := settings.Load()
 	if s.ModelFastOffered[key] == on {

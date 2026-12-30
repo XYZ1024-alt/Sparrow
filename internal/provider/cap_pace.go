@@ -359,7 +359,7 @@ func windowsToCap(id, ref string, windows []string) (p *Provider, k string, ws [
 		return nil, "", nil, err
 	}
 	if !p.TakesUsageCap() {
-		return nil, "", nil, fmt.Errorf("%s has keys with no usage windows magpie reads, not subscription accounts with windows to cap", p.Name)
+		return nil, "", nil, fmt.Errorf("%s has keys with no usage windows sparrow reads, not subscription accounts with windows to cap", p.Name)
 	}
 	r, ok := p.accountRef(ref)
 	if !ok {

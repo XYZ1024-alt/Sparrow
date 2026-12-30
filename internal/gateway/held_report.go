@@ -121,9 +121,9 @@ func HeldReport(name string) (string, error) {
 // heldReport is the report of u's request, held for held and stopped.
 func (s *Server) heldReport(u *unroutedHold, held time.Duration, status int, who, asked, where string, own heldStack) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "magpie held a request before routing it, and stopped it with %d\n\n", status)
+	fmt.Fprintf(&b, "sparrow held a request before routing it, and stopped it with %d\n\n", status)
 	fmt.Fprintf(&b, "time: %s\n", time.Now().UTC().Format(time.RFC3339))
-	fmt.Fprintf(&b, "magpie: %s (%s/%s, served by %s)\n", cmpOr(Version, "dev"), runtime.GOOS, runtime.GOARCH, cmpOr(Serves, "?"))
+	fmt.Fprintf(&b, "sparrow: %s (%s/%s, served by %s)\n", cmpOr(Version, "dev"), runtime.GOOS, runtime.GOARCH, cmpOr(Serves, "?"))
 	fmt.Fprintf(&b, "request: %s %s\n", u.r.Method, u.r.URL.Path)
 	fmt.Fprintf(&b, "model: %s\n", cmpOr(asked, "? (not read yet)"))
 	fmt.Fprintf(&b, "agent: %s\n", who)
@@ -134,7 +134,7 @@ func (s *Server) heldReport(u *unroutedHold, held time.Duration, status int, who
 	// (stoodStill); not counted against the request
 	stood := "none"
 	if d := u.stood(); d > 0 {
-		stood = d.Round(100*time.Millisecond).String() + " (magpie's timers fired that late: the computer asleep, or magpie given no CPU; not counted)"
+		stood = d.Round(100*time.Millisecond).String() + " (sparrow's timers fired that late: the computer asleep, or sparrow given no CPU; not counted)"
 	}
 	fmt.Fprintf(&b, "stood still: %s\n", stood)
 	// the step that held it, by name, though it is no wait magpie knows

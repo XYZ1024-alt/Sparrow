@@ -84,7 +84,7 @@ func FollowEdits(ctx context.Context, every func() time.Duration) func() {
 			}
 			last = sum
 			if !validProviders(b) {
-				log.Printf("%s was edited outside magpie and doesn't parse: magpie runs on its last good copy and saves nothing over it until it is fixed", path)
+				log.Printf("%s was edited outside sparrow and doesn't parse: sparrow runs on its last good copy and saves nothing over it until it is fixed", path)
 				continue
 			}
 			// The bytes changed even if filememo's time and size did not.

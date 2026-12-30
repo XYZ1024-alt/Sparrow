@@ -33,7 +33,7 @@ func (s *syncBuf) count(sub string) int {
 }
 
 // plugins#1712: a plugin whose models hook threw the same error on every
-// refresh (magpie-gemini-web with every account turned off) logged it
+// refresh (sparrow-gemini-web with every account turned off) logged it
 // every half hour, 210 lines in four days. It is logged once while it
 // stays the same, and again once a list came in and it failed anew;
 // the editor is told it every time.

@@ -138,7 +138,7 @@ func ExportLogins(agent, format string, users []string) (ExportResult, error) {
 		if err != nil {
 			return ExportResult{}, err
 		}
-		res.Files = []ExportFile{{Name: "magpie-sub2api-" + agent + ".json", Data: append(b, '\n')}}
+		res.Files = []ExportFile{{Name: "sparrow-sub2api-" + agent + ".json", Data: append(b, '\n')}}
 	default:
 		used := map[string]bool{}
 		for _, a := range accts {

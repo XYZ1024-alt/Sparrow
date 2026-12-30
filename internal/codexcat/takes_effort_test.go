@@ -24,7 +24,7 @@ func TestTakesEffortReadsTheCacheOnChange(t *testing.T) {
 	path := filepath.Join(home, ".codex", "models_cache.json")
 	write := func(level string, at time.Time) {
 		var b strings.Builder
-		fmt.Fprintf(&b, `{"etag":"e","models":[{"slug":"gpt-6.1-sol","default_reasoning_level":%q},{"slug":"magpie/x","description":"X via magpie","default_reasoning_level":"high"}`, level)
+		fmt.Fprintf(&b, `{"etag":"e","models":[{"slug":"gpt-6.1-sol","default_reasoning_level":%q},{"slug":"magpie/x","description":"X via sparrow","default_reasoning_level":"high"}`, level)
 		for i := range 300 {
 			fmt.Fprintf(&b, `,{"slug":"m-%d","description":"%s","default_reasoning_level":"medium"}`, i, strings.Repeat("words ", 40))
 		}

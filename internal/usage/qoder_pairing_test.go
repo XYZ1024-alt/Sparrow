@@ -119,7 +119,7 @@ func TestMagpieOnlyModels(t *testing.T) {
 		"group/cheap-model":          true,
 		"group/deepseek-flash-group": true,
 		"Group/Cheap":                true,
-		"magpie/group/cheap-model":   true,
+		"sparrow/group/cheap-model":  true,
 		"group/":                     false,
 		"groupthink/x":               false,
 		"my-group/x":                 false,

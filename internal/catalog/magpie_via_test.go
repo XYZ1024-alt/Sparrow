@@ -33,11 +33,11 @@ func TestFetchLeavesOutWhatCameFromHere(t *testing.T) {
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(rw, `{"object":"list","data":[
-		  {"id":"up/m1","magpie_via":["peer"]},
-		  {"id":"back/own/m1","magpie_via":%s},
-		  {"id":"own/m2","magpie_via":%s},
-		  {"id":"rem/own/m2","magpie_via":%s},
-		  {"id":"far/m3","magpie_via":%s},
+		  {"id":"up/m1","sparrow_via":["peer"]},
+		  {"id":"back/own/m1","sparrow_via":%s},
+		  {"id":"own/m2","sparrow_via":%s},
+		  {"id":"rem/own/m2","sparrow_via":%s},
+		  {"id":"far/m3","sparrow_via":%s},
 		  {"id":"old/m4"}]}`, q([]string{self, "peer"}), q([]string{self}), q([]string{self, self}), q(long))
 	}))
 	defer srv.Close()
@@ -90,7 +90,7 @@ func TestLoopsOnARepeatedMagpie(t *testing.T) {
 }
 
 // A routing group of another magpie's list says its members' providers
-// (magpie_cards): kept as told, less what can't be a provider path and
+// (sparrow_cards): kept as told, less what can't be a provider path and
 // past maxCards; told empty is told, and a magpie before the field tells
 // nothing (huige545 on X).
 func TestFetchKeepsGroupCards(t *testing.T) {
@@ -100,10 +100,10 @@ func TestFetchKeepsGroupCards(t *testing.T) {
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(rw, `{"object":"list","data":[
-		  {"id":"group/a","magpie_by":"routing group","magpie_cards":["codex"," home/claude ","","a//b","/x","codex"]},
-		  {"id":"group/none","magpie_by":"routing group","magpie_cards":[]},
-		  {"id":"group/many","magpie_by":"routing group","magpie_cards":[%s]},
-		  {"id":"group/old","magpie_by":"routing group"},
+		  {"id":"group/a","sparrow_by":"routing group","sparrow_cards":["codex"," home/claude ","","a//b","/x","codex"]},
+		  {"id":"group/none","sparrow_by":"routing group","sparrow_cards":[]},
+		  {"id":"group/many","sparrow_by":"routing group","sparrow_cards":[%s]},
+		  {"id":"group/old","sparrow_by":"routing group"},
 		  {"id":"zhipu/glm-5"}]}`, strings.Join(many, ","))
 	}))
 	defer srv.Close()
@@ -132,17 +132,17 @@ func TestFetchKeepsGroupCards(t *testing.T) {
 }
 
 // Another magpie's list names the logo of the server that runs a model
-// there (magpie_local): kept as a logo's name, "generic" for a value no
+// there (sparrow_local): kept as a logo's name, "generic" for a value no
 // logo is named like, and an odd value loses neither the model nor the
 // list (maohy915 on X).
 func TestFetchKeepsLocalServer(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
 		io.WriteString(rw, `{"object":"list","data":[
-		  {"id":"ollama/qwen3:8b","magpie_by":"Ollama","magpie_local":"ollama"},
-		  {"id":"mlx/m","magpie_by":"MLX-Serve","magpie_local":" mlx-serve "},
-		  {"id":"odd/a","magpie_local":"file:../../x.png"},
-		  {"id":"odd/b","magpie_local":7},
-		  {"id":"zhipu/glm-5","magpie_by":"Zhipu"}]}`)
+		  {"id":"ollama/qwen3:8b","sparrow_by":"Ollama","sparrow_local":"ollama"},
+		  {"id":"mlx/m","sparrow_by":"MLX-Serve","sparrow_local":" mlx-serve "},
+		  {"id":"odd/a","sparrow_local":"file:../../x.png"},
+		  {"id":"odd/b","sparrow_local":7},
+		  {"id":"zhipu/glm-5","sparrow_by":"Zhipu"}]}`)
 	}))
 	defer srv.Close()
 	ms, _, err := FetchAt(context.Background(), srv.URL+"/v1", "k", false, nil)

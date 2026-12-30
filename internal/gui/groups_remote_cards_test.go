@@ -16,7 +16,7 @@ import (
 
 // baranwang on X: a routing group showed each member's subscription
 // quota, but none for a member another computer's magpie serves (a
-// Remote magpie provider). Each such member now names the cards it is
+// Remote sparrow provider). Each such member now names the cards it is
 // served by there (memberJSON.Cards): the remote's id, a slash and the
 // provider path of the model as the remote lists it, which is the id the
 // remote's cards have here (/api/usage/quotas, through RemoteCards). The
@@ -30,7 +30,7 @@ func TestGroupMemberOnARemoteNamesItsCards(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	var asked atomic.Int32
 	remote := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") != "Bearer sk-magpie-office" && r.Header.Get("X-Api-Key") != "sk-magpie-office" {
+		if r.Header.Get("Authorization") != "Bearer sk-sparrow-office" && r.Header.Get("X-Api-Key") != "sk-sparrow-office" {
 			w.WriteHeader(http.StatusUnauthorized)
 			return
 		}
@@ -50,7 +50,7 @@ func TestGroupMemberOnARemoteNamesItsCards(t *testing.T) {
 	t.Cleanup(remote.Close)
 	t.Cleanup(provider.ForgetRemoteCardsForTest)
 	provider.ForgetRemoteCardsForTest()
-	if err := provider.Save(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-office", Chat: remote.URL}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-office", Chat: remote.URL}); err != nil {
 		t.Fatal(err)
 	}
 	if err := provider.Save(provider.Provider{ID: "a", Name: "A", Key: "ka", Chat: "http://127.0.0.1:1/v1", Models: []string{"gpt-6"}}); err != nil {
@@ -136,6 +136,6 @@ func TestGroupMemberOnARemoteNamesItsCards(t *testing.T) {
 		t.Errorf("a remote's group: %q", c)
 	}
 	if a, _ := provider.Find("a"); provider.RemoteCardOf(*a, "x/y") != "" {
-		t.Error("a provider that is no Remote magpie named cards")
+		t.Error("a provider that is no Remote sparrow named cards")
 	}
 }

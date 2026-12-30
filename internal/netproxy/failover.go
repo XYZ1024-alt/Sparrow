@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// A Remote magpie reached by more than one way to the same computer
+// A Remote sparrow reached by more than one way to the same computer
 // (evjohnicu on X: the home network's address, Tailscale's and
 // EasyTier's): WithFailover names its addresses, the one in the base URL
 // first. A request to one of them goes first to the one that last
@@ -54,7 +54,7 @@ func WithVouch(ctx context.Context, v Vouch) context.Context {
 type errUnvouched struct{ root string }
 
 func (e errUnvouched) Error() string {
-	return e.root + " did not prove it is this Remote magpie (it holds no gateway key of this provider's), so it was sent nothing"
+	return e.root + " did not prove it is this Remote sparrow (it holds no gateway key of this provider's), so it was sent nothing"
 }
 
 type failover struct {

@@ -13,12 +13,12 @@ import (
 // CacheListings says of each model what CacheEntries does, the ones magpie
 // added left out, and a field of the wrong type read as missing.
 func TestCacheListingsAgreeWithEntries(t *testing.T) {
-	home := v1Home(t, `{"etag":"W/\"a+magpie-0011\"","models":[
+	home := v1Home(t, `{"etag":"W/\"a+sparrow-0011\"","models":[
 		{"slug":"gpt-6","display_name":"GPT-6","priority":2,"visibility":"list","context_window":272000,"max_context_window":872000,"auto_compact_token_limit":200000},
 		{"slug":"gpt-hide","display_name":"Hidden","priority":9,"visibility":"hide"},
 		{"slug":"odd","display_name":7,"priority":"first","visibility":true,"context_window":"272K","auto_compact_token_limit":null},
 		{"slug":"relay/glm-5","display_name":"GLM-5","priority":30,"visibility":"list"},
-		{"slug":"mine","description":"Mine via magpie","visibility":"list"},
+		{"slug":"mine","description":"Mine via sparrow","visibility":"list"},
 		{"display_name":"no slug"}]}`)
 	entries, listed := CacheEntries(), CacheListings()
 	if len(listed) != len(entries) || len(listed) != 3 {

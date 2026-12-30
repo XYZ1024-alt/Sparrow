@@ -20,7 +20,7 @@ import "testing"
 // their blocks (12-26) marked a chunk in request_page.go, and moved what
 // only asks the rows out of it to request_query.go: a page's sums and
 // pairings no longer move the key.
-const rowSourceKey = "source 665ff7eff0287aa42dbf8bcc2bc8646f9faf19286789a8176776b22c977b0777"
+const rowSourceKey = "source 06cb9acbc8651dea1edef1b5566c3ca056c454e94327c6d37f4ee5461ce3422c"
 
 // When this is red, the change touched a file in rowSource's go:embed.
 // Move the change out of it if it can live elsewhere (log_index.go and

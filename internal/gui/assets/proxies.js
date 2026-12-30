@@ -251,7 +251,7 @@ function proxyFormRow(done) {
     f.busy = ssh;
     if (ssh) renderSettings();
     let id = f.id;
-    writingPrefs(api("proxies/save", b, (h) => { id = h.get("X-Magpie-Proxy") || id; }))
+    writingPrefs(api("proxies/save", b, (h) => { id = h.get("X-Sparrow-Proxy") || id; }))
       .then((ns) => done(ns, id))
       .catch((e) => { f.busy = false; f.err = e.proxy ? proxyWhy(e.proxy) : t(e.message); renderSettings(); });
   };
@@ -315,7 +315,7 @@ function proxyGroupRow(done) {
       return renderSettings();
     }
     let id = f.id;
-    writingPrefs(api("proxies/save", { id: f.id, name: f.name.trim(), members: f.members, mode: f.mode || "" }, (h) => { id = h.get("X-Magpie-Proxy") || id; }))
+    writingPrefs(api("proxies/save", { id: f.id, name: f.name.trim(), members: f.members, mode: f.mode || "" }, (h) => { id = h.get("X-Sparrow-Proxy") || id; }))
       .then((ns) => done(ns, id))
       .catch((e) => { f.err = t(e.message); renderSettings(); });
   };

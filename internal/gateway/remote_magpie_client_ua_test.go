@@ -18,7 +18,7 @@ import (
 
 // Claude Code's and Codex's requests, through this magpie, reach a Remote
 // magpie as magpie's own (linkaww: #179's copy of Claude Code's headers put
-// claude-cli/… over magpie/…, so the remote, which takes X-Magpie-* from a
+// claude-cli/… over magpie/…, so the remote, which takes X-Sparrow-* from a
 // magpie alone, dropped the cache lifetime, the agent, the computer, the
 // hops and the agent's User-Agent). The remote takes each of them, and
 // still sends its relay the agent's own client headers (#179) and ?beta=true.
@@ -124,7 +124,7 @@ func TestRemoteMagpieTakesClientsHeaders(t *testing.T) {
 				t.Errorf("the relay was sent x-app %q, query %q", atRelay.Header.Get("X-App"), atRelay.URL.RawQuery)
 			}
 			for k := range atRelay.Header {
-				if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+				if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 					t.Errorf("the relay was sent %s", k)
 				}
 			}

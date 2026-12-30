@@ -33,7 +33,7 @@ func agySubagentPick(r *http.Request, agent string, proto provider.Protocol, nam
 	}
 	pick := &SubagentPick{Asked: named, To: to}
 	if _, off := idOff(to); off {
-		pick.Kept = "it is disabled in magpie"
+		pick.Kept = "it is disabled in sparrow"
 		return pick
 	}
 	if why := provider.Unserved(to); why != "" {

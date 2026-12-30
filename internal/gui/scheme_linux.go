@@ -31,7 +31,7 @@ func dataHome() string {
 	return filepath.Join(home, ".local", "share")
 }
 
-// registerScheme makes magpie:// links open this executable: a desktop
+// registerScheme makes sparrow:// links open this executable: a desktop
 // entry that claims the scheme, then the desktop's default for it. The
 // entry also binds magpie's windows to it (StartupWMClass) and has its icon
 // installed beside it. An entry that already runs this executable, claims
@@ -56,7 +56,7 @@ func registerScheme() error {
 	dir := filepath.Join(data, "applications")
 	path := filepath.Join(dir, "sparrow.desktop")
 	run, entry := schemeEntry(exe)
-	if old, err := os.ReadFile(path); err == nil && strings.Contains(string(old), run) && strings.Contains(string(old), "x-scheme-handler/magpie") &&
+	if old, err := os.ReadFile(path); err == nil && strings.Contains(string(old), run) && strings.Contains(string(old), "x-scheme-handler/sparrow") &&
 		strings.Contains(string(old), "\nStartupWMClass="+programName+"\n") {
 		return iconErr
 	}
@@ -67,7 +67,7 @@ func registerScheme() error {
 		return err
 	}
 	_ = proc.Command("update-desktop-database", dir).Run()
-	return errors.Join(iconErr, proc.Command("xdg-mime", "default", "sparrow.desktop", "x-scheme-handler/magpie").Run())
+	return errors.Join(iconErr, proc.Command("xdg-mime", "default", "sparrow.desktop", "x-scheme-handler/sparrow").Run())
 }
 
 // schemeEntry is the desktop entry that starts exe, and its Exec line.
@@ -81,7 +81,7 @@ Comment=Every agent's model. One place.
 Icon=sparrow
 StartupWMClass=` + programName + `
 Categories=Development;Utility;
-MimeType=x-scheme-handler/magpie;
+MimeType=x-scheme-handler/sparrow;
 Terminal=false
 `
 }

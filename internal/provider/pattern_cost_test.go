@@ -114,7 +114,7 @@ func TestSharedGroupWithEndlessWork(t *testing.T) {
 		"a program of 40000":     {Match: []string{"re:custom/" + big}},
 		"one of the free":        {Match: []string{"free:re:custom/" + big}},
 		"as a member":            {Members: []string{"re:custom/" + big}},
-		"one after magpie/":      {Match: []string{"magpie/re:custom/" + big}},
+		"one after magpie/":      {Match: []string{"sparrow/re:custom/" + big}},
 		"nested without end":     {Match: []string{"re:" + strings.Repeat("(", 100_000) + strings.Repeat(")", 100_000)}},
 		"many that backtrack":    {Match: strings.Fields("re:(?!a)x re:(?!b)x re:(?!c)x re:(?!d)x re:(?!e)x re:(?!f)x re:(?!g)x re:(?!h)x")},
 		"a condition of 40000":   {Members: []string{"custom/some-models-long-name-1"}, Rules: matches(big)},

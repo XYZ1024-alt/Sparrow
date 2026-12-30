@@ -240,7 +240,7 @@ func TestPluginPageServiceProxied(t *testing.T) {
 		return res
 	}
 
-	res := get(base, "Cookie", "magpie_web_3430=the-window", "Origin", "null")
+	res := get(base, "Cookie", "sparrow_web_3430=the-window", "Origin", "null")
 	body, _ := io.ReadAll(res.Body)
 	if res.StatusCode != 200 || !strings.Contains(string(body), "<title>chat</title>") {
 		t.Fatalf("the service's page: %d %s", res.StatusCode, body)

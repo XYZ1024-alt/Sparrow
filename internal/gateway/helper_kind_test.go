@@ -26,9 +26,9 @@ func TestClaudeHelperRequestsAreLabelled(t *testing.T) {
 		{"classifier", autoModeAsk("m1"), "claude-cli/2.1.310 (external, cli)", "", "auto_mode_check_inferred"},
 		{"printed by a tool", printed, "claude-cli/2.1.310 (external, cli)", "", ""},
 		{"a chat", chat, "claude-cli/2.1.310 (external, cli)", "", ""},
-		{"relayed summary", summary, "magpie/1", "claude-cli/2.1.310", "agent_summary_inferred"},
-		{"relayed classifier", autoModeAsk("m1"), "magpie/1", "claude-cli/2.1.310", "auto_mode_check_inferred"},
-		{"relayed non-Claude client", summary, "magpie/1", "curl/8", ""},
+		{"relayed summary", summary, "sparrow/1", "claude-cli/2.1.310", "agent_summary_inferred"},
+		{"relayed classifier", autoModeAsk("m1"), "sparrow/1", "claude-cli/2.1.310", "auto_mode_check_inferred"},
+		{"relayed non-Claude client", summary, "sparrow/1", "curl/8", ""},
 		{"forwarded header on direct request", autoModeAsk("m1"), "curl/8", "claude-cli/2.1.310", ""},
 		{"another agent's summary", summary, "curl/8", "", ""},
 	} {

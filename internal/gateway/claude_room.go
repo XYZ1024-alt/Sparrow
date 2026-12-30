@@ -61,7 +61,7 @@ func claudeNoRoom(status int, body []byte) bool {
 
 func (e *claudeFull) Error() string {
 	return fmt.Sprintf("%d "+claudeNoRoomSaid+" (%s); none ended within %s. "+
-		"Set how many may run with `magpie claude-code runs N` (claudeRunsMost in settings.json)",
+		"Set how many may run with `sparrow claude-code runs N` (claudeRunsMost in settings.json)",
 		e.live, e.why, e.waited)
 }
 
@@ -275,7 +275,7 @@ func letGoForRoom(most int) bool {
 		b.mu.Unlock()
 		return true
 	})
-	why := "magpie let it go to make room for another Claude Code (" + strconv.Itoa(most) + " may run at once)"
+	why := "sparrow let it go to make room for another Claude Code (" + strconv.Itoa(most) + " may run at once)"
 	if idle != nil {
 		b := idleBridge
 		b.mu.Lock()

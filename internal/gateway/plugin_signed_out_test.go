@@ -71,7 +71,7 @@ func TestPluginSignedOutLeavesThePool(t *testing.T) {
 		t.Fatal(err)
 	}
 	// "revoked": the fake's renewal is turned away, its plugin saying
-	// the sign-in expired (X-Magpie-Sign-In), which the host answers 502
+	// the sign-in expired (X-Sparrow-Sign-In), which the host answers 502
 	for _, team := range []string{"a", "revoked", "b", "c"} {
 		st, err := provider.StartPluginSignIn("fakeco", 1, map[string]string{"where": "work", "team": team})
 		if err != nil {

@@ -43,7 +43,7 @@ func setModelSystemPrompt(ref, text string) (bool, error) {
 	text = strings.TrimSpace(text)
 	if text != "" {
 		if !p.serves(model) {
-			return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+			return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 		}
 		if len(text) > maxModelSystemPrompt {
 			return false, fmt.Errorf("a model's system prompt is at most %d KB", maxModelSystemPrompt>>10)

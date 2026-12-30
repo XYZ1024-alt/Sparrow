@@ -10,7 +10,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-const winKey = `{"key":"sk-magpie-key-0123456789abcdef0123456789abcdef0123456789abcdef"}`
+const winKey = `{"key":"sk-sparrow-key-0123456789abcdef0123456789abcdef0123456789abcdef"}`
 
 // setPerms gives p the permissions aces says and no others.
 func setPerms(t *testing.T, p, aces string) {

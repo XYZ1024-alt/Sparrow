@@ -171,10 +171,10 @@ func TestCaptionKeepsEdgesOffWhileMaximised(t *testing.T) {
 	if err != nil {
 		t.Fatal("node is needed to run the page's script: ", err)
 	}
-	stub := `const said=[],heard=[];window._wails={setResizable:v=>said.push(v)};window.magpieCaption=m=>heard.push(m);`
+	stub := `const said=[],heard=[];window._wails={setResizable:v=>said.push(v)};window.sparrowCaption=m=>heard.push(m);`
 	ready := `window._wails.setResizable(true);` // what Wails runs once its script is ready
 	expect := func(edges, m bool) string {
-		return fmt.Sprintf(`if(said.at(-1)!==%t||heard.at(-1)!==%t||window.magpieMaximised!==%t){console.log(JSON.stringify({said,heard}));process.exit(1)}`, edges, m, m)
+		return fmt.Sprintf(`if(said.at(-1)!==%t||heard.at(-1)!==%t||window.sparrowMaximised!==%t){console.log(JSON.stringify({said,heard}));process.exit(1)}`, edges, m, m)
 	}
 	max, restored := captionJS(true), captionJS(false)
 	for name, js := range map[string]string{

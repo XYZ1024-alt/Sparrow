@@ -25,7 +25,7 @@ import (
 // at models/<it>:generateContent.
 
 // errNativeForm is a form magpie can't read while a model is disabled.
-var errNativeForm = errors.New("some models are disabled in magpie, and this form can't be read, so magpie can't tell whether it names one of them: nothing was sent")
+var errNativeForm = errors.New("some models are disabled in sparrow, and this form can't be read, so sparrow can't tell whether it names one of them: nothing was sent")
 
 // nativePathMost and nativeSegsMost are the longest path a disabled model is
 // looked for in: every run of its segments may be the model's id, so the
@@ -36,7 +36,7 @@ const (
 )
 
 // errNativePath is a longer path, while a model is disabled.
-var errNativePath = errors.New("some models are disabled in magpie, and this path is too long for magpie to tell whether it names one of them: nothing was sent")
+var errNativePath = errors.New("some models are disabled in sparrow, and this path is too long for sparrow to tell whether it names one of them: nothing was sent")
 
 // nativeOff collects the refusal for a request to p's own API that names a
 // model the user turned off: "" while it names none.

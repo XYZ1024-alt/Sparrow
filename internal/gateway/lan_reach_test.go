@@ -103,8 +103,8 @@ func TestGroupPassesOverRemoteMagpieOnAnotherNetwork(t *testing.T) {
 		return nil
 	}
 	for _, p := range []provider.Provider{
-		{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-office", Chat: office.URL, Models: []string{"m"}},
-		{ID: "home", Name: "Home", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-home", Chat: home.URL, Models: []string{"m"}},
+		{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-office", Chat: office.URL, Models: []string{"m"}},
+		{ID: "home", Name: "Home", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-home", Chat: home.URL, Models: []string{"m"}},
 	} {
 		if err := provider.Save(p); err != nil {
 			t.Fatal(err)
@@ -145,7 +145,7 @@ func TestGroupPassesOverRemoteMagpieOnAnotherNetwork(t *testing.T) {
 	}
 }
 
-// A Remote magpie that took a connection when it was last asked, and
+// A Remote sparrow that took a connection when it was last asked, and
 // whose connection fails now (its computer left the network, or this one
 // did between two checks), isn't rested for it: the next member answers,
 // and the one that failed is passed over without being dialled again
@@ -171,8 +171,8 @@ func TestRemoteMagpieConnectFailureIsNotRested(t *testing.T) {
 	}
 	// nothing listens on port 1: the real connection is refused
 	for _, p := range []provider.Provider{
-		{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-office", Chat: "http://127.0.0.1:1", Models: []string{"m"}},
-		{ID: "home", Name: "Home", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-home", Chat: home.URL, Models: []string{"m"}},
+		{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-office", Chat: "http://127.0.0.1:1", Models: []string{"m"}},
+		{ID: "home", Name: "Home", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-home", Chat: home.URL, Models: []string{"m"}},
 	} {
 		if err := provider.Save(p); err != nil {
 			t.Fatal(err)
@@ -204,7 +204,7 @@ func TestRemoteMagpieConnectFailureIsNotRested(t *testing.T) {
 	}
 }
 
-// What is judged: a Remote magpie at a private address or a .local name,
+// What is judged: a Remote sparrow at a private address or a .local name,
 // not through a proxy of its own; never a cloud provider, a public
 // address, a name, or this computer.
 func TestReachJudgesRemoteMagpiesOnPrivateNetworksAlone(t *testing.T) {

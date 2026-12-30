@@ -9,12 +9,12 @@ import (
 // When the user last changed each provider (Provider.Edited) is what a
 // sync that finds a provider changed on two computers goes by (davsync).
 // providers.json's own time said nothing of it: magpie writes the file by
-// itself too, a Remote magpie's list fetched every 10 minutes moving gone
+// itself too, a Remote sparrow's list fetched every 10 minutes moving gone
 // picks into Delisted (dropGonePicks) and taking new ones by a rule
 // (takeMatching), and that write made the computer that fetched look like
 // the one edited last. Its sync then put its older picks over the ones
 // the user had just made on the other computer (Luxzinw on X: two
-// computers on one Remote magpie). So store stamps a provider only on a
+// computers on one Remote sparrow). So store stamps a provider only on a
 // write that is the user's, and magpie's own writes say so.
 
 // stampMode is how store sets each provider's Edited.

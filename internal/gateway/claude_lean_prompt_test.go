@@ -124,7 +124,7 @@ func TestClaudeLeanPromptNotWithClientCacheMarks(t *testing.T) {
 	h, runs := newLeanHarness(t)
 	leanSetting(t, true)
 	h.post(`{"model":"claude-sonnet-5","max_tokens":100,"system":[{"type":"text","text":"Rules.","cache_control":{"type":"ephemeral"}}],"messages":[{"role":"user","content":"turn-one"}]}`,
-		"X-Magpie-Cache-Marks", "client")
+		"X-Sparrow-Cache-Marks", "client")
 	if r := told(t, runs(), "turn-one"); r.hasSys || !strings.Contains(r.log, "external_system_instructions") {
 		t.Fatalf("a client cache marks request was given a system prompt (%t):\n%s", r.hasSys, r.log)
 	}
@@ -152,7 +152,6 @@ func TestClaudeLeanPromptRunNotResumedAcrossTheSetting(t *testing.T) {
 		t.Fatalf("the turn after the setting went off was told a lean run:\n%s", r.log)
 	}
 }
-
 
 // A lean run's system prompt says where the caller's tools run when the
 // caller is elsewhere, as a run that keeps Claude Code's prompt is told
@@ -347,7 +346,7 @@ func TestClaudeCodeClientPromptIsNotSentTwice(t *testing.T) {
 	h.post(body("turn-no-rest", sdk, "\n"+opening+"\n\n"+security+"\n"), "User-Agent", sdkUA)
 
 	h.who = &caller{ua: sdkUA, relayed: true}
-	h.post(body("turn-relayed", sdk, main), "User-Agent", "magpie/0.1.2400")
+	h.post(body("turn-relayed", sdk, main), "User-Agent", "sparrow/0.1.2400")
 
 	for say, prompt := range lean {
 		r := told(t, runs(), say)

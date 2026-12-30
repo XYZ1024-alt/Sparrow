@@ -180,13 +180,13 @@ func TestSiblingConversationMapsBoundedInMemory(t *testing.T) {
 		for i := range sticksKept * 2 {
 			k := fmt.Sprintf("cc/m|ses-%05d", i)
 			sticks.m[k] = stick{rest: "a", who: "a#k1", model: "m", at: base.Add(time.Duration(i) * time.Millisecond)}
-			sticks.forks[fmt.Sprintf("cc/m|magpie-history-%05d", i)] = k
+			sticks.forks[fmt.Sprintf("cc/m|sparrow-history-%05d", i)] = k
 		}
 		sticks.m["cc/m|ses-latest"] = stick{rest: "a", who: "a#k2", model: "m", at: time.Now()}
 		sticks.Unlock()
 
 		in := http.Header{}
-		in.Set("X-Magpie-Session", "ses-latest")
+		in.Set("X-Sparrow-Session", "ses-latest")
 		written := []byte(`{"messages":[{"role":"user","content":"open latest"},{"role":"assistant","content":"reply latest"},{"role":"user","content":"next"}]}`)
 		if _, had, _ := strictStick("cc/m", in, "cc/m|ses-latest", written); !had {
 			t.Fatal("strictStick didn't find ses-latest")
@@ -194,7 +194,7 @@ func TestSiblingConversationMapsBoundedInMemory(t *testing.T) {
 
 		sticks.Lock()
 		got := len(sticks.forks)
-		_, hasOldest := sticks.forks["cc/m|magpie-history-00000"]
+		_, hasOldest := sticks.forks["cc/m|sparrow-history-00000"]
 		sticks.Unlock()
 		if got != sticksKept {
 			t.Fatalf("sticks.forks holds %d entries past %d, want %d", got, sticksKept*2, sticksKept)
@@ -204,7 +204,7 @@ func TestSiblingConversationMapsBoundedInMemory(t *testing.T) {
 		}
 
 		forkIn := http.Header{}
-		forkIn.Set("X-Magpie-Session", "ses-forked")
+		forkIn.Set("X-Sparrow-Session", "ses-forked")
 		if pst, had, forked := strictStick("cc/m", forkIn, "cc/m|ses-forked", written); !had || !forked || pst.who != "a#k2" {
 			t.Fatalf("fork of latest got had=%v forked=%v who=%q, want true true a#k2", had, forked, pst.who)
 		}

@@ -138,7 +138,7 @@ func SetAgentContexts(agent string, cs map[string]int) error {
 	}
 	clean := map[string]int{}
 	for k, n := range cs {
-		k = strings.TrimPrefix(strings.TrimSpace(k), "magpie/")
+		k = strings.TrimPrefix(strings.TrimSpace(k), "sparrow/")
 		switch {
 		case n < 0:
 			return errorf("a context window is a number of tokens, not %d", n)

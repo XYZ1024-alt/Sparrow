@@ -15,7 +15,7 @@ import (
 )
 
 // yuyong_id on Discord: magpie1 holds a Codex (ChatGPT) sign-in, magpie2
-// uses magpie1 as a Remote magpie, and magpie3 uses magpie2. magpie2
+// uses magpie1 as a Remote sparrow, and magpie3 uses magpie2. magpie2
 // showed magpie1's Codex card; magpie3 showed none of it, as magpie2
 // told another magpie only the cards of its own accounts. Every kind of
 // card magpie1 tells comes through to magpie3 now, named after both
@@ -29,7 +29,7 @@ func TestRemoteChainPassesOnCards(t *testing.T) {
 	var mu sync.Mutex
 	var refreshes []string
 	m1 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("x-api-key") != "sk-magpie-m1" {
+		if r.Header.Get("x-api-key") != "sk-sparrow-m1" {
 			w.WriteHeader(http.StatusUnauthorized)
 			return
 		}
@@ -53,10 +53,10 @@ func TestRemoteChainPassesOnCards(t *testing.T) {
 	}))
 	defer m1.Close()
 
-	// magpie2: this process's gateway, magpie1 its Remote magpie
+	// magpie2: this process's gateway, magpie1 its Remote sparrow
 	gw := httptest.NewServer(lanGuard(New().Handler()))
 	defer gw.Close()
-	if err := provider.Save(provider.Provider{ID: "m1", Name: "M1", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-m1", Chat: m1.URL}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "m1", Name: "M1", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-m1", Chat: m1.URL}); err != nil {
 		t.Fatal(err)
 	}
 	ctx := context.Background()
@@ -85,7 +85,7 @@ func TestRemoteChainPassesOnCards(t *testing.T) {
 	// what magpie2 tells magpie3, through its real handler
 	told := get(provider.RemoteCardsPath)
 
-	// magpie3: another magpie, with magpie2 as its Remote magpie, told
+	// magpie3: another magpie, with magpie2 as its Remote sparrow, told
 	// what magpie2's gateway told
 	defer catalog.SetSelfForTest("m3")()
 	m2 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -98,12 +98,12 @@ func TestRemoteChainPassesOnCards(t *testing.T) {
 	defer m2.Close()
 	// one process plays both magpies; magpie3 knows magpie2 alone, as the
 	// same account by two paths would be shown once
-	m1Saved := provider.Provider{ID: "m1", Name: "M1", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-m1", Chat: m1.URL}
+	m1Saved := provider.Provider{ID: "m1", Name: "M1", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-m1", Chat: m1.URL}
 	if err := provider.Delete("m1"); err != nil {
 		t.Fatal(err)
 	}
 	provider.ForgetRemoteCardsForTest()
-	if err := provider.Save(provider.Provider{ID: "m2", Name: "M2", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-m2", Chat: m2.URL}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "m2", Name: "M2", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-m2", Chat: m2.URL}); err != nil {
 		t.Fatal(err)
 	}
 	byID := map[string]provider.SubscriptionQuota{}
@@ -139,7 +139,7 @@ func TestRemoteChainPassesOnCards(t *testing.T) {
 	}{&cards})
 	for _, q := range cards {
 		if q.Provider == "m1" || q.GatewayKey != nil {
-			t.Errorf("magpie2 told magpie3 its own card of magpie1: %+v", q)
+			t.Errorf("magpie2 told magpie3 its own card of sparrow1: %+v", q)
 		}
 	}
 
@@ -173,8 +173,8 @@ func TestRemoteChainPassesOnCards(t *testing.T) {
 	}
 }
 
-// magpie2's status line (GET /v1/magpie/quotas?kept=1, KeptQuotaReport)
-// is told its Remote magpie's cards as last read, as its Usage page shows
+// magpie2's status line (GET /v1/sparrow/quotas?kept=1, KeptQuotaReport)
+// is told its Remote sparrow's cards as last read, as its Usage page shows
 // them: a magpie whose Codex is another's had none on its status line.
 func TestKeptReportHasRemoteCards(t *testing.T) {
 	fresh(t)
@@ -183,11 +183,11 @@ func TestKeptReportHasRemoteCards(t *testing.T) {
 		io.WriteString(w, `{"object":"list","data":[{"provider":"codex","name":"Codex","user":"a@x.com","kind":"subscription","via":["m1"],"windows":[{"name":"5h","used":37}]}]}`)
 	}))
 	defer m1.Close()
-	if err := provider.Save(provider.Provider{ID: "m1", Name: "M1", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-m1", Chat: m1.URL}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "m1", Name: "M1", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-m1", Chat: m1.URL}); err != nil {
 		t.Fatal(err)
 	}
 	provider.RemoteCards(context.Background())
-	r := httptest.NewRequest("GET", "/v1/magpie/quotas?kept=1", nil)
+	r := httptest.NewRequest("GET", "/v1/sparrow/quotas?kept=1", nil)
 	r.RemoteAddr = "127.0.0.1:5000"
 	w := httptest.NewRecorder()
 	lanGuard(New().Handler()).ServeHTTP(w, r)

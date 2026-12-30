@@ -254,7 +254,7 @@ func TestCodexPasteTakesEveryShape(t *testing.T) {
 }
 
 // ChatGPT's token endpoint unreachable once the page was done: the card
-// says magpie couldn't reach it, and that the page was done, not Go's
+// says sparrow couldn't reach it, and that the page was done, not Go's
 // `Post "…": dial tcp …`.
 func TestCodexUnreachableExchangeSaysSo(t *testing.T) {
 	claudeHome(t)
@@ -275,7 +275,7 @@ func TestCodexUnreachableExchangeSaysSo(t *testing.T) {
 		t.Fatal("finished with no token endpoint")
 	}
 	st, _ = SignInStatus(st.ID)
-	if st.State != "failed" || !strings.HasPrefix(st.Error, "magpie couldn't reach "+dead) {
+	if st.State != "failed" || !strings.HasPrefix(st.Error, "sparrow couldn't reach "+dead) {
 		t.Fatalf("state %+v", st)
 	}
 	if b, _ := json.Marshal(st); !strings.Contains(string(b), `"afterPage":true`) {

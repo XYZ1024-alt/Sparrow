@@ -109,7 +109,7 @@ func TestCodexEventsNotToldOfAMoveOfMagpies(t *testing.T) {
 			if r := lastRoute(s); r.Subagent == nil || r.Subagent.To != tc.to {
 				t.Fatalf("subagent not put on %s: %+v", tc.to, r.Subagent)
 			}
-			if tc.via != "" && rec.Header().Get("X-Magpie-Provider") != tc.via {
+			if tc.via != "" && rec.Header().Get("X-Sparrow-Provider") != tc.via {
 				t.Fatalf("not served on magpie's account: %v", rec.Header())
 			}
 			models, state := eventModels(rec.Body.String())

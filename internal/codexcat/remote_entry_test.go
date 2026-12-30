@@ -13,7 +13,7 @@ import (
 // A model of another magpie is handed to Codex in the entry that magpie
 // gave its own Codex (provider.codexEntries), under this magpie's id: a
 // remote ChatGPT account's GPT model keeps its model_messages, and an
-// entry the remote marked " via magpie" says so once.
+// entry the remote marked " via sparrow" says so once.
 func TestRemoteMagpieEntry(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	t.Setenv("USERPROFILE", os.Getenv("HOME"))
@@ -23,7 +23,7 @@ func TestRemoteMagpieEntry(t *testing.T) {
 	}
 	json.Unmarshal(Catalog([]catalog.Model{
 		{ID: "office/codex/gpt-6-astra", Name: "GPT-6-Astra", Efforts: []string{"low", "high"}, Codex: json.RawMessage(`{"slug":"codex/gpt-6-astra","description":"Latest frontier agentic coding model.","base_instructions":"You are Codex","model_messages":{"instructions_template":"T"},"shell_type":"shell_command","supported_reasoning_levels":[{"effort":"low","description":"Fast"},{"effort":"high","description":"Deep"}]}`)},
-		{ID: "office/deepseek/deepseek-v4", Name: "DeepSeek V4", Codex: json.RawMessage(`{"slug":"deepseek/deepseek-v4","description":"DeepSeek V4 via magpie","base_instructions":"p","shell_type":"shell_command","supported_reasoning_levels":[]}`)},
+		{ID: "office/deepseek/deepseek-v4", Name: "DeepSeek V4", Codex: json.RawMessage(`{"slug":"deepseek/deepseek-v4","description":"DeepSeek V4 via sparrow","base_instructions":"p","shell_type":"shell_command","supported_reasoning_levels":[]}`)},
 	}), &got)
 	by := map[string]map[string]any{}
 	for _, e := range got.Models {
@@ -34,7 +34,7 @@ func TestRemoteMagpieEntry(t *testing.T) {
 	if msgs, _ := astra["model_messages"].(map[string]any); msgs["instructions_template"] != "T" {
 		t.Errorf("office/codex/gpt-6-astra: %v", astra)
 	}
-	if d := by["office/deepseek/deepseek-v4"]["description"]; d != "DeepSeek V4 via magpie" {
+	if d := by["office/deepseek/deepseek-v4"]["description"]; d != "DeepSeek V4 via sparrow" {
 		t.Errorf("office/deepseek/deepseek-v4's description %q", d)
 	}
 }
@@ -55,7 +55,7 @@ func TestRemoteChatGPTModelIsCodexOwn(t *testing.T) {
 	if err := os.WriteFile(catalog.CodexModelsCache(), []byte(cache), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	remote := json.RawMessage(`{"slug":"codex/gpt-6-astra","description":"GPT-6-Astra via magpie","base_instructions":"You are Codex","shell_type":"shell_command","supported_reasoning_levels":[{"effort":"low","description":"Fast"}]}`)
+	remote := json.RawMessage(`{"slug":"codex/gpt-6-astra","description":"GPT-6-Astra via sparrow","base_instructions":"You are Codex","shell_type":"shell_command","supported_reasoning_levels":[{"effort":"low","description":"Fast"}]}`)
 	ms := []catalog.Model{
 		{ID: "office/codex/gpt-6-astra", Name: "GPT-6-Astra", Efforts: []string{"low"}, Codex: remote},
 		{ID: "relay/gpt-6-astra", Name: "GPT-6-Astra", Efforts: []string{"low"}},
@@ -75,7 +75,7 @@ func TestRemoteChatGPTModelIsCodexOwn(t *testing.T) {
 	if d := by["office/codex/gpt-6-astra"]["description"]; d != "Latest frontier agentic coding model." {
 		t.Errorf("office/codex/gpt-6-astra's description %q, want Codex's own", d)
 	}
-	if d, _ := by["relay/gpt-6-astra"]["description"].(string); !strings.HasSuffix(d, " via magpie") {
+	if d, _ := by["relay/gpt-6-astra"]["description"].(string); !strings.HasSuffix(d, " via sparrow") {
 		t.Errorf("relay/gpt-6-astra took Codex's own entry: %v", by["relay/gpt-6-astra"])
 	}
 	own := OwnIn(ms)

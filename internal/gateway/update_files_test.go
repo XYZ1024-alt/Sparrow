@@ -46,7 +46,7 @@ func TestUpdateFileOnlyOwnAndWithAKey(t *testing.T) {
 	key := []string{"Authorization", "Bearer " + secrets[0]}
 	for what, w := range map[string]*httptest.ResponseRecorder{
 		"no key":                      skillsGetAt(h2, path, there, host),
-		"a wrong key":                 skillsGetAt(h2, path, there, host, "Authorization", "Bearer sk-magpie-wrong"),
+		"a wrong key":                 skillsGetAt(h2, path, there, host, "Authorization", "Bearer sk-sparrow-wrong"),
 		"a foreign page with the key": skillsGetAt(h2, path, there, host, append([]string{"Origin", "https://evil.example", "Sec-Fetch-Site", "cross-site", "Sec-Fetch-Mode", "cors"}, key...)...),
 		"a foreign page here":         skillsGetAt(h2, path, here, "127.0.0.1:3425", "Origin", "https://evil.example", "Sec-Fetch-Site", "cross-site", "Sec-Fetch-Mode", "cors"),
 		"a rebound Host":              skillsGetAt(h2, path, here, "rebind.attacker.example:3425", "Sec-Fetch-Site", "same-origin"),

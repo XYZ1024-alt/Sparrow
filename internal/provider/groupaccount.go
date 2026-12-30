@@ -102,7 +102,7 @@ func checkMemberAccounts(members, was []string) error {
 			if p, err := Find(pid); err == nil {
 				return fmt.Errorf("%s has no account or key %q to send %s on", p.Name, acct, model)
 			}
-			return fmt.Errorf("magpie has no provider %q to send %s on account %q", pid, model, acct)
+			return fmt.Errorf("sparrow has no provider %q to send %s on account %q", pid, model, acct)
 		}
 	}
 	return nil

@@ -19,19 +19,19 @@ import (
 
 // disabledError is what a request for a disabled model is told.
 func disabledError(id, pat string) string {
-	return fmt.Sprintf("model %s is disabled in magpie (it matches %q in Settings › Models › Disabled models); enable it there or with `magpie model enable %s`. Only requests through magpie are refused", id, pat, pat)
+	return fmt.Sprintf("model %s is disabled in sparrow (it matches %q in Settings › Models › Disabled models); enable it there or with `sparrow model enable %s`. Only requests through sparrow are refused", id, pat, pat)
 }
 
 // unknownDisabledError is what every request is told while settings.json
 // can't be read and no list of disabled models was read before it.
 func unknownDisabledError(id string) string {
-	return fmt.Sprintf("model %s is disabled in magpie for now: settings.json can't be read, so magpie doesn't know which models are disabled; fix or restore settings.json", id)
+	return fmt.Sprintf("model %s is disabled in sparrow for now: settings.json can't be read, so sparrow doesn't know which models are disabled; fix or restore settings.json", id)
 }
 
 // groupDisabledError is what a request for a group whose every model is
 // disabled is told.
 func groupDisabledError(id string, g provider.Group, off []string) string {
-	return fmt.Sprintf("model %s is disabled in magpie: every model of the routing group %s is (%s); enable one in Settings › Models › Disabled models or with `magpie model enable`. Only requests through magpie are refused", id, g.Name, strings.Join(off, ", "))
+	return fmt.Sprintf("model %s is disabled in sparrow: every model of the routing group %s is (%s); enable one in Settings › Models › Disabled models or with `sparrow model enable`. Only requests through sparrow are refused", id, g.Name, strings.Join(off, ", "))
 }
 
 // modelOff is the refusal for p's model, resolved, as id names it to the
@@ -49,7 +49,7 @@ func modelOff(p provider.Provider, model, id string) (string, bool) {
 // untickedError is what a request for a model the user left unticked in
 // its provider's model list is told.
 func untickedError(id, name, model string) string {
-	return fmt.Sprintf("model %s is not one of the models ticked for %s in magpie, so magpie doesn't send it there; tick %s in that provider's models to use it, or ask for one that is ticked", id, name, model)
+	return fmt.Sprintf("model %s is not one of the models ticked for %s in sparrow, so sparrow doesn't send it there; tick %s in that provider's models to use it, or ask for one that is ticked", id, name, model)
 }
 
 // untickedOff is the refusal for a model id as asked that names a model

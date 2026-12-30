@@ -1,7 +1,7 @@
 package gateway
 
-// GET /v1/magpie/update/{sum}: a release's file this magpie has, by its
-// SHA-256, for another magpie that uses this one as a Remote magpie and
+// GET /v1/sparrow/update/{sum}: a release's file this magpie has, by its
+// SHA-256, for another magpie that uses this one as a Remote sparrow and
 // asks here before downloading its update (internal/update/upstream.go;
 // KaCli on Discord, a slow network). Only a file of this magpie's own
 // whose hash is the one asked for is served (update.Offered): the update
@@ -22,23 +22,23 @@ import (
 // updateFile answers update.UpstreamPath.
 func (s *Server) updateFile(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's update files are given to another machine only when magpie is shared on the local network (Settings → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's update files are given to another machine only when sparrow is shared on the local network (Settings → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	p := update.Offered(r.PathValue("sum"))
 	if p == "" {
-		writeError(w, provider.Chat, http.StatusNotFound, "this magpie has no such file")
+		writeError(w, provider.Chat, http.StatusNotFound, "this sparrow has no such file")
 		return
 	}
 	f, err := os.Open(p)
 	if err != nil {
-		writeError(w, provider.Chat, http.StatusNotFound, "this magpie has no such file")
+		writeError(w, provider.Chat, http.StatusNotFound, "this sparrow has no such file")
 		return
 	}
 	defer f.Close()
 	fi, err := f.Stat()
 	if err != nil {
-		writeError(w, provider.Chat, http.StatusNotFound, "this magpie has no such file")
+		writeError(w, provider.Chat, http.StatusNotFound, "this sparrow has no such file")
 		return
 	}
 	w.Header().Set("Content-Type", "application/octet-stream")

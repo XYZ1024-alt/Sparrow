@@ -33,8 +33,8 @@ func TestRemoteMagpieAskedAtItsOtherAddress(t *testing.T) {
 	office := remoteMagpieAt(t, "office", &officeHits)
 	home := remoteMagpieAt(t, "home", &homeHits)
 	for _, p := range []provider.Provider{
-		{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-office", Chat: "http://127.0.0.1:1", Addresses: []string{office.URL}, Models: []string{"m"}},
-		{ID: "home", Name: "Home", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-home", Chat: home.URL, Models: []string{"m"}},
+		{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-office", Chat: "http://127.0.0.1:1", Addresses: []string{office.URL}, Models: []string{"m"}},
+		{ID: "home", Name: "Home", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-home", Chat: home.URL, Models: []string{"m"}},
 	} {
 		if err := provider.Save(p); err != nil {
 			t.Fatal(err)

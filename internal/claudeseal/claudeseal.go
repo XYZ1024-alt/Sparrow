@@ -20,7 +20,7 @@ import (
 
 // Mark begins the encrypted_content of a reasoning item carrying a
 // Claude block.
-const Mark = "magpie-claude1:"
+const Mark = "sparrow-claude1:"
 
 // Seal is the encrypted_content carrying block, a Messages content block
 // (thinking with its signature, or redacted_thinking).

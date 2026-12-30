@@ -107,7 +107,7 @@ func (s *Server) codexMemoryStandIn(r *http.Request, who, agent, kind, came, ask
 		// A "provider/model" id is never one of Codex's defaults, which
 		// are bare: it is the user's pick in memories.extract_model or
 		// consolidation_model, and goes as it came, whatever the config
-		// here says — a Remote magpie can't read the Codex config on the
+		// here says — a Remote sparrow can't read the Codex config on the
 		// computer the call came from, and a Codex on a profile or a
 		// CODEX_HOME of its own has its config elsewhere too (#5413).
 		// It is read from the name as it came: read from asked, a bare

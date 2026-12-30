@@ -83,7 +83,7 @@ func TestCodexAsSentHostedByOrca(t *testing.T) {
 	}
 }
 
-// #10447 (the reporter's route): the same Orca turn to a Remote Magpie
+// #10447 (the reporter's route): the same Orca turn to a Remote Sparrow
 // provider set codex=as-sent keeps its Lite body and Lite header.
 func TestCodexAsSentHostedByOrcaRemoteMagpie(t *testing.T) {
 	f := &fake{t: t, reply: sse(

@@ -16,9 +16,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/tidwall/gjson"
 )
 
 // ---- OpenAI Chat Completions --------------------------------------------------
@@ -1637,32 +1637,32 @@ type cUsage struct {
 	Quota json.RawMessage `json:"quota,omitempty"`
 	// what a plugin's step or multi-call turn collected of earlier calls
 	// (the Cursor plugin's usage events that showed late, yetone/magpie#1053):
-	// billed with the step and told apart as magpie_deferred (billable,
+	// billed with the step and told apart as sparrow_deferred (billable,
 	// never context, #9584), never added to prompt_tokens, which a client
 	// reads as how full its context is
-	MagpieDeferred *cCounts `json:"magpie_deferred,omitempty"`
+	MagpieDeferred *cCounts `json:"sparrow_deferred,omitempty"`
 	// MagpieEstimated: how much of prompt_tokens and completion_tokens
 	// above a plugin estimated, because its vendor gave no count for the
 	// step yet (the Cursor plugin's tool steps with its "Estimate tool
 	// steps" option, plugins#1615): told to the client, which reads
 	// prompt_tokens as how full its context is, and never booked, as the
-	// vendor's real count comes later as a step's magpie_deferred.
+	// vendor's real count comes later as a step's sparrow_deferred.
 	// Another magpie names the cache in it too, for a plugin whose
 	// estimate has one (aUsage's Estimated). chat() leaves it out: only
 	// another magpie is told (usage_marks.go)
-	MagpieEstimated *cCounts `json:"magpie_estimated,omitempty"`
+	MagpieEstimated *cCounts `json:"sparrow_estimated,omitempty"`
 	// MagpieCacheUnknown: a plugin's usage saying its vendor gave no cache
 	// counts, as aUsage's CacheUnknown, so the zero is not a miss: Trae's
 	// token_usage naming no cache field (yetone/magpie#3991, #3979).
 	// chat() leaves it out: only another magpie is told
 	// (usage_marks.go).
-	MagpieCacheUnknown bool `json:"magpie_cache_unknown"`
+	MagpieCacheUnknown bool `json:"sparrow_cache_unknown"`
 	// MagpieSearches: how many web searches a plugin's vendor ran inside
 	// this reply (the Cursor plugin's web_search_tool_call completions,
 	// #9584). Read into Usage.searches and searchTally, and told on every
 	// Chat reply under the same name (chat(); a relayed one as it came,
 	// toldSearches): for billing only, never context, left out at zero.
-	MagpieSearches int `json:"magpie_searches"`
+	MagpieSearches int `json:"sparrow_searches"`
 }
 
 // cCounts is a private count of a reply's tokens in Chat's names (cUsage's
@@ -1750,23 +1750,23 @@ func (u Usage) chat() map[string]any {
 		"prompt_tokens_details":     map[string]any{"cached_tokens": u.CacheRead, "cache_write_tokens": u.CacheWrite},
 		"completion_tokens_details": map[string]any{"reasoning_tokens": u.Reasoning}}
 	if d := u.Deferred; d != nil && d.prompt()+d.Output > 0 {
-		out["magpie_deferred"] = map[string]any{"prompt_tokens": d.prompt(), "completion_tokens": d.Output,
+		out["sparrow_deferred"] = map[string]any{"prompt_tokens": d.prompt(), "completion_tokens": d.Output,
 			"cached_tokens": d.CacheRead, "cache_write_tokens": d.CacheWrite}
 	}
 	if u.marked {
 		if e := u.Estimated.chatCounts(); e != nil {
-			out["magpie_estimated"] = e
+			out["sparrow_estimated"] = e
 		}
 		if u.cacheUnknown {
-			out["magpie_cache_unknown"] = true
+			out["sparrow_cache_unknown"] = true
 		}
 	}
 	// the web searches that ran in this reply (Usage.searches, page
 	// fetches not among them), which Chat has no field of its own for:
-	// told as magpie_searches, the name a plugin's relayed reply carries
+	// told as sparrow_searches, the name a plugin's relayed reply carries
 	// (#9584), for billing only, never context, left out at zero
 	if u.searches > 0 {
-		out["magpie_searches"] = u.searches
+		out["sparrow_searches"] = u.searches
 	}
 	return out
 }
@@ -2065,7 +2065,7 @@ func (d *chatDecoder) decodeWhole(data string, emit func(Event)) error {
 		MagpieSearch *struct {
 			Query string `json:"query"`
 			Hits  []Hit  `json:"hits"`
-		} `json:"magpie_search"`
+		} `json:"sparrow_search"`
 		Error *struct {
 			Message string `json:"message"`
 		} `json:"error"`

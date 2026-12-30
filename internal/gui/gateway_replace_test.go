@@ -126,7 +126,7 @@ func TestAppReplacesItsOlderGatewayOnceIdle(t *testing.T) {
 		lines <- n
 	}()
 	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(20 * time.Millisecond) {
-		if res, err := http.Get("http://" + addr + "/v1/magpie/concurrency"); err == nil {
+		if res, err := http.Get("http://" + addr + "/v1/sparrow/concurrency"); err == nil {
 			b, _ := io.ReadAll(res.Body)
 			res.Body.Close()
 			if strings.Contains(string(b), `"requests":1,`) {

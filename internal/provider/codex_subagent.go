@@ -106,14 +106,14 @@ func CodexSubagentUnserved(id string) string {
 		}
 	}
 	if !CodexAccountModel(id) {
-		return "magpie doesn't serve it now"
+		return "sparrow doesn't serve it now"
 	}
 	for _, e := range served {
 		if chatGPTEntry(e) {
-			return "no ChatGPT account on in magpie serves it"
+			return "no ChatGPT account on in sparrow serves it"
 		}
 	}
-	return "no ChatGPT account is on in magpie"
+	return "no ChatGPT account is on in sparrow"
 }
 
 // SetCodexSubagentModel puts Codex's subagents on id, a model or routing
@@ -127,7 +127,7 @@ func CodexSubagentUnserved(id string) string {
 func SetCodexSubagentModel(id string) error {
 	id = strings.TrimSpace(id)
 	if pid, model, ok := strings.Cut(id, "/"); id != "" && id != CodexSubagentLead && (!ok || pid == "" || model == "") {
-		return fmt.Errorf("Codex's subagents can't be put on %q: pick one of magpie's models (provider/model)", id)
+		return fmt.Errorf("Codex's subagents can't be put on %q: pick one of sparrow's models (provider/model)", id)
 	}
 	s := settings.Load()
 	if s.CodexSubagentModel == id {

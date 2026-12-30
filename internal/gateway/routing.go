@@ -30,7 +30,6 @@ import (
 	"unicode/utf16"
 	"unicode/utf8"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 	"github.com/XYZ1024-alt/Sparrow/internal/lazy"
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
@@ -39,6 +38,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/routes"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
+	"github.com/tidwall/gjson"
 )
 
 // usageHalfLife is how fast the tokens a key served stop counting against
@@ -2061,7 +2061,7 @@ func (s *Server) UnrestAll(key string) int {
 
 // verifyHeld is the error to give again, without asking, for a candidate
 // its vendor refused a moment ago until the account is verified: rested
-// whole, or only its model where that is how it rests (a Remote magpie's
+// whole, or only its model where that is how it rests (a Remote sparrow's
 // model, remoteModelRest).
 func verifyHeld(c *candidate) (string, bool) {
 	r, ok := restOf(c.restKey())
@@ -2077,7 +2077,7 @@ func verifyHeld(c *candidate) (string, bool) {
 // restrictedHeld is the refusal to give again, without asking, and its
 // status, for a candidate resting as one its vendor restricted
 // (failRestricted), while it rests: whole, or its model alone where that
-// is how it rests (a Remote magpie's model). Left the last one, it was
+// is how it rests (a Remote sparrow's model). Left the last one, it was
 // asked by every request all the same, as restLast and probeOne keep one
 // resting member for a request to get a real answer, and refused by every
 // one (leowang on Discord: two Antigravity accounts Google had suspended,
@@ -2177,7 +2177,7 @@ var zhipuResets = lazyre.New(`(?:\bYour limit will reset at|您的限额将在)\
 
 // heldClock is when a key or model held out of its allowance is asked
 // again, as an error put in words says it. The agent reading it, or a
-// Remote magpie's user, may be on another clock than this magpie's, so the
+// Remote sparrow's user, may be on another clock than this magpie's, so the
 // offset goes with it: "20:12 UTC+8" today, else "Oct 16 09:00 UTC+8".
 // Without it a magpie on UTC+8 said "not asked again before 17:12" to a
 // user who couldn't tell whose 17:12 it was (Player on Discord). A time
@@ -2585,7 +2585,7 @@ func (s *Server) restAfterMarked(c candidate, status int, header http.Header, bo
 		return Rest{Why: why, Status: status, By: "off", Until: now}
 	}
 	if lanUnreached(&c, status, body) {
-		// a Remote magpie on a network this computer isn't on now: it
+		// a Remote sparrow on a network this computer isn't on now: it
 		// is passed over while it can't be reached, and asked again the
 		// moment it can (lan_reach.go)
 		return Rest{Why: why, Status: status, By: "off", Until: now}
@@ -3515,7 +3515,7 @@ func namesModel(words []byte, name string) bool {
 
 // remoteModelRest says a refusal for want of quota, credit or rate rests
 // only the model it was about, when it came from another computer's magpie
-// (a Remote magpie provider, LAN share): that magpie serves each of its
+// (a Remote sparrow provider, LAN share): that magpie serves each of its
 // models from its own providers and rests them itself, so one of them out
 // of quota there says nothing of the others (bigsteven on Discord: the
 // remote's 429 for one model rested every model on it for the 3 hours it
@@ -3529,7 +3529,7 @@ func namesModel(words []byte, name string) bool {
 // of its own name, is one all the same: its reply names the provider that
 // answered there (providerHeader, which keepRetry notes as
 // answeredThereHeader), as no vendor's does (lagrangepoint1813
-// on Discord: "Remote Magpie: Claude Code: You've hit your session
+// on Discord: "Remote Sparrow: Claude Code: You've hit your session
 // limit" answered every model of it for the five hours it named).
 func remoteModelRest(c *candidate, why string, header http.Header) bool {
 	if !c.p.IsRemoteMagpie() && header.Get(answeredThereHeader) == "" || header.Get(remoteKeyLimitHeader) != "" || header.Get(keyLimitThereHeader) != "" {
@@ -3655,7 +3655,7 @@ func overloadRest() time.Duration { return 30 * retryPause }
 var overloadJitter = func() float64 { return 0.8 + 0.4*rand.Float64() }
 
 // forgetOverload lifts c's overload rest and starts its ladder over:
-// what was overloaded is no longer where c is asked (a Remote magpie
+// what was overloaded is no longer where c is asked (a Remote sparrow
 // saved at another address while a request to it waited, le13ure on X).
 func forgetOverload(c *candidate) {
 	for _, key := range []string{c.restKey(), c.restID()} {
@@ -4066,7 +4066,7 @@ func keepRetryOut(dst, src http.Header, body []byte) {
 
 // keyLimitThereHeader carries, from keepRetry to restAfter, that another
 // magpie refused with its gateway key's own limit (remoteKeyLimitHeader).
-const keyLimitThereHeader = "X-Magpie-Key-Limit-There"
+const keyLimitThereHeader = "X-Sparrow-Key-Limit-There"
 
 // A remote gateway key refuses a new conversation before routing.
 // Match keySessionsSaid, distinct from a provider's own session limit.
@@ -4075,7 +4075,7 @@ func remoteSessionCap(p provider.Provider, status int, body []byte) bool {
 		bytes.Contains(body, []byte("its limit of conversations at once (Sessions at once)"))
 }
 
-// routedThere says a failure was another magpie's (a Remote magpie's)
+// routedThere says a failure was another magpie's (a Remote sparrow's)
 // answer after its own routing had its turn: its same-one retries, its
 // patience and its group's other members, which it was asked in full
 // (answeredThereHeader). Asked again from here, every one of them ran
@@ -4100,21 +4100,21 @@ func askedInFull(header http.Header) bool {
 // that a turn's message the interactive mode didn't take was told to claude
 // -p in the same stream already (relayFailing): its failure there, a 502
 // that passes by its words, had the account asked again all the same.
-const askedTwiceHeader = "X-Magpie-Asked-Twice"
+const askedTwiceHeader = "X-Sparrow-Asked-Twice"
 
 // answeredThereHeader carries, from keepRetry to restAfter, the provider
 // another magpie named on its refusal (providerHeader): the refusal is
 // that magpie's model's (remoteModelRest).
-const answeredThereHeader = "X-Magpie-Answered-There"
+const answeredThereHeader = "X-Sparrow-Answered-There"
 
 // refusedHeader carries, from keepRetry to settle, that an error status
 // was the safety filter refusing the request, and what it said.
-const refusedHeader = "X-Magpie-Refused"
+const refusedHeader = "X-Sparrow-Refused"
 
 // resetsHeader carries, from keepRetry to restAfter, when a subscription
 // out of quota said it's back. A held error that is passed on after all
 // leaves it out; one written straight to the agent carries it, harmlessly.
-const resetsHeader = "X-Magpie-Resets-At"
+const resetsHeader = "X-Sparrow-Resets-At"
 
 // namedStatusHeader carries, from a relayed stream's error frame to the
 // routing loop and restAfter, the status the frame named for itself
@@ -4122,7 +4122,7 @@ const resetsHeader = "X-Magpie-Resets-At"
 // wrong in the frame, and the status it names there — not the one its
 // message's words guess — is what the failure rests as. The client never
 // sees it.
-const namedStatusHeader = "X-Magpie-Named-Status"
+const namedStatusHeader = "X-Sparrow-Named-Status"
 
 // failedNamed is status, or the status a relayed stream's error frame named
 // for itself (#4855, namedStatusHeader), which the failure reads as.
@@ -4388,7 +4388,7 @@ func (c *candidate) allowanceKey() allowanceKey {
 
 type left struct {
 	used float64
-	// freePlan: a Remote magpie's member whose card is of an account
+	// freePlan: a Remote sparrow's member whose card is of an account
 	// signed in to a free plan there (provider.RemoteSeat), or any
 	// account holding free quota not used up, on whatever plan
 	// (provider.Allowance.FreeLeft); this magpie's own accounts' plans

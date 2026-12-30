@@ -58,7 +58,7 @@ func forgedPush(t *testing.T, asset string) update.PushMeta {
 	h := sha256.Sum256([]byte("evil program"))
 	sums := hex.EncodeToString(h[:]) + "  " + asset + "\n"
 	_, priv, _ := ed25519.GenerateKey(nil)
-	sig := ed25519.Sign(priv, []byte("magpie release v0.1.9999\n"+sums))
+	sig := ed25519.Sign(priv, []byte("sparrow release v0.1.9999\n"+sums))
 	return update.PushMeta{Version: "v0.1.9999", Asset: asset, Sums: sums, Sig: base64.StdEncoding.EncodeToString(sig)}
 }
 
@@ -75,7 +75,7 @@ func pushBody(t *testing.T, m update.PushMeta, file io.Reader) (io.Reader, strin
 	return &b, mw.FormDataContentType()
 }
 
-// KaCli on Discord: an update pushed to a Remote magpie from a computer
+// KaCli on Discord: an update pushed to a Remote sparrow from a computer
 // with a better link to GitHub. It replaces the program there, so only
 // the owner pushes it, as only the owner asks remoteUpdate's: a gateway
 // key of full access, from this computer or another while magpie is
@@ -148,7 +148,7 @@ func TestPushNeedsAFullKey(t *testing.T) {
 			{"a foreign page, no key", loop, gw, "https://evil.example", ""},
 			{"a foreign page with the full key", loop, gw, "https://evil.example", secrets[0]},
 			{"another machine, no key", lan, gw, "", ""},
-			{"another machine, a wrong key", lan, gw, "", "sk-magpie-wrong"},
+			{"another machine, a wrong key", lan, gw, "", "sk-sparrow-wrong"},
 			{"a read-only key", lan, gw, "", secrets[1]},
 			{"a read-only key, this computer", loop, gw, "", secrets[1]},
 			{"a held key", lan, gw, "", secrets[2]},

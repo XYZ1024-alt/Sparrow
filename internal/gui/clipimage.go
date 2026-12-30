@@ -16,7 +16,7 @@ import (
 // copyImageOS puts a PNG on the system's clipboard with the system's own
 // tool (clipImageCommand): Wails' clipboard holds text only.
 func copyImageOS(ctx context.Context, b []byte) error {
-	f, err := appdir.CreateTemp("", "magpie-clip-*.png")
+	f, err := appdir.CreateTemp("", "sparrow-clip-*.png")
 	if err != nil {
 		return err
 	}

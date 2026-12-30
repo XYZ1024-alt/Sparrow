@@ -4,7 +4,7 @@
 //
 // Codex keeps a compaction item whole, encrypted_content and all, in its
 // rollout, and sends it back as it is with every later turn. magpie's is
-// "magpie1:" and the summary in base64, which only magpie reads: sent to
+// "sparrow1:" and the summary in base64, which only magpie reads: sent to
 // OpenAI itself (magpie quit, or disconnected) it is refused as
 // invalid_encrypted_content, and the conversation can't go on (LukeMa on
 // X). What it is read as is the message Codex's own local compaction
@@ -20,7 +20,7 @@ import (
 )
 
 // Mark begins the encrypted_content of a compaction item magpie made.
-const Mark = "magpie1:"
+const Mark = "sparrow1:"
 
 // Prefix is Codex's own (Apache-2.0, openai/codex,
 // prompts/templates/compact/summary_prefix.md).

@@ -13,7 +13,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// Another magpie that has this one as its provider (remote-magpie) waits
+// Another magpie that has this one as its provider (remote-sparrow) waits
 // here for this magpie's model list to change, and fetches it again when
 // it has (KaCli on Discord: a route or group changed on the server reached
 // the computer using it only on its next 10-minute fetch, and its agents'

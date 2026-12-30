@@ -18,7 +18,7 @@ window.panelArrange = function panelArrange(subs) {
   const list = el("div", "pq-alist");
   const seen = new Set();
   const gone = panelPageCut(subs).gone;
-  // a Remote magpie's after this computer's, as the tab draws them
+  // a Remote sparrow's after this computer's, as the tab draws them
   for (const q of [...subs].sort(remoteLast)) {
     if (seen.has(q.provider)) continue;
     seen.add(q.provider);

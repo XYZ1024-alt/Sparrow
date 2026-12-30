@@ -293,7 +293,7 @@ func TestSavedClaudeUsageSavesRotatedSignIn(t *testing.T) {
 	t.Fatal("max@x.com isn't saved")
 }
 
-// #5443 (prgrmrwy): the gateway's POST /v1/magpie/quotas/refresh with no
+// #5443 (prgrmrwy): the gateway's POST /v1/sparrow/quotas/refresh with no
 // card named (another magpie's refresh of this one's card, or an app with
 // a gateway key) reads every card again (ReadAllCards), and a saved,
 // inactive Claude account kept the reading it had: ReadAllCards asked

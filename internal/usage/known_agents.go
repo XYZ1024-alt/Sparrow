@@ -131,7 +131,7 @@ var defaultKnownAgents = []Known{
 	{ID: "tinycast", Name: "Tinycast", Icon: "tinycast", Names: []string{"tinycast"}, UA: []string{"tinycast"}},
 	{ID: "wox", Name: "Wox", Icon: "wox", Names: []string{"wox"}, UA: []string{"wox"}},
 	{ID: "zoo-code", Name: "Zoo Code", Icon: "zoo-code", Names: []string{"zoo-code"}},
-	{ID: "magpie", Name: "magpie", Icon: "magpie", Names: []string{"magpie"}, UA: []string{"magpie"}},
+	{ID: "sparrow", Name: "sparrow", Icon: "sparrow", Names: []string{"sparrow"}, UA: []string{"sparrow"}},
 	{ID: "curl", Name: "curl", Icon: "curl", Names: []string{"curl"}, UA: []string{"curl"}},
 	{ID: "lobehub", Name: "LobeHub", Icon: "lobehub-color", Names: []string{"lobehub"}, UA: []string{"lobehub"}},
 	{ID: "flowdown", Name: "FlowDown", Icon: "flowdown-color", Names: []string{"flowdown"}, UA: []string{"flowdown"}},

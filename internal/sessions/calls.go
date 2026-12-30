@@ -19,8 +19,8 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/desktopdir"
+	"github.com/tidwall/gjson"
 )
 
 // Call is one model call as an agent's own session file records it.
@@ -641,9 +641,9 @@ func cxAnswerItem(b []byte) bool {
 		return false
 	}
 	switch string(typeAfterBytes(h, cxPayload)) {
-	// magpie_reasoning: a reasoning item of magpie's, written so as Codex let
+	// sparrow_reasoning: a reasoning item of magpie's, written so as Codex let
 	// magpie go (PortCodexRolloutsLeft)
-	case "reasoning", "magpie_reasoning", "function_call", "custom_tool_call", "web_search_call", "local_shell_call", "tool_search_call", "image_generation_call":
+	case "reasoning", "sparrow_reasoning", "function_call", "custom_tool_call", "web_search_call", "local_shell_call", "tool_search_call", "image_generation_call":
 		return true
 	case "message":
 		return string(typeAfterBytes(h, cxRole)) == "assistant"

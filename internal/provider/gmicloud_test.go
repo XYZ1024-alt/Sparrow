@@ -28,7 +28,7 @@ func TestGMICloudPreset(t *testing.T) {
 // The site's builder hands the preset, key and model IDs to the same
 // parser the app uses before its import preview.
 func TestGMICloudImportLink(t *testing.T) {
-	p, err := ParseImport("magpie://import?preset=gmicloud&key=gmi-fixture-key&models=deepseek-ai/DeepSeek-V3,moonshotai/Kimi-K2")
+	p, err := ParseImport("sparrow://import?preset=gmicloud&key=gmi-fixture-key&models=deepseek-ai/DeepSeek-V3,moonshotai/Kimi-K2")
 	if err != nil {
 		t.Fatal(err)
 	}

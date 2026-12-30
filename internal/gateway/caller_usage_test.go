@@ -174,7 +174,7 @@ func TestMigratedLANKeyUsageAndRevocation(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := settings.Load()
-	s.LAN, s.LANKey = true, "sk-magpie-test-legacy-lan"
+	s.LAN, s.LANKey = true, "sk-sparrow-test-legacy-lan"
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}
@@ -224,7 +224,6 @@ func TestMigratedLANKeyUsageAndRevocation(t *testing.T) {
 		t.Fatal("unauthorized request counted as usage", recs)
 	}
 }
-
 
 func TestCallerIdentitySurvivesStreamingFailover(t *testing.T) {
 	fresh(t)

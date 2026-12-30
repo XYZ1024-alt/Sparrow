@@ -2,7 +2,7 @@ package provider
 
 // When each subscription account, plan and key last answered a request
 // through the gateway (#570): magpie quota --json and the gateway's GET
-// /v1/magpie/quotas tell it as each Quota's lastServedAt, and mark the
+// /v1/sparrow/quotas tell it as each Quota's lastServedAt, and mark the
 // latest last, so a menu-bar widget can show the one in use — under
 // routing Smart nobody is first for good. It is kept on disk (served.json,
 // next to the providers), so the CLI, a process of its own, reads what the

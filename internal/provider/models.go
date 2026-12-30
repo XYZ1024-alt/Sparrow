@@ -617,7 +617,7 @@ func relistPicks(q *Provider, now map[string]bool) bool {
 	return true
 }
 
-// fetch is Fetch without the picks looked after. A Remote magpie's list
+// fetch is Fetch without the picks looked after. A Remote sparrow's list
 // also tells whether it is this magpie (noteSelf), and that magpie is
 // asked whether it serves its MCP router (noteRemoteHub).
 func (p Provider) fetch(ctx context.Context) ([]catalog.Model, error) {
@@ -5542,7 +5542,7 @@ func ShownNames() map[string]string {
 	return out
 }
 
-// ShownUpstreams names the provider behind each Remote magpie model whose
+// ShownUpstreams names the provider behind each Remote sparrow model whose
 // upstream names are on. Like ShownNames, it is keyed by the full model
 // reference and shared for reading only.
 func ShownUpstreams() map[string]string { return listedNames().upstreams }
@@ -6273,7 +6273,7 @@ func SetModelOutput(id string, n int) error {
 	// applies and nothing later says so; the same refusal `magpie model
 	// name` makes for the same id.
 	if model != "*" && !p.serves(model) {
-		return errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+		return errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 	}
 	s := settings.Load()
 	if s.ModelOutputs == nil {
@@ -6325,7 +6325,7 @@ func SetModelOutputs(providerID string, outs map[string]int) error {
 			return err
 		}
 		if model != "*" && n > 0 && s.ModelOutputs[p.ID+"/"+model] != n && !p.serves(model) {
-			return errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+			return errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 		}
 	}
 	changed := false
@@ -6416,7 +6416,7 @@ func DropModelOutput(id string) (string, bool, error) {
 // renamed from: that is where SetModelOutput keeps a limit set through a
 // display name, and the same resolution outputOf reads it back under.
 func outputKeyOf(id string) (string, error) {
-	r := strings.TrimPrefix(strings.TrimSpace(id), "magpie/")
+	r := strings.TrimPrefix(strings.TrimSpace(id), "sparrow/")
 	if IsGroupRef(r) {
 		return "", errorf("that is a routing group, not a provider's model")
 	}
@@ -6467,7 +6467,7 @@ func SetContext(p Provider, model string, n int) error {
 	// applies and nothing later says so. A removal is exempt, so an entry
 	// left for a model that has since gone can still be taken away.
 	if n > 0 && model != "*" && !p.serves(model) {
-		return fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+		return fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 	}
 	if n > 0 {
 		if p.Contexts == nil {

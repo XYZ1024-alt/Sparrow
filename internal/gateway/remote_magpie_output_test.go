@@ -15,7 +15,7 @@ import (
 )
 
 // Codex offers web_search on every turn and names no reply limit. A turn
-// for a Remote magpie's model is translated here when the search is
+// for a Remote sparrow's model is translated here when the search is
 // magpie's to do (searchedForIt), and the other magpie, given a body it
 // can pass whole, relays it — its own filling is translation work it never
 // does. So the model's published output has to go out on the first hop,

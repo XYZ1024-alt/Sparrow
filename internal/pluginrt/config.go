@@ -338,8 +338,8 @@ func update(change func(*File)) error {
 	return write(f)
 }
 
-const header = "# magpie's built-in plugins: which are on, and each one's config.\n" +
-	"# `magpie plugin dump` shows what they come to, and where each value is from.\n"
+const header = "# sparrow's built-in plugins: which are on, and each one's config.\n" +
+	"# `sparrow plugin dump` shows what they come to, and where each value is from.\n"
 
 // write puts f in plugins.yml whole or not at all, the file it replaces
 // kept as plugins.yml.bak. Called with the locks held.

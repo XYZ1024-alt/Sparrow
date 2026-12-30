@@ -669,7 +669,7 @@ func (s *Server) postDecideSent(ctx context.Context, p provider.Provider, model 
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("User-Agent", RouterAgent)
 	if p.IsRemoteMagpie() {
-		req.Header.Set("User-Agent", "magpie/"+Version)
+		req.Header.Set("User-Agent", "sparrow/"+Version)
 		passOnCaller(ctx, req)
 		if err := passOnHold(ctx, req, p); err != nil {
 			return decided{}, err

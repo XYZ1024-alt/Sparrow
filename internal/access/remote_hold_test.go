@@ -6,7 +6,7 @@ import (
 )
 
 // equinox0253 on Discord: B holds a gateway key to one of A's own
-// accounts, "office/codex/x" (office is B's Remote magpie for A). On B
+// accounts, "office/codex/x" (office is B's Remote sparrow for A). On B
 // the entry names no provider of B's, so B's keys for A stay the key's,
 // and B's own Codex accounts are not held by it; the key may use the
 // remote's Codex models; the hold B passes on to A is "codex/x".

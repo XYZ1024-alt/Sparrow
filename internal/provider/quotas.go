@@ -78,7 +78,7 @@ func quotas(ctx context.Context) (subs, plans, balances []SubscriptionQuota) {
 }
 
 // Quota is one account's or key's allowance as magpie quota --json and
-// the gateway's GET /v1/magpie/quotas tell it, for an agent choosing
+// the gateway's GET /v1/sparrow/quotas tell it, for an agent choosing
 // where to send its work: Provider is the first part of the models'
 // ids (provider/model) for a key's plan or balance, the agent for a
 // subscription.
@@ -145,7 +145,7 @@ type Quota struct {
 	// bills the account's wallet past its plan
 	Wallet string `json:"wallet,omitempty"`
 	// Pin is the account or key the card is of, "<provider>/<id>", as GET
-	// /v1/magpie/accounts names it (pin) and X-Magpie-Account takes it:
+	// /v1/sparrow/accounts names it (pin) and X-Sparrow-Account takes it:
 	// what a client matches a model's accounts to their cards by (#9883).
 	// "" when no one account of this computer's is known to be it
 	// (quota_pin.go).

@@ -415,7 +415,7 @@ func TestPluginPageNoAPI(t *testing.T) {
 // nothing, and the rest of the page still wants the key.
 func TestPluginPageWebGuard(t *testing.T) {
 	pagePlugins(t)
-	g := webGuard("magpie_web_1", "key", "", nil, pageMux())
+	g := webGuard("sparrow_web_1", "key", "", nil, pageMux())
 	var pages []pluginPage
 	_ = json.Unmarshal(do(pageMux(), httptest.NewRequest("GET", "/api/plugin-pages", nil)).Body.Bytes(), &pages)
 	if len(pages) != 1 {
@@ -477,9 +477,9 @@ func TestPluginPagePolicyBehindProxyHost(t *testing.T) {
 		r.Host = "127.0.0.1:3437"
 		return do(h, r).Header().Get("Content-Security-Policy")
 	}
-	named := "https://proxy.example.com/_magpie/plugin/" + tok + "/"
-	if p := csp("https://proxy.example.com"); !strings.Contains(p, "script-src https://127.0.0.1:3437/_magpie/plugin/"+tok+"/ http://127.0.0.1:3437/_magpie/plugin/"+tok+"/ "+named+";") ||
-		!strings.Contains(p, "style-src https://127.0.0.1:3437/_magpie/plugin/"+tok+"/ http://127.0.0.1:3437/_magpie/plugin/"+tok+"/ "+named+" 'unsafe-inline'") {
+	named := "https://proxy.example.com/_sparrow/plugin/" + tok + "/"
+	if p := csp("https://proxy.example.com"); !strings.Contains(p, "script-src https://127.0.0.1:3437/_sparrow/plugin/"+tok+"/ http://127.0.0.1:3437/_sparrow/plugin/"+tok+"/ "+named+";") ||
+		!strings.Contains(p, "style-src https://127.0.0.1:3437/_sparrow/plugin/"+tok+"/ http://127.0.0.1:3437/_sparrow/plugin/"+tok+"/ "+named+" 'unsafe-inline'") {
 		t.Fatalf("the proxy's address isn't named: %s", p)
 	}
 	// nothing but a plain http(s) host is carried into a policy
@@ -490,7 +490,7 @@ func TestPluginPagePolicyBehindProxyHost(t *testing.T) {
 		}
 	}
 	// the Host's own address is named once
-	if p := csp("http://127.0.0.1:3437"); strings.Count(p, "127.0.0.1:3437/_magpie/plugin/"+tok+"/") != 10 {
+	if p := csp("http://127.0.0.1:3437"); strings.Count(p, "127.0.0.1:3437/_sparrow/plugin/"+tok+"/") != 10 {
 		t.Fatalf("the Host's address twice: %s", p)
 	}
 }
@@ -502,7 +502,7 @@ func TestPluginPagePolicyBehindProxyHost(t *testing.T) {
 func TestPluginPageWebComesAsOneDocument(t *testing.T) {
 	on, _ := pagePlugins(t)
 	dir := filepath.Join(on, "page")
-	html := `<!doctype html><link rel="stylesheet" href="s.css"><script src="_magpie/bridge.js"></script><script src="a.js"></script><script src="b.js" defer></script><script src="https://x.example/c.js"></script><body><p id=p></p></body>`
+	html := `<!doctype html><link rel="stylesheet" href="s.css"><script src="_sparrow/bridge.js"></script><script src="a.js"></script><script src="b.js" defer></script><script src="https://x.example/c.js"></script><body><p id=p></p></body>`
 	for name, body := range map[string]string{"index.html": html, "s.css": "p{color:red}", "a.js": "window.A=1", "b.js": "window.B=document.getElementById('p')"} {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
 			t.Fatal(err)
@@ -529,7 +529,7 @@ func TestPluginPageWebComesAsOneDocument(t *testing.T) {
 	if w.Code != 200 || strings.Contains(body, `src="a.js"`) || strings.Contains(body, `href="s.css"`) {
 		t.Fatalf("the files aren't in the page: %d %s", w.Code, body)
 	}
-	if !strings.Contains(body, "window.A=1") || !strings.Contains(body, "p{color:red}") || !strings.Contains(body, "__magpieInlined") || !strings.Contains(body, `src="https://x.example/c.js"`) {
+	if !strings.Contains(body, "window.A=1") || !strings.Contains(body, "p{color:red}") || !strings.Contains(body, "__sparrowInlined") || !strings.Contains(body, `src="https://x.example/c.js"`) {
 		t.Errorf("the page: %s", body)
 	}
 	if strings.Index(body, "window.B=") < strings.Index(body, "<p id=p>") {
@@ -567,7 +567,7 @@ func TestPluginPageWebComesAsOneDocument(t *testing.T) {
 func TestPluginPageScriptHashIsOfParsedText(t *testing.T) {
 	on, _ := pagePlugins(t)
 	dir := filepath.Join(on, "page")
-	html := "<!doctype html>\r\n<script src=\"_magpie/bridge.js\"></script>\r\n<script src=\"view.js\"></script>\r\n<script src=\"ui.js\"></script>\r\n<script src=\"lf.js\"></script>\r\n<script src=\"nul.js\"></script>\r\n<body></body>\r\n"
+	html := "<!doctype html>\r\n<script src=\"_sparrow/bridge.js\"></script>\r\n<script src=\"view.js\"></script>\r\n<script src=\"ui.js\"></script>\r\n<script src=\"lf.js\"></script>\r\n<script src=\"nul.js\"></script>\r\n<body></body>\r\n"
 	for name, body := range map[string]string{
 		"index.html": html,
 		"view.js":    "// view\r\nwindow.V = `a\r\nb`;\r\n",

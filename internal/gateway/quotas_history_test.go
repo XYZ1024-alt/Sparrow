@@ -11,7 +11,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// GET /v1/magpie/quotas/history is each account's windows over time
+// GET /v1/sparrow/quotas/history is each account's windows over time
 // (#651): the points of the last ?days=, ?provider= and ?user= picking
 // one account's, and another machine without the shared key gets nothing.
 func TestQuotasHistory(t *testing.T) {
@@ -26,7 +26,7 @@ func TestQuotasHistory(t *testing.T) {
 	}
 	h := lanGuard(New().Handler())
 	get := func(from, q string) (int, []provider.QuotaHistory) {
-		r := httptest.NewRequest("GET", "/v1/magpie/quotas/history"+q, nil)
+		r := httptest.NewRequest("GET", "/v1/sparrow/quotas/history"+q, nil)
 		r.RemoteAddr = from
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)

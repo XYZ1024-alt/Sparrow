@@ -7,15 +7,15 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/tidwall/gjson"
 )
 
 // A TOML file edited by key path, as SetJSON and SetYAML edit theirs: the
 // path's last part is a key of the table its other parts name (a key at
 // the top level for a path of one part), and a value that is an object is
-// a table of its own. "model_providers.magpie.base_url" is base_url in
-// [model_providers.magpie]; "model_providers.magpie" set to an object is
+// a table of its own. "model_providers.sparrow.base_url" is base_url in
+// [model_providers.sparrow]; "model_providers.sparrow" set to an object is
 // that table, written whole, while the file's other tables, keys and
 // comments stay as they are. A path's part may hold a '.' escaped as
 // gjson.Escape writes it. Every edit is made on the file as read, checked

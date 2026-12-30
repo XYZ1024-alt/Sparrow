@@ -292,7 +292,7 @@ func letterIcon(name string) (string, error) {
 
 // iconUA names magpie to the sites icons are fetched from: some (deepseek.com)
 // turn Go's own User-Agent away with a 429.
-const iconUA = "magpie"
+const iconUA = "sparrow"
 
 var (
 	linkTag = lazyre.New(`(?is)<link\b[^>]*>`)

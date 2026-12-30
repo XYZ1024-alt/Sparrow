@@ -21,7 +21,7 @@ import (
 )
 
 // A plugin's subscription on a magpie another magpie uses as its Remote
-// magpie (eachg0 on X: Tabbit's, through a remote-magpie): its models are
+// magpie (eachg0 on X: Tabbit's, through a remote-sparrow): its models are
 // listed there and answer each API an agent there speaks, each request
 // passed to the other magpie once. The fake plugin serves Chat alone, as
 // Tabbit and most plugins do, so Responses and Messages are translated.

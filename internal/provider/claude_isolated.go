@@ -32,10 +32,10 @@ import (
 
 // claudeIsolatedLapse is why the account Claude Code itself is signed in
 // to can't be used with the mode on.
-const claudeIsolatedLapse = "Claude Code on this computer keeps this sign-in; sign in again in magpie to give magpie one of its own"
+const claudeIsolatedLapse = "Claude Code on this computer keeps this sign-in; sign in again in sparrow to give sparrow one of its own"
 
 // errClaudeIsolated refuses what would move Claude Code's own sign-in.
-var errClaudeIsolated = errors.New("magpie keeps its Claude accounts apart from Claude Code's own sign-in: turn off \"Keep accounts apart from Claude Code\" first")
+var errClaudeIsolated = errors.New("sparrow keeps its Claude accounts apart from Claude Code's own sign-in: turn off \"Keep accounts apart from Claude Code\" first")
 
 // ClaudeIsolated says the Claude provider keeps its accounts apart from
 // Claude Code's own sign-in (Provider.Isolated). It is read for every look
@@ -89,7 +89,7 @@ func SetClaudeIsolated(id string, on bool) error {
 		return fmt.Errorf("%s has no Claude accounts to keep apart", p.Name)
 	}
 	if on && p.SwitchOnly {
-		return fmt.Errorf("turn off \"Only switch %s's sign-in\" first: with it on, magpie only moves that sign-in", loginAgentName("claude"))
+		return fmt.Errorf("turn off \"Only switch %s's sign-in\" first: with it on, sparrow only moves that sign-in", loginAgentName("claude"))
 	}
 	if p.Isolated == on {
 		return nil

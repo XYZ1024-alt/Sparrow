@@ -65,8 +65,8 @@ func TestKeyHereAskedOnEveryRoute(t *testing.T) {
 		{"POST", "/api/chat"},
 		{"GET", "/v1/models"},
 		{"GET", "/api/tags"},
-		{"GET", "/v1/magpie/quotas"},
-		{"GET", "/v1/magpie/usage"},
+		{"GET", "/v1/sparrow/quotas"},
+		{"GET", "/v1/sparrow/usage"},
 		{"POST", ToolsMCPPath},
 		{"POST", ToolsMCPOne + "fingerprint"},
 		{"POST", CodexPath + "/responses"},
@@ -89,9 +89,9 @@ func TestKeyHereAskedOnEveryRoute(t *testing.T) {
 	other := "local-" + strings.Repeat("0", 48)
 	for _, peer := range []string{here, v6} {
 		for _, rt := range routes {
-			for _, bad := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"Authorization", "Bearer magpie-claude"},
+			for _, bad := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"Authorization", "Bearer sparrow-claude"},
 				{"x-api-key", "anything"}, {"Authorization", "Bearer " + other}, {"Authorization", "Bearer " + k + "x"},
-				{"Authorization", "Bearer sk-magpie-" + strings.Repeat("0", 32)}} {
+				{"Authorization", "Bearer sk-sparrow-" + strings.Repeat("0", 32)}} {
 				c, body := call(peer, rt.method, rt.path, bad...)
 				if c != http.StatusUnauthorized || reached != "" {
 					t.Fatalf("on, %s %s %s with %v: %d %q reached=%q", peer, rt.method, rt.path, bad, c, body, reached)
@@ -104,8 +104,8 @@ func TestKeyHereAskedOnEveryRoute(t *testing.T) {
 				hdr  []string
 				want string
 			}{
-				{[]string{"Authorization", "Bearer " + k}, "||Bearer magpie||"},
-				{[]string{"Authorization", "Bearer " + k + "-claude"}, "||Bearer magpie-claude||"},
+				{[]string{"Authorization", "Bearer " + k}, "||Bearer sparrow||"},
+				{[]string{"Authorization", "Bearer " + k + "-claude"}, "||Bearer sparrow-claude||"},
 				{[]string{"x-api-key", k}, "|||magpie|"},
 				{[]string{"x-api-key", k + "-cline"}, "|||magpie-cline|"},
 			} {
@@ -250,7 +250,7 @@ func TestSelfTransportSendsTheKeyHereOnly(t *testing.T) {
 	do("http://[::1]:3425/v1/models")
 	do("http://192.168.1.20:3425/v1/models")
 	do("https://example.com/v1/models")
-	do("http://127.0.0.1:3425/v1/models", "Authorization", "Bearer sk-magpie-mine")
+	do("http://127.0.0.1:3425/v1/models", "Authorization", "Bearer sk-sparrow-mine")
 	do("http://127.0.0.1:3425/v1/models", "x-api-key", "mine")
 	want := []string{
 		"127.0.0.1:3425 ",
@@ -259,7 +259,7 @@ func TestSelfTransportSendsTheKeyHereOnly(t *testing.T) {
 		"[::1]:3425 Bearer " + k,
 		"192.168.1.20:3425 ",
 		"example.com ",
-		"127.0.0.1:3425 Bearer sk-magpie-mine",
+		"127.0.0.1:3425 Bearer sk-sparrow-mine",
 		"127.0.0.1:3425 ",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
@@ -284,7 +284,7 @@ func TestDumpFirstAsksTheKeyHere(t *testing.T) {
 		t.Fatal("no key made, yet the dump is held back")
 	}
 	k := LocalKey()
-	if dumpKeyed(req()) || dumpKeyed(req("Authorization", "Bearer magpie")) {
+	if dumpKeyed(req()) || dumpKeyed(req("Authorization", "Bearer sparrow")) {
 		t.Fatal("a key made, and the dump goes ahead of lanGuard without it")
 	}
 	if !dumpKeyed(req("Authorization", "Bearer "+k)) || !dumpKeyed(req("x-api-key", k)) {

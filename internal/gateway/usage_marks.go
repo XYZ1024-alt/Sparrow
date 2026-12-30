@@ -8,15 +8,15 @@ import (
 
 // Two marks in a reply's usage say how to read its counts:
 //
-//   - magpie_estimated (Usage.Estimated): this much of them is a guess,
+//   - sparrow_estimated (Usage.Estimated): this much of them is a guess,
 //     told to the client for its context meter. The vendor's own count
-//     comes later, as a step's magpie_deferred.
-//   - magpie_cache_unknown (Usage.cacheUnknown): the vendor counts no
+//     comes later, as a step's sparrow_deferred.
+//   - sparrow_cache_unknown (Usage.cacheUnknown): the vendor counts no
 //     cache, so a zero is not a miss.
 //
 // A plugin sets them and magpie books by them; a reply magpie translates
 // tells its client neither. Another magpie books too: one this magpie is
-// a Remote magpie provider of, whose request a routing group here may send
+// a Remote sparrow provider of, whose request a routing group here may send
 // on to such a plugin. Told the counts without the marks, it booked a
 // Cursor tool step's estimate as a prompt none of which was cached, and
 // the real count beside it when it came (Anotiaww on X). So another
@@ -30,8 +30,8 @@ import (
 // The marks take counts out of the ledger, so not every provider's are
 // believed: a relay that marked its whole reply as estimated would cost
 // nothing in the user's own Usage. Only a plugin's are, which magpie runs
-// itself, and those of a provider added as a Remote magpie (takesMarks);
-// any other's counts are booked whole (saidBy). magpie_deferred only adds
+// itself, and those of a provider added as a Remote sparrow (takesMarks);
+// any other's counts are booked whole (saidBy). sparrow_deferred only adds
 // to what a reply cost, and is read from all.
 
 // takesMarks is whether the marks in p's replies are believed. A variable

@@ -10,7 +10,7 @@ import (
 
 func TestReadOnlyLANMigrationDoesNotBlockSettingsOrKeys(t *testing.T) {
 	sandboxHome(t)
-	s := settings.Settings{LAN: true, LANKey: "sk-magpie-fixture-readonly"}
+	s := settings.Settings{LAN: true, LANKey: "sk-sparrow-fixture-readonly"}
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}

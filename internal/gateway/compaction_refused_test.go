@@ -43,7 +43,7 @@ func TestRefusedMagpieCompactionGoesAsText(t *testing.T) {
 	if mid.Type != "message" || len(mid.Content) != 1 || !strings.HasSuffix(mid.Content[0].Text, "\nwe fixed the parser") || !strings.HasPrefix(mid.Content[0].Text, codexsummary.Prefix) {
 		t.Fatalf("the compaction went as %+v", mid)
 	}
-	if strings.Contains(string(got), "magpie1:") {
+	if strings.Contains(string(got), "sparrow1:") {
 		t.Fatalf("the sealed form still goes: %s", got)
 	}
 

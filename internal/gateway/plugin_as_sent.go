@@ -25,7 +25,7 @@ import (
 //     plugin knows it (rewriteModel keeps every other byte);
 //   - the path magpie sends the API at, with the agent's query;
 //   - the agent's headers but its key, cookies, the connection's and
-//     magpie's own (asSentHeader), and magpie's X-Magpie-* for the plugin
+//     magpie's own (asSentHeader), and magpie's X-Sparrow-* for the plugin
 //     (who asked, the folder, the session), which its host never sends
 //     on.
 //

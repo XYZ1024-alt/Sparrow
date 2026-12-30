@@ -44,9 +44,9 @@ func decisionGroupOf(asked string) (g provider.Group, ms []provider.Member, ok b
 			return g, nil, false, 0, nil
 		}
 		if off, isOff := provider.DisabledGroup(ref); isOff {
-			return g, nil, false, http.StatusNotFound, fmt.Errorf("the routing group %s is switched off in Magpie, so %q is not served; switch it on again on Magpie's Routing page to use it", off.Name, asked)
+			return g, nil, false, http.StatusNotFound, fmt.Errorf("the routing group %s is switched off in Sparrow, so %q is not served; switch it on again on Sparrow's Routing page to use it", off.Name, asked)
 		}
-		return g, nil, false, http.StatusNotFound, fmt.Errorf("magpie has no routing group %q", strings.TrimPrefix(ref, provider.GroupPrefix))
+		return g, nil, false, http.StatusNotFound, fmt.Errorf("sparrow has no routing group %q", strings.TrimPrefix(ref, provider.GroupPrefix))
 	}
 	if !g.Decides() {
 		if !explicit {
@@ -122,7 +122,7 @@ func (s *Server) serveDecisionGroup(w http.ResponseWriter, r *http.Request, body
 	} else if audio {
 		ms = slices.DeleteFunc(slices.Clone(ms), func(m provider.Member) bool { return !(systemOneTarget{m.Provider, m.Model}).takesAudio() })
 		if len(ms) == 0 {
-			writeError(w, provider.Chat, http.StatusBadRequest, fmt.Sprintf("no decision model of the group %s can take audio: magpie's System One carries \"audio\" only to Google's decision models (gemini-decision-2, gemini-decision-1), Cloudflare's Clef Omni and another magpie. Add one to the group, or send the request without audio", g.Name))
+			writeError(w, provider.Chat, http.StatusBadRequest, fmt.Sprintf("no decision model of the group %s can take audio: sparrow's System One carries \"audio\" only to Google's decision models (gemini-decision-2, gemini-decision-1), Cloudflare's Clef Omni and another sparrow. Add one to the group, or send the request without audio", g.Name))
 			return
 		}
 	}

@@ -450,7 +450,7 @@ function renderHTTPS() {
 let lanSelectedURL = "", lanProtocol = "openai";
 // the address picked under Share on local network is kept like Connect's
 let lanWant = "";
-try { lanWant = localStorage.getItem("magpie.lanAddress") || ""; } catch {}
+try { lanWant = localStorage.getItem("sparrow.lanAddress") || ""; } catch {}
 // lanShown: the addresses the gateway is offered at beyond this computer,
 // those of them for other containers on this host, and a line on them
 // when magpie runs in a container, for Settings, Gateway, Connect, the
@@ -587,7 +587,7 @@ function mcpFar(s) {
 // mcpLan: whether Settings' MCP servers are shown at the far address: the
 // pick of mcpWhere, a page other machines opened starting there
 function mcpLan() {
-  try { return (localStorage.getItem("magpie.mcpWhere") || (web ? "lan" : "this")) === "lan"; } catch { return web; }
+  try { return (localStorage.getItem("sparrow.mcpWhere") || (web ? "lan" : "this")) === "lan"; } catch { return web; }
 }
 // mcpBase: the gateway's address for Settings' MCP servers; "" when there
 // is no far address, and mcpAddress goes on as before
@@ -599,7 +599,7 @@ function mcpBase(s) {
 // address, none while there is only one; redo draws the page again
 function mcpWhere(s, redo) {
   const far = mcpFar(s);
-  return far ? [segs([["this", t("This computer")], ["lan", far.who]], mcpLan() ? "lan" : "this", (v) => { keepPick("magpie.mcpWhere", v); redo(); })] : [];
+  return far ? [segs([["this", t("This computer")], ["lan", far.who]], mcpLan() ? "lan" : "this", (v) => { keepPick("sparrow.mcpWhere", v); redo(); })] : [];
 }
 // mcpRows: Image recognition's and Image generation's MCP servers, each with
 // its address (mcpWhere's pick); Settings › Models, under the image rows
@@ -768,7 +768,7 @@ function renderLAN(s) {
         if (address.classList.contains("open")) return closeProtoMenu();
         const suffix = lanProtocol === "openai" ? "/v1" : "";
         openProtoMenu(address, urls.map((u) => ({ v: u, name: u + suffix, note: far.has(u) ? t("On the internet") : others.includes(u) ? t("Other containers on this host") : u === s.lanLazyCat ? t("LazyCat client") : u === here ? t("Where this page was opened") : "" })), lanSelectedURL,
-          (v) => { lanSelectedURL = lanWant = v; keepPick("magpie.lanAddress", v); update(); joinLink(s, box, joinAt()); renderSideGw(); }, "Address", "lan-address-menu");
+          (v) => { lanSelectedURL = lanWant = v; keepPick("sparrow.lanAddress", v); update(); joinLink(s, box, joinAt()); renderSideGw(); }, "Address", "lan-address-menu");
       };
     }
     const copyControl = el("span", "lan-copy");

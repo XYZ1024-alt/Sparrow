@@ -53,7 +53,7 @@ func TestUsageCacheHitRate(t *testing.T) {
 		}
 	}
 	var sum usageapi.Usage
-	get("/v1/magpie/usage?period=all", &sum)
+	get("/v1/sparrow/usage?period=all", &sum)
 	is("summary", sum.CacheHitRate, 0.6) // 600 / (100+600+100+200)
 	for _, g := range sum.Agents {
 		is("agent "+g.ID, g.CacheHitRate, map[string]float64{"codex": 0.6, "pi": -1}[g.ID])
@@ -62,12 +62,12 @@ func TestUsageCacheHitRate(t *testing.T) {
 		is("model "+g.ID, g.CacheHitRate, map[string]float64{"relay/m1": 0.6, "relay/m2": -1}[g.ID])
 	}
 	var page usageapi.Ledger
-	get("/v1/magpie/usage/requests?period=all&limit=1", &page)
+	get("/v1/sparrow/usage/requests?period=all&limit=1", &page)
 	is("requests", page.CacheHitRate, 0.6)
 	page = usageapi.Ledger{}
-	get("/v1/magpie/usage/requests?period=all&agent=pi", &page)
+	get("/v1/sparrow/usage/requests?period=all&agent=pi", &page)
 	is("pi's requests", page.CacheHitRate, -1)
 	sum = usageapi.Usage{}
-	get("/v1/magpie/usage?period=all&agent=pi", &sum)
+	get("/v1/sparrow/usage?period=all&agent=pi", &sum)
 	is("pi's summary", sum.CacheHitRate, -1)
 }

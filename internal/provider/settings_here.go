@@ -12,7 +12,7 @@ import (
 // Config.ProviderSettingsHere; StudyingPython on X: "只希望同步供应商的key
 // 和列表，不希望同步供应商设置"), while the list and each provider's keys
 // sync. What goes with a key syncs with it: its name, its URLs and API
-// (a Remote magpie's other addresses among them), the header it is sent
+// (a Remote sparrow's other addresses among them), the header it is sent
 // in, the account behind it (AWS and Vertex, Zhipu's team), a client
 // certificate and the server's pin, and a secret header (SecretHeader)
 // among the headers. A provider new on a computer

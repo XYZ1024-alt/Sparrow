@@ -1,7 +1,7 @@
 package usage
 
 // The request feed (rdsaltbo on X, #6060: a WakaToken plugin keeping its own
-// ledger of what magpie reads). GET /v1/magpie/usage/requests?cursor= reads
+// ledger of what magpie reads). GET /v1/sparrow/usage/requests?cursor= reads
 // the ledger as changes, not as pages of a time-sorted list.
 //
 // Every row of the whole ledger (the gateway's calls, the calls read from
@@ -312,15 +312,15 @@ func FeedReadContext(ctx context.Context, req FeedRequest) (FeedPage, error) {
 		epoch, seq, want, ok := feedParse(req.Cursor)
 		switch {
 		case !ok:
-			return FeedPage{}, &FeedError{"cursor_invalid", "this cursor is not one magpie gave; start again with cursor=start, or cursor=now for what comes after this moment"}
+			return FeedPage{}, &FeedError{"cursor_invalid", "this cursor is not one sparrow gave; start again with cursor=start, or cursor=now for what comes after this moment"}
 		case epoch != feed.epoch:
-			return FeedPage{}, &FeedError{"cursor_reset", "this cursor is of another feed (magpie's usage-feed.jsonl was lost or replaced); read the ledger again with cursor=start and drop what you hold of it"}
+			return FeedPage{}, &FeedError{"cursor_reset", "this cursor is of another feed (sparrow's usage-feed.jsonl was lost or replaced); read the ledger again with cursor=start and drop what you hold of it"}
 		case want != fp:
 			return FeedPage{}, &FeedError{"cursor_filter_changed", "this cursor was given for other filters (or another key); a cursor is read with the filters it was given with, start again with cursor=start for new ones"}
 		case seq < feed.floor:
-			return FeedPage{}, &FeedError{"cursor_expired", "this cursor is older than the changes magpie keeps; read the ledger again with cursor=start and drop what you hold of it"}
+			return FeedPage{}, &FeedError{"cursor_expired", "this cursor is older than the changes sparrow keeps; read the ledger again with cursor=start and drop what you hold of it"}
 		case seq > feed.seq:
-			return FeedPage{}, &FeedError{"cursor_invalid", "this cursor is ahead of this magpie's feed; start again with cursor=start"}
+			return FeedPage{}, &FeedError{"cursor_invalid", "this cursor is ahead of this sparrow's feed; start again with cursor=start"}
 		}
 		after = seq
 	}

@@ -55,12 +55,12 @@ func startClaudeCode() *claudeCodeRun {
 	// ends
 	download := downloadClaudeCode
 	go func() {
-		log.Print("Claude Code: magpie is downloading Anthropic's build for a Claude account")
+		log.Print("Claude Code: sparrow is downloading Anthropic's build for a Claude account")
 		err := download(context.Background())
 		if err != nil {
-			log.Printf("Claude Code: magpie's download failed: %v", err)
+			log.Printf("Claude Code: sparrow's download failed: %v", err)
 		} else {
-			log.Print("Claude Code: magpie's download is in place")
+			log.Print("Claude Code: sparrow's download is in place")
 		}
 		r.err, r.at = err, time.Now()
 		close(r.done)

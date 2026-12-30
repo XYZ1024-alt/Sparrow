@@ -11,7 +11,7 @@ import (
 
 // ErrNoTrash is TrashPath's when this system has no trash magpie can put a
 // file in.
-var ErrNoTrash = errors.New("this system has no trash magpie can use")
+var ErrNoTrash = errors.New("this system has no trash sparrow can use")
 
 // OpenPath opens a file or a folder, by its absolute path, in the app this
 // system has for it: a program runs. OpenBrowser is for an address.

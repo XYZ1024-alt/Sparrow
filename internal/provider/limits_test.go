@@ -189,9 +189,9 @@ func TestOutputComesOffAProviderThatIsGone(t *testing.T) {
 		t.Fatal(err)
 	}
 	// the spellings a caller has: the id itself, the provider's own
-	// every-model one, and the "magpie/" the agents put in front of the
+	// every-model one, and the "sparrow/" the agents put in front of the
 	// gateway's ids. Each is a key of the one map.
-	ids := []string{"relay/mystery-x", "relay/*", "magpie/relay/sol"}
+	ids := []string{"relay/mystery-x", "relay/*", "sparrow/relay/sol"}
 	for _, id := range ids {
 		if err := SetModelOutput(id, 131072); err != nil {
 			t.Fatal(err)
@@ -214,7 +214,7 @@ func TestOutputComesOffAProviderThatIsGone(t *testing.T) {
 		if !dropped {
 			t.Errorf("%s --reset: took a limit off that was not there", id)
 		}
-		if want := strings.TrimPrefix(id, "magpie/"); key != want {
+		if want := strings.TrimPrefix(id, "sparrow/"); key != want {
 			t.Errorf("%s --reset: cleared %q; want %q, the key it is stored at", id, key, want)
 		}
 	}
@@ -679,7 +679,7 @@ func TestEveryModelOutputKeysByTheProvidersIdNow(t *testing.T) {
 }
 
 // What is checked is what is stored. splitRef takes the spellings a caller
-// has — the provider's name, the "magpie/" the agents put in front of the
+// has — the provider's name, the "sparrow/" the agents put in front of the
 // gateway's ids — and hands back the provider's own id, and that is the
 // only one the maps are read by.
 func TestOutputChecksTheKeyItStores(t *testing.T) {
@@ -688,7 +688,7 @@ func TestOutputChecksTheKeyItStores(t *testing.T) {
 		Key: "k", Models: []string{"sol"}}); err != nil {
 		t.Fatal(err)
 	}
-	for _, id := range []string{"magpie/my-relay/sol", "My Relay/sol"} {
+	for _, id := range []string{"sparrow/my-relay/sol", "My Relay/sol"} {
 		if err := SetModelOutput(id, 4096); err != nil {
 			t.Fatalf("%s: %v", id, err)
 		}

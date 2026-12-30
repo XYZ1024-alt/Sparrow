@@ -44,8 +44,8 @@ func TestLeftBodiesAreSwept(t *testing.T) {
 		kept = append(kept, left(p)) // a request still going
 	}
 	for _, name := range []string{
-		"magpie-archive-", "magpie-archive-1x", "magpie-archive-12.json", "magpie-send-12", "magpie-send-agy-12.txt",
-		"magpie-other-12", "my-magpie-archive-12",
+		"sparrow-archive-", "sparrow-archive-1x", "sparrow-archive-12.json", "magpie-send-12", "magpie-send-agy-12.txt",
+		"magpie-other-12", "my-sparrow-archive-12",
 	} {
 		path := filepath.Join(dir, name)
 		if err := os.WriteFile(path, nil, 0o600); err != nil {
@@ -53,7 +53,7 @@ func TestLeftBodiesAreSwept(t *testing.T) {
 		}
 		kept = append(kept, age(path))
 	}
-	folder := filepath.Join(dir, "magpie-archive-34")
+	folder := filepath.Join(dir, "sparrow-archive-34")
 	if err := os.Mkdir(folder, 0o700); err != nil {
 		t.Fatal(err)
 	}

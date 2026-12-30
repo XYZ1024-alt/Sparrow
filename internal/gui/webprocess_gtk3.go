@@ -33,8 +33,8 @@ static void view_gone(GtkWidget *wv, gpointer id) {
 static int watch_gone(void *w, guint id) {
 	GtkWidget *wv = gone_find_webview(GTK_WIDGET(w));
 	if (wv == NULL) return 0;
-	if (g_object_get_data(G_OBJECT(wv), "magpie-gone") == NULL) {
-		g_object_set_data(G_OBJECT(wv), "magpie-gone", wv);
+	if (g_object_get_data(G_OBJECT(wv), "sparrow-gone") == NULL) {
+		g_object_set_data(G_OBJECT(wv), "sparrow-gone", wv);
 		g_signal_connect(wv, "web-process-terminated", G_CALLBACK(gone), GUINT_TO_POINTER(id));
 		g_signal_connect(wv, "destroy", G_CALLBACK(view_gone), GUINT_TO_POINTER(id));
 	}

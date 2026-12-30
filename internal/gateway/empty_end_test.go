@@ -8,7 +8,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// emptyStop is #6712's stream, as aistudio2api (magpie-gemini-web) sent
+// emptyStop is #6712's stream, as aistudio2api (sparrow-gemini-web) sent
 // it when Google's every regeneration came back malformed: keepalive
 // comments while it waited, its role chunk with an empty content, then
 // finish_reason "stop" and usage that counted the prompt and no output.

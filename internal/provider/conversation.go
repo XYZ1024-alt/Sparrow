@@ -56,7 +56,7 @@ func conversationOf(ctx context.Context) Conversation {
 	if c, ok := ctx.Value(conversationCtxKey{}).(Conversation); ok && c.Session != "" {
 		return c
 	}
-	return OwnConversation("magpie-")
+	return OwnConversation("sparrow-")
 }
 
 // OwnConversation is a conversation of a request's own: prefix and 12

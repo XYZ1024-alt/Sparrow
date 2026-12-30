@@ -76,7 +76,7 @@ func TestPushNeedsTheSignature(t *testing.T) {
 	sums := hex.EncodeToString(evil[:]) + "  magpie-cli-linux-amd64\n"
 	_, priv, _ := ed25519.GenerateKey(nil)
 	forged := good
-	forged.Sums, forged.Sig = sums, base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("magpie release 0.1.6300\n"+sums)))
+	forged.Sums, forged.Sig = sums, base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("sparrow release 0.1.6300\n"+sums)))
 
 	sig, _ := base64.StdEncoding.DecodeString(good.Sig)
 	sig[3] ^= 1

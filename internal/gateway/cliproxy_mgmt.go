@@ -27,7 +27,7 @@ import (
 //
 // Nothing here asks a vendor or carries a token. An account is a
 // subscription card as last read (provider.CachedCards, what
-// /v1/magpie/quotas?kept=1 tells), for the subscriptions T3 Code reads:
+// /v1/sparrow/quotas?kept=1 tells), for the subscriptions T3 Code reads:
 // Codex ("codex"), Claude ("claude") and Grok ("xai"). An api-call is
 // answered only for its account's own usage read (mgmtUsageURL), GET, as
 // the vendor's reply would be made of that card's windows; any other
@@ -84,7 +84,7 @@ func mgmtError(w http.ResponseWriter, status int, msg string) {
 // asked of this machine too, and gives its quota scope.
 func mgmtAdmit(w http.ResponseWriter, r *http.Request) (*quotaScope, bool) {
 	if !local(r) && !sharedWith(r) {
-		mgmtError(w, http.StatusForbidden, "magpie's quotas are told to another machine only when magpie is shared on the local network and the request carries a gateway key")
+		mgmtError(w, http.StatusForbidden, "sparrow's quotas are told to another machine only when sparrow is shared on the local network and the request carries a gateway key")
 		return nil, false
 	}
 	if access.Caller(r.Context()).KeyID == "" {

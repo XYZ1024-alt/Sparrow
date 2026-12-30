@@ -11,18 +11,18 @@ for (const [k, off] of [["hidden", true], ["visibilityState", "hidden"]]) {
   const own = Object.getOwnPropertyDescriptor(Document.prototype, k)?.get;
   try { own && Object.defineProperty(Document.prototype, k, { configurable: true, get() { return outOfSight ? off : own.call(this); } }); } catch {}
 }
-window.magpieWindowVisibility = (v) => {
+window.sparrowWindowVisibility = (v) => {
   if (outOfSight !== v) return;
   outOfSight = !v;
   const c = document.documentElement.classList;
-  c.toggle("magpie-out-of-sight", outOfSight);
+  c.toggle("sparrow-out-of-sight", outOfSight);
   // out of sight 30s: let go of layers, laid out now since a hidden page
   // never draws (#5530)
-  clearTimeout(asleep); c.remove("magpie-asleep");
-  if (outOfSight && mode == "window") asleep = setTimeout(() => { c.add("magpie-asleep"); document.body.offsetWidth; }, 3e4);
+  clearTimeout(asleep); c.remove("sparrow-asleep");
+  if (outOfSight && mode == "window") asleep = setTimeout(() => { c.add("sparrow-asleep"); document.body.offsetWidth; }, 3e4);
   document.dispatchEvent(new Event("visibilitychange"));
 };
-addEventListener("focus", () => magpieWindowVisibility(true)); // focused is on screen
+addEventListener("focus", () => sparrowWindowVisibility(true)); // focused is on screen
 // onSight tells fn whether e can be seen, as that changes: on screen, on
 // the page that is open, in a window that isn't hidden. What draws by the
 // frame asks for frames only then: one asked for draws the whole window.
@@ -148,7 +148,7 @@ let advanced = null; // { of, open }: the editor's Advanced as it was opened or 
 // what the editor edits (editing), not its draft: a move to the plugin or a
 // refresh made under it starts a new draft, and the fold stays as left
 let adding = false; // the preset sheet is open
-// a magpie://import link waiting for a yes: { provider, error, replaces }
+// a sparrow://import link waiting for a yes: { provider, error, replaces }
 let importing = null;
 let importingApps = null; // the Import from other apps dialog: { sources, picks }
 let providerDiscovery = []; // only opaque fingerprints and app names, never credentials
@@ -187,7 +187,7 @@ const reasonWords = (rs) => rs.flatMap((r, i) => [
   r.proxy && r.proxy !== rs[i + 1]?.proxy && (r.proxy === "direct" ? t("Through no proxy") : t("Proxy: {proxy}", { proxy: r.proxy })),
 ]).filter(Boolean).join(" · ");
 
-// heads, when given, is shown the answer's headers (loadQuotas' X-Magpie-Reading),
+// heads, when given, is shown the answer's headers (loadQuotas' X-Sparrow-Reading),
 // and true from it has the answer in at once, not held for the loading bird;
 // signal, when given, cancels the request (a read the reader moved on from)
 async function api(path, body, heads, signal) {
@@ -203,12 +203,12 @@ async function api(path, body, heads, signal) {
   const had = same ? sameReads.get(readKey(path)) : undefined;
   const res = await fetch("api/" + path, {
     method: body === undefined ? "GET" : "POST",
-    headers: had ? { "Content-Type": "application/json", "X-Magpie-Had": had.tag } : { "Content-Type": "application/json" },
+    headers: had ? { "Content-Type": "application/json", "X-Sparrow-Had": had.tag } : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal,
   });
   if (!heads?.(res.headers) && body === undefined) await skelHold();
-  if (had && res.ok && res.headers.get("X-Magpie-Same")) return had.data;
+  if (had && res.ok && res.headers.get("X-Sparrow-Same")) return had.data;
   if (res.status === 204) return null;
   // a body that isn't JSON (a proxy's or a plain http.Error) is the error
   // itself, not WebKit's "did not match the expected pattern"
@@ -293,10 +293,10 @@ async function api(path, body, heads, signal) {
   if (data && typeof data === "object" && !/^(sessions|library|skills|plugins|market)/.test(path)) noteAccounts(data);
   // a list changed since the one the page has (writeJSONRows in api.go):
   // only its new rows are sent, and [from, count] for each run of the old
-  const delta = had && res.headers.get("X-Magpie-Delta");
+  const delta = had && res.headers.get("X-Sparrow-Delta");
   const was = delta && had.data?.[delta];
   if (Array.isArray(was) && Array.isArray(data?.[delta])) data[delta] = data[delta].flatMap((r) => Array.isArray(r) ? was.slice(r[0], r[0] + r[1]) : [r]);
-  const tag = same && res.headers.get("X-Magpie-Tag");
+  const tag = same && res.headers.get("X-Sparrow-Tag");
   if (tag) {
     sameReads.set(readKey(path), { tag, data });
     if (data && typeof data === "object") readTags.set(data, tag);
@@ -1467,7 +1467,7 @@ function fillMenuButton(b, a) {
   const c = a.models;
   const k = b.querySelector(":scope > .k");
   b.replaceChildren(...(k ? [k] : []));
-  b.append(icon("magpie"));
+  b.append(icon("sparrow"));
   b.append(el("span", "v" + (c.shown ? "" : " empty"), menuSaid(c)));
   b.append(el("span", "chev", svg(CHEV, 11, 1.7)));
   const pick = t("Pick which models {agent} lists", { agent: a.name });
@@ -1507,7 +1507,7 @@ function connectKind(a) {
 
 // the models it lists the reader hasn't seen yet: counted once, said in
 // bold for a while, then counted as seen
-const SEEN_KEY = "magpie.agentModelsSeen";
+const SEEN_KEY = "sparrow.agentModelsSeen";
 let seenTimer = null;
 function newModels(a) {
   if (!a.wired || !a.models) return 0;
@@ -2928,7 +2928,7 @@ function importButton(a) {
   b.title = a.added
     ? t("{name} has sparrow as a provider · click to add it again", { name: a.name })
     : t("Opens {name} to add sparrow as a provider — confirm it there", { name: a.name });
-      b.append(icon("magpie"), el("span", "v" + (a.added ? "" : " empty"), a.added ? "sparrow" : t("Add sparrow")));
+      b.append(icon("sparrow"), el("span", "v" + (a.added ? "" : " empty"), a.added ? "sparrow" : t("Add sparrow")));
   b.append(el("span", "chev", svg(OUT, 11, 1.6)));
   b.onclick = (ev) => {
     ev.stopPropagation();
@@ -4298,7 +4298,7 @@ function launchSolo(a) {
   const b = el("button", "field solo import launch-solo");
   b.type = "button";
   b.title = t("{name} takes sparrow only from its environment · click to copy the command that starts it:", { name: a.name }) + "\n" + a.launch;
-  b.append(icon("magpie"), el("span", "v empty", t("Copy launch command")));
+  b.append(icon("sparrow"), el("span", "v empty", t("Copy launch command")));
   const c = el("span", "chev");
   c.append(svg(LAUNCH_GLYPH, 11, 1.5));
   b.append(c);
@@ -5032,7 +5032,7 @@ function foldSame(items) {
   if (!same.length) return items;
   const first = same[0];
   const row = { fold: true, open: !!pick.unfold, n: same.length, group: first.group, icon: first.icon,
-    account: (first.note || "").replace(/ · via magpie$/, "") };
+    account: (first.note || "").replace(/ · via sparrow$/, "") };
   const out = items.filter((o) => !same.includes(o));
   const own = out.findLastIndex((o) => o.group === first.group);
   out.splice(own >= 0 ? own + 1 : items.indexOf(first), 0, row, ...(pick.unfold ? same : []));
@@ -6449,12 +6449,12 @@ function renderProvidersLoading() {
 
 // Providers switched off fold below the ones on (01huadalang on Discord).
 let offFolded = true;
-try { offFolded = localStorage.getItem("magpie.offProvidersOpen") !== "1"; } catch {}
+try { offFolded = localStorage.getItem("sparrow.offProvidersOpen") !== "1"; } catch {}
 $("#foldOff").append(svg(CHEV_R, 11, 1.6));
 $("#addProvider").prepend(svg(PLUS, 11, 1.8));
 $("#foldOff").onclick = () => {
   offFolded = !offFolded;
-  try { localStorage.setItem("magpie.offProvidersOpen", offFolded ? "0" : "1"); } catch {}
+  try { localStorage.setItem("sparrow.offProvidersOpen", offFolded ? "0" : "1"); } catch {}
   renderProviders();
 };
 
@@ -6890,7 +6890,7 @@ function renderMovable() {
   box.replaceChildren();
   const ps = providers.providers.filter((p) => p.move && p.move.state !== "plugin" && p.account);
   let hid = "";
-  try { hid = localStorage.getItem("magpie.deprecatedHidden") || ""; } catch {}
+  try { hid = localStorage.getItem("sparrow.deprecatedHidden") || ""; } catch {}
   const ids = ps.map((p) => p.id).join(",");
   const unmoved = providers.unmoved || [], wd = providers.withdrawn || [];
   const noSubs = !!(state?.settings?.noAccountDiscovery || prefs?.noAccountsEnv);
@@ -6914,7 +6914,7 @@ function renderMovable() {
   // it was a tinted box with a tile, a badge, three lines and a purple button)
   const hide = el("button", "text", t("Not now"));
   hide.title = t("Hide this until another deprecated subscription is signed in");
-  hide.onclick = () => { try { localStorage.setItem("magpie.deprecatedHidden", ids); } catch {} renderMovable(); };
+  hide.onclick = () => { try { localStorage.setItem("sparrow.deprecatedHidden", ids); } catch {} renderMovable(); };
   const review = el("button", "text action", ps.length > 1 ? t("Review in Plugins") : t("Review the move"));
   // the editor opens over the list: the page itself doesn't move
   review.onclick = () => {
@@ -7214,12 +7214,12 @@ addEventListener("pointerup", (e) => {
 const NAME_SORTS = [["az", "A→Z"], ["za", "Z→A"]];
 function sortOf(list, items = NAME_SORTS) {
   let v = "";
-  try { v = localStorage.getItem("magpie.sort." + list) || ""; } catch {}
+  try { v = localStorage.getItem("sparrow.sort." + list) || ""; } catch {}
   return items.some(([id]) => id === v) ? v : items[0][0];
 }
 function sortBy(list, items, onPick) {
   const box = segs(items, sortOf(list, items), (id) => {
-    try { localStorage.setItem("magpie.sort." + list, id); } catch {}
+    try { localStorage.setItem("sparrow.sort." + list, id); } catch {}
     onPick(id);
   });
   box.classList.add("sortby");
@@ -7536,7 +7536,7 @@ function input(value, placeholder, type = "text") {
 // editor put away (Cancel, Escape, a click outside) takes it with it (#526)
 let providerDraftRef = null, providerDraftBase = "";
 function providerDraftValue() {
-  // a Remote magpie's other addresses, none until its row is drawn (tlscerts.js addressesRow)
+  // a Remote sparrow's other addresses, none until its row is drawn (tlscerts.js addressesRow)
   return JSON.stringify({ ...draft, headers: headersOf(draft?.headers), modelHeaderRows: undefined, onLimits: undefined, modelPrefs: modelPrefsOfDraft(), addresses: draft?.addresses?.length ? draft.addresses : undefined });
 }
 function providerDirty() {
@@ -7653,7 +7653,7 @@ window.addEventListener("beforeunload", (e) => {
 // it is, its sheet and what was typed in it too; another page asks first
 // when typed input or a sign-in under way would go; else the address is
 // loaded, as before. Nothing of it is kept anywhere but the page.
-window.magpieGo = async (url) => {
+window.sparrowGo = async (url) => {
   const want = new URL(url, location.href).searchParams;
   if (want.get("view") === view && [...want.keys()].every((k) => k === "view" || k === "theme")) return;
   const signingNow = signing && !/^(failed|imported)$/.test(signing.state);
@@ -8380,9 +8380,9 @@ function extraBodyText(obj) {
 }
 // headers never passed on: ReplyHeaderPassable's (#4145), RequestHeaderPassable's
 const REPLY_NEVER = ["alt-svc", "api-key", "authentication-info", "authorization", "cache-control", "clear-site-data", "connection", "content-security-policy", "cookie", "date", "host", "keep-alive", "link", "location", "origin", "refresh", "retry-after", "server", "set-cookie", "set-cookie2", "strict-transport-security", "te", "trailer", "transfer-encoding", "upgrade", "vary", "www-authenticate", "x-accel-buffering", "x-api-key"];
-const REPLY_NEVER_PREFIX = ["content-", "proxy-", "access-control-", "sec-", "x-magpie-"];
+const REPLY_NEVER_PREFIX = ["content-", "proxy-", "access-control-", "sec-", "x-sparrow-"];
 const REQUEST_NEVER = ["accept", "accept-encoding", "api-key", "authentication-info", "authorization", "connection", "cookie", "expect", "host", "keep-alive", "origin", "set-cookie", "set-cookie2", "te", "trailer", "transfer-encoding", "upgrade", "www-authenticate", "x-api-key", "x-goog-api-key"];
-const REQUEST_NEVER_PREFIX = ["content-", "proxy-", "sec-", "x-magpie-"];
+const REQUEST_NEVER_PREFIX = ["content-", "proxy-", "sec-", "x-sparrow-"];
 // replyHeadersOf is the list a save sends, or why it can't
 function replyHeadersOf(text, req) {
   const value = (text || "").split(",").map((x) => x.trim()).filter(Boolean);
@@ -9167,7 +9167,7 @@ const edAligned = (n) => (edAlign.observe(n), n);
 // frame holds an editor's head and its buttons still while the fields
 // between them scroll. A placeholder (a Comment) a lazy module fills goes
 // with the fields, so its rows land in the body's grid, not between the
-// head and the body (LOYSoLuI4PG4WlN on X: a Remote magpie's Model names).
+// head and the body (LOYSoLuI4PG4WlN on X: a Remote sparrow's Model names).
 function frame(ed) {
   if (!ed.matches(".editor") || ed.querySelector(":scope > .ebody")) return;
   const body = el("div", "ebody");
@@ -9535,7 +9535,7 @@ function drawEditor(p, presetID) {
   }
 
   let name, url;
-  const remoteNew = isNew && pr?.id === "remote-magpie";
+  const remoteNew = isNew && pr?.id === "remote-sparrow";
   if (another && !remoteNew) {
     name = input(draft.name === pr.name ? "" : draft.name, t("e.g. {name} · Work", { name: pr.name }));
     const hint = el("div", "hint");
@@ -9992,16 +9992,16 @@ function drawEditor(p, presetID) {
     name.onkeydown = idIn.onkeydown = key.onkeydown;
     ed.append(...field(t("Name"), name), ...field(t("ID"), idIn));
   }
-  // a Remote magpie's switches, Model names, and a saved one's Update
-  // (remotemagpie.js). Its switches are in the draft from the start (a new
+  // a Remote sparrow's switches, Model names, and a saved one's Update
+  // (remotesparrow.js). Its switches are in the draft from the start (a new
   // one's Library ticks stay unset, sent only when changed), though
-  // remotemagpie.js draws them once it loads: put there after the editor
+  // remotesparrow.js draws them once it loads: put there after the editor
   // took its baseline, they read as a change and leaving asked Discard (as
   // concurrencyDraft's rates did)
-  if ((p?.preset || pr?.id) === "remote-magpie") {
+  if ((p?.preset || pr?.id) === "remote-sparrow") {
     if (!p?.account) for (const k of [...(p ? ["libraryMCP", "libraryShared"] : []), "connectAgents", "reportAgents"]) draft[k] ??= !!p?.[k];
     const at = ed.appendChild(new Comment()), d = draft;
-    import("./remotemagpie.js").then(() => remoteMagpieRows(p, at, () => draft === d && at.isConnected), statusErr);
+    import("./remotesparrow.js").then(() => remoteMagpieRows(p, at, () => draft === d && at.isConnected), statusErr);
   }
 
   // A user-defined provider can have its own picture; presets keep theirs.
@@ -10078,7 +10078,7 @@ function drawEditor(p, presetID) {
   // every address it is asked at (provider.UncheckedHosts)
   const addresses = () => [...["chat", "responses", "anthropic", "gemini", "decide", "decisions"].map(addressOf), draft.mediaURL ?? p?.mediaURL, ...draft.addresses || []];
   // another magpie masks by its own Settings (CrazyMouse_TT on X)
-  const remote = (p?.preset || pr?.id) === "remote-magpie";
+  const remote = (p?.preset || pr?.id) === "remote-sparrow";
   advIn.append(...unmaskRow(t(remote ? "The other sparrow gets requests as written and masks them by its own Settings › Privacy & Security. Off, they are masked here first." : "For a model running on this computer or your local network: secrets, personal data and your masked words go to it as written. Leave it off for a local relay or proxy that passes requests on to a vendor."), () => remote ? [] : addresses()));
 
   // a user's provider whose certificate nothing trusts (#2383, provider.TakesInsecureTLS)
@@ -10317,7 +10317,7 @@ function drawEditor(p, presetID) {
   }
 
   // Jev's endpoint may be its gateway's own (Cloudflare's …/ai/run)
-  if (decides && !custom && (p?.preset || pr?.id) !== "remote-magpie") {
+  if (decides && !custom && (p?.preset || pr?.id) !== "remote-sparrow") {
     if (draft.decide === undefined) draft.decide = p?.decide || pr?.decide || "";
     const du = input((address && movedURLs(draft)?.decide) || draft.decide, pr?.decide || "https://…", "url");
     du.classList.add("decide-url");
@@ -10511,7 +10511,7 @@ function drawEditor(p, presetID) {
     if (socketable()) body.socket = draft.socket || "";
     if (restOff) limitRestBody(body, draft);
     body.noBalanceProbe = !!draft.noBalanceProbe;
-    if ((p?.preset || pr?.id) === "remote-magpie") body.upstreamProviders = !!draft.upstreamProviders;
+    if ((p?.preset || pr?.id) === "remote-sparrow") body.upstreamProviders = !!draft.upstreamProviders;
     // a vendor's own rows send theirs (vendorrows.js, imported when the
     // editor drew them); not loaded, the server keeps what was saved
     window.vendorBody?.(body, draft, p);
@@ -10810,7 +10810,7 @@ $("#dismissProviderDiscovery").onclick = () => {
   renderProviderDiscovery();
 };
 window.addEventListener("storage", (e) => {
-  if (e.key !== "magpie.discoveryIgnored" && e.key !== null) return;
+  if (e.key !== "sparrow.discoveryIgnored" && e.key !== null) return;
   try { discoveryIgnored = new Set(JSON.parse(e.newValue || "[]")); } catch { return; }
   renderProviderDiscovery();
 });
@@ -10846,7 +10846,7 @@ async function openImportApps(discovered) {
   if (importingApps && !$("#modal").hidden) markModalSaved();
 }
 
-// renderImport: what a magpie://import link would add, for the user to
+// renderImport: what a sparrow://import link would add, for the user to
 // check. Nothing is saved until they press Add; the key stays hidden unless
 // they ask to see it.
 function renderImport(im) {
@@ -11327,7 +11327,7 @@ function renderModels(p) {
   // in family: m.best, 48 of them; Free only: every free one, uncut, as
   // another magpie's are; else the first 24, but for those magpie found
   // for Bedrock)
-  const dashed = () => p.models.filter((m) => !noAPI(m) && (draft.free ? listsFree(m) : draft.best ? m.best : !m.found)).slice(0, draft.free || p.preset === "remote-magpie" ? 1e9 : draft.best ? 48 : 24).map((m) => m.id);
+  const dashed = () => p.models.filter((m) => !noAPI(m) && (draft.free ? listsFree(m) : draft.best ? m.best : !m.found)).slice(0, draft.free || p.preset === "remote-sparrow" ? 1e9 : draft.best ? 48 : 24).map((m) => m.id);
   const noAPI = (m) => {
     const set = draft.modelPrefs?.[m.id]?.api;
     if (set === "decide") return false;
@@ -15411,7 +15411,7 @@ async function providerAction(action, body, okMsg, base = "provider/") {
     renderAgents();
     // a provider saved at the region its key is of (providers.placed, the
     // region's name): Sidrune AI's China key typed in at Global
-    // a Remote magpie saved that this computer couldn't connect to
+    // a Remote sparrow saved that this computer couldn't connect to
     // (providers.unreached, remote_reach.go): what to check on its computer
     const u = providers.unreached;
     if (u) saidMoved(remoteUnreachedMsg(u), undefined, true);
@@ -15453,7 +15453,7 @@ function doneSaving(b) {
   if (b.dataset.label !== undefined) { b.textContent = b.dataset.label; delete b.dataset.label; }
 }
 
-// what to check on the computer of a Remote magpie that this one couldn't
+// what to check on the computer of a Remote sparrow that this one couldn't
 // connect to, by how it failed (provider.RemoteReach; EKvan on Discord)
 function remoteUnreachedMsg(u) {
   const at = { host: u.host, port: u.port };
@@ -15660,11 +15660,11 @@ function quotasOpened() {
 }
 
 // A load is never swallowed by a lesser one on its way. A stale answer
-// (X-Magpie-Reading) is asked again every 1.5s, 30s at most (#959).
+// (X-Sparrow-Reading) is asked again every 1.5s, 30s at most (#959).
 let quotasLoading = null, quotasLater = 0, quotasTries = 0;
 // when the last whole read went out (Date.now()), answered or not
 let quotasSentAt = 0;
-// accounts the gateway is reading yet (X-Magpie-Reading, asked again):
+// accounts the gateway is reading yet (X-Sparrow-Reading, asked again):
 // their cards keep the room they had (usageWaiting in page.js)
 let quotasReading = false;
 let quotaRefreshVersion = 0;
@@ -15682,7 +15682,7 @@ function loadQuotas(asked, again) {
       // the curves come on their own: the allowances now never wait for
       // them (a remote magpie's history can take seconds; #3192)
       loadQuotaHist();
-      return api("usage/quotas" + (asked ? "?asked=1" + (asked === "all" ? "&all=1" : asked === "open" ? "&open=1" : "") : ""), undefined, (h) => { reading = h.get("X-Magpie-Reading") === "1"; });
+      return api("usage/quotas" + (asked ? "?asked=1" + (asked === "all" ? "&all=1" : asked === "open" ? "&open=1" : "") : ""), undefined, (h) => { reading = h.get("X-Sparrow-Reading") === "1"; });
     })
     .then((q) => {
       // an answer that isn't a list of cards is a read that failed: what
@@ -15694,7 +15694,7 @@ function loadQuotas(asked, again) {
       for (const [key, version] of quotaRefreshVersions) if (version <= began) quotaRefreshVersions.delete(key);
       same = !!again && !!quotas && JSON.stringify(q || []) === JSON.stringify(quotas);
       quotas = q || []; quotasAt = Date.now(); quotasKept = false;
-      if (mode === "panel") try { localStorage.setItem("magpie.panelQuotas", JSON.stringify(quotas)); } catch {}
+      if (mode === "panel") try { localStorage.setItem("sparrow.panelQuotas", JSON.stringify(quotas)); } catch {}
     }, () => { quotas = quotas || []; quotasKept = reading = false; })
     .finally(() => {
       if (quotasLoading === p) quotasLoading = null;
@@ -16072,7 +16072,7 @@ let usageOpen, usageAccts, usageByMore;
 const usageFolds = () => { usageOpen = new Set(kept("usageOpen", [])); usageAccts = kept("usageAccounts", {}); usageByMore = new Set(kept("usageAcctsOpened", [])); };
 usageFolds();
 addEventListener("storage", (e) => {
-  if (["magpie.usageOpen", "magpie.usageAccounts", "magpie.usageAcctsOpened"].includes(e.key)) { usageFolds(); renderQuotas(); }
+  if (["sparrow.usageOpen", "sparrow.usageAccounts", "sparrow.usageAcctsOpened"].includes(e.key)) { usageFolds(); renderQuotas(); }
 });
 function usageShown(subs) {
   let pick = subs[0];
@@ -16183,7 +16183,7 @@ function usageAcctFold(q, open) {
 function byUsageOrder(list) {
   const order = state.settings?.usageOrder || [];
   const rank = (k) => { const i = order.indexOf(k); return i < 0 ? order.length : i; };
-  // a Remote magpie's card at the earlier of its own place and its
+  // a Remote sparrow's card at the earlier of its own place and its
   // computer's card's (remoteGroups); on that card, in its own order. One
   // merged into another (usageBoundTo) likewise at the earlier of its own
   // and its host's: a card made for a host with none of its own, dragged,
@@ -16262,11 +16262,11 @@ const QUOTA_DAYS_MAX = 45;
 const quotaDays = (r) => parseInt(r) || 0;
 const quotaRangeOk = (r) => /^(off|cycle|[1-9]\d?d)$/.test(r) && quotaDays(r) <= QUOTA_DAYS_MAX;
 let quotaRange = "cycle";
-try { const v = localStorage.getItem("magpie.quotaRange"); if (quotaRangeOk(v)) quotaRange = v; } catch {}
+try { const v = localStorage.getItem("sparrow.quotaRange"); if (quotaRangeOk(v)) quotaRange = v; } catch {}
 // a range's name: "Cycle", "2 days", "12 days"
 const quotaRangeName = (r, n = quotaDays(r)) => n ? t(n === 1 ? "{n} day" : "{n} days", { n }) : t(r === "off" ? "Off" : "Cycle");
 addEventListener("storage", (e) => {
-  if (e.key !== "magpie.quotaRange") return;
+  if (e.key !== "sparrow.quotaRange") return;
   const v = quotaRangeOk(e.newValue) ? e.newValue : "cycle";
   if (v !== quotaRange) { quotaRange = v; renderQuotas(); }
 });
@@ -16820,7 +16820,7 @@ if (mode === "panel") {
   addEventListener("resize", placeProfiles);
 }
 let panelTab = "usage";
-try { panelTab = localStorage.getItem("magpie.panelTab") || "usage"; } catch {}
+try { panelTab = localStorage.getItem("sparrow.panelTab") || "usage"; } catch {}
 if (panelTab === "agents") panelTab = "usage";
 function setPanelTab(tab) {
   const tabs = $("#ptabs");
@@ -16832,7 +16832,7 @@ function setPanelTab(tab) {
   closeProfiles();
   if (tab !== "usage") panelPeek = "";
   panelTab = tab;
-  try { localStorage.setItem("magpie.panelTab", tab); } catch {}
+  try { localStorage.setItem("sparrow.panelTab", tab); } catch {}
   document.body.dataset.ptab = tab;
   for (const b of tabs.querySelectorAll("button")) {
     b.classList.toggle("on", b.dataset.ptab === tab);
@@ -16959,7 +16959,7 @@ function panelUseFocus(per) {
   if (moved) {
     panelUsePeriod = per;
     panelUseDay = "";
-    try { localStorage.setItem("magpie.panelUsePeriod", per); } catch {}
+    try { localStorage.setItem("sparrow.panelUsePeriod", per); } catch {}
   }
   setPanelTab("stats"); // which reads it again when what it read is old
   if (moved && panelTab === "stats") loadPanelUse().catch(() => {});
@@ -16990,10 +16990,10 @@ const PANEL_USE_PERIODS = [["today", "Today"], ["7d", "7 days"], ["30d", "30 day
 // their models (OHHHHHH05 on X); one provider picked, its models
 let panelUsePeriod = "today", panelUseProvider = "", panelUseMetric = "tokens", panelUseComputer = "", panelUseDay = "", panelUseSplit = "provider";
 try {
-  const p = localStorage.getItem("magpie.panelUsePeriod"), m = localStorage.getItem("magpie.panelUseMetric");
+  const p = localStorage.getItem("sparrow.panelUsePeriod"), m = localStorage.getItem("sparrow.panelUseMetric");
   if (PANEL_USE_PERIODS.some(([id]) => id === p)) panelUsePeriod = p;
   if (["tokens", "cost", "calls"].includes(m)) panelUseMetric = m;
-  if (localStorage.getItem("magpie.panelUseSplit") == "model") panelUseSplit = "model";
+  if (localStorage.getItem("sparrow.panelUseSplit") == "model") panelUseSplit = "model";
 } catch {}
 let panelUseAt = 0;
 
@@ -17072,7 +17072,7 @@ function renderPanelUse() {
       if (id === panelUsePeriod) return;
       panelUsePeriod = id;
       panelUseDay = "";
-      try { localStorage.setItem("magpie.panelUsePeriod", id); } catch {}
+      try { localStorage.setItem("sparrow.panelUsePeriod", id); } catch {}
       renderPanelUse();
       loadPanelUse().catch(() => {});
     };
@@ -17323,7 +17323,7 @@ function renderPanelQuota(lazy) {
     z.type = "button";
     z.title = t("Nothing left here: every window used up, or a balance of 0");
     z.setAttribute("aria-expanded", String(panelZeroOpen));
-    z.onclick = () => { panelZeroOpen = !panelZeroOpen; try { localStorage.setItem("magpie.panelZeroOpen", panelZeroOpen); } catch {} renderPanelQuota(); box.querySelector(".pq-zero")?.focus(NO_SCROLL); };
+    z.onclick = () => { panelZeroOpen = !panelZeroOpen; try { localStorage.setItem("sparrow.panelZeroOpen", panelZeroOpen); } catch {} renderPanelQuota(); box.querySelector(".pq-zero")?.focus(NO_SCROLL); };
     foot.append(z);
   }
   if (away.size) foot.append(el("span", "pq-hidden", t("{n} hidden", { n: away.size })));
@@ -18518,7 +18518,7 @@ function quotaWindows(sub) {
 
 // computerOpts are the Computer filter's choices: this computer, the others
 // together, and each other one, as sync shares their usage (#542); none
-// while no other computer's is here. rs: how the Remote magpies' part stands
+// while no other computer's is here. rs: how the Remote sparrows' part stands
 // (#6211); one not reached says when what is here of it was told.
 function computerOpts(cs, rs) {
   if (!cs?.length) return [];
@@ -19260,7 +19260,7 @@ function applyPrefs(s, rate) {
   window.hideAccounts?.follow(!s.maskingOff && !!s.redactPersonal);
   // this browser's choice from before it was a setting, carried over once
   let kept = null;
-  try { kept = localStorage.getItem("magpie.quotaLeft"); localStorage.removeItem("magpie.quotaLeft"); } catch {}
+  try { kept = localStorage.getItem("sparrow.quotaLeft"); localStorage.removeItem("sparrow.quotaLeft"); } catch {}
   if (kept === "1" && !s.quotaLeft) { s.quotaLeft = true; setQuotaLeft(true); }
   if (quotaLeft !== !!s.quotaLeft) {
     quotaLeft = !!s.quotaLeft;
@@ -19477,7 +19477,7 @@ function tabKeys(tabs, sel) {
 // where it is; picked in the sidebar, a part opens at its top (navSubs).
 const SET_TABS = ["general", "usage", "network", "models", "privacy", "plugins", "about"];
 let setTab = "general";
-try { const k = localStorage.getItem("magpie.settingsTab"); if (SET_TABS.includes(k)) setTab = k; } catch {}
+try { const k = localStorage.getItem("sparrow.settingsTab"); if (SET_TABS.includes(k)) setTab = k; } catch {}
 let setShown = setTab; // the part shown: the one picked, or the first there
 let setQuery = ""; // the words in Settings' search, lower case: none, the tabs
 // A part has a tab while a row of it shows: one not hidden itself nor within
@@ -19492,7 +19492,7 @@ const partShows = (page) => {
 function setSetTab(tab, remember) {
   if (remember) {
     setTab = tab;
-    try { localStorage.setItem("magpie.settingsTab", tab); } catch {}
+    try { localStorage.setItem("sparrow.settingsTab", tab); } catch {}
   }
   // Plugins is there while a plugin's panel is (magpie.panels' settings)
   for (const id of SET_TABS) $("#setTab-" + id).hidden = featureHides($("#setTab-" + id)) || !partShows($("#setPage-" + id))
@@ -19535,7 +19535,7 @@ const headRoom = new ResizeObserver((es) => { for (const { target: h } of es) if
   // opened on a part (a reload, a link): that part, and remembered
   if (mode === "window" && params.get("view") === "settings" && SET_TABS.includes(params.get("tab"))) {
     setTab = params.get("tab");
-    try { localStorage.setItem("magpie.settingsTab", setTab); } catch {}
+    try { localStorage.setItem("sparrow.settingsTab", setTab); } catch {}
   }
   setSetTab(setTab);
 }
@@ -19839,7 +19839,7 @@ function renderSettings() {
   row(t("Gateway URL"), t("the address every agent is pointed at"), gw, copyBtn(gw, t("Gateway URL")));
   // Claude Code elsewhere (Docker): the host runs this curl
   if (web) {
-    const cmd = "curl -fsS -m 1 -H 'Authorization: Bearer <gateway key>' --data-binary @- " + gw + "/v1/magpie/statusline || true";
+    const cmd = "curl -fsS -m 1 -H 'Authorization: Bearer <gateway key>' --data-binary @- " + gw + "/v1/sparrow/statusline || true";
     row(t("Status line on another computer"), t("statusLine's command in Claude Code's settings.json there; a read-only gateway key is enough"), cmd, copyBtn(cmd, t("Command"))).id = "statuslineRemoteRow";
   }
   // SPARROW_PUBLIC_URL (#1551), named as the Gateway page names it
@@ -20888,7 +20888,7 @@ function sideEffortChip(val, levels, saved, now, cls, dflt, save) {
 function replyModelRow(s, keep) {
   const r = el("div", "row pref"), who = el("div", "who"), val = el("div", "val");
   r.id = "replyModelRow";
-  who.append(el("div", "name", t("Model name in replies")), el("div", "sub", t("What a reply's model says when the request went out under another name than the agent asked for. The X-Magpie-Model header names the member to an agent on this computer, not to a caller with a gateway key or on another computer, and a request's X-Magpie-Response-Model (asked, member or vendor) picks for itself")));
+  who.append(el("div", "name", t("Model name in replies")), el("div", "sub", t("What a reply's model says when the request went out under another name than the agent asked for. The X-Sparrow-Model header names the member to an agent on this computer, not to a caller with a gateway key or on another computer, and a request's X-Sparrow-Response-Model (asked, member or vendor) picks for itself")));
   modDraw("replyModelPick", () => import("./replymodel.js"), () => val.replaceChildren(replyModelPick(s, keep)));
   r.append(who, val);
   return r;
@@ -21456,14 +21456,14 @@ function puttingBack(v, from, h) {
   if (mine.length < 3 && !(run?.v === v && run.d === d && at - run.at < 1000)) return;
   run = { v, d, at }; putBack = putBack.filter((p) => !mine.includes(p)); flings();
   for (const p of mine) v.scrollTop += p.by;
-  if (!deaf) { deaf = true; try { localStorage.setItem("magpie.unheardWheels", "1"); } catch {} }
+  if (!deaf) { deaf = true; try { localStorage.setItem("sparrow.unheardWheels", "1"); } catch {} }
 }
 // Seen once (kept), a scroll at rest waits before it is put back; a second
 // the same way within 80ms, nothing laid out anew, or one down to the end is
 // the reader's. A wheel heard late gives back what was put back (issennknight,
 // macOS 13)
 let deaf = false;
-try { deaf = localStorage.getItem("magpie.unheardWheels") === "1"; } catch {}
+try { deaf = localStorage.getItem("sparrow.unheardWheels") === "1"; } catch {}
 const waits = new WeakMap();
 function waitsBack(v) {
   const d = Math.sign(Math.round(v.scrollTop - (readerAt.get(v) ?? 0))), w = waits.get(v);
@@ -21870,7 +21870,7 @@ async function show(v) {
   view = v;
   renderBack();
   window.hideAccounts?.page();
-  if (mode === "window") { try { localStorage.setItem("magpie.lastView", v); } catch { /* not kept */ } }
+  if (mode === "window") { try { localStorage.setItem("sparrow.lastView", v); } catch { /* not kept */ } }
   const title = pageName(v);
   $("#pageTitle").dataset.en = title;
   $("#pageTitle").textContent = t(title);
@@ -21962,7 +21962,7 @@ function offView(v) {
   return "providers";
 }
 // a list the sidebar keeps: the pages hidden (navpages.js), the lists folded (navicons.js navFold)
-const navList = (k) => { try { return JSON.parse(localStorage.getItem("magpie.nav" + k) || "[]"); } catch { return []; } };
+const navList = (k) => { try { return JSON.parse(localStorage.getItem("sparrow.nav" + k) || "[]"); } catch { return []; } };
 const navMine = () => navList("Hidden");
 function navHides() {
   if (mode !== "window") return;
@@ -22238,7 +22238,7 @@ $("#open").onclick = () => api("window/main", {});
 $("#openMain").onclick = () => api("window/main", {});
 // the app says which edge of the placed panel is nearest the tray
 // (panelside.go); that edge alone opens the main window
-window.magpiePanelOpenAt = (side) => {
+window.sparrowPanelOpenAt = (side) => {
   if (mode === "panel" && (side === "head" || side === "foot")) document.body.dataset.openAt = side;
 };
 $("#quit").onclick = () => api("window/quit", {});
@@ -22381,7 +22381,7 @@ function sideNav() { return document.body.classList.contains("side-nav"); }
 // shown or hidden: "side" or "top" at every width, the sidebar narrower in a
 // narrow window (app.css); none picked, the sidebar from SIDE_AT (sideFits)
 var navPick = "";
-try { navPick = localStorage.getItem("magpie.navLayout") || ""; } catch { /* by the width, then */ }
+try { navPick = localStorage.getItem("sparrow.navLayout") || ""; } catch { /* by the width, then */ }
 if (navPick !== "side" && navPick !== "top") navPick = "";
 function layoutNav() {
   if (mode !== "window") return;
@@ -22430,7 +22430,7 @@ function layoutNav() {
 // app.css's; at most ~a third of a narrow window
 var SIDE_MIN = 168, SIDE_MAX = 320;
 var sideW = 0;
-try { sideW = Math.round(+localStorage.getItem("magpie.sideWidth")) || 0; } catch { /* app.css's, then */ }
+try { sideW = Math.round(+localStorage.getItem("sparrow.sideWidth")) || 0; } catch { /* app.css's, then */ }
 function sideFit(w) { return Math.round(Math.max(SIDE_MIN, Math.min(w, SIDE_MAX, innerWidth * 0.36))); }
 function sideWidth() {
   const edge = $("#sideEdge");
@@ -22445,7 +22445,7 @@ function sideWidth() {
 }
 function sideKeep(w) {
   sideW = sideFit(w);
-  try { localStorage.setItem("magpie.sideWidth", String(sideW)); } catch { /* this time only */ }
+  try { localStorage.setItem("sparrow.sideWidth", String(sideW)); } catch { /* this time only */ }
   sideWidth();
 }
 // dragged, its edge follows the pointer; dragged well past its narrowest,
@@ -22502,7 +22502,7 @@ function renderSideToggle() {
 function toggleSideNav() {
   if (mode !== "window" || phoneWeb()) return;
   navPick = sideNav() ? "top" : "side";
-  try { localStorage.setItem("magpie.navLayout", navPick); } catch { /* this time only */ }
+  try { localStorage.setItem("sparrow.navLayout", navPick); } catch { /* this time only */ }
   navMorph(layoutNav);
 }
 // the layouts trade places as one motion (.nav-morph); at once without view
@@ -23113,7 +23113,7 @@ window.noteAccounts = noteAccounts;
   // one for an account or a resource (canlee886 on X), some need it to tell
   // their providers apart on a shared screen (Jiabubu on Discord). Their
   // addresses hide either way
-  const NAMES = "magpie.maskNames";
+  const NAMES = "sparrow.maskNames";
   let hideNames = true;
   try { hideNames = localStorage.getItem(NAMES) !== "0"; } catch {}
   // whole, not its address: Kiro's "a@b.c (GitHub)" (outloudvi); the
@@ -23186,14 +23186,14 @@ window.noteAccounts = noteAccounts;
   // window and the tray panel: Routing's, Usage's and Providers' buttons
   // are the same switch, turned on any page and shown on all (paultian,
   // #feedback: Providers' was its own, masked while Routing's was not).
-  const sw = [["magpie.maskEmails", ["#rtMask", "#usageMask", "#pvMask"]]].map(([k, bs]) => {
+  const sw = [["sparrow.maskEmails", ["#rtMask", "#usageMask", "#pvMask"]]].map(([k, bs]) => {
     let c = null, p = null;
-    try { c = localStorage.getItem(k); p = localStorage.getItem("magpie.maskProviders"); } catch {}
+    try { c = localStorage.getItem(k); p = localStorage.getItem("sparrow.maskProviders"); } catch {}
     // Providers' own switch, from the versions that had one: hidden on
     // either page then is hidden on every page now
     if (p !== null) {
       c = c === "1" || p === "1" ? "1" : "0";
-      try { localStorage.setItem(k, c); localStorage.removeItem("magpie.maskProviders"); } catch {}
+      try { localStorage.setItem(k, c); localStorage.removeItem("sparrow.maskProviders"); } catch {}
     }
     return { k, c, on: c === "1", btns: mode === "panel" ? [] : bs.map((b) => $(b)).filter(Boolean) };
   });
@@ -23401,7 +23401,7 @@ window.noteAccounts = noteAccounts;
   for (const s of sw) setMasked(s, s.on, true);
 })();
 
-// Opened on a magpie://import link: fetch what it describes (once — the
+// Opened on a sparrow://import link: fetch what it describes (once — the
 // id is spent) and ask before adding it.
 if (mode === "window" && params.get("import")) {
   const id = params.get("import");

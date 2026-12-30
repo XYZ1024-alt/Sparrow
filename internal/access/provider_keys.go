@@ -193,7 +193,7 @@ func ProviderKeys(pid string, groups []GroupRef) ([]ProviderKey, error) {
 		}
 		pk, _, err := reachOf(k, pid, groups, read)
 		if err != nil {
-			return nil, fmt.Errorf("The gateway key %q names an account group, and magpie can't read its account groups now: %v", k.Name, err)
+			return nil, fmt.Errorf("The gateway key %q names an account group, and sparrow can't read its account groups now: %v", k.Name, err)
 		}
 		out = append(out, pk)
 	}

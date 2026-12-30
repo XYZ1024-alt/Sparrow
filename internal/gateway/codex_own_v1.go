@@ -81,9 +81,9 @@ func codexOwnOffMagpie(r *http.Request, body []byte, model string) (to *http.Req
 		// one of OpenAI's that the sign-in's plan has not: said so, not
 		// put on the sign-in to be refused (codexOwnModel)
 		if openAIListed(model) && codexSignInLacks(model) && !codexSideElsewhere(kind) {
-			return nil, fmt.Sprintf("%q is not one of the models ChatGPT lists for the account Codex is signed in to, and no ChatGPT account in magpie serves it. "+
-				"This Codex thread was started while magpie was Codex's model provider, so it is still sent to magpie, which puts Codex's own models on Codex's own sign-in. "+
-				"Pick a model that account's plan has, or add a ChatGPT account whose plan has %q in magpie (Providers)", model, model)
+			return nil, fmt.Sprintf("%q is not one of the models ChatGPT lists for the account Codex is signed in to, and no ChatGPT account in sparrow serves it. "+
+				"This Codex thread was started while sparrow was Codex's model provider, so it is still sent to sparrow, which puts Codex's own models on Codex's own sign-in. "+
+				"Pick a model that account's plan has, or add a ChatGPT account whose plan has %q in sparrow (Providers)", model, model)
 		}
 		return nil, ""
 	}
@@ -95,9 +95,9 @@ func codexOwnOffMagpie(r *http.Request, body []byte, model string) (to *http.Req
 		if err == nil {
 			err = errors.New("Codex is signed out")
 		}
-		return nil, fmt.Sprintf("%q is one of Codex's own models, and this Codex thread was started while magpie was Codex's model provider, so it is still sent to magpie whatever Codex is set to now. "+
-			"No ChatGPT account in magpie serves it, and magpie can't send it on Codex's own ChatGPT sign-in: %v. "+
-			"Start a new thread in Codex for its own models, or add Codex's ChatGPT account in magpie (Providers)", model, err)
+		return nil, fmt.Sprintf("%q is one of Codex's own models, and this Codex thread was started while sparrow was Codex's model provider, so it is still sent to sparrow whatever Codex is set to now. "+
+			"No ChatGPT account in sparrow serves it, and sparrow can't send it on Codex's own ChatGPT sign-in: %v. "+
+			"Start a new thread in Codex for its own models, or add Codex's ChatGPT account in sparrow (Providers)", model, err)
 	}
 	r2 := r.Clone(r.Context())
 	r2.URL.Path = CodexPath + "/responses"

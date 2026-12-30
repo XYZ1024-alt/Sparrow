@@ -41,7 +41,7 @@ func pinnedPost(t *testing.T, s *Server, path, model, account string) (int, stri
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("POST", path, strings.NewReader(`{"model":"`+model+`","stream":true,"input":"ping"}`))
 	req.RemoteAddr = "127.0.0.1:5000"
-	req.Header.Set("Authorization", "Bearer magpie")
+	req.Header.Set("Authorization", "Bearer sparrow")
 	if path != "/v1/responses" {
 		req.Header.Set("Authorization", "Bearer chatgpt-token")
 		req.Header.Set("chatgpt-account-id", "acct-1")
@@ -53,7 +53,7 @@ func pinnedPost(t *testing.T, s *Server, path, model, account string) (int, stri
 
 var pinPaths = map[string]string{"/v1/responses": "codex/gpt-5.5", CodexPath + "/responses": "gpt-5.5"}
 
-// X-Magpie-Account names the account that answers, over the one routing
+// X-Sparrow-Account names the account that answers, over the one routing
 // would pick first (acct-1, Codex's own), on magpie's endpoint and on
 // Codex's; the header isn't sent on, and the trace says it was pinned.
 func TestAccountPinned(t *testing.T) {
@@ -148,7 +148,7 @@ func TestAccountPinnedResting(t *testing.T) {
 	// unpinned, the other one answers
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("POST", "/v1/responses", strings.NewReader(`{"model":"codex/gpt-5.5","stream":true,"input":"ping"}`))
-	req.Header.Set("Authorization", "Bearer magpie")
+	req.Header.Set("Authorization", "Bearer sparrow")
 	s.Handler().ServeHTTP(rec, req)
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "from acct-2") {
 		t.Fatalf("unpinned: %d %s", rec.Code, rec.Body.String())

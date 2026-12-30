@@ -14,9 +14,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/tidwall/gjson"
 )
 
 // ---- Anthropic Messages -----------------------------------------------------
@@ -2411,11 +2411,11 @@ type aUsage struct {
 	// hour
 	CacheCreation *aCacheCreation `json:"cache_creation,omitempty"`
 	// CacheUnknown: a plugin's usage saying its vendor gave no cache
-	// counts (magpie_cache_unknown), so the zero above is not a miss:
+	// counts (sparrow_cache_unknown), so the zero above is not a miss:
 	// Kiro caches but tells only credits, never tokens (zeewell on X).
 	// anthropic() leaves it false: only another magpie is told
 	// (usage_marks.go).
-	CacheUnknown bool `json:"magpie_cache_unknown,omitempty"`
+	CacheUnknown bool `json:"sparrow_cache_unknown,omitempty"`
 	// OutputTokensDetails says how many of the output tokens were
 	// thinking, as Copilot counts them on a message_delta: the reasoning
 	// count the other protocols' usage carries (completion_tokens_details,
@@ -2444,17 +2444,17 @@ type aUsage struct {
 	// is, while no model call ran for it (plugins#1917, #8773). Told,
 	// never booked (Usage.real). anthropic() leaves it out: only another
 	// magpie is told (usage_marks.go).
-	Estimated *aCounts `json:"magpie_estimated,omitempty"`
+	Estimated *aCounts `json:"sparrow_estimated,omitempty"`
 	// Deferred: what a plugin or multi-call turn counted of earlier
 	// upstream calls the counts above leave out, as cUsage's
 	// MagpieDeferred: agy-cli's reply that spans two native calls tells
 	// the latest call's prompt, the context's size, and the earlier
 	// call's comes here. Booked in Usage.billed and told apart as
-	// usage.magpie_deferred (billable, never context; #9584).
-	Deferred *aCounts `json:"magpie_deferred,omitempty"`
+	// usage.sparrow_deferred (billable, never context; #9584).
+	Deferred *aCounts `json:"sparrow_deferred,omitempty"`
 	// MagpieSearches: as cUsage's, read into Usage.searches and told as
 	// server_tool_use.web_search_requests; anthropic() leaves this field 0.
-	MagpieSearches int `json:"magpie_searches,omitempty"`
+	MagpieSearches int `json:"sparrow_searches,omitempty"`
 }
 
 // aCounts is a plugin's private count of a reply's tokens, in Anthropic's

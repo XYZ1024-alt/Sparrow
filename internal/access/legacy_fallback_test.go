@@ -11,12 +11,12 @@ import (
 
 func TestLegacyLANFallbackBeforeMigration(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
-	s := settings.Settings{LAN: true, LANKey: "sk-magpie-old-client"}
+	s := settings.Settings{LAN: true, LANKey: "sk-sparrow-old-client"}
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}
 	before, ok := Authenticate(s.LANKey)
-	if !ok || before.KeyID == "" || before.KeyName != "Magpie" {
+	if !ok || before.KeyID == "" || before.KeyName != "Sparrow" {
 		t.Fatal("unmigrated legacy key lost access", before, ok)
 	}
 	if _, err := os.Stat(Path()); !errors.Is(err, os.ErrNotExist) {
@@ -67,7 +67,7 @@ func TestLegacyLANFallbackDoesNotBypassRevocation(t *testing.T) {
 
 func TestLegacyLANFallbackWithReadOnlyDirectory(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
-	s := settings.Settings{LAN: true, LANKey: "sk-magpie-readonly"}
+	s := settings.Settings{LAN: true, LANKey: "sk-sparrow-readonly"}
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}
@@ -81,7 +81,7 @@ func TestLegacyLANFallbackWithReadOnlyDirectory(t *testing.T) {
 		t.Fatal(err)
 	}
 	for range 3 {
-		if who, ok := Authenticate(s.LANKey); !ok || who.KeyID == "" || who.KeyName != "Magpie" {
+		if who, ok := Authenticate(s.LANKey); !ok || who.KeyID == "" || who.KeyName != "Sparrow" {
 			t.Fatal("failed key-store creation broke legacy access", who, ok)
 		}
 	}

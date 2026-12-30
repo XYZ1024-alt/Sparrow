@@ -24,7 +24,7 @@ func TestGatewayTakenOver(t *testing.T) {
 	}
 	t.Setenv("SPARROW_ADDR", ln.Addr().String())
 	other := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`{"name":"magpie"}`))
+		w.Write([]byte(`{"name":"sparrow"}`))
 	})}
 	go other.Serve(ln)
 	defer other.Close()
@@ -79,7 +79,7 @@ func TestGatewayNotServedBesideASlowOne(t *testing.T) {
 	slow := make(chan struct{})
 	other := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		<-slow
-		w.Write([]byte(`{"name":"magpie"}`))
+		w.Write([]byte(`{"name":"sparrow"}`))
 	})}
 	go other.Serve(ln)
 	defer other.Close()

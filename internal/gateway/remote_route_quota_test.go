@@ -13,7 +13,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// #6708 (zzh11223311 on X): a group of two Remote magpies, each serving
+// #6708 (zzh11223311 on X): a group of two Remote sparrows, each serving
 // a Claude subscription signed in there. Smart and Use before expiry had
 // both "not known" (used 0 in the routing log) and went by tokens and
 // stickiness alone. Each is weighed now by its Claude card, as last read
@@ -49,11 +49,11 @@ func TestRemoteMagpiesWeighedByTheirCards(t *testing.T) {
 		t.Cleanup(srv.Close)
 		return srv
 	}
-	ra := remote("sk-magpie-a", claude("a@x.com", 51, 117*time.Hour))
-	rb := remote("sk-magpie-b", claude("b@x.com", 25, 44*time.Hour))
+	ra := remote("sk-sparrow-a", claude("a@x.com", 51, 117*time.Hour))
+	rb := remote("sk-sparrow-b", claude("b@x.com", 25, 44*time.Hour))
 	for _, p := range []provider.Provider{
-		{ID: "mac-a", Name: "Mac A", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-a", Chat: ra.URL},
-		{ID: "mac-b", Name: "Mac B", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-b", Chat: rb.URL},
+		{ID: "mac-a", Name: "Mac A", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-a", Chat: ra.URL},
+		{ID: "mac-b", Name: "Mac B", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-b", Chat: rb.URL},
 	} {
 		if err := provider.Save(p); err != nil {
 			t.Fatal(err)
@@ -106,7 +106,7 @@ func TestRemoteMagpiesWeighedByTheirCards(t *testing.T) {
 		w.Write(body)
 	}))
 	defer via.Close()
-	if err := provider.Save(provider.Provider{ID: "home", Name: "Home", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-via", Chat: via.URL}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "home", Name: "Home", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-via", Chat: via.URL}); err != nil {
 		t.Fatal(err)
 	}
 	provider.RemoteCards(context.Background())

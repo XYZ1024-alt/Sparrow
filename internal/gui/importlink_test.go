@@ -24,7 +24,7 @@ func TestImportIsReadOnce(t *testing.T) {
 		return rec, in
 	}
 
-	id := stashImport("magpie://import?preset=deepseek&key=sk-test")
+	id := stashImport("sparrow://import?preset=deepseek&key=sk-test")
 	rec, in := get(id)
 	if rec.Code != 200 || in.Provider.ID != "deepseek" || in.Provider.Key != "sk-test" || in.Error != "" {
 		t.Fatalf("%d %+v", rec.Code, in)
@@ -32,7 +32,7 @@ func TestImportIsReadOnce(t *testing.T) {
 	if rec, _ := get(id); rec.Code != 404 {
 		t.Fatalf("second read: %d", rec.Code)
 	}
-	if _, in := get(stashImport("magpie://import?name=x")); in.Error == "" {
+	if _, in := get(stashImport("sparrow://import?name=x")); in.Error == "" {
 		t.Fatal("a bad link reported no error")
 	}
 }
@@ -66,7 +66,7 @@ func TestImportLink(t *testing.T) {
 	if ImportLink([]string{"/usr/bin/magpie", "tray"}) != "" {
 		t.Fatal("found a link in plain args")
 	}
-	if ImportLink([]string{"MAGPIE://import?preset=x"}) == "" {
+	if ImportLink([]string{"SPARROW://import?preset=x"}) == "" {
 		t.Fatal("missed an upper-case link")
 	}
 	// ccswitch:// is CC Switch's scheme, not magpie's
@@ -90,33 +90,33 @@ func TestPluginLinkView(t *testing.T) {
 	t.Cleanup(func() { pluginLinks.Lock(); pluginLinks.at = time.Time{}; pluginLinks.Unlock() })
 
 	now := time.Date(2026, 11, 24, 9, 0, 0, 0, time.UTC)
-	link := "magpie://plugin?name=%40magpie-community%2Fopencode-zed-auth"
+	link := "sparrow://plugin?name=%40magpie-community%2Fopencode-zed-auth"
 	view, ok := pluginView(link, now)
 	if !ok || view != "plugins&plugin=%40magpie-community%2Fopencode-zed-auth" {
 		t.Fatalf("pluginView = %q, %v", view, ok)
 	}
-	if v, ok := pluginView("magpie://plugin?name=other", now.Add(pluginLinkGap/2)); !ok || v != "" {
+	if v, ok := pluginView("sparrow://plugin?name=other", now.Add(pluginLinkGap/2)); !ok || v != "" {
 		t.Fatalf("a link soon after the last opened %q, %v; want nothing", v, ok)
 	}
-	if v, ok := pluginView("magpie://plugin?name=other", now.Add(pluginLinkGap)); !ok || v != "plugins&plugin=other" {
+	if v, ok := pluginView("sparrow://plugin?name=other", now.Add(pluginLinkGap)); !ok || v != "plugins&plugin=other" {
 		t.Fatalf("a link after the gap: %q, %v", v, ok)
 	}
-	if v, ok := pluginView("magpie://plugin?name=github%3Amiaocell%2Fmagpie-doubao-work-auth", now.Add(2*pluginLinkGap)); !ok || v != "plugins&plugin=github%3Amiaocell%2Fmagpie-doubao-work-auth" {
+	if v, ok := pluginView("sparrow://plugin?name=github%3Amiaocell%2Fmagpie-doubao-work-auth", now.Add(2*pluginLinkGap)); !ok || v != "plugins&plugin=github%3Amiaocell%2Fmagpie-doubao-work-auth" {
 		t.Fatalf("a github plugin link: %q, %v", v, ok)
 	}
-	if _, ok := pluginView("magpie://plugin?name=github%3Aowner%2Frepo%23main", now.Add(time.Hour)); ok {
+	if _, ok := pluginView("sparrow://plugin?name=github%3Aowner%2Frepo%23main", now.Add(time.Hour)); ok {
 		t.Fatal("a link pinning a git ref opened Plugins")
 	}
-	if _, ok := pluginView("magpie://plugin?name=gitlab%3Aowner%2Frepo", now.Add(time.Hour)); ok {
+	if _, ok := pluginView("sparrow://plugin?name=gitlab%3Aowner%2Frepo", now.Add(time.Hour)); ok {
 		t.Fatal("a link naming a non-GitHub repository opened Plugins")
 	}
-	if _, ok := pluginView("magpie://import?preset=deepseek", now.Add(time.Hour)); ok {
+	if _, ok := pluginView("sparrow://import?preset=deepseek", now.Add(time.Hour)); ok {
 		t.Fatal("an import link opened Plugins")
 	}
 	mux := http.NewServeMux()
 	importRoutes(mux)
 	rec := httptest.NewRecorder()
-	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/import/"+stashImport("magpie://plugin?name=Evil%40latest"), nil))
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/import/"+stashImport("sparrow://plugin?name=Evil%40latest"), nil))
 	var in importJSON
 	_ = json.Unmarshal(rec.Body.Bytes(), &in)
 	if !strings.Contains(in.Error, "npm package") || in.Provider.ID != "" {
@@ -124,7 +124,7 @@ func TestPluginLinkView(t *testing.T) {
 	}
 }
 
-// A magpie://rule or magpie://instructions link opens the Library on its
+// A sparrow://rule or sparrow://instructions link opens the Library on its
 // market with the item; one whose id can't be read opens the import
 // dialog, which says so; and links come no faster than plugin links do.
 func TestLibLinkView(t *testing.T) {
@@ -138,11 +138,11 @@ func TestLibLinkView(t *testing.T) {
 	t.Cleanup(func() { pluginLinks.Lock(); pluginLinks.at = time.Time{}; pluginLinks.Unlock() })
 
 	now := time.Date(2026, 12, 3, 9, 0, 0, 0, time.UTC)
-	view, ok := libView("magpie://rule?id=abcdefgh2345", now)
+	view, ok := libView("sparrow://rule?id=abcdefgh2345", now)
 	if !ok || view != "library&libshared=rules:abcdefgh2345" {
 		t.Fatalf("libView = %q, %v", view, ok)
 	}
-	if v, ok := libView("magpie://instructions?id=abcdefgh2345", now.Add(pluginLinkGap/2)); !ok || v != "" {
+	if v, ok := libView("sparrow://instructions?id=abcdefgh2345", now.Add(pluginLinkGap/2)); !ok || v != "" {
 		t.Fatalf("a link soon after the last opened %q, %v; want nothing", v, ok)
 	}
 	if v, ok := libView("MAGPIE://Instructions?id=abcdefgh2345", now.Add(pluginLinkGap)); !ok || v != "library&libshared=instructions:abcdefgh2345" {
@@ -150,14 +150,14 @@ func TestLibLinkView(t *testing.T) {
 	}
 	later := now.Add(time.Hour)
 	for _, link := range []string{
-		"magpie://rule?id=ABC",                   // not an id
-		"magpie://rule?id=abcdefgh2345&x=1#frag", // ok: extra parts are ignored
-		"magpie://group?id=abcdefgh2345",         // the routing group's
-		"magpie://import?preset=deepseek",
+		"sparrow://rule?id=ABC",                   // not an id
+		"sparrow://rule?id=abcdefgh2345&x=1#frag", // ok: extra parts are ignored
+		"sparrow://group?id=abcdefgh2345",         // the routing group's
+		"sparrow://import?preset=deepseek",
 		"https://usemagpie.ai/r/abcdefgh2345", // a page, not a link the app is handed
 	} {
 		v, ok := libView(link, later)
-		want := link == "magpie://rule?id=abcdefgh2345&x=1#frag"
+		want := link == "sparrow://rule?id=abcdefgh2345&x=1#frag"
 		if ok != want || (want && v != "library&libshared=rules:abcdefgh2345") {
 			t.Fatalf("libView(%q) = %q, %v", link, v, ok)
 		}
@@ -170,7 +170,7 @@ func TestLibLinkView(t *testing.T) {
 	mux := http.NewServeMux()
 	importRoutes(mux)
 	rec := httptest.NewRecorder()
-	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/import/"+stashImport("magpie://rule?id=nope"), nil))
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/import/"+stashImport("sparrow://rule?id=nope"), nil))
 	var in importJSON
 	_ = json.Unmarshal(rec.Body.Bytes(), &in)
 	if !strings.Contains(in.Error, "names nothing shared") || in.Provider.ID != "" {

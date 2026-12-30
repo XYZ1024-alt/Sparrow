@@ -614,7 +614,7 @@ func NextInOrder(ctx context.Context, agent string) (to string, over bool, err e
 		}
 	}
 	if len(order) == 0 {
-		return "", false, fmt.Errorf("%s has no other account in magpie to switch to", agent)
+		return "", false, fmt.Errorf("%s has no other account in sparrow to switch to", agent)
 	}
 	users := make([]string, 0, len(order))
 	for _, l := range order {
@@ -659,7 +659,7 @@ func NextInOrder(ctx context.Context, agent string) (to string, over bool, err e
 		return stale, false, nil
 	}
 	if best == "" {
-		return "", false, fmt.Errorf("magpie has no reading of %s's other accounts' usage: name the one to switch to (magpie accounts switch %s <email>)", agent, agent)
+		return "", false, fmt.Errorf("sparrow has no reading of %s's other accounts' usage: name the one to switch to (sparrow accounts switch %s <email>)", agent, agent)
 	}
 	return best, true, nil
 }
@@ -746,7 +746,7 @@ func SwitchWhenSpent(ctx context.Context, agent string) (string, error) {
 			if codexRestartsApp() || !back {
 				log.Printf("codex: the Codex app is still signed in to %s, and shows its limits, until its app-server is restarted once no Codex turn runs", was)
 			} else {
-				log.Printf("codex: the Codex app is still signed in to %s, and shows its limits, until it is restarted: magpie restarts it for a switch back only with \"Restart the Codex app to follow\" on", was)
+				log.Printf("codex: the Codex app is still signed in to %s, and shows its limits, until it is restarted: sparrow restarts it for a switch back only with \"Restart the Codex app to follow\" on", was)
 			}
 		}
 	}

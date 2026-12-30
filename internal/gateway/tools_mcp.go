@@ -32,7 +32,7 @@ import (
 // request is.
 
 // ToolsMCPPath is where the plugin tools MCP server is served.
-const ToolsMCPPath = "/mcp/magpie/tools"
+const ToolsMCPPath = "/mcp/sparrow/tools"
 
 // toolsMCPBody is the longest body the server takes: a tool's arguments
 // may carry a file's text.
@@ -46,7 +46,7 @@ var (
 )
 
 // errToolsOff is what a call is answered while plugins/tools is off.
-const errToolsOff = "magpie's Plugin tools built-in is off, so no plugin's tool runs; turn it on in magpie's Plugins › Built-in"
+const errToolsOff = "sparrow's Plugin tools built-in is off, so no plugin's tool runs; turn it on in sparrow's Plugins › Built-in"
 
 // toolsGiven is whether r is given the plugins' tools at their own
 // address, as the MCP router gives them (HubVisitor.Gives): a plugin's
@@ -68,12 +68,12 @@ func toolsServes(w http.ResponseWriter, r *http.Request) bool {
 		return true
 	}
 	log.Printf("refused %s %s: gateway key %q, from another computer, is held to models, accounts or a limit", r.Method, r.URL.Path, access.Caller(r.Context()).KeyName)
-	http.Error(w, "the tools of magpie's plugins aren't given to this caller: a key held to models, accounts or a limit may not run local programs.", http.StatusForbidden)
+	http.Error(w, "the tools of sparrow's plugins aren't given to this caller: a key held to models, accounts or a limit may not run local programs.", http.StatusForbidden)
 	return false
 }
 
 func withToolSkills(r *http.Request) *http.Request {
-	return r.WithContext(plugin.WithoutSkills(r.Context(), "This magpie has no Library."))
+	return r.WithContext(plugin.WithoutSkills(r.Context(), "This sparrow has no Library."))
 }
 
 // PluginToolsOff says which tools of which plugins (plugin.Name) the user
@@ -91,7 +91,7 @@ func toolsOff(r *http.Request) (func(mcpTool) bool, error) {
 	}
 	off, err := PluginToolsOff()
 	if err != nil {
-		return nil, fmt.Errorf("magpie's Library can't be read, so another computer is given none of its plugins' tools: %w", err)
+		return nil, fmt.Errorf("sparrow's Library can't be read, so another computer is given none of its plugins' tools: %w", err)
 	}
 	return func(t mcpTool) bool { return off(plugin.Name(t.spec), t.Name) }, nil
 }
@@ -100,7 +100,7 @@ func (s *Server) toolsMCP(w http.ResponseWriter, r *http.Request) {
 	if !toolsServes(w, r) {
 		return
 	}
-	serveMCP(w, r, "magpie's plugin tools", "magpie-tools", toolsMCPBody, s.toolsMCPCall)
+	serveMCP(w, r, "sparrow's plugin tools", "sparrow-tools", toolsMCPBody, s.toolsMCPCall)
 }
 
 // mcpTool is one plugin tool as the server names it.
@@ -232,7 +232,7 @@ func (s *Server) toolsMCPOne(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	name := r.PathValue("plugin")
-	serveMCP(w, r, "magpie's plugin tools", "magpie-tools", toolsMCPBody, func(r *http.Request, m mcpMessage) (any, map[string]any) {
+	serveMCP(w, r, "sparrow's plugin tools", "sparrow-tools", toolsMCPBody, func(r *http.Request, m mcpMessage) (any, map[string]any) {
 		return s.toolsMCPServe(r, m, name, func(ctx context.Context) ([]mcpTool, error) {
 			spec, ts, err := pluginToolsBy(ctx, func(spec string) bool { return toolPrefix(spec) == name })
 			out := make([]mcpTool, 0, len(ts))
@@ -281,10 +281,10 @@ func RunPluginToolOf(ctx context.Context, name, tool string, args json.RawMessag
 	}
 	spec, ts, err := pluginToolsBy(ctx, func(spec string) bool { return plugin.Name(spec) == name })
 	if err != nil {
-		return plugin.ToolAnswer{}, fmt.Errorf("magpie couldn't load its plugins: %w", err)
+		return plugin.ToolAnswer{}, fmt.Errorf("sparrow couldn't load its plugins: %w", err)
 	}
 	if !slices.ContainsFunc(ts, func(t plugin.Tool) bool { return t.Name == tool }) {
-		return plugin.ToolAnswer{}, fmt.Errorf("the plugin %s isn't on in magpie, or gives no tool %s", name, tool)
+		return plugin.ToolAnswer{}, fmt.Errorf("the plugin %s isn't on in sparrow, or gives no tool %s", name, tool)
 	}
 	return runPluginTool(ctx, spec, tool, args, agent)
 }
@@ -294,14 +294,14 @@ func RunPluginToolOf(ctx context.Context, name, tool string, args json.RawMessag
 func (s *Server) toolsMCPServe(r *http.Request, m mcpMessage, one string, servedTools func(context.Context) ([]mcpTool, error)) (any, map[string]any) {
 	switch m.Method {
 	case "initialize":
-		say := "The tools the plugins added to magpie give, each named <plugin>_<tool>. Add or switch plugins on magpie's Plugins page."
+		say := "The tools the plugins added to sparrow give, each named <plugin>_<tool>. Add or switch plugins on sparrow's Plugins page."
 		if one != "" {
-			say = "The tools magpie's plugin " + one + " gives. Add or switch plugins on magpie's Plugins page."
+			say = "The tools sparrow's plugin " + one + " gives. Add or switch plugins on sparrow's Plugins page."
 		}
 		return map[string]any{
 			"protocolVersion": mcpVersion(m),
 			"capabilities":    map[string]any{"tools": map[string]any{}},
-			"serverInfo":      map[string]any{"name": "magpie-tools", "title": "Magpie Plugin Tools", "version": Version},
+			"serverInfo":      map[string]any{"name": "sparrow-tools", "title": "Sparrow Plugin Tools", "version": Version},
 			"instructions":    say,
 		}, nil
 	case "ping":
@@ -309,7 +309,7 @@ func (s *Server) toolsMCPServe(r *http.Request, m mcpMessage, one string, served
 	case "tools/list":
 		ts, err := servedTools(r.Context())
 		if err != nil {
-			return nil, map[string]any{"code": -32603, "message": "magpie couldn't load its plugins: " + err.Error()}
+			return nil, map[string]any{"code": -32603, "message": "sparrow couldn't load its plugins: " + err.Error()}
 		}
 		off, err := toolsOff(r)
 		if err != nil {
@@ -344,7 +344,7 @@ func (s *Server) toolsMCPServe(r *http.Request, m mcpMessage, one string, served
 		}
 		ts, err := servedTools(r.Context())
 		if err != nil {
-			return toolResult("magpie couldn't load its plugins: "+err.Error(), true), nil
+			return toolResult("sparrow couldn't load its plugins: "+err.Error(), true), nil
 		}
 		off, err := toolsOff(r)
 		if err != nil {
@@ -353,7 +353,7 @@ func (s *Server) toolsMCPServe(r *http.Request, m mcpMessage, one string, served
 		for _, t := range ts {
 			if t.name == p.Name {
 				if off(t) {
-					return nil, map[string]any{"code": -32602, "message": "the tool " + p.Name + " is turned off in magpie's Library"}
+					return nil, map[string]any{"code": -32602, "message": "the tool " + p.Name + " is turned off in sparrow's Library"}
 				}
 				said, err := s.toolsMCPRun(r, t, p.Arguments)
 				if err != nil {
@@ -363,7 +363,7 @@ func (s *Server) toolsMCPServe(r *http.Request, m mcpMessage, one string, served
 			}
 		}
 		if one != "" {
-			return nil, map[string]any{"code": -32602, "message": "unknown tool " + p.Name + ": the plugin " + one + " isn't on in magpie, or gives no such tool"}
+			return nil, map[string]any{"code": -32602, "message": "unknown tool " + p.Name + ": the plugin " + one + " isn't on in sparrow, or gives no such tool"}
 		}
 		return nil, map[string]any{"code": -32602, "message": "unknown tool " + p.Name + ": no plugin that is on gives it"}
 	}

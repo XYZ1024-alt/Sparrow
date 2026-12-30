@@ -190,7 +190,7 @@ func add(dir string) bool {
 	watched.active = false
 	watched.Unlock()
 	if p.dir == "" {
-		d, err := appdir.MkdirTemp("", "magpie-watch-")
+		d, err := appdir.MkdirTemp("", "sparrow-watch-")
 		if err != nil {
 			return false
 		}

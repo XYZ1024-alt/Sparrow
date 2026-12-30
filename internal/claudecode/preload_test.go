@@ -113,7 +113,7 @@ func TestKeepCurrentReplacesADownloadThatIgnoresThePreload(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(said, "2.1.341 doesn't load magpie's tap") || !strings.Contains(said, "replaced by 2.1.337") {
+	if !strings.Contains(said, "2.1.341 doesn't load sparrow's tap") || !strings.Contains(said, "replaced by 2.1.337") {
 		t.Errorf("said %q", said)
 	}
 	if _, v := Downloaded(); v != "2.1.337" {

@@ -25,7 +25,7 @@ func TestGroupReviewIsAMember(t *testing.T) {
 		}
 		return got.Review
 	}
-	if got := review(Group{ID: "w", Name: "W", Members: []string{"a/x", "b/x"}, Review: " magpie/b/x "}); got != "b/x" {
+	if got := review(Group{ID: "w", Name: "W", Members: []string{"a/x", "b/x"}, Review: " sparrow/b/x "}); got != "b/x" {
 		t.Fatalf("saved as %q", got)
 	}
 	if got := review(Group{ID: "w", Name: "W", Members: []string{"a/x", "b/x"}, Review: "c/x"}); got != "" {

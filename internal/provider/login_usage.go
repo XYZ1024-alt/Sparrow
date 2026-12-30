@@ -174,7 +174,7 @@ func LoginUsageByID(ctx context.Context, agent, id string) (SubscriptionQuota, b
 // errLeftAlone is what a card says of an account whose provider is switched
 // off or removed: nothing is read for it in the background, and it is no
 // failed read. keepLast gives the reading kept from before ("not read yet").
-var errLeftAlone = errors.New("not read yet: this subscription is switched off in magpie, so nothing is read for it")
+var errLeftAlone = errors.New("not read yet: this subscription is switched off in sparrow, so nothing is read for it")
 
 // LoginUsageShown is LoginUsage for the account lists (the editor's cards,
 // `magpie accounts`): a provider magpie leaves alone (switched off or

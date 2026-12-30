@@ -18,7 +18,7 @@ const KindKeepalive = "cache_keepalive"
 // read of the whole context), and the user who turned it on is to see
 // what it costs (zelong77, plugins#592).
 func pluginCall(id, account string, u plugin.OwnCall) Record {
-	return Record{Agent: "magpie", Provider: provider.PluginID(id), ProviderAccount: provider.PluginAccountUser(id, account),
+	return Record{Agent: "sparrow", Provider: provider.PluginID(id), ProviderAccount: provider.PluginAccountUser(id, account),
 		Model: u.Model, Requested: u.Model, Kind: u.Kind, Input: u.Input, Output: u.Output, CacheRead: u.CacheRead, CacheWrite: u.CacheWrite,
 		Status: u.Status, Millis: u.Millis, Error: clipProbeError(u.Error)}
 }

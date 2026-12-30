@@ -180,10 +180,10 @@ const keptPeriod = (id) => PERIODS.some(([p]) => p === id) || periodHours(id) > 
 const PIN_TAB = "M6 2.5h4M7 2.5v4.2L5 9.5h6L9 6.7V2.5M8 9.5v4";
 const QUICKS = [["yesterday", "Yesterday"], ["month", "This month"], ["lastmonth", "Last month"], ["90d", "90 days"]];
 let usagePins = [], periodPin = "", periodPinned = "";
-try { const v = JSON.parse(localStorage.getItem("magpie.usagePins") || "[]"); usagePins = QUICKS.map(([id]) => id).filter((id) => v.includes(id)); } catch {}
+try { const v = JSON.parse(localStorage.getItem("sparrow.usagePins") || "[]"); usagePins = QUICKS.map(([id]) => id).filter((id) => v.includes(id)); } catch {}
 const pinOn = () => !!periodPin && period === periodPinned;
 const hoursName = (n) => (n === 1 ? t("Last hour") : t("Last {n} hours", { n }));
-try { const v = localStorage.getItem("magpie.usagePeriod"); if (keptPeriod(v)) period = v; } catch {}
+try { const v = localStorage.getItem("sparrow.usagePeriod"); if (keptPeriod(v)) period = v; } catch {}
 
 // The reader's time zone, which magpie reads the period's days, the chart's
 // hours and a picked day in: magpie web may be read from another zone than
@@ -197,7 +197,7 @@ const usageZoneQ = () => (usageZone() ? "&tz=" + encodeURIComponent(usageZone())
 // magpie) beside gateway calls, aligning with the Requests tab (ming_li52905 on X).
 const USAGE_VIAS = [["all", "All"], ["through", "Through sparrow"]];
 let usageVia = "all";
-try { const v = localStorage.getItem("magpie.usageVia"); if (v === "all" || v === "through") usageVia = v; } catch {}
+try { const v = localStorage.getItem("sparrow.usageVia"); if (v === "all" || v === "through") usageVia = v; } catch {}
 const usageViaQ = () => (usageVia === "all" ? "&via=all" : "");
 
 // rangeSignal is the signal of the reads made for a range or period that
@@ -279,7 +279,7 @@ function quotaReading(p) {
   const b = $("#subscriptionUsage");
   if (b) usageReading(p.asked ? quotasIn(p) : p, b);
 }
-// The accounts are read one after another (X-Magpie-Reading, asked again by
+// The accounts are read one after another (X-Sparrow-Reading, asked again by
 // loadQuotas): a read the reader asked for is over once they are all in.
 async function quotasIn(p) {
   await p;
@@ -298,7 +298,7 @@ function loginUsageOf(agent) {
       // one dropped on the way (signed out, signed in anew) is asked no more
       for (let n = 0, more = true; more && n < 20 && loginUsage[agent] === u; n++) {
         more = false;
-        try { u.data = await api("login/usage?agent=" + agent, undefined, (h) => more = h.get("X-Magpie-Reading")) || {}; } catch { u.data ||= {}; }
+        try { u.data = await api("login/usage?agent=" + agent, undefined, (h) => more = h.get("X-Sparrow-Reading")) || {}; } catch { u.data ||= {}; }
         if (more) { redrawAccounts(agent); await new Promise((r) => setTimeout(r, 1500)); }
       }
       u.at = Date.now(); u.loading = null;
@@ -395,7 +395,7 @@ function renderPeriod() {
 
 function pickPeriod(id) {
   period = periodOf(id); ledDay = ""; ledOffset = 0;
-  if (keptPeriod(id)) try { localStorage.setItem("magpie.usagePeriod", id); } catch {}
+  if (keptPeriod(id)) try { localStorage.setItem("sparrow.usagePeriod", id); } catch {}
   // the allowances aren't read again for a range (loadUsage), but their
   // credits a day are drawn for it: drawn again now (#8876)
   if (quotas) renderQuotas(true);
@@ -445,12 +445,12 @@ if (usagePins.includes(period)) period = periodOf(period);
 function openPins(anchor) {
   openProtoMenu(anchor, QUICKS.map(([v, name]) => ({ v, name, note: "" })), [...usagePins], (ids) => {
     usagePins = ids;
-    try { localStorage.setItem("magpie.usagePins", JSON.stringify(ids)); } catch {}
+    try { localStorage.setItem("sparrow.usagePins", JSON.stringify(ids)); } catch {}
     if (!ids.includes(periodPin)) periodPin = "";
     const hit = !pinOn() && ids.find((id) => { const r = quickSpan(id); return period === r.from + ".." + r.to; });
     if (hit) {
       periodOf(hit);
-      try { localStorage.setItem("magpie.usagePeriod", hit); } catch {}
+      try { localStorage.setItem("sparrow.usagePeriod", hit); } catch {}
     }
     renderPeriod();
   }, "Show as tabs");
@@ -595,7 +595,7 @@ function openRangeMenu(anchor, current, hours, choose, chooseHours, pins) {
   const lastH = el("label", "rm-times rm-hours");
   const hin = el("input", "rm-time");
   let keptH = 0;
-  try { keptH = periodHours("last:" + localStorage.getItem("magpie.usageHours") + "h"); } catch {}
+  try { keptH = periodHours("last:" + localStorage.getItem("sparrow.usageHours") + "h"); } catch {}
   Object.assign(hin, { type: "text", inputMode: "numeric", maxLength: 3, placeholder: "24", value: String(hours || keptH || ""), spellcheck: false, autocomplete: "off" });
   hin.setAttribute("aria-label", t("hours back"));
   hin.oninput = () => hin.removeAttribute("aria-invalid");
@@ -605,7 +605,7 @@ function openRangeMenu(anchor, current, hours, choose, chooseHours, pins) {
     e.stopPropagation();
     const n = periodHours("last:" + hin.value.trim() + "h");
     if (!n) return hin.setAttribute("aria-invalid", "true");
-    try { localStorage.setItem("magpie.usageHours", String(n)); } catch {}
+    try { localStorage.setItem("sparrow.usageHours", String(n)); } catch {}
     closeProtoMenu();
     chooseHours(n);
   };
@@ -781,7 +781,7 @@ function renderCosts() {
   if (usage) renderUsage();
   if (ledger && usageTab === "requests") renderLedger();
   if (sessions) renderSessions();
-  document.dispatchEvent(new Event("magpie-costs-changed"));
+  document.dispatchEvent(new Event("sparrow-costs-changed"));
 }
 // sharedBalances (keyCards): the keys magpie found to read one account's
 // balance (sharedBalance, the first one's name) as one card, the first's,
@@ -1058,7 +1058,7 @@ keepInView($("#view-usage"), () => {
 // away under their heading (#2378: 日常看账号维度较多，都要拉到最底下), and
 // stay folded across a reload (magpie.usageFolded, the folded ones' names).
 let usageFolded = new Set();
-try { usageFolded = new Set(JSON.parse(localStorage.getItem("magpie.usageFolded") || "[]")); } catch {}
+try { usageFolded = new Set(JSON.parse(localStorage.getItem("sparrow.usageFolded") || "[]")); } catch {}
 const USAGE_FOLDS = { agents: ["usageAgents", "usageAgentsHid"], models: ["usageModels"], accounts: ["usageAccounts"], keys: ["usageKeys"] };
 const USAGE_FOLD_TITLES = {
   agents: ["Show the agents", "Fold the agents away"],
@@ -1077,7 +1077,7 @@ function mountUsageFolds() {
     b.onclick = () => {
       const id = b.dataset.fold;
       if (usageFolded.has(id)) usageFolded.delete(id); else usageFolded.add(id);
-      try { localStorage.setItem("magpie.usageFolded", JSON.stringify([...usageFolded])); } catch {}
+      try { localStorage.setItem("sparrow.usageFolded", JSON.stringify([...usageFolded])); } catch {}
       showUsageFolds();
       backToReader($("#view-usage"));
     };
@@ -1106,7 +1106,7 @@ function showUsageFolds() {
 // out; an unpriced row's cost is unknown and goes last by cost.
 const USAGE_SORTS = [["tokens", "Tokens"], ["cost", "Cost"], ["calls", "Calls"], ["name", "Name"]];
 let usageSort = {};
-try { usageSort = JSON.parse(localStorage.getItem("magpie.usageSort") || "{}") || {}; } catch {}
+try { usageSort = JSON.parse(localStorage.getItem("sparrow.usageSort") || "{}") || {}; } catch {}
 const usageSortOf = (id) => USAGE_SORTS.some(([v]) => v === usageSort[id]) ? usageSort[id] : "tokens";
 function usageSorted(groups, id) {
   const by = usageSortOf(id);
@@ -1136,7 +1136,7 @@ function usageSortPick(id) {
     if (b.classList.contains("open")) return closeProtoMenu();
     openProtoMenu(b, USAGE_SORTS.map(([v, name]) => ({ v, name, note: "" })), usageSortOf(id), (v) => {
       if (v === "tokens") delete usageSort[id]; else usageSort[id] = v;
-      try { localStorage.setItem("magpie.usageSort", JSON.stringify(usageSort)); } catch {}
+      try { localStorage.setItem("sparrow.usageSort", JSON.stringify(usageSort)); } catch {}
       paint();
       if (usage) renderUsage();
     }, "Order by", "sess-menu", "right");
@@ -1158,7 +1158,7 @@ function usageParts(texts) {
 // lists and, since #2591, the Sessions tab's alike. Kept as the reader
 // left it (magpie.usageWithCache).
 let usageWithCache = false;
-try { usageWithCache = localStorage.getItem("magpie.usageWithCache") === "1"; } catch {}
+try { usageWithCache = localStorage.getItem("sparrow.usageWithCache") === "1"; } catch {}
 const cacheOf = (x) => (x.cache_read || 0) + (x.cache_write || 0);
 const usageTokens = (x) => tokensOf(x) + (usageWithCache ? cacheOf(x) : 0);
 // the tokens tile's label: a pop-up of the two ways to count
@@ -1176,7 +1176,7 @@ function usageTokensPick() {
       { v: "1", name: "With cache", note: "Cache read and written counted too" },
     ], usageWithCache ? "1" : "", (v) => {
       usageWithCache = v === "1";
-      try { localStorage.setItem("magpie.usageWithCache", usageWithCache ? "1" : "0"); } catch {}
+      try { localStorage.setItem("sparrow.usageWithCache", usageWithCache ? "1" : "0"); } catch {}
       // the tab it was picked on follows; the pick lives on the Overview's
       // and the Sessions tab's tokens tiles (#2591)
       (usageTab === "sessions" ? renderSessions : renderUsage)();
@@ -2161,7 +2161,7 @@ function boundCards(list, all) {
   }
   return remoteGroups(out);
 }
-// remoteGroups: a Remote magpie's cards of several providers on one card
+// remoteGroups: a Remote sparrow's cards of several providers on one card
 // of its own, named for that computer, each provider in a box there as a
 // bound one is (huige545 on X: they stood among this computer's). Where
 // its first card was, so the order the user dragged holds (byUsageOrder
@@ -2760,13 +2760,13 @@ const LED_PAGE = 100;
 // Remember the chart metric; start each app load split by model.
 let ledMetric = "tokens", ledSplit = "model";
 try {
-  const m = localStorage.getItem("magpie.ledMetric");
+  const m = localStorage.getItem("sparrow.ledMetric");
   if (["tokens", "cost", "calls", "speed", "ttft", "traffic"].includes(m)) ledMetric = m;
 } catch {}
 // Columns or lines (molvqingtai on Discord), kept per viewer as the metric
 // is; anything but "line", or a read that fails, is columns.
 let ledLine = false;
-try { ledLine = localStorage.getItem("magpie.ledChart") === "line"; } catch {}
+try { ledLine = localStorage.getItem("sparrow.ledChart") === "line"; } catch {}
 
 // The filters a click set for the reader rather than one they picked in a
 // filter's menu: someone in the chart's ranking or a day of its columns
@@ -3548,7 +3548,7 @@ let ledSpeedSort = { key: "tps", dir: -1 };
 // X, with a dozen relays: which one is slow, which one fails, which one
 // answers with another model), kept as left
 let ledSpeedBy = "model";
-try { ledSpeedBy = localStorage.getItem("magpie.ledSpeedBy") === "provider" ? "provider" : "model"; } catch {}
+try { ledSpeedBy = localStorage.getItem("sparrow.ledSpeedBy") === "provider" ? "provider" : "model"; } catch {}
 const LED_SPEED_COLS = [
   { key: "name", label: "Model", dir: 1 },
   { key: "tps", label: "Speed", dir: -1 },
@@ -3573,14 +3573,14 @@ const ledFail = (x) => x.tries ? (x.failed || 0) / x.tries : 0;
 // the last check of each model on each provider (relaycheck.js relayKeep):
 // its right answers and right tool calls, set beside the other providers'
 function ledChecks() {
-  try { return JSON.parse(localStorage.getItem("magpie.relayChecks") || "{}") || {}; } catch { return {}; }
+  try { return JSON.parse(localStorage.getItem("sparrow.relayChecks") || "{}") || {}; } catch { return {}; }
 }
 const ledCheckShare = (x, key) => {
   const c = x.check, of = c && (key === "tools" ? c.tools_of : c.of);
   return of ? (key === "tools" ? c.tools : c.right) / of : -1;
 };
 let ledSpeedLast;
-window.addEventListener("magpie-relay-checked", () => { if (ledSpeedLast && $("#ledSpeed")) drawLedSpeed(ledSpeedLast); });
+window.addEventListener("sparrow-relay-checked", () => { if (ledSpeedLast && $("#ledSpeed")) drawLedSpeed(ledSpeedLast); });
 function ledSpeedOrder(list) {
   const { key, dir } = ledSpeedSort;
   const nm = (x) => (x.name || x.model) + (x.provider_name ? "\u0000" + x.provider_name : "");
@@ -3621,7 +3621,7 @@ function drawLedSpeed(l) {
   title.title = t("Medians of the answered requests that wrote {n} tokens or more", { n: l.speed_min || 100 });
   const by = sessSegs([["model", "Models"], ["provider", "Providers"]], ledSpeedBy, (to) => {
     ledSpeedBy = to;
-    try { localStorage.setItem("magpie.ledSpeedBy", to); } catch {}
+    try { localStorage.setItem("sparrow.ledSpeedBy", to); } catch {}
     if (!LED_SPEED_COLS.concat(to === "provider" ? LED_PROV_COLS : []).some((c) => c.key === ledSpeedSort.key)) ledSpeedSort = { key: "tps", dir: -1 };
     drawLedSpeed(l);
     $("#ledSpeed .segs .opt.on")?.focus({ preventScroll: true });
@@ -3767,7 +3767,7 @@ function drawLedTools(l) {
 // conversation, and lists them by agent and by model, each with its bytes
 // a request. Opened from the ↑ on the Requests card, kept open as left.
 let ledUpOpen = false;
-try { ledUpOpen = localStorage.getItem("magpie.ledUp") === "1"; } catch {}
+try { ledUpOpen = localStorage.getItem("sparrow.ledUp") === "1"; } catch {}
 const LED_UP_PARTS = [
   ["conv", "Conversation", "c1"],
   ["tools", "Tool definitions", "c2"],
@@ -3854,7 +3854,7 @@ function drawLedUp(l, entering) {
 let ledUpLast = null;
 function ledUpToggle(open) {
   ledUpOpen = open;
-  try { localStorage.setItem("magpie.ledUp", open ? "1" : "0"); } catch {}
+  try { localStorage.setItem("sparrow.ledUp", open ? "1" : "0"); } catch {}
   for (const b of document.querySelectorAll("#ledKpi .led-up-open")) b.setAttribute("aria-expanded", String(open));
   if (ledUpLast) drawLedUp(ledUpLast, open);
   if (!open) $("#ledKpi .led-up-open")?.focus({ preventScroll: true });
@@ -4041,7 +4041,7 @@ function ledStyle(host) {
     b.onclick = () => {
       if (id === cur) return;
       ledLine = id === "line";
-      try { localStorage.setItem("magpie.ledChart", id); } catch {}
+      try { localStorage.setItem("sparrow.ledChart", id); } catch {}
       drawLedTrend();
     };
     host.append(b);
@@ -4144,7 +4144,7 @@ function drawLedTrend() {
     }
     slide(host, key);
   };
-  pill($("#ledMetric"), "ledMetric", LED_TREND, ledMetric, (id) => { ledMetric = id; try { localStorage.setItem("magpie.ledMetric", id); } catch {} drawLedTrend(); });
+  pill($("#ledMetric"), "ledMetric", LED_TREND, ledMetric, (id) => { ledMetric = id; try { localStorage.setItem("sparrow.ledMetric", id); } catch {} drawLedTrend(); });
   ledStyle($("#ledStyle"));
   const keyed = (l.callerKeys || []).length > 0;
   if (ledSplit === "callerKey" && !keyed) ledSplit = "model";
@@ -4198,7 +4198,7 @@ function drawLedTrend() {
 // sight; the pointer on a day says its date and what it had.
 let ledHeat = null, ledHeatWant = "", ledHeatMetric = "tokens";
 try {
-  const m = localStorage.getItem("magpie.ledHeatMetric");
+  const m = localStorage.getItem("sparrow.ledHeatMetric");
   if (["tokens", "calls", "cost"].includes(m)) ledHeatMetric = m;
 } catch {}
 const LED_HEAT = [["tokens", "Tokens"], ["calls", "Requests"], ["cost", "Cost"]];
@@ -4259,7 +4259,7 @@ function drawLedHeat() {
     b.onclick = () => {
       if (id === ledHeatMetric) return;
       ledHeatMetric = id;
-      try { localStorage.setItem("magpie.ledHeatMetric", id); } catch {}
+      try { localStorage.setItem("sparrow.ledHeatMetric", id); } catch {}
       drawLedHeat();
     };
     seg.append(b);
@@ -4817,7 +4817,7 @@ function ledProviderMore(p) {
   };
 }
 
-// ledComputers are the Computer filter's choices, a Remote magpie whose
+// ledComputers are the Computer filter's choices, a Remote sparrow whose
 // key may not see its usage there among them (#6211): picking it says where
 // that is turned on (ledUntold)
 function ledComputers(l) {
@@ -4826,7 +4826,7 @@ function ledComputers(l) {
   return off.length && !opts.length ? [{ v: "this", name: t("This computer"), note: "" }, ...off] : opts.concat(off);
 }
 const ledUntold = (r) => t("{name} doesn't show its usage here yet. Turn it on there: {where}", { name: r.name, where: [t("Gateway"), t("Gateway keys"), r.key, t("Advanced"), t("This computer's usage")].filter(Boolean).join(" › ") });
-// A Remote magpie's older days come in behind the page: it is read again
+// A Remote sparrow's older days come in behind the page: it is read again
 // as they do, while it is looked at.
 let ledMore = 0;
 function ledReadMore(l) {
@@ -4979,7 +4979,7 @@ function renderLedger() {
     $("#ledSum").append(" · ", jump);
   }
   $("#ledSum").title = unknown || sum.join() == exact.join() ? "" : exact.join(" · ");
-  // what is here of a Remote magpie not reached now is as it last was
+  // what is here of a Remote sparrow not reached now is as it last was
   for (const r of l.remotes || []) {
     if (r.at && (!ledComputer || ledComputer === "others" || ledComputer === r.computer)) $("#ledSum").append(" · " + t("{label}: {value}", { label: r.name, value: asOf(r.at) }));
   }
@@ -5168,7 +5168,7 @@ function renderLedger() {
     // a call an app reported itself (#1874): it went straight to its vendor
     if (r.source === "reported") {
       const k = el("span", "src reported", t("Reported"));
-      k.title = t("Reported by the app that made it, through POST /v1/magpie/usage/requests: the call went straight to its vendor, not through sparrow.");
+      k.title = t("Reported by the app that made it, through POST /v1/sparrow/usage/requests: the call went straight to its vendor, not through sparrow.");
       badges.append(k);
     }
     if (probe) {
@@ -5525,7 +5525,7 @@ function ledSaid(p, model) {
 
 const USAGE_TABS = [["usage", "Overview"], ["requests", "Requests"], ["context", "Context"]];
 let usageTab = "usage";
-try { const k = localStorage.getItem("magpie.usageTab"); if (USAGE_TABS.some(([id]) => id === k)) usageTab = k; } catch {}
+try { const k = localStorage.getItem("sparrow.usageTab"); if (USAGE_TABS.some(([id]) => id === k)) usageTab = k; } catch {}
 let sessAgent = "all";
 let sessQuery = "";
 // The list is drawn in pages: every session is read (so the count beside it
@@ -5555,11 +5555,11 @@ let sessMetric = "tokens";
 const SESS_TOPS = [["tokens", "Tokens"], ["cost", "Cost"], ["active", "Active"]];
 let sessTopBy = "tokens";
 try {
-  const r = localStorage.getItem("magpie.sessRange");
+  const r = localStorage.getItem("sparrow.sessRange");
   if (SESS_RANGES.some(([id]) => id === r)) sessRange = r;
-  const m = localStorage.getItem("magpie.sessMetric");
+  const m = localStorage.getItem("sparrow.sessMetric");
   if (SESS_METRICS.some(([id]) => id === m)) sessMetric = m;
-  const b = localStorage.getItem("magpie.sessTop");
+  const b = localStorage.getItem("sparrow.sessTop");
   if (SESS_TOPS.some(([id]) => id === b)) sessTopBy = b;
 } catch {}
 let sessStats = null; // { from, to, days: [{ date, usage, active }], agents } for sessRange
@@ -5645,7 +5645,7 @@ function renderUsageScope() {
     b.onclick = () => {
       if (id === usageVia) return;
       usageVia = id;
-      try { localStorage.setItem("magpie.usageVia", id); } catch {}
+      try { localStorage.setItem("sparrow.usageVia", id); } catch {}
       renderUsageScope();
       loadUsage(false, true).catch((e) => status(e.message, "err"));
     };
@@ -5678,7 +5678,7 @@ function renderUsageTab() {
       if (id === usageTab) return;
       if (usageTab === "requests") ledLeave();
       usageTab = id;
-      try { localStorage.setItem("magpie.usageTab", id); } catch {}
+      try { localStorage.setItem("sparrow.usageTab", id); } catch {}
       $("#usageCost").replaceChildren();
       // to the Overview is to the allowances (#1588)
       loadUsage(id === "usage").catch((e) => status(e.message, "err"));
@@ -6057,7 +6057,7 @@ function renderSessRange() {
     b.onclick = () => {
       if (id === sessRange) return;
       sessRange = id;
-      try { localStorage.setItem("magpie.sessRange", id); } catch {}
+      try { localStorage.setItem("sparrow.sessRange", id); } catch {}
       sessStats = null;
       loadSessions().catch((e) => status(e.message, "err"));
     };
@@ -6192,7 +6192,7 @@ function renderSessions() {
       const history = el("button", "text sess-show-history", t("All sessions"));
       history.onclick = () => {
         sessRange = "all";
-        try { localStorage.setItem("magpie.sessRange", sessRange); } catch {}
+        try { localStorage.setItem("sparrow.sessRange", sessRange); } catch {}
         sessStats = null;
         loadSessions().catch((e) => status(e.message, "err"));
       };
@@ -6506,7 +6506,7 @@ function renderSessChart(chart, st, used, ov, acts) {
     const head = el("div", "sess-chart-head");
     const seg = sessSegs(SESS_METRICS.map(([id, name]) => [id, name, off[id]]), metric, (id) => {
       sessMetric = id;
-      try { localStorage.setItem("magpie.sessMetric", id); } catch {}
+      try { localStorage.setItem("sparrow.sessMetric", id); } catch {}
       chart.redraw();
     });
     head.append(el("span", "label", t(shape === "week" ? "By week" : shape === "day" ? "By day" : "Activity")), seg, el("span", "grow"));
@@ -6660,7 +6660,7 @@ function renderSessTop() {
   const head = sessCardHead("Top sessions");
   const seg = sessSegs(SESS_TOPS, sessTopBy, (id) => {
     sessTopBy = id;
-    try { localStorage.setItem("magpie.sessTop", id); } catch {}
+    try { localStorage.setItem("sparrow.sessTop", id); } catch {}
     renderSessTop();
   });
   head.append(el("span", "grow"), seg);
@@ -6716,7 +6716,7 @@ function renderSessTop() {
 // the ways a session's shape is told, and the one shown
 const SESS_SHAPES = [["messages", "Messages"], ["minutes", "Length"], ["autonomy", "Tool calls"]];
 let sessShapeBy = "messages";
-try { const v = localStorage.getItem("magpie.sessShape"); if (SESS_SHAPES.some(([id]) => id === v)) sessShapeBy = v; } catch {}
+try { const v = localStorage.getItem("sparrow.sessShape"); if (SESS_SHAPES.some(([id]) => id === v)) sessShapeBy = v; } catch {}
 
 // renderSessShape counts the range's sessions by how long they ran: by
 // messages, by minutes at work, or by tool calls a prompt
@@ -6729,7 +6729,7 @@ function renderSessShape() {
   const head = sessCardHead("Session shape");
   const seg = sessSegs(SESS_SHAPES, sessShapeBy, (id) => {
     sessShapeBy = id;
-    try { localStorage.setItem("magpie.sessShape", id); } catch {}
+    try { localStorage.setItem("sparrow.sessShape", id); } catch {}
     renderSessShape();
   });
   head.append(seg, el("span", "grow"), el("span", "tz", sh ? t(sh.total === 1 ? "{n} session" : "{n} sessions", { n: fmtN(sh.total) }) : ""));
@@ -7151,7 +7151,7 @@ $("#sessAll").onclick = (e) => magpie.call("sessions", "reveal", sessAgent === "
 const USAGE_EVERY = [[0, "Off"], [5, "5 s"], [10, "10 s"], [30, "30 s"], [60, "1 min"], [300, "5 min"], [900, "15 min"], [1800, "30 min"]];
 let usageEvery = 5; // seconds; 0 is off
 try {
-  const v = localStorage.getItem("magpie.usageEvery");
+  const v = localStorage.getItem("sparrow.usageEvery");
   if (USAGE_EVERY.some(([n]) => String(n) === v)) usageEvery = Number(v);
 } catch {}
 let usageLast = 0, usageReadAt = 0, sessionsAt = 0, quotasAsked = 0;
@@ -7167,7 +7167,7 @@ function renderUsageEvery() {
     if (b.classList.contains("open")) return closeProtoMenu();
     openProtoMenu(b, USAGE_EVERY.map(([n, name]) => ({ v: String(n), name: t(name), note: "" })), String(usageEvery), (v) => {
       usageEvery = Number(v);
-      try { localStorage.setItem("magpie.usageEvery", v); } catch {}
+      try { localStorage.setItem("sparrow.usageEvery", v); } catch {}
       usageLast = performance.now();
       renderUsageEvery();
     }, "Refresh every", "sess-menu");
@@ -7328,12 +7328,12 @@ function panelPageCut(list, peek = () => false, hidden = new Set()) {
 }
 
 // remoteLast: the Allowances tab's order: this computer's cards, then
-// those of a Remote magpie that couldn't be read (its own card, why), then
+// those of a Remote sparrow that couldn't be read (its own card, why), then
 // each read one's, under its name (panelFrom)
 const fromRank = (q) => !q.from ? 0 : q.provider.includes("/") ? 2 : 1;
 const remoteLast = (a, b) => fromRank(a) - fromRank(b);
 // panelFrom: where the Allowances tab puts a card's group or balance: a
-// Remote magpie's in a section of that computer's, under its name
+// Remote sparrow's in a section of that computer's, under its name
 // (huige545 on X), its groups named as on its Usage card (fromName); the
 // remote's own card, saying why nothing was read, is named for it already
 function panelFrom(box, q) {
@@ -7344,7 +7344,7 @@ function panelFrom(box, q) {
     sec = box.appendChild(el("div", "pq-remote"));
     sec.dataset.from = r;
     const head = el("div", "pq-gh pq-rh");
-    head.append(icon("magpie"), el("span", "pq-gn", q.from));
+    head.append(icon("sparrow"), el("span", "pq-gn", q.from));
     sec.append(head);
   }
   return sec;
@@ -7370,10 +7370,10 @@ let usagePacked = null, usagePackFrame = 0;
 // held at least that tall, so the cards come in without the page around
 // them moving (liuzhengdong99 on X: 先按固定高度占位、数据回来再填内容).
 let usageTall = {}, usageTallSave = 0;
-try { usageTall = JSON.parse(localStorage.getItem("magpie.usageCardTall") || "{}") || {}; } catch {}
+try { usageTall = JSON.parse(localStorage.getItem("sparrow.usageCardTall") || "{}") || {}; } catch {}
 for (const k in usageTall) if (!(usageTall[k] > 0)) delete usageTall[k];
 // still to come for a card: an account the gateway is reading yet
-// (X-Magpie-Reading, asked again), or its curve before the history's
+// (X-Sparrow-Reading, asked again), or its curve before the history's
 // first answer (quotasReading, quotaHistV in app.js; history that never
 // comes leaves the card as tall as it was)
 function usageWaiting(k) {
@@ -7401,7 +7401,7 @@ function usageTallKeep() {
     usageTallSave = 0;
     const keys = Object.keys(usageTall);
     for (const k of keys.slice(0, Math.max(0, keys.length - 200))) delete usageTall[k];
-    try { localStorage.setItem("magpie.usageCardTall", JSON.stringify(usageTall)); } catch {}
+    try { localStorage.setItem("sparrow.usageCardTall", JSON.stringify(usageTall)); } catch {}
   }, 1000);
 }
 function packUsage() {
@@ -7649,7 +7649,7 @@ function renderQuotaTrend() {
 function setQuotaRange(id) {
   if (id === quotaRange) return;
   quotaRange = id;
-  try { localStorage.setItem("magpie.quotaRange", id); } catch {}
+  try { localStorage.setItem("sparrow.quotaRange", id); } catch {}
   // A range also restores today's meters when leaving a historical cycle.
   renderQuotas();
 }

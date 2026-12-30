@@ -14,8 +14,8 @@ func TestGoneUsageReaderReadsNothing(t *testing.T) {
 	t.Setenv("SPARROW_ADDR", "")
 	h := lanGuard(New().Handler())
 	for _, path := range []string{
-		"/v1/magpie/usage/requests?period=all",
-		"/v1/magpie/usage/requests?cursor=start",
+		"/v1/sparrow/usage/requests?period=all",
+		"/v1/sparrow/usage/requests?cursor=start",
 	} {
 		ctx, cancel := context.WithCancel(context.Background())
 		cancel()

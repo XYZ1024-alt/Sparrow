@@ -65,7 +65,7 @@ func Bridge(socks *url.URL) (string, error) {
 			return "", err
 		}
 	}
-	login := url.UserPassword("magpie", randomHex(16))
+	login := url.UserPassword("sparrow", randomHex(16))
 	want := "Basic " + base64.StdEncoding.EncodeToString([]byte(login.String()))
 	s := *socks
 	go func() {
@@ -114,8 +114,8 @@ func bridgeConn(c net.Conn, socks *url.URL, want string) {
 	}
 	_ = c.SetReadDeadline(time.Time{})
 	if subtle.ConstantTimeCompare([]byte(req.Header.Get("Proxy-Authorization")), []byte(want)) != 1 {
-		say := "magpie's proxy on this computer wants its login"
-		fmt.Fprintf(c, "HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=\"magpie\"\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: %d\r\nConnection: close\r\n\r\n%s", len(say), say)
+		say := "sparrow's proxy on this computer wants its login"
+		fmt.Fprintf(c, "HTTP/1.1 407 Proxy Authentication Required\r\nProxy-Authenticate: Basic realm=\"sparrow\"\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: %d\r\nConnection: close\r\n\r\n%s", len(say), say)
 		return
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -357,11 +357,11 @@ func EnvForBunWith(choice string, env []string, loopback bool) ([]string, error)
 				break
 			}
 			if !loopback {
-				return nil, fmt.Errorf("the proxy %s is SOCKS, which Claude Code can't use (UnsupportedProxyProtocol), and magpie's HTTP bridge to it is on this computer's loopback, which Claude Code in WSL doesn't reach: set an http:// proxy for it instead", Redact(v))
+				return nil, fmt.Errorf("the proxy %s is SOCKS, which Claude Code can't use (UnsupportedProxyProtocol), and sparrow's HTTP bridge to it is on this computer's loopback, which Claude Code in WSL doesn't reach: set an http:// proxy for it instead", Redact(v))
 			}
 			a, err := Bridge(u)
 			if err != nil {
-				return nil, fmt.Errorf("the proxy %s is SOCKS, which Claude Code can't use (UnsupportedProxyProtocol), and magpie's HTTP bridge to it didn't start (%v): set an http:// proxy for it instead", Redact(v), err)
+				return nil, fmt.Errorf("the proxy %s is SOCKS, which Claude Code can't use (UnsupportedProxyProtocol), and sparrow's HTTP bridge to it didn't start (%v): set an http:// proxy for it instead", Redact(v), err)
 			}
 			e = k + "=" + a
 		}

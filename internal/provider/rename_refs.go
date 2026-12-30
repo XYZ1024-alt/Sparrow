@@ -52,8 +52,8 @@ func MovedRef(ref, from, to string, bare bool) string {
 		return to
 	}
 	pre, rest := "", ref
-	if r, ok := strings.CutPrefix(ref, "magpie/"); ok {
-		pre, rest = "magpie/", r
+	if r, ok := strings.CutPrefix(ref, "sparrow/"); ok {
+		pre, rest = "sparrow/", r
 	}
 	if len(rest) > len(from) && rest[len(from)] == '/' && strings.EqualFold(rest[:len(from)], from) {
 		return pre + to + rest[len(from):]

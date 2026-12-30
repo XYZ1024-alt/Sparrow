@@ -203,7 +203,7 @@ func (s *Server) serveResponsesSocket(w http.ResponseWriter, r *http.Request) bo
 	// check here is the library's: Origin's host must be the Host); the
 	// guards the upgrade passed judged it already
 	if s.sockets.ending() {
-		http.Error(w, "magpie is restarting", http.StatusServiceUnavailable)
+		http.Error(w, "sparrow is restarting", http.StatusServiceUnavailable)
 		return true
 	}
 	// Codex reads whether a reply's usage counts every turn's reasoning
@@ -230,7 +230,7 @@ func (s *Server) serveResponsesSocket(w http.ResponseWriter, r *http.Request) bo
 	c.SetReadLimit(most)
 	sock := &responsesSocket{s: s, o: o, path: r.URL.Path, c: c, ctx: o.ctx, reasoned: reasonedSaid}
 	if !s.sockets.add(sock) {
-		c.Close(websocket.StatusGoingAway, "magpie is restarting")
+		c.Close(websocket.StatusGoingAway, "sparrow is restarting")
 		return true
 	}
 	defer s.sockets.remove(sock)
@@ -249,7 +249,7 @@ func (rs *responsesSocket) goingAway() {
 	rs.mu.Unlock()
 	if idle {
 		// Close waits for the client's reply: not one socket after another
-		go rs.c.Close(websocket.StatusGoingAway, "magpie is restarting")
+		go rs.c.Close(websocket.StatusGoingAway, "sparrow is restarting")
 	}
 }
 
@@ -310,7 +310,7 @@ func (rs *responsesSocket) serve() {
 			continue
 		default:
 			rs.writeError(ctx, http.StatusBadRequest, "invalid_request_error", "unsupported_message",
-				fmt.Sprintf("magpie serves response.create on this socket, not %q", kind), "type")
+				fmt.Sprintf("sparrow serves response.create on this socket, not %q", kind), "type")
 			continue
 		}
 		rs.mu.Lock()
@@ -376,7 +376,7 @@ func (rs *responsesSocket) serve() {
 			return
 		}
 		if away {
-			rs.c.Close(websocket.StatusGoingAway, "magpie is restarting")
+			rs.c.Close(websocket.StatusGoingAway, "sparrow is restarting")
 			return
 		}
 		if all, told := t.reasoned.said(); told && all != rs.reasoned {
@@ -779,7 +779,7 @@ type socketTurnWriter struct {
 func (w *socketTurnWriter) Header() http.Header { return w.h }
 
 // errTurnBroke ends a reply that panicked.
-var errTurnBroke = errors.New("magpie broke on this turn")
+var errTurnBroke = errors.New("sparrow broke on this turn")
 
 // serve answers the turn with h. h's panic is this turn's alone, as
 // net/http has it for a request: the client is told, and the socket's
@@ -797,7 +797,7 @@ func (w *socketTurnWriter) serve(h http.Handler, req *http.Request) {
 		}
 		w.status = http.StatusInternalServerError
 		w.buf.Reset()
-		w.buf.WriteString(`{"error":{"type":"server_error","message":"magpie broke on this turn: its log says where"}}`)
+		w.buf.WriteString(`{"error":{"type":"server_error","message":"sparrow broke on this turn: its log says where"}}`)
 		w.sendHTTPError()
 	}()
 	h.ServeHTTP(w, req)

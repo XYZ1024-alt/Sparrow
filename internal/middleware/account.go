@@ -93,7 +93,7 @@ func (r *Run) Account(a gwmw.Account) (skip bool, by string) {
 // even knowing the email to try.
 func accountRef(name string, a gwmw.Account) string {
 	mac := hmac.New(sha256.New, refKey())
-	for _, s := range []string{"magpie account ref v1", name, a.Agent, strings.ToLower(a.User), strings.ToLower(a.Plan)} {
+	for _, s := range []string{"sparrow account ref v1", name, a.Agent, strings.ToLower(a.User), strings.ToLower(a.Plan)} {
 		mac.Write([]byte(s))
 		mac.Write([]byte{0})
 	}

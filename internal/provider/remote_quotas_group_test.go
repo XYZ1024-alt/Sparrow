@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// tickRemote has the Remote magpie "office" (remoteQuotaHome's) list what
+// tickRemote has the Remote sparrow "office" (remoteQuotaHome's) list what
 // list answers, ticked for models, then ask its cards at the fake peer
 // again.
 func tickRemote(t *testing.T, list string, models ...string) {
@@ -64,19 +64,19 @@ func groupPeer() *fakePeer {
 	}}
 }
 
-// huige545 on X (0.1.5561 here, a Remote magpie there): ticked for the
+// huige545 on X (0.1.5561 here, a Remote sparrow there): ticked for the
 // Remote's group/astra and its zhipu models, the Usage page showed the
 // Remote's Zhipu and none of the 11 Codex accounts astra routes to, while
 // the Remote's own quotas/cards told them to the same key. A group's
-// members' providers, as the Remote's list tells them (magpie_cards),
+// members' providers, as the Remote's list tells them (sparrow_cards),
 // want their cards, a member it has from a magpie behind it too, and a
 // provider no ticked model reaches still wants none.
 func TestRemoteGroupTickedShowsItsMembersCards(t *testing.T) {
 	remoteQuotaHome(t, groupPeer())
 	tickRemote(t, `{"object":"list","data":[
-		{"id":"group/astra","object":"model","owned_by":"office","magpie_by":"routing group","magpie_via":["b"],"magpie_cards":["codex","home/claude"]},
-		{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu","magpie_via":["b"]},
-		{"id":"kiro/claude-x","object":"model","owned_by":"kiro","magpie_via":["b"]}]}`,
+		{"id":"group/astra","object":"model","owned_by":"office","sparrow_by":"routing group","sparrow_via":["b"],"sparrow_cards":["codex","home/claude"]},
+		{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu","sparrow_via":["b"]},
+		{"id":"kiro/claude-x","object":"model","owned_by":"kiro","sparrow_via":["b"]}]}`,
 		"group/astra", "zhipu/glm-5")
 	n, by := remoteSubs(t)
 	if n["office/codex"] != 2 || n["office/zhipu"] != 1 || n["office/home/claude"] != 1 {
@@ -98,7 +98,7 @@ func TestRemoteGroupTickedShowsItsMembersCards(t *testing.T) {
 	}
 }
 
-// A Remote magpie before magpie_cards (huige545's runs 0.1.4626) doesn't
+// A Remote sparrow before sparrow_cards (huige545's runs 0.1.4626) doesn't
 // say which providers its group reaches. Unknown is unknown: none of the
 // cards no ticked model accounts for is shown (one might be a provider the
 // key never reaches), and one card says why, naming the group, rather than
@@ -107,8 +107,8 @@ func TestRemoteGroupTickedShowsItsMembersCards(t *testing.T) {
 func TestRemoteGroupUntoldSaysSo(t *testing.T) {
 	remoteQuotaHome(t, groupPeer())
 	tickRemote(t, `{"object":"list","data":[
-		{"id":"group/astra","object":"model","owned_by":"office","magpie_by":"routing group","magpie_via":["b"]},
-		{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu","magpie_via":["b"]}]}`,
+		{"id":"group/astra","object":"model","owned_by":"office","sparrow_by":"routing group","sparrow_via":["b"]},
+		{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu","sparrow_via":["b"]}]}`,
 		"group/astra", "zhipu/glm-5")
 	n, by := remoteSubs(t)
 	if n["office/codex"] != 0 || n["office/kiro"] != 0 || n["office/home/claude"] != 0 || n["office/zhipu"] != 1 {
@@ -118,16 +118,16 @@ func TestRemoteGroupUntoldSaysSo(t *testing.T) {
 	if !ok || !strings.HasPrefix(g.Error, errRemoteGroupsUntold) || !strings.Contains(g.Error, "group/astra") || g.From != "Office" {
 		t.Fatalf("the cards left out are said, naming the group: %+v", g)
 	}
-	// a remote from before magpie_by: the id says it is a group
+	// a remote from before sparrow_by: the id says it is a group
 	tickRemote(t, `{"object":"list","data":[{"id":"group/astra","object":"model","owned_by":"office"},{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu"}]}`,
 		"group/astra", "zhipu/glm-5")
 	if n, by := remoteSubs(t); n["office/codex"] != 0 || by["office/"+remoteGroupsCard].Error == "" {
-		t.Errorf("a magpie before magpie_by: %v", n)
+		t.Errorf("a magpie before sparrow_by: %v", n)
 	}
 	// every card accounted for: nothing to say
 	peer := &fakePeer{cards: []SubscriptionQuota{{Provider: "zhipu", Name: "GLM Coding", Kind: "plan", Windows: []QuotaWindow{{Name: "5h", Used: 5}}}}}
 	remoteQuotaHome(t, peer)
-	tickRemote(t, `{"object":"list","data":[{"id":"group/astra","object":"model","owned_by":"office","magpie_by":"routing group"},{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu"}]}`,
+	tickRemote(t, `{"object":"list","data":[{"id":"group/astra","object":"model","owned_by":"office","sparrow_by":"routing group"},{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu"}]}`,
 		"group/astra", "zhipu/glm-5")
 	if n, _ := remoteSubs(t); n["office/"+remoteGroupsCard] != 0 || n["office/zhipu"] != 1 {
 		t.Errorf("nothing was left out, yet: %v", n)
@@ -138,7 +138,7 @@ func TestRemoteGroupUntoldSaysSo(t *testing.T) {
 // no card and isn't "untold": the magpie there said.
 func TestRemoteGroupToldEmpty(t *testing.T) {
 	remoteQuotaHome(t, groupPeer())
-	tickRemote(t, `{"object":"list","data":[{"id":"group/astra","object":"model","owned_by":"office","magpie_by":"routing group","magpie_cards":[]},{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu"}]}`,
+	tickRemote(t, `{"object":"list","data":[{"id":"group/astra","object":"model","owned_by":"office","sparrow_by":"routing group","sparrow_cards":[]},{"id":"zhipu/glm-5","object":"model","owned_by":"zhipu"}]}`,
 		"group/astra", "zhipu/glm-5")
 	n, _ := remoteSubs(t)
 	if n["office/codex"] != 0 || n["office/"+remoteGroupsCard] != 0 || n["office/zhipu"] != 1 {

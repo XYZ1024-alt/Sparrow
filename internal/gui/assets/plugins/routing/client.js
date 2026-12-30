@@ -257,14 +257,14 @@ function routingPage(part) {
   // once there is a key (callerKeys, from Gateway keys)
   const groupBar = el("div", "rt-group-by");
   let groupBy = "request", callerKeys = [];
-  try { groupBy = localStorage.getItem("magpie.routingGroupBy") === "key" ? "key" : localStorage.getItem("magpie.routingBySession") === "1" ? "session" : "request"; } catch {}
+  try { groupBy = localStorage.getItem("sparrow.routingGroupBy") === "key" ? "key" : localStorage.getItem("sparrow.routingBySession") === "1" ? "session" : "request"; } catch {}
   const groupButtons = [["request", "By request"], ["session", "By session"], ["key", "By key"]].map(([on, label]) => {
     const b = el("button", "rt-day");
     b.dataset.label = label;
     b.dataset.by = on;
     b.onclick = () => {
       groupBy = on;
-      try { localStorage.setItem("magpie.routingBySession", on === "session" ? "1" : "0"); localStorage.setItem("magpie.routingGroupBy", on); } catch {}
+      try { localStorage.setItem("sparrow.routingBySession", on === "session" ? "1" : "0"); localStorage.setItem("sparrow.routingGroupBy", on); } catch {}
       steady(renderHist);
     };
     groupBar.append(b);
@@ -303,10 +303,10 @@ function routingPage(part) {
   const actMore = el("button", "text rt-acts-more");
   actMore.type = "button";
   let actsAll = false;
-  try { actsAll = localStorage.getItem("magpie.routingActsAll") === "1"; } catch {}
+  try { actsAll = localStorage.getItem("sparrow.routingActsAll") === "1"; } catch {}
   actMore.onclick = () => {
     actsAll = !actsAll;
-    try { localStorage.setItem("magpie.routingActsAll", actsAll ? "1" : "0"); } catch {}
+    try { localStorage.setItem("sparrow.routingActsAll", actsAll ? "1" : "0"); } catch {}
     // the button clicked stays where it is on the screen, the rows coming
     // in (or going) above it: neither engine's scroll anchoring does it
     // for every place the page can be scrolled to
@@ -339,7 +339,7 @@ function routingPage(part) {
     ["cache", "Cache hit rate"], ["speed", "Output speed"], ["cost", "Cost"]];
   let visibleMetrics = metricOptions.map(([key]) => key);
   try {
-    const saved = JSON.parse(localStorage.getItem("magpie.routingMetrics"));
+    const saved = JSON.parse(localStorage.getItem("sparrow.routingMetrics"));
     if (Array.isArray(saved)) visibleMetrics = metricOptions.map(([key]) => key).filter((key) => saved.includes(key));
   } catch {}
   const metricPick = el("button", "text rt-metric-pick"), metricLabel = el("span");
@@ -353,7 +353,7 @@ function routingPage(part) {
     if (metricPick.classList.contains("open")) return closeProtoMenu();
     openProtoMenu(metricPick, metricOptions.map(([v, name]) => ({ v, name, note: "" })), visibleMetrics, (keys) => {
       visibleMetrics = keys;
-      try { localStorage.setItem("magpie.routingMetrics", JSON.stringify(keys)); } catch {}
+      try { localStorage.setItem("sparrow.routingMetrics", JSON.stringify(keys)); } catch {}
       steady(renderHist);
     }, "Metrics to show", "rt-metric-menu", "right", true);
   };
@@ -2516,7 +2516,7 @@ function routingPage(part) {
   const groupSession = (r) => r.parentSession || r.session || "";
   const sessionKey = (r) => groupSession(r) ? JSON.stringify([r.agent || "other", groupSession(r)]) : "";
   // Other agents' sessions are named from their own files, by the id the
-  // agent gave (magpie's X-Magpie-Session can stand in front of it), so a
+  // agent gave (magpie's X-Sparrow-Session can stand in front of it), so a
   // Claude Code session heads its group with its title, not its UUID
   // (#1293). Kept here by agent:id, as each trace update brings its rows
   // anew; a key not asked about yet is asked about at once. Codex's are
@@ -2561,8 +2561,8 @@ function routingPage(part) {
   const ACTS_SHOWN = 8;
   const folds = new Map();  // foldKey → { li, wire, st, tg, n, w, ids, up, open, pk }
   let keysOpen = new Set(), keysShut = new Set();
-  try { keysOpen = new Set(JSON.parse(localStorage.getItem("magpie.routingKeysOpen") || "[]")); } catch {}
-  try { keysShut = new Set(JSON.parse(localStorage.getItem("magpie.routingFolded") || "[]")); } catch {}
+  try { keysOpen = new Set(JSON.parse(localStorage.getItem("sparrow.routingKeysOpen") || "[]")); } catch {}
+  try { keysShut = new Set(JSON.parse(localStorage.getItem("sparrow.routingFolded") || "[]")); } catch {}
   const isOpen = (k, dflt) => keysShut.has(k) ? false : keysOpen.has(k) ? true : dflt;
   function keepOpen(k, open) {
     // the reader's own fold: the list's held room goes (holdList)
@@ -2573,8 +2573,8 @@ function routingPage(part) {
   }
   function keepFolds() {
     try {
-      localStorage.setItem("magpie.routingKeysOpen", JSON.stringify([...keysOpen]));
-      localStorage.setItem("magpie.routingFolded", JSON.stringify([...keysShut]));
+      localStorage.setItem("sparrow.routingKeysOpen", JSON.stringify([...keysOpen]));
+      localStorage.setItem("sparrow.routingFolded", JSON.stringify([...keysShut]));
     } catch {}
   }
   // How far the stage opens (ipsikent on X: often only which model a
@@ -2589,13 +2589,13 @@ function routingPage(part) {
     ["models", "Models", "A row for each provider's model, its accounts and keys folded into it"],
     ["accounts", "Accounts", "A row for each account and key"]];
   let openTo = "";
-  try { openTo = localStorage.getItem("magpie.routingDepth") || ""; } catch {}
+  try { openTo = localStorage.getItem("sparrow.routingDepth") || ""; } catch {}
   if (!DEPTHS.some(([v]) => v === openTo)) openTo = "";
   // a member's bar is its plan's shortest window, not its longest
   // (barWindow), ticked in the same menu, kept in localStorage
   // magpie.routingBarWindow; the groups page's lines follow it
   let barShort = false;
-  try { barShort = localStorage.getItem("magpie.routingBarWindow") === "short"; } catch {}
+  try { barShort = localStorage.getItem("sparrow.routingBarWindow") === "short"; } catch {}
   const BAR_SHORT = "\u0001short";
   // From how many accounts a provider's accounts for one model start
   // folded under Automatic (enocxzlw on X: with many providers, even two
@@ -2606,7 +2606,7 @@ function routingPage(part) {
   // nothing writes it but the pick, which is kept as picked, LONG too.
   const FOLD_ATS = ["2", "3", "4", "5", String(LONG), "never"], FOLD_AT_PICK = "\u0001foldAt";
   let acctsAt = "";
-  try { acctsAt = localStorage.getItem("magpie.routingFoldAt") || ""; } catch {}
+  try { acctsAt = localStorage.getItem("sparrow.routingFoldAt") || ""; } catch {}
   if (!FOLD_ATS.includes(acctsAt)) acctsAt = "";
   const acctsLong = () => acctsAt === "never" ? Infinity : +acctsAt || LONG;
   const acctsAtName = (v) => v === "never" ? t("Never") : t("{n} accounts", { n: +v || LONG });
@@ -2631,7 +2631,7 @@ function routingPage(part) {
         if (v === FOLD_AT_PICK) return pickFoldAt();
         if (v === BAR_SHORT) {
           barShort = !barShort;
-          try { if (barShort) localStorage.setItem("magpie.routingBarWindow", "short"); else localStorage.removeItem("magpie.routingBarWindow"); } catch {}
+          try { if (barShort) localStorage.setItem("sparrow.routingBarWindow", "short"); else localStorage.removeItem("sparrow.routingBarWindow"); } catch {}
           groupsQuotas = null; // the groups page's lines, drawn again when next read
           render();
           return;
@@ -2645,7 +2645,7 @@ function routingPage(part) {
   }
   function setDepth(v) {
     openTo = v;
-    try { if (v) localStorage.setItem("magpie.routingDepth", v); else localStorage.removeItem("magpie.routingDepth"); } catch {}
+    try { if (v) localStorage.setItem("sparrow.routingDepth", v); else localStorage.removeItem("sparrow.routingDepth"); } catch {}
   }
   // refold forgets what the reader opened or folded on the stage of the
   // folds own(k) says, so they follow the pick at once, and lays it out
@@ -2670,7 +2670,7 @@ function routingPage(part) {
   function pickFoldAt() {
     openProtoMenu(depthPick, FOLD_ATS.map((v) => ({ v, name: acctsAtName(v), literalName: true, note: "" })), acctsAt || String(LONG), (v) => {
       acctsAt = v;
-      try { localStorage.setItem("magpie.routingFoldAt", v); } catch {}
+      try { localStorage.setItem("sparrow.routingFoldAt", v); } catch {}
       setDepth("");
       // every fold of accounts, on the stage (provider/model@) and in
       // Accounts and keys (provider/@)
@@ -3343,7 +3343,7 @@ function routingPage(part) {
       const up = f?.open ? f : row.up && subs.get(row.up), a = b(row.li);
       sets.push([row.wire, up ? fromSub(up, a) : fromHub(a)]);
     }
-    // a Remote magpie's own routing: each line from the one over it, the
+    // a Remote sparrow's own routing: each line from the one over it, the
     // first from its seat
     for (const f of fars.values()) for (const x of f.nodes.values()) {
       const up = x.up ? x.up.li : f.up;
@@ -3593,7 +3593,7 @@ function routingPage(part) {
   // color (Settings' accent picker, colorPop) or Automatic color. Kept
   // in localStorage magpie.routingAgentHues, an agent → #rrggbb. An agent
   // magpie colours itself is never given one the reader chose for another.
-  const HUE_KEY = "magpie.routingAgentHues";
+  const HUE_KEY = "sparrow.routingAgentHues";
   let chosen = {};
   try { const v = JSON.parse(localStorage.getItem(HUE_KEY) || "{}"); if (v && typeof v === "object" && !Array.isArray(v)) chosen = v; } catch {}
   const ownHue = (id) => typeof chosen[id] === "string" && /^#[0-9a-f]{6}$/i.test(chosen[id]) ? chosen[id].toLowerCase() : "";
@@ -4001,10 +4001,10 @@ function routingPage(part) {
     else rebuild(rs, false);
     builtFrom = from(); // as built: rebuild takes cur from the routes
   }
-  // The routing behind a Remote magpie (enocxzlw on X: 我希望这个图也能
+  // The routing behind a Remote sparrow (enocxzlw on X: 我希望这个图也能
   //体现出 remote magpie 背后的路由): a seat that is another magpie's
   // model, a routing group there, has that group hung under it, read from
-  // that magpie (GET /v1/magpie/plan, with the key the seat sends; the
+  // that magpie (GET /v1/sparrow/plan, with the key the seat sends; the
   // gateway's remote_plan.go): its routing, the groups in it and each
   // member with how many accounts or keys serve it, never whose. The
   // read is kept here FAR_FOR, and asked again sooner (FAR_FRESH) only
@@ -4015,7 +4015,7 @@ function routingPage(part) {
   const FAR_FOR = 60_000, FAR_FRESH = 10_000;
   const farPlans = new Map(); // provider\nmodel → { plan, at, reading }
   const fars = new Map();     // provider\nmodel → { k, up, upWire, head, nodes: key → { li, wire, up, m }, open, pk }
-  const farOf = (w) => w && w.preset === "remote-magpie" && w.kind !== "account" && w.model ? w.provider + "\n" + w.model : "";
+  const farOf = (w) => w && w.preset === "remote-sparrow" && w.kind !== "account" && w.model ? w.provider + "\n" + w.model : "";
   // the gateway key a seat's last try there went with (its fingerprint)
   function farKey(rs, k) {
     for (let i = rs.length - 1; i >= 0; i--) {
@@ -4149,7 +4149,7 @@ function routingPage(part) {
     fars.delete(f.k);
   }
   // farLight lights the member that answered there (or last tried, as its
-  // reply named it, X-Magpie-Model) while the seat over it is lit, and
+  // reply named it, X-Sparrow-Model) while the seat over it is lit, and
   // the headings on the way down to it; a member the plan doesn't have
   // asks the plan again
   function farLight(f, rs) {
@@ -4347,7 +4347,7 @@ function routingPage(part) {
     const els = [], want = new Set(), infos = rs.flatMap((r) => r.group?.subs || []);
     const elWay = []; // the route each of els is under, null for a route's own heading
     const add = (e, w) => { els.push(e); elWay.push(w); };
-    // a Remote magpie's own routing hangs under its seat, once a model
+    // a Remote sparrow's own routing hangs under its seat, once a model
     const farsHung = new Set();
     const hang = (li, wire, w, d, way) => {
       const k = farOf(w);
@@ -5732,7 +5732,7 @@ function routingPage(part) {
       // another magpie's routing group named the member it routed to
       else if (tr.done && tryOk(tr) && tr.routed) items.push([routedWhy(tr), "aside", tr]);
       if (tr.done && tryOk(tr) && tr.upstream) items.push([upstreamWhy(tr), "aside upstream-said", tr]);
-      // a Remote magpie took it: the member there, and its own routing of
+      // a Remote sparrow took it: the member there, and its own routing of
       // it, read from that magpie when opened (thereFold; enocxzlw on X)
       if (tr.done && tr.remote) items.push([thereWhy(r, tr), "aside there", thereOf(r, tr), tried(r, tr)]);
     });
@@ -5798,10 +5798,10 @@ function routingPage(part) {
     keptIcons = null;
   }
 
-  // The routing behind a try a Remote magpie took (remote_route.go): its
+  // The routing behind a try a Remote sparrow took (remote_route.go): its
   // reply named the member that answered there, or the last it tried, and
   // the id of its own route, which that magpie tells by GET
-  // /v1/magpie/route?id= to the key the try went with. A magpie before
+  // /v1/sparrow/route?id= to the key the try went with. A magpie before
   // route ids names the member only, and the line has no fold.
   function thereWhy(r, tr) {
     const name = tried(r, tr)?.name || r.provider, model = tr.remote.model;
@@ -7161,7 +7161,7 @@ function routingPage(part) {
   // plansHidden: the groups page's Hide plans was clicked (kept in
   // localStorage, so the groups page opens as it was left)
   function plansHidden() {
-    try { return localStorage.getItem("magpie.routingGroupPlans") === "hidden"; } catch { return false; }
+    try { return localStorage.getItem("sparrow.routingGroupPlans") === "hidden"; } catch { return false; }
   }
   // stopping is q with only the windows that stop its account, as routing
   // goes by them: not one the plugin sets aside, as WorkBuddy does its
@@ -7458,7 +7458,7 @@ function routingPage(part) {
   }
 
   // remoteWinsOf: the windows of the accounts signed in on another
-  // computer's magpie (a Remote magpie provider, joined over the network),
+  // computer's magpie (a Remote sparrow provider, joined over the network),
   // as the Usage page has read them from there: its cards are app.js's
   // quotas with `from`, their provider id the remote's, a slash, and the
   // card's. The computer that holds the account tells its usage, and the
@@ -7486,7 +7486,7 @@ function routingPage(part) {
     return own;
   }
   function remoteWinsOf(w, model = "") {
-    if (w.preset !== "remote-magpie" || w.kind === "account" || !Array.isArray(quotas)) return [];
+    if (w.preset !== "remote-sparrow" || w.kind === "account" || !Array.isArray(quotas)) return [];
     const mine = quotas.filter((q) => q.from && (q.provider === w.provider || q.provider.startsWith(w.provider + "/")));
     const fam = remoteFamily(w, mine), ofFam = (q) => q.provider !== w.provider && (fam ? q.provider === fam : q.kind === "subscription");
     const cards = mine.filter((q) => ofFam(q) && !q.error && q.windows?.length);
@@ -8928,7 +8928,7 @@ function routingPage(part) {
   // a count follows Settings' number units, the panel's "today" with it;
   // a group's week (savingLine) follows its currency, drawn again as
   // askSavings draws it: not under an open editor or a field in use
-  document.addEventListener("magpie-costs-changed", () => {
+  document.addEventListener("sparrow-costs-changed", () => {
     steady(renderHist);
     renderPanel();
     if (!drawGroupsFree()) gPlanRefresh?.();
@@ -9981,9 +9981,9 @@ function routingPage(part) {
   }
   // the user's own switched off, under their ones on (zoomq on X, #11386);
   // with none on, they are the list. And the ones magpie found, under both
-  const gOffFold = groupFold("rt-gofffold", "magpie.routingOffOpen", (g) => !g.auto && listedOff(g),
+  const gOffFold = groupFold("rt-gofffold", "sparrow.routingOffOpen", (g) => !g.auto && listedOff(g),
     () => groups.groups.some((g) => !g.hidden && !g.auto && !listedOff(g)), () => t("Switched off"));
-  const gFoundFold = groupFold("rt-gfoundfold", "magpie.routingFoundOpen", (g) => !!g.auto, foundApart, () => t("Found by sparrow"));
+  const gFoundFold = groupFold("rt-gfoundfold", "sparrow.routingFoundOpen", (g) => !!g.auto, foundApart, () => t("Found by sparrow"));
   // unfoldFor: the line a group is under, unfolded to show it; not kept, as
   // the reader didn't unfold it
   const unfoldFor = (g) => { for (const f of [gOffFold, gFoundFold]) if (f.of(g)) f.open = true; };
@@ -10069,7 +10069,7 @@ function routingPage(part) {
   // (barMember: switched off in it, not a manual group's pick) has none,
   // as the Tokens row counts none of its accounts. Each account's own is
   // on the Usage page.
-  // A member a Remote magpie serves has the remote's cards of the
+  // A member a Remote sparrow serves has the remote's cards of the
   // provider serving it there (memberCards; baranwang on X: a remote's
   // subscriptions count as this computer's own), named as the Usage page
   // names them ("ChatGPT · Office"). Its accounts' names stay off the line
@@ -10143,7 +10143,7 @@ function routingPage(part) {
   }
   // memberCards: the Usage page's cards a member's bar is drawn from,
   // and what they are kept by: its provider's own, or, for a member a
-  // Remote magpie serves (i.cards, provider.RemoteCardOf), the cards that
+  // Remote sparrow serves (i.cards, provider.RemoteCardOf), the cards that
   // magpie told of the provider serving it there, at its path or the
   // nearest parent that has any ("office/relay" for "office/relay/strata"),
   // never the card standing for the remote itself
@@ -10793,7 +10793,7 @@ function routingPage(part) {
     b.title = t("What is left of each provider's accounts, under every group");
     b.onclick = () => {
       gPlansHid = !gPlansHid;
-      try { localStorage.setItem("magpie.routingGroupPlans", gPlansHid ? "hidden" : "shown"); } catch {}
+      try { localStorage.setItem("sparrow.routingGroupPlans", gPlansHid ? "hidden" : "shown"); } catch {}
       b.textContent = t(gPlansHid ? "Show plans" : "Hide plans");
       gList.classList.toggle("rt-noplans", gPlansHid);
       if (gDocked) self.sideTools?.();
@@ -11524,7 +11524,7 @@ function routingPage(part) {
     } catch (e) { status(e.message, "err"); }
   }
   // openImport: Import's box, empty, or the preview of a group shared on
-  // usemagpie.ai (from: { source, into }: a magpie://group link, a card
+  // usemagpie.ai (from: { source, into }: a sparrow://group link, a card
   // of the gallery, or a newer version of a group imported from it). From
   // the gallery (from.gallery), the preview's Back goes back to it
   // Smart create: the user says what the group is for, in their words; a
@@ -12429,7 +12429,7 @@ function routingPage(part) {
     let x;
     try { x = JSON.parse(text.slice(a, b + 1)); } catch { return null; }
     const id = typeof x?.group?.id === "string" ? x.group.id.trim().toLowerCase() : "";
-    if (x?.magpie !== "routing-group" || !id) return null;
+    if (x?.sparrow !== "routing-group" || !id) return null;
     return groups.groups.find((g) => g.id === id && !g.auto && !g.hidden) || null;
   }
   // previewImport: what importing would make here, saving nothing
@@ -17300,7 +17300,7 @@ function routingPage(part) {
     ed?.querySelector("input")?.focus({ preventScroll: true });
   }
   const askedGroup = document.body.classList.contains("window") && params.get("newgroup");
-  // a magpie://group link (groupView): the shared group's preview, once
+  // a sparrow://group link (groupView): the shared group's preview, once
   const askedShare = document.body.classList.contains("window") && params.get("shared");
   if (askedShare) { params.delete("shared"); history.replaceState(null, "", "?" + params); }
   // groupsRead: for one who reads this script to ask it about them (windowparts.js)
@@ -17368,7 +17368,7 @@ function routingPage(part) {
   // reader left it
   const foldRt = $("#rtFold");
   let rtFolded = false;
-  try { rtFolded = localStorage.getItem("magpie.routingStageFolded") === "1"; } catch {}
+  try { rtFolded = localStorage.getItem("sparrow.routingStageFolded") === "1"; } catch {}
   const showFold = () => {
     if (box.hidden !== rtFolded) box.hidden = rtFolded;
     foldRt.setAttribute("aria-expanded", String(!rtFolded));
@@ -17381,7 +17381,7 @@ function routingPage(part) {
     showFold();
     foldRt.onclick = () => {
       rtFolded = !rtFolded;
-      try { localStorage.setItem("magpie.routingStageFolded", rtFolded ? "1" : "0"); } catch {}
+      try { localStorage.setItem("sparrow.routingStageFolded", rtFolded ? "1" : "0"); } catch {}
       roomHeld = false;
       giveRoom(box); giveRoom(more);
       showFold();
@@ -17515,7 +17515,7 @@ function routingPage(part) {
       const n = pNode("d:" + k), d = dst.get(k);
       keep.add("d:" + k);
       n.node.className = "ps-node ps-dst " + (d.how || "ok");
-      // the provider's own name (with its computer, a Remote magpie's) is
+      // the provider's own name (with its computer, a Remote sparrow's) is
       // kept whole; only the account after it gives way (Will, #feedback)
       const name = el("span", "ps-name");
       name.append(el("span", "ps-of", d.name));

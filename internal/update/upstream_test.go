@@ -67,7 +67,7 @@ func newUpstreamRig(t *testing.T) *upstreamRig {
 	g.path = filepath.Join(t.TempDir(), "magpie.new")
 	g.serve = func(w http.ResponseWriter, _ *http.Request) { w.Write(g.body) }
 	old := Upstreams
-	Upstreams = func() []Upstream { return []Upstream{{Root: up.URL + "/", Key: "sk-magpie-up"}} }
+	Upstreams = func() []Upstream { return []Upstream{{Root: up.URL + "/", Key: "sk-sparrow-up"}} }
 	t.Cleanup(func() { Upstreams = old })
 	oldWaits := retryWaits
 	retryWaits = []time.Duration{time.Millisecond, time.Millisecond}
@@ -98,7 +98,7 @@ func TestUpdateFromUpstreamMagpie(t *testing.T) {
 	if want := UpstreamPath + g.asset.SHA256; len(asked) != 1 || asked[0] != want {
 		t.Fatalf("the upstream was asked %v, want %s", asked, want)
 	}
-	if keys[0] != "Bearer sk-magpie-up" {
+	if keys[0] != "Bearer sk-sparrow-up" {
 		t.Fatalf("the upstream's key: %q", keys[0])
 	}
 }

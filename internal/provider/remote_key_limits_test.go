@@ -26,7 +26,7 @@ func TestKeyLimitCardOneLimit(t *testing.T) {
 }
 
 // A key held only by an account limit's stop (pppuuu on Discord) shows
-// on a Remote magpie's card as how near the account is to that stop,
+// on a Remote sparrow's card as how near the account is to that stop,
 // never "unlimited"; one the other magpie can't read is shown full, as
 // that key is refused until it can.
 func TestKeyLimitCardAccountStop(t *testing.T) {
@@ -150,7 +150,7 @@ func TestKeyLimitCardScopedOnlyLimit(t *testing.T) {
 // name (#10867), never the "unlimited" placeholder.
 
 // An issued key held by its issuer's limits (#10948) never shows Unlimited
-// on a Remote magpie card: works both from a newer server (limits carries
+// on a Remote sparrow card: works both from a newer server (limits carries
 // issuer:true beside issuerLimits, no duplication) and from an older server
 // (limited:false, only issuerLimits populated). When both own and issuer
 // limits share a period, issuer windows are distinguished by " · issuer",
@@ -248,7 +248,7 @@ func TestKeyLimitCardModelScopedQuotaReport(t *testing.T) {
 		t.Fatal(err)
 	}
 	g, ws := keyLimitCard(&a)
-	q := SubscriptionQuota{Provider: "remote-magpie/~keys", Name: "Remote", Kind: "plan", User: "laptop", From: "Remote", Windows: ws, GatewayKey: g}
+	q := SubscriptionQuota{Provider: "remote-sparrow/~keys", Name: "Remote", Kind: "plan", User: "laptop", From: "Remote", Windows: ws, GatewayKey: g}
 	got := quotaReport(nil, []SubscriptionQuota{q}, nil, time.Now())
 	if len(got) != 1 || len(got[0].Windows) != 2 || got[0].Windows[0].Name != "Spend this week · codex/*" || got[0].Windows[1].Name != "Spend this week · agy-cli/*" ||
 		got[0].Windows[1].Unlimited || got[0].Windows[1].Used != 100 || got[0].Windows[1].Amount != 100 || got[0].Windows[1].Limit != 100 {
@@ -256,11 +256,11 @@ func TestKeyLimitCardModelScopedQuotaReport(t *testing.T) {
 	}
 }
 
-// RemoteKeyFull is true only when every key a Remote magpie uses is told
+// RemoteKeyFull is true only when every key a Remote sparrow uses is told
 // "full" by the magpie it reaches (starballl on X): a key held to
 // anything, a magpie too old to say, one that refuses or isn't there,
 // and a second key that isn't full are not; nor is a provider that is no
-// Remote magpie.
+// Remote sparrow.
 func TestRemoteKeyFull(t *testing.T) {
 	isolate(t)
 	h := t.TempDir()
@@ -308,7 +308,7 @@ func TestRemoteKeyFull(t *testing.T) {
 		"an unknown key":        remote(srv.URL, "nope"),
 		"no limit route":        remote(gone.URL, "full"),
 		"a second key not full": remote(srv.URL, "full", "held"),
-		"not a Remote magpie":   {ID: "x", Name: "X", Key: "full", Chat: srv.URL + "/v1", Anthropic: srv.URL},
+		"not a Remote sparrow":  {ID: "x", Name: "X", Key: "full", Chat: srv.URL + "/v1", Anthropic: srv.URL},
 	} {
 		if RemoteKeyFull(ctx, p) {
 			t.Errorf("%s: full", what)

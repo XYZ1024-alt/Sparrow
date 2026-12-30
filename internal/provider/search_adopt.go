@@ -33,7 +33,7 @@ func AdoptSignedInSearch() (string, error) {
 		// is marked as theirs (SetSearchAPI), so nothing is written then
 		f.QuietSearchesDropped = true
 		for _, id := range dropQuietSearches(&f) {
-			log.Printf("web search: took off %s, which magpie had added; Antigravity's search is the user's to add", id)
+			log.Printf("web search: took off %s, which sparrow had added; Antigravity's search is the user's to add", id)
 		}
 		if err := store(f); err != nil {
 			return "", err

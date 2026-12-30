@@ -30,7 +30,7 @@ func TestGatewayURLOnSettingsPort(t *testing.T) {
 		t.Fatal("Settings' port")
 	}
 	for _, base := range []string{"http://[::1]:3591/v1", "http://[::ffff:127.0.0.1]:3591/v1"} {
-		if _, skip := imported("magpie", "sk-x", endpoints{responses: base}, nil); skip != "it points at magpie itself" {
+		if _, skip := imported("magpie", "sk-x", endpoints{responses: base}, nil); skip != "it points at sparrow itself" {
 			t.Errorf("imported(%q) skip = %q, want magpie loop prevention", base, skip)
 		}
 	}

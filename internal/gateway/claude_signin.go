@@ -96,7 +96,7 @@ func (w *signInWriter) Write(b []byte) (int, error) {
 		h.Del("Content-Length")
 		h.Set("Content-Type", "application/json")
 		w.ResponseWriter.WriteHeader(http.StatusBadGateway)
-		msg := refusedMessage(b, h.Get("X-Magpie-Provider"), code)
+		msg := refusedMessage(b, h.Get("X-Sparrow-Provider"), code)
 		body, _ := json.Marshal(map[string]any{"type": "error", "error": map[string]any{"type": "api_error", "message": msg}})
 		w.wrote = true
 		_, err := w.ResponseWriter.Write(body)
@@ -131,7 +131,7 @@ func refusedMessage(b []byte, id string, code int) string {
 	if name == "" {
 		name = "The provider"
 	}
-	msg := fmt.Sprintf("%s refused magpie's credential (HTTP %d)", name, code)
+	msg := fmt.Sprintf("%s refused sparrow's credential (HTTP %d)", name, code)
 	if reason != "" {
 		msg += ": " + xAPIKey.ReplaceAllString(reason, "API key")
 	}

@@ -76,7 +76,7 @@ func (s *Server) codexBackend(w http.ResponseWriter, r *http.Request) {
 		if strings.TrimPrefix(r.URL.Path, CodexPath) == "/responses" && s.serveResponsesSocket(w, r) {
 			return
 		}
-		http.Error(w, "magpie serves a WebSocket on "+CodexPath+"/responses alone", http.StatusUpgradeRequired)
+		http.Error(w, "sparrow serves a WebSocket on "+CodexPath+"/responses alone", http.StatusUpgradeRequired)
 		return
 	}
 	// the pool's accounts and their model lists say they are this Codex, or
@@ -232,11 +232,11 @@ func (s *Server) codexBackend(w http.ResponseWriter, r *http.Request) {
 			}
 			if int64(len(body)) > most {
 				writeError(w, provider.Responses, http.StatusRequestEntityTooLarge, overLimit(most).Error()+
-					"; this limit is for a magpie model, and one of Codex's own models takes up to "+sizeWord(s.codexLimitOf()))
+					"; this limit is for a sparrow model, and one of Codex's own models takes up to "+sizeWord(s.codexLimitOf()))
 				return
 			}
 			if rest == "/responses/compact" {
-				writeError(w, provider.Responses, 400, "/responses/compact is not supported for Magpie models; use a compaction_trigger on /responses")
+				writeError(w, provider.Responses, 400, "/responses/compact is not supported for Sparrow models; use a compaction_trigger on /responses")
 				return
 			}
 			if kind == "guardian" || isMemoryKind(kind) {
@@ -361,7 +361,7 @@ func (s *Server) codexBackend(w http.ResponseWriter, r *http.Request) {
 		}
 		if r.Header.Get(AccountHeader) != "" {
 			// relayed as it came, it would go to Codex's own sign-in only
-			writeError(w, provider.Responses, 400, AccountHeader+" names one of magpie's Codex accounts, and Codex isn't signed in to ChatGPT here with any on in magpie")
+			writeError(w, provider.Responses, 400, AccountHeader+" names one of sparrow's Codex accounts, and Codex isn't signed in to ChatGPT here with any on in sparrow")
 			return
 		}
 	}
@@ -481,12 +481,12 @@ func clipMiddle(text string) string {
 // itself, which fork_turns="none" doesn't change (#1855).
 func sealedTaskError(model, lead, earlier string) string {
 	if earlier != "" {
-		return fmt.Sprintf("This subagent's task was sealed by the ChatGPT backend, which answered the agent that sent it on one of Codex's own models (a subagent of this thread put there, or the lead after a switch), and only a ChatGPT account can open it. %s can't. %s answered the lead's earlier turns, but it neither seals a task nor opens one. "+sealedTaskItself+" Set Codex's subagent model on magpie's Agents page to a model of a ChatGPT account added in magpie, or to one that isn't served by the ChatGPT backend, so subagents get tasks they can read. To go on with this task, have it spawned again from an agent that isn't on Codex's own models."+sealedWayOut(), model, earlier)
+		return fmt.Sprintf("This subagent's task was sealed by the ChatGPT backend, which answered the agent that sent it on one of Codex's own models (a subagent of this thread put there, or the lead after a switch), and only a ChatGPT account can open it. %s can't. %s answered the lead's earlier turns, but it neither seals a task nor opens one. "+sealedTaskItself+" Set Codex's subagent model on sparrow's Agents page to a model of a ChatGPT account added in sparrow, or to one that isn't served by the ChatGPT backend, so subagents get tasks they can read. To go on with this task, have it spawned again from an agent that isn't on Codex's own models."+sealedWayOut(), model, earlier)
 	}
 	if lead != "" {
 		return fmt.Sprintf("This subagent's task was sealed by the server that answered its lead (%s), and only that server can open it; %s can't. "+sealedTaskItself+" Give the subagent the lead's model, or a lead model that isn't served by the ChatGPT backend, so its subagents get a task they can read. To go on with this task, use a model on %s for the lead and the subagent, or have the lead spawn the subagent again."+sealedWayOut(), lead, model, lead)
 	}
-	return fmt.Sprintf("This subagent's task was sealed by the ChatGPT backend that answered its lead, and only that backend can open it: a ChatGPT account, or the Responses API provider that answered the lead. %s is neither: magpie has no record of it answering the lead in the last 30 days. "+sealedTaskItself+" Give the subagent the lead's model, or a lead model that isn't served by the ChatGPT backend, so its subagents get a task they can read. To go on with this task, use the lead's model, or have the lead spawn the subagent again."+sealedWayOut(), model)
+	return fmt.Sprintf("This subagent's task was sealed by the ChatGPT backend that answered its lead, and only that backend can open it: a ChatGPT account, or the Responses API provider that answered the lead. %s is neither: sparrow has no record of it answering the lead in the last 30 days. "+sealedTaskItself+" Give the subagent the lead's model, or a lead model that isn't served by the ChatGPT backend, so its subagents get a task they can read. To go on with this task, use the lead's model, or have the lead spawn the subagent again."+sealedWayOut(), model)
 }
 
 // sealedWayOut is the way to subagents on any model from a lead on
@@ -497,9 +497,9 @@ func sealedTaskError(model, lead, earlier string) string {
 // before it was on, or held there by Codex's own features.multi_agent_v2.
 func sealedWayOut() string {
 	if settings.Ref().CodexAgentsV1 {
-		return ` "Codex subagents on any model" is on in Codex's settings on magpie's Agents page, but this thread runs Codex's multi-agent V2, whose tasks are sealed: it began before the setting was turned on, or Codex's own features.multi_agent_v2 is on in its config. Start a new thread, with features.multi_agent_v2 off.`
+		return ` "Codex subagents on any model" is on in Codex's settings on sparrow's Agents page, but this thread runs Codex's multi-agent V2, whose tasks are sealed: it began before the setting was turned on, or Codex's own features.multi_agent_v2 is on in its config. Start a new thread, with features.multi_agent_v2 off.`
 	}
-	return ` For subagents on any model while the lead is on a ChatGPT model, turn on "Codex subagents on any model" in Codex's settings on magpie's Agents page and start a new thread: the lead then hands its subagents their tasks as text.`
+	return ` For subagents on any model while the lead is on a ChatGPT model, turn on "Codex subagents on any model" in Codex's settings on sparrow's Agents page and start a new thread: the lead then hands its subagents their tasks as text.`
 }
 
 // sealedTaskItself says what a sealed task is (#1855): spawn_agent's
@@ -641,7 +641,7 @@ func loggedAnswers(convs ...string) []loggedAnswer {
 		// the provider that answered, not one a deleted provider's
 		// calls were merged into on the Usage page (Renames.Own)
 		r.Provider = renamed.Own(r.Provider, r.Time)
-		if r.Provider == "" || r.Provider == "magpie" || r.IsRejected() || r.IsReported() || r.Status <= 0 || r.Status >= 400 || r.Computer != "" || isTitleKind(r.Kind) {
+		if r.Provider == "" || r.Provider == "sparrow" || r.IsRejected() || r.IsReported() || r.Status <= 0 || r.Status >= 400 || r.Computer != "" || isTitleKind(r.Kind) {
 			return
 		}
 		// ponytail: host " as " is provider.Where. A relay that starts
@@ -921,7 +921,7 @@ func compactHeldError(who access.Identity, model string) string {
 	if who.AgentOnly() {
 		return fmt.Sprintf("Native compaction for %s goes through the account Codex is signed in to, and has no other route. %s", model, agentAccountsError(who, "codex/"+model))
 	}
-	return fmt.Sprintf("Native compaction for %s goes through the account Codex is signed in to, which the gateway key %q may not use; it may use %s. Native compaction has no other route: add the signed-in account to the key in magpie's Gateway page, or use one of magpie's models, whose compaction goes through a compaction_trigger on /responses and the key's accounts.",
+	return fmt.Sprintf("Native compaction for %s goes through the account Codex is signed in to, which the gateway key %q may not use; it may use %s. Native compaction has no other route: add the signed-in account to the key in sparrow's Gateway page, or use one of sparrow's models, whose compaction goes through a compaction_trigger on /responses and the key's accounts.",
 		model, who.KeyName, keyAccountNames(who))
 }
 
@@ -932,7 +932,7 @@ func sealedCompactHeldError(who access.Identity, model string, writer *provider.
 	if who.AgentOnly() {
 		return fmt.Sprintf("This conversation's native compaction for %s was sealed by %s, and only that account can read it. %s Or start a new conversation.", model, shown, agentAccountsError(who, "codex/"+model))
 	}
-	return fmt.Sprintf("This conversation's native compaction for %s was sealed by %s, and only that account can read it; the gateway key %q may not use it; it may use %s. Add %s to the key in magpie's Gateway page, or start a new conversation.",
+	return fmt.Sprintf("This conversation's native compaction for %s was sealed by %s, and only that account can read it; the gateway key %q may not use it; it may use %s. Add %s to the key in sparrow's Gateway page, or start a new conversation.",
 		model, shown, who.KeyName, keyAccountNames(who), shown)
 }
 
@@ -2492,7 +2492,7 @@ func codexKeyRefused(msg []byte) string {
 	}
 	return "OpenAI refused the API key Codex is signed in with (" + said + "). " +
 		"This is one of Codex's own models, which goes to OpenAI with Codex's own sign-in: " +
-		"pick one of magpie's models in Codex (provider/model, or set it in magpie's Agents view), " +
+		"pick one of sparrow's models in Codex (provider/model, or set it in sparrow's Agents view), " +
 		"or sign Codex in with ChatGPT, or with an OpenAI API key"
 }
 
@@ -2515,8 +2515,8 @@ func droppedUnanswered(ctx context.Context, err error) bool {
 // lists (#322) — and what to do about it.
 func codexUnreached(model string, err error) string {
 	return "OpenAI can't be reached (" + err.Error() + "). " + model + " is one of Codex's own models, " +
-		"which goes to OpenAI with Codex's own sign-in: pick one of magpie's models in Codex " +
-		"(provider/model, or set it in magpie's Agents view), or let Codex reach OpenAI"
+		"which goes to OpenAI with Codex's own sign-in: pick one of sparrow's models in Codex " +
+		"(provider/model, or set it in sparrow's Agents view), or let Codex reach OpenAI"
 }
 
 // codexFailedEmpty says why a model of Codex's own failed when OpenAI gave
@@ -2525,8 +2525,8 @@ func codexUnreached(model string, err error) string {
 // for it sends the turn to OpenAI, not to that one (#409).
 func codexFailedEmpty(model, status string) string {
 	return "OpenAI answered " + status + " and said nothing more. " + model + " is one of Codex's own models, " +
-		"which goes to OpenAI with Codex's own sign-in, not to a provider in magpie: pick one of magpie's models in Codex " +
-		"(provider/model, or set it in magpie's Agents view), or try again later"
+		"which goes to OpenAI with Codex's own sign-in, not to a provider in sparrow: pick one of sparrow's models in Codex " +
+		"(provider/model, or set it in sparrow's Agents view), or try again later"
 }
 
 // codexWho names who a request relayed to OpenAI went to: Codex's own
@@ -2568,8 +2568,8 @@ func codexSaidNothing(rest, model, who string, res *http.Response, msg []byte) (
 		}
 	}
 	return who + " answered " + what + " for " + model + " " + res.Status + said +
-		". " + model + " is one of Codex's own models, which goes to OpenAI, not to a provider in magpie; try again later, " +
-		"or pick one of magpie's models in Codex (provider/model, or set it in magpie's Agents view)", true
+		". " + model + " is one of Codex's own models, which goes to OpenAI, not to a provider in sparrow; try again later, " +
+		"or pick one of sparrow's models in Codex (provider/model, or set it in sparrow's Agents view)", true
 }
 
 // codexStreamCut says when a relayed stream was cut mid-reply: an SSE reply
@@ -4723,7 +4723,7 @@ func (s *Server) codexCompact(w http.ResponseWriter, r *http.Request, body []byt
 		// asks the same huge summary again (#5275)
 		why := "Codex left before the summary reached it"
 		if local != "" {
-			why += " (magpie's own)"
+			why += " (sparrow's own)"
 		}
 		log.Printf("codex compaction: %s: %s", model, why)
 		s.compactFails.failed(key, 499, why)
@@ -4732,7 +4732,7 @@ func (s *Server) codexCompact(w http.ResponseWriter, r *http.Request, body []byt
 	s.compactFails.done(key)
 	id := res.ID
 	if id == "" {
-		id = fmt.Sprintf("resp_magpie_%d", time.Now().UnixNano())
+		id = fmt.Sprintf("resp_sparrow_%d", time.Now().UnixNano())
 	}
 	item := map[string]any{"type": "compaction", "id": "cmp_" + strings.TrimPrefix(id, "resp_"),
 		"encrypted_content": codexsummary.Encrypted(sum.String())}
@@ -4889,7 +4889,7 @@ func itemNotFound(rec *recorder) bool {
 // agent_message 422 "unknown item type", and a local Qwen server's
 // Responses API 400 "Unsupported input item: agent_message" (cyberestro
 // on X). It comes as that status, as
-// another magpie's message in front of it ("Remote magpie: Command Code:
+// another magpie's message in front of it ("Remote sparrow: Command Code:
 // {…}", a 400 or its 502), or as an error event in the summary's stream.
 // hy4-openai says the kinds it does take, 400 "input[261].type must be one
 // of: message, function_call, …", with another code and no param, for the
@@ -5066,7 +5066,7 @@ func localSummary(body []byte, why string) string {
 		n += len(asked[from])
 	}
 	var b strings.Builder
-	b.WriteString("magpie compacted this conversation without a model (" + why + "), so this is no summary: it is what the user asked")
+	b.WriteString("sparrow compacted this conversation without a model (" + why + "), so this is no summary: it is what the user asked")
 	if from > 0 {
 		fmt.Fprintf(&b, " (the latest %d of %d messages)", len(asked)-from, len(asked))
 	}

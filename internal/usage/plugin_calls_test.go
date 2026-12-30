@@ -26,7 +26,7 @@ func TestPluginKeepaliveIsCounted(t *testing.T) {
 	if p.Total != 1 || len(p.Rows) != 1 || p.Sum.Calls != 1 || p.Sum.CacheRead != 10984 || p.Sum.Input != 3 || p.Sum.Output != 1 || p.Sum.Cost <= 0 {
 		t.Fatalf("keepalive page = %+v", p)
 	}
-	if row := p.Rows[0]; row.Kind != KindKeepalive || row.Agent != "magpie" || row.Provider != "devin" || row.Model != "claude-sonnet-4-5" || row.Failed() || row.IsProbe() {
+	if row := p.Rows[0]; row.Kind != KindKeepalive || row.Agent != "sparrow" || row.Provider != "devin" || row.Model != "claude-sonnet-4-5" || row.Failed() || row.IsProbe() {
 		t.Fatalf("keepalive row = %+v", row)
 	}
 	if all := QueryPage(Today, Filter{}, 0, 10); all.Sum.Calls != 2 || all.Sum.CacheRead != 10984 {

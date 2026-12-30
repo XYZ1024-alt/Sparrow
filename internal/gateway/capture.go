@@ -279,7 +279,7 @@ func (s *spool) write(b []byte) bool {
 	if s.f == nil {
 		pattern := s.pattern
 		if pattern == "" {
-			pattern = "magpie-archive-*"
+			pattern = "sparrow-archive-*"
 		}
 		f, err := appdir.CreateTemp("", pattern)
 		if err != nil {

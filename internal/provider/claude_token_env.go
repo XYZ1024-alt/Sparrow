@@ -32,10 +32,10 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/tidwall/gjson"
-	"github.com/tidwall/jsonc"
 	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 	"github.com/XYZ1024-alt/Sparrow/internal/edit"
+	"github.com/tidwall/gjson"
+	"github.com/tidwall/jsonc"
 )
 
 const claudeTokenEnvKey = "CLAUDE_CODE_OAUTH_TOKEN"
@@ -157,7 +157,7 @@ func claudeTokenUserIn(ls []savedLogin, tok string) string {
 
 // errClaudeOwnToken: the user set CLAUDE_CODE_OAUTH_TOKEN in Claude
 // Code's settings.json themselves.
-const errClaudeOwnToken = "Claude Code's %s sets CLAUDE_CODE_OAUTH_TOKEN of your own, which Claude Code uses over any account magpie switches it to; magpie leaves it as it is. Take it out there to switch Claude Code here."
+const errClaudeOwnToken = "Claude Code's %s sets CLAUDE_CODE_OAUTH_TOKEN of your own, which Claude Code uses over any account sparrow switches it to; sparrow leaves it as it is. Take it out there to switch Claude Code here."
 
 // setClaudeEnvToken has Claude Code use token (setClaudeEnvToken("")
 // takes magpie's out again), leaving a value the user set alone: putting

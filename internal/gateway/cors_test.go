@@ -91,7 +91,7 @@ func TestCORSOrigins(t *testing.T) {
 	}
 	// without one, or with a key that isn't a gateway key, it is refused —
 	// readably, so the page can say why
-	for _, key := range []string{"", "magpie", "sk-magpie-not-a-key"} {
+	for _, key := range []string{"", "magpie", "sk-sparrow-not-a-key"} {
 		w := do("POST", "/v1/chat/completions", "http://localhost:3000", key, nil)
 		if w.Code != http.StatusUnauthorized || w.Header().Get("Access-Control-Allow-Origin") != "http://localhost:3000" || !strings.Contains(w.Body.String(), "gateway key") {
 			t.Errorf("key %q: %d %v %s", key, w.Code, w.Header(), w.Body)
@@ -248,14 +248,14 @@ func TestForeignPagesRefused(t *testing.T) {
 		{"POST", "/v1/videos", `{"model":"plan/m1","prompt":"hi"}`},
 		{"POST", CodexPath + "/responses", `{"model":"plan/m1","input":"hi"}`},
 		{"POST", "/mcp/notes", `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`},
-		{"POST", "/_magpie/claude-mcp/tok", `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`},
+		{"POST", "/_sparrow/claude-mcp/tok", `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`},
 		{"POST", provider.RemoteRefreshPath, ""},
 		{"POST", provider.RemoteCodexResetPath + "?user=me@example.com", ""},
 		{"POST", provider.RemoteUpdatePath + "?version=v0.1.9999", ""},
 		{"GET", update.PushPath, ""},
 		{"POST", update.PushPath + "?check=1", `{"version":"0.1.9999"}`},
-		{"GET", "/v1/magpie/quotas", ""},
-		{"GET", "/v1/magpie/route?id=1", ""},
+		{"GET", "/v1/sparrow/quotas", ""},
+		{"GET", "/v1/sparrow/route?id=1", ""},
 		{"GET", DoctorPath, ""},
 		{"GET", "/v1/models", ""},
 		{"OPTIONS", "/v1/chat/completions", ""},
@@ -303,7 +303,7 @@ func TestForeignPagesRefused(t *testing.T) {
 		}
 	}
 	// usemagpie.ai still reads the Omarchy theme, and only that
-	if w := do(call{"GET", "/v1/magpie/omarchy", ""}, "https://usemagpie.ai", "127.0.0.1:3425", loop, ""); w.Code == http.StatusForbidden {
+	if w := do(call{"GET", "/v1/sparrow/omarchy", ""}, "https://usemagpie.ai", "127.0.0.1:3425", loop, ""); w.Code == http.StatusForbidden {
 		t.Errorf("usemagpie.ai's Omarchy theme: %d %s", w.Code, w.Body)
 	}
 }
@@ -366,7 +366,7 @@ func TestOpaqueOriginNeedsAKey(t *testing.T) {
 		{"POST", "/v1/embeddings"},
 		{"POST", "/v1/decisions"},
 		{"GET", "/v1/models"},
-		{"GET", "/v1/magpie/route?id=1"},
+		{"GET", "/v1/sparrow/route?id=1"},
 		{"GET", DoctorPath},
 	} {
 		if w := do(p.method, p.path, "null", ""); w.Code != http.StatusForbidden || !strings.Contains(w.Body.String(), "gateway key") || w.Header().Get("Access-Control-Allow-Origin") != "" {
@@ -461,8 +461,8 @@ func TestLocalhostSubdomainNeedsAKey(t *testing.T) {
 		{"POST", "/v1/responses"},
 		{"POST", "/v1/embeddings"},
 		{"GET", "/v1/models"},
-		{"GET", "/v1/magpie/quotas"},
-		{"GET", "/v1/magpie/route?id=1"},
+		{"GET", "/v1/sparrow/quotas"},
+		{"GET", "/v1/sparrow/route?id=1"},
 		{"GET", DoctorPath},
 	}
 	const gw = "127.0.0.1:3425"

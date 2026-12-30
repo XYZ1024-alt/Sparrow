@@ -43,7 +43,7 @@ import (
 
 // ReviewAgent is the User-Agent of the reviews magpie asks a group's
 // reviewer for.
-const ReviewAgent = "magpie-review/1"
+const ReviewAgent = "sparrow-review/1"
 
 // reviewRedo opens what an answer the reviewer sent back failed with, and
 // reviewStuck a step of work it found stuck (stallFor).
@@ -494,7 +494,7 @@ func (s *Server) review(req *http.Request, c *Request, model string) (redo bool,
 	defer cancel()
 	began := time.Now()
 	body := buildAnthropic(c, model)
-	r, err := http.NewRequestWithContext(ownAsk(ctx), http.MethodPost, "http://magpie/v1/messages", nil)
+	r, err := http.NewRequestWithContext(ownAsk(ctx), http.MethodPost, "http://sparrow/v1/messages", nil)
 	if err != nil {
 		return false, "", err
 	}

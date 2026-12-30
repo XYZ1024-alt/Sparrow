@@ -85,7 +85,7 @@ base_url = "https://relay.example/v1"
 experimental_bearer_token = "secret-codex"
 [model_providers.relay.http_headers]
 Authorization = "secret-header"
-[model_providers.magpie]
+[model_providers.sparrow]
 base_url = "http://127.0.0.1:3448/v1"
 experimental_bearer_token = "magpie"
 [model_providers.missing_key]

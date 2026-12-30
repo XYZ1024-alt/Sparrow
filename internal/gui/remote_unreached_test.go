@@ -12,7 +12,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// EKvan on Discord: a Remote magpie this computer couldn't connect to
+// EKvan on Discord: a Remote sparrow this computer couldn't connect to
 // failed later, in Go's words only. Saving one now tells the GUI how the
 // connection failed, with the host and port, for the editor to say what to
 // check on that computer; and Fetch models says it after Go's words.
@@ -37,7 +37,7 @@ func TestSaveRemoteMagpieUnreachedSaysHow(t *testing.T) {
 		return w
 	}
 
-	w := do("/api/provider/save", `{"id":"mini","name":"Mini","preset":"remote-magpie","chat":"http://127.0.0.1:1/v1","responses":"http://127.0.0.1:1/v1","anthropic":"http://127.0.0.1:1","key":"sk-magpie-mini","new":true}`)
+	w := do("/api/provider/save", `{"id":"mini","name":"Mini","preset":"remote-sparrow","chat":"http://127.0.0.1:1/v1","responses":"http://127.0.0.1:1/v1","anthropic":"http://127.0.0.1:1","key":"sk-sparrow-mini","new":true}`)
 	if w.Code != 200 {
 		t.Fatalf("save: %d %s", w.Code, w.Body)
 	}

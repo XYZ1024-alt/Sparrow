@@ -132,7 +132,7 @@ func geminiPage(ctx context.Context, u, key string, headers map[string]string, b
 		return nil, "", 0, err
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "magpie")
+	req.Header.Set("User-Agent", "sparrow")
 	if key != "" && bearer {
 		req.Header.Set("Authorization", "Bearer "+key)
 	} else if key != "" {

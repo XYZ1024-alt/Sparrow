@@ -55,7 +55,7 @@ type Extra struct {
 	// "stream", or a whole one, "sync"
 	RequestType string `json:"request_type,omitempty"`
 	// ViaID is the stable computer id (usage.Computer) of the magpie that
-	// passed this call on (X-Magpie-Via-ID, #10790). Kept in Extra so
+	// passed this call on (X-Sparrow-Via-ID, #10790). Kept in Extra so
 	// Record and rowSource stay untouched and requests-v1.bin never re-keys.
 	ViaID string `json:"via_id,omitempty"`
 }
@@ -375,7 +375,7 @@ func extrasPath() string {
 
 // extrasMagic heads the index's file; a file of another version is read
 // as none.
-var extrasMagic = []byte("magpie-usage-extras 2\n")
+var extrasMagic = []byte("sparrow-usage-extras 2\n")
 
 // extrasSum is the hash of the log's bytes before off (the last 4 KiB),
 // which tells the log the index was read from is still this one.

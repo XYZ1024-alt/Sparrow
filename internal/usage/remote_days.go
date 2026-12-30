@@ -1,9 +1,9 @@
 package usage
 
-// A Remote magpie's usage (#6211, myvoice2007 on X: the laptop shows what
+// A Remote sparrow's usage (#6211, myvoice2007 on X: the laptop shows what
 // the computer at home did). A gateway key whose owner let it
 // (access.Key.Usage) reads this computer's calls, every one of them,
-// whoever made it, by whole days: GET /v1/magpie/usage/days, which the
+// whoever made it, by whole days: GET /v1/sparrow/usage/days, which the
 // magpie on the other computer keeps beside the days a sync brings
 // (remote_kept.go).
 //
@@ -82,7 +82,7 @@ type RemoteFace struct {
 	Preset string `json:"preset,omitempty"`
 }
 
-// RemoteAnswer is this computer's days as GET /v1/magpie/usage/days has them.
+// RemoteAnswer is this computer's days as GET /v1/sparrow/usage/days has them.
 type RemoteAnswer struct {
 	Computer string `json:"computer"`
 	Name     string `json:"name"`

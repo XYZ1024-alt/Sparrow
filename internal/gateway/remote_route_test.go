@@ -17,7 +17,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
-// The Routing page of a magpie that asked another (a Remote magpie) shows
+// The Routing page of a magpie that asked another (a Remote sparrow) shows
 // what that magpie did with the request (enocxzlw on X): the member that
 // answered there, and its own route, read from it by the id its reply
 // named, with the key the request went with. Here one gateway is both
@@ -159,7 +159,7 @@ func TestRemoteMagpieRouteThere(t *testing.T) {
 	// own requests' routes, and no account; one not held, any route
 	get := func(key string, rid int64) (int, map[string]any) {
 		t.Helper()
-		r := httptest.NewRequest("GET", "/v1/magpie/route?id="+strconv.FormatInt(rid, 10), nil)
+		r := httptest.NewRequest("GET", "/v1/sparrow/route?id="+strconv.FormatInt(rid, 10), nil)
 		r.RemoteAddr = "192.168.1.9:5000"
 		if key != "" {
 			r.Header.Set("Authorization", "Bearer "+key)
@@ -263,7 +263,7 @@ func TestRouteHeaderFindsTheRequest(t *testing.T) {
 		{"", "ra/m", false, 200},
 		{"opencode/1.0", "group/g", false, 200},
 		{"opencode/1.0", "group/g", true, 200},
-		{"magpie/0.1.1", "ra/m", false, 200},
+		{"sparrow/0.1.1", "ra/m", false, 200},
 		{"opencode/1.0", "rb/m", false, 400},
 	} {
 		rec := ask(c.ua, "", c.model, c.stream)
@@ -277,7 +277,7 @@ func TestRouteHeaderFindsTheRequest(t *testing.T) {
 		}
 		// what it cost, by that id
 		log := httptest.NewRecorder()
-		req := httptest.NewRequest("GET", "/v1/magpie/usage/requests?period=today&route="+got, nil)
+		req := httptest.NewRequest("GET", "/v1/sparrow/usage/requests?period=today&route="+got, nil)
 		req.RemoteAddr = "127.0.0.1:5000"
 		h.ServeHTTP(log, req)
 		var said struct {
@@ -304,12 +304,12 @@ func TestRouteHeaderFindsTheRequest(t *testing.T) {
 	if got := ask("opencode/1.0", secrets[0], "ra/m", false); got.Code != 200 || got.Header().Get(routeHeader) != "" {
 		t.Errorf("a gateway key's caller: %d, told the route %q", got.Code, got.Header().Get(routeHeader))
 	}
-	if got := ask("magpie/0.1.1", secrets[0], "ra/m", false); got.Code != 200 || got.Header().Get(routeHeader) == "" {
+	if got := ask("sparrow/0.1.1", secrets[0], "ra/m", false); got.Code != 200 || got.Header().Get(routeHeader) == "" {
 		t.Errorf("another magpie: %d, told no route", got.Code)
 	}
 }
 
-// A Remote magpie before route ids names the member it answered with
+// A Remote sparrow before route ids names the member it answered with
 // alone: the try keeps it, with no route to read.
 func TestRemoteMagpieRouteOlder(t *testing.T) {
 	fresh(t)

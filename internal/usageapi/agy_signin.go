@@ -31,7 +31,7 @@ type agySignIns struct {
 func readAgySignIns() agySignIns {
 	s, err := provider.AgySwitches()
 	if err != nil {
-		log.Printf("usage: magpie's record of agy's switches: %v", err)
+		log.Printf("usage: sparrow's record of agy's switches: %v", err)
 		return agySignIns{}
 	}
 	return agySignIns{switches: s, own: map[string]bool{}}

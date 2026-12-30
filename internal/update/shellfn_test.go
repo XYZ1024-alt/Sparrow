@@ -55,11 +55,11 @@ func TestShellFunction(t *testing.T) {
 	if strings.Join(in, ",") != rc+","+crlf {
 		t.Fatalf("in = %v", in)
 	}
-	want := mine + "\n\n# >>> magpie agy >>>\nagy() { # posix\n  '" + exe + "' agy run \"$@\"\n}\n# <<< magpie agy <<<\n"
+	want := mine + "\n\n# >>> sparrow agy >>>\nagy() { # posix\n  '" + exe + "' agy run \"$@\"\n}\n# <<< sparrow agy <<<\n"
 	if got := read(t, rc); got != want {
 		t.Fatalf(".zshrc:\n%s\nwant:\n%s", got, want)
 	}
-	if got := read(t, crlf); !strings.HasPrefix(got, ps+"\r\n# >>> magpie agy >>>\r\nagy() { # powershell\r\n") || strings.Contains(strings.ReplaceAll(got, "\r\n", ""), "\n") {
+	if got := read(t, crlf); !strings.HasPrefix(got, ps+"\r\n# >>> sparrow agy >>>\r\nagy() { # powershell\r\n") || strings.Contains(strings.ReplaceAll(got, "\r\n", ""), "\n") {
 		t.Fatalf("PowerShell's profile lost its BOM or CRLF: %q", got)
 	}
 	if _, err := os.Stat(fish); !os.IsNotExist(err) {
@@ -111,7 +111,7 @@ func TestShellFunction(t *testing.T) {
 	// the shell a terminal opens gets a profile made for it
 	profiles[1].Create = true
 	ShellFunction("agy", fnBody)
-	if got := read(t, fish); got != "# >>> magpie agy >>>\nagy() { # fish\n  '"+exe+"' agy run \"$@\"\n}\n# <<< magpie agy <<<\n" {
+	if got := read(t, fish); got != "# >>> sparrow agy >>>\nagy() { # fish\n  '"+exe+"' agy run \"$@\"\n}\n# <<< sparrow agy <<<\n" {
 		t.Fatalf("made fish profile:\n%s", got)
 	}
 }
@@ -120,11 +120,11 @@ func TestShellFunction(t *testing.T) {
 // cut, another tool's block left alone.
 func TestWithFnBlock(t *testing.T) {
 	for _, c := range []struct{ name, in, body, want string }{
-		{"empty", "", "x", "# >>> magpie agy >>>\nx\n# <<< magpie agy <<<\n"},
-		{"ends with newline", "a\n", "x", "a\n\n# >>> magpie agy >>>\nx\n# <<< magpie agy <<<\n"},
-		{"out", "a\n\n# >>> magpie agy >>>\nx\n# <<< magpie agy <<<\n", "", "a\n"},
-		{"out, between lines", "a\n\n# >>> magpie agy >>>\nx\n# <<< magpie agy <<<\nb\n", "", "a\nb\n"},
-		{"close cut", "a\n# >>> magpie agy >>>\nb\n", "", "a\nb\n"},
+		{"empty", "", "x", "# >>> sparrow agy >>>\nx\n# <<< sparrow agy <<<\n"},
+		{"ends with newline", "a\n", "x", "a\n\n# >>> sparrow agy >>>\nx\n# <<< sparrow agy <<<\n"},
+		{"out", "a\n\n# >>> sparrow agy >>>\nx\n# <<< sparrow agy <<<\n", "", "a\n"},
+		{"out, between lines", "a\n\n# >>> sparrow agy >>>\nx\n# <<< sparrow agy <<<\nb\n", "", "a\nb\n"},
+		{"close cut", "a\n# >>> sparrow agy >>>\nb\n", "", "a\nb\n"},
 		{"another's block", "# >>> conda initialize >>>\nc\n# <<< conda initialize <<<\n", "", "# >>> conda initialize >>>\nc\n# <<< conda initialize <<<\n"},
 		{"none to drop", "a", "", "a"},
 	} {

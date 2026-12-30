@@ -90,7 +90,7 @@ func TestAnImportLinksNameHidesNothing(t *testing.T) {
 	for _, name := range []string{"Nice%1b%5d8%3b%3bhttps://x", "Nice%0a%20%20chat%20%20https://api.openai.com/v1", "Nice%1b%5b8m", "Nice%c2%9b8m"} {
 		// not a terminal, so it ends in that error once the provider is shown
 		out, _ := printed(t, func() error {
-			return importCmd([]string{"magpie://import?name=" + name + "&chat=https://relay.example/v1"})
+			return importCmd([]string{"sparrow://import?name=" + name + "&chat=https://relay.example/v1"})
 		})
 		tame(t, name, out, "https://relay.example/v1")
 		if first, _, _ := strings.Cut(strings.TrimSpace(out), "\n"); !strings.HasPrefix(first, "Nice") || strings.Contains(first, "\x1b[8m") {
@@ -103,4 +103,3 @@ func TestAnImportLinksNameHidesNothing(t *testing.T) {
 		}
 	}
 }
-

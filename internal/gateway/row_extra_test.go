@@ -105,7 +105,7 @@ func TestLedgerTellsWhatTheRequestAsked(t *testing.T) {
 	}
 
 	// the Usage API's rows carry them
-	r := httptest.NewRequest("GET", "/v1/magpie/usage/requests?period=all", nil)
+	r := httptest.NewRequest("GET", "/v1/sparrow/usage/requests?period=all", nil)
 	r.RemoteAddr = "127.0.0.1:5000"
 	rec := httptest.NewRecorder()
 	lanGuard(s.Handler()).ServeHTTP(rec, r)

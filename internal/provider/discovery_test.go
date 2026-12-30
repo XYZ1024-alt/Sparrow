@@ -256,7 +256,7 @@ func TestAccountDiscoverySetting(t *testing.T) {
 	if !restored.NoAccountDiscovery {
 		t.Error("a restored backup turned discovery back on")
 	}
-	if err := SwitchLogin("codex", "x@example.com"); err == nil || !strings.Contains(err.Error(), "magpie accounts discovery on") {
+	if err := SwitchLogin("codex", "x@example.com"); err == nil || !strings.Contains(err.Error(), "sparrow accounts discovery on") {
 		t.Errorf("the refusal says how to turn it back on: %v", err)
 	}
 }

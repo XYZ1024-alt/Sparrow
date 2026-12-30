@@ -1,10 +1,10 @@
 package gateway
 
-// The routing behind a Remote magpie, on the stage (enocxzlw on X): a
+// The routing behind a Remote sparrow, on the stage (enocxzlw on X): a
 // routing group's member that is another magpie was drawn as one leaf,
-// "Remote magpie · group/x · one key", though that magpie routes the
+// "Remote sparrow · group/x · one key", though that magpie routes the
 // group over members, strategies and accounts of its own. The magpie that
-// asks reads them here (GET /v1/magpie/plan?model=), with the gateway key
+// asks reads them here (GET /v1/sparrow/plan?model=), with the gateway key
 // it sends requests with, and hangs them under the leaf.
 //
 // What is told is what the key may already use, and less: the group's
@@ -114,11 +114,11 @@ func (r *RemotePlanRest) sooner(o *RemotePlanRest) bool {
 // leaf, and a group past it is a list no one reads there.
 const remotePlanMax = 64
 
-// remotePlan answers GET /v1/magpie/plan?model=<group>: where the group's
+// remotePlan answers GET /v1/sparrow/plan?model=<group>: where the group's
 // requests would go now (PlanGroup, dry), as another magpie is told it.
 func (s *Server) remotePlan(w http.ResponseWriter, r *http.Request) {
 	if !local(r) && !sharedWith(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's routing is told to another machine only when magpie is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's routing is told to another machine only when sparrow is shared on the local network (Settings → Network and sharing → Share on local network) and the request carries its API key (Authorization: Bearer <key> or x-api-key: <key>)")
 		return
 	}
 	if refuseHeld(w, r, heldRefused) {

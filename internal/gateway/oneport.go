@@ -44,7 +44,7 @@ var clientPrefixes = []string{
 // (one reverse-proxy location) serves the page and the agents (zgcwkj on
 // Discord). The page's own routes keep its key: /api/* is the page's, so
 // the Ollama and Claude Desktop routes there, and the Claude helper's
-// callbacks under /_magpie/, stay on the gateway's port alone. A path that
+// callbacks under /_sparrow/, stay on the gateway's port alone. A path that
 // isn't clean (a "..", a "//") is none, and stays behind the page's key.
 func ClientPath(p string) bool {
 	if p == "" || path.Clean(p) != strings.TrimSuffix(p, "/") && p != "/" {
@@ -71,7 +71,7 @@ func ClientPath(p string) bool {
 // answered client routes. The header only ever takes a request's
 // locality away, so one a client sends itself costs nobody else; lanGuard
 // moves it into the request's context, so it never goes on upstream.
-const PagePortHeader = "X-Magpie-Page-Port"
+const PagePortHeader = "X-Sparrow-Page-Port"
 
 // pagePort is the context key of a request the page's port handed over.
 type pagePort struct{}

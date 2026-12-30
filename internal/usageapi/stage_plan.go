@@ -9,7 +9,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// StagePlan is a Remote magpie's routing group (provider.RemotePlan) as
+// StagePlan is a Remote sparrow's routing group (provider.RemotePlan) as
 // the Routing page draws it: a member with no name of its own is called
 // what it is and marked custom, as RemoteDays names a call's provider.
 // The rest stays as that magpie said it. nil for one that can't be read,

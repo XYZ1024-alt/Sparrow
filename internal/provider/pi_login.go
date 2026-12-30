@@ -520,8 +520,8 @@ func SetPiLogin(user string, on bool) error {
 		// over, it would be lost, so it is saved first
 		var kept bool
 		if ls, kept = addPiOwn(ls, cur); !kept {
-			who := cmp.Or(piProfileEmail(jwtClaims(cur.Access)), "a ChatGPT account magpie doesn't have")
-			return fmt.Errorf("Pi is signed in to %s itself: add that account to magpie first, or sign Pi out of it (/logout in Pi)", who)
+			who := cmp.Or(piProfileEmail(jwtClaims(cur.Access)), "a ChatGPT account sparrow doesn't have")
+			return fmt.Errorf("Pi is signed in to %s itself: add that account to sparrow first, or sign Pi out of it (/logout in Pi)", who)
 		}
 	}
 	e, err := piEntry(l.Auth, m[piProvider])

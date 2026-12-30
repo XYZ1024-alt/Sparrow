@@ -75,11 +75,11 @@ const (
 	// (account.mjs STATE_DIR); older versions and Windows runs where the
 	// rename was blocked by an open handle keep accounts under agyOldStateDir.
 	agyStateDir    = "agy-bridge"
-	agyOldStateDir = "magpie-agy-bridge"
+	agyOldStateDir = "sparrow-agy-bridge"
 )
 
 // agyStateRoot is the agy-cli plugin's state folder under base: agy-bridge
-// when it exists or neither exists yet, and magpie-agy-bridge when only the
+// when it exists or neither exists yet, and sparrow-agy-bridge when only the
 // pre-0.1.258 folder is present (matching account.mjs stateDir).
 func agyStateRoot(base string) string {
 	dir := filepath.Join(base, agyStateDir)
@@ -95,10 +95,10 @@ func agyStateRoot(base string) string {
 
 // agyAccountHome is the home of the agy-cli account whose sign-in names
 // id (the plugin's account.mjs homeOf), "" when id isn't one. Since
-// agy-cli 0.1.258 renamed magpie-agy-bridge to agy-bridge on first use,
+// agy-cli 0.1.258 renamed sparrow-agy-bridge to agy-bridge on first use,
 // an account whose sign-in moved lives under agy-bridge/accounts/<id>
 // while pre-0.1.258 or rename-blocked runs still keep it under
-// magpie-agy-bridge/accounts/<id> (JerryZ18909 on X).
+// sparrow-agy-bridge/accounts/<id> (JerryZ18909 on X).
 func agyAccountHome(id string) string {
 	if !agyHomeIDRe.MatchString(id) {
 		return ""
@@ -197,7 +197,7 @@ func agyRenew(ctx context.Context, raw string) (string, error) {
 		if e := s.expiry(); !e.IsZero() && time.Until(e) > 5*time.Minute {
 			return raw, nil
 		}
-		return "", errors.New("magpie couldn't renew its sign-in with Google, and it has run out; try again")
+		return "", errors.New("sparrow couldn't renew its sign-in with Google, and it has run out; try again")
 	}
 	tok, _ := m["token"].(map[string]any)
 	tok["access_token"] = fresh.AccessToken
@@ -321,7 +321,7 @@ func AgyOn() (email, where string, err error) {
 	}
 	s, err := agyParse(live)
 	if err != nil {
-		return "", kr.Where(), errors.New("it isn't a sign-in magpie can read")
+		return "", kr.Where(), errors.New("it isn't a sign-in sparrow can read")
 	}
 	return s.Email, kr.Where(), nil
 }
@@ -422,10 +422,10 @@ func AntigravitySwitchesAs() (string, error) {
 	}
 	id := PluginID(agyCLIID)
 	if _, ok := PluginOf(id); !ok {
-		return "", errors.New("Antigravity's built-in is retired and its saved accounts serve nothing; agy's accounts are agy-cli's, which isn't added: magpie accounts add antigravity adds it; nothing was changed")
+		return "", errors.New("Antigravity's built-in is retired and its saved accounts serve nothing; agy's accounts are agy-cli's, which isn't added: sparrow accounts add antigravity adds it; nothing was changed")
 	}
 	if !agySwitchesKeyring() {
-		return "", errors.New("Antigravity's built-in is retired and its saved accounts serve nothing; agy and the Antigravity app are switched as agy-cli's accounts with Only switch agy's sign-in on: magpie accounts switch-only agy-cli on; nothing was changed")
+		return "", errors.New("Antigravity's built-in is retired and its saved accounts serve nothing; agy and the Antigravity app are switched as agy-cli's accounts with Only switch agy's sign-in on: sparrow accounts switch-only agy-cli on; nothing was changed")
 	}
 	return id, nil
 }
@@ -485,10 +485,10 @@ func switchAgyLogin(pp plugin.Provider, user string) error {
 		// it isn't, and magpie has no sign-in of it to give agy (#1762)
 		on, where, err := AgyOn()
 		if err != nil {
-			return fmt.Errorf("magpie couldn't read agy's sign-in in %s, so it doesn't know who agy is signed in to; nothing was changed (%v)", where, err)
+			return fmt.Errorf("sparrow couldn't read agy's sign-in in %s, so it doesn't know who agy is signed in to; nothing was changed (%v)", where, err)
 		}
 		if want := firstNonEmpty(email, user); on != "" && !strings.EqualFold(on, want) {
-			return fmt.Errorf("agy is signed in to %s, not %s: it was signed in outside magpie, which kept no sign-in of %s to give it; sign in to %s again (magpie accounts add antigravity); nothing was changed", on, want, want, want)
+			return fmt.Errorf("agy is signed in to %s, not %s: it was signed in outside sparrow, which kept no sign-in of %s to give it; sign in to %s again (sparrow accounts add antigravity); nothing was changed", on, want, want, want)
 		}
 		if err := switchSideLogin(agent, user, ls); err != nil {
 			return err
@@ -498,7 +498,7 @@ func switchAgyLogin(pp plugin.Provider, user string) error {
 	}
 	home := agyAccountHome(homeID)
 	if home == "" {
-		return fmt.Errorf("%s's sign-in names no home magpie knows", user)
+		return fmt.Errorf("%s's sign-in names no home sparrow knows", user)
 	}
 	kr, err := agyKeyringHere()
 	if err != nil {
@@ -509,12 +509,12 @@ func switchAgyLogin(pp plugin.Provider, user string) error {
 	case errors.Is(err, errAgyNoEntry):
 		live = ""
 	case err != nil:
-		return fmt.Errorf("magpie couldn't read agy's sign-in in %s, so it doesn't know who agy is signed in to; nothing was changed (%v)", kr.Where(), err)
+		return fmt.Errorf("sparrow couldn't read agy's sign-in in %s, so it doesn't know who agy is signed in to; nothing was changed (%v)", kr.Where(), err)
 	}
 	var old agyStored
 	if live != "" {
 		if old, err = agyParse(live); err != nil {
-			return fmt.Errorf("agy's sign-in in %s isn't one magpie can read; nothing was changed", kr.Where())
+			return fmt.Errorf("agy's sign-in in %s isn't one sparrow can read; nothing was changed", kr.Where())
 		}
 	}
 	if f := agyTurnUnderWay(home); f != "" && !agyTurnRefused(home) {
@@ -548,7 +548,7 @@ func switchAgyLogin(pp plugin.Provider, user string) error {
 	// signed in to again while Google was asked: that sign-in stays, and
 	// the one read before it doesn't go to agy
 	if now, err := file.Read(); err != nil || now != cur {
-		return fmt.Errorf("%s's sign-in changed while magpie was renewing it; nothing was changed, switch to it again", user)
+		return fmt.Errorf("%s's sign-in changed while sparrow was renewing it; nothing was changed, switch to it again", user)
 	}
 	if fresh != cur {
 		if err := file.Write(fresh); err != nil {
@@ -557,7 +557,7 @@ func switchAgyLogin(pp plugin.Provider, user string) error {
 	}
 	if live != "" {
 		if err := writePrivateQuiet(agyBackupPath(), []byte(live)); err != nil {
-			return fmt.Errorf("magpie couldn't keep a copy of agy's sign-in first; nothing was changed (%v)", err)
+			return fmt.Errorf("sparrow couldn't keep a copy of agy's sign-in first; nothing was changed (%v)", err)
 		}
 	}
 	putBack := func() {
@@ -582,7 +582,7 @@ func switchAgyLogin(pp plugin.Provider, user string) error {
 	if live != "" {
 		if err := file.Write(live); err != nil {
 			putBack()
-			return fmt.Errorf("magpie couldn't keep %s's sign-in, so agy is left on it: %w", firstNonEmpty(old.Email, "the account agy had"), err)
+			return fmt.Errorf("sparrow couldn't keep %s's sign-in, so agy is left on it: %w", firstNonEmpty(old.Email, "the account agy had"), err)
 		}
 	}
 	if err := agySwapAuth(agent, key, want.Email, old.Email, homeID); err != nil {
@@ -774,7 +774,7 @@ func agySettleOwn(agent string) (bool, error) {
 			} else if s, perr := agyParse(agyDecode(b)); perr != nil || !strings.EqualFold(s.Email, email) {
 				log.Printf("agy: %s, listed as agy's own while agy is signed in to %s, has no sign-in of its own kept in %s; it is listed with none, to be signed in to again", email, on, kept)
 			} else if werr := agyFileSlots(home).Write(agyDecode(b)); werr != nil {
-				return false, fmt.Errorf("magpie couldn't give %s a home of its own; nothing was changed (%v)", email, werr)
+				return false, fmt.Errorf("sparrow couldn't give %s a home of its own; nothing was changed (%v)", email, werr)
 			}
 			var a map[string]any
 			if err := json.Unmarshal(raw, &a); err != nil {

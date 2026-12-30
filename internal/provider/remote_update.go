@@ -14,8 +14,8 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
-// A Remote magpie follows this one's version (nnlrl_75403 on Discord):
-// once magpie here has updated, every Remote magpie it uses that is on an
+// A Remote sparrow follows this one's version (nnlrl_75403 on Discord):
+// once magpie here has updated, every Remote sparrow it uses that is on an
 // older release is asked to update itself too, as that magpie's own
 // automatic update would, so the two don't drift apart and nobody has to
 // go to the other computer. Nothing is set up for it: the provider's key
@@ -26,7 +26,7 @@ import (
 
 // RemoteUpdatePath has the gateway update this magpie to its channel's
 // latest release, once it is newer than ?version= says the asker runs.
-const RemoteUpdatePath = "/v1/magpie/update"
+const RemoteUpdatePath = "/v1/sparrow/update"
 
 // RemoteUpdate is RemoteUpdatePath's answer, and what is kept here of a
 // remote's last ask.
@@ -56,7 +56,7 @@ type RemoteUpdate struct {
 // it answers once the download has started, not when it is done.
 const remoteUpdateWait = 20 * time.Second
 
-// AskRemoteUpdate asks the Remote magpie p to update itself, this magpie
+// AskRemoteUpdate asks the Remote sparrow p to update itself, this magpie
 // running version.
 func AskRemoteUpdate(ctx context.Context, p Provider, version string) RemoteUpdate {
 	b, err := remoteBody(ctx, p, http.MethodPost, RemoteUpdatePath+"?"+url.Values{"version": {version}}.Encode(), remoteUpdateWait)
@@ -75,7 +75,7 @@ func AskRemoteUpdate(ctx context.Context, p Provider, version string) RemoteUpda
 	return RemoteUpdate{State: "unknown"}
 }
 
-// RemoteVersion is the version the Remote magpie p answers GET /v1 with,
+// RemoteVersion is the version the Remote sparrow p answers GET /v1 with,
 // "" when it can't be told.
 func RemoteVersion(ctx context.Context, p Provider) string {
 	b, err := remoteBody(ctx, p, http.MethodGet, "/v1", 5*time.Second)
@@ -86,7 +86,7 @@ func RemoteVersion(ctx context.Context, p Provider) string {
 		Name    string `json:"name"`
 		Version string `json:"version"`
 	}
-	if json.Unmarshal(b, &info) != nil || info.Name != "magpie" {
+	if json.Unmarshal(b, &info) != nil || info.Name != "sparrow" {
 		return ""
 	}
 	return info.Version
@@ -111,7 +111,7 @@ const (
 	remoteUpdateShown = 30 * time.Minute
 )
 
-// RemoteUpdateOf is what the Remote magpie id last answered an ask to
+// RemoteUpdateOf is what the Remote sparrow id last answered an ask to
 // update, when the row should say something of it: updating (for a
 // while), or why it didn't.
 func RemoteUpdateOf(id string, now time.Time) (RemoteUpdate, bool) {
@@ -148,7 +148,7 @@ func noteRemoteUpdate(id, from string, out RemoteUpdate, now time.Time) {
 	remoteUpdates.Unlock()
 }
 
-// UpdateRemotes asks every Remote magpie in use (on, not this one) on an
+// UpdateRemotes asks every Remote sparrow in use (on, not this one) on an
 // older release than version to update itself, each at most once in
 // remoteUpdateAgain for a version. Nothing is asked from a build that
 // isn't a release, nor while automatic updates are off here: the user
@@ -186,7 +186,7 @@ func UpdateRemotes(ctx context.Context, version string) {
 			if out.State == "updating" || out.State == "unsupported" {
 				out.Version = version // what it is updating to, or would: a container's hint names its image
 			}
-			log.Printf("remote magpie %s on %s, asked to update to %s: %s %s", remoteName(p), have, version, out.State, out.Why)
+			log.Printf("remote sparrow %s on %s, asked to update to %s: %s %s", remoteName(p), have, version, out.State, out.Why)
 			noteRemoteUpdate(p.ID, version, out, time.Now())
 		}()
 	}

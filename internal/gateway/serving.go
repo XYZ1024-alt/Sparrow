@@ -81,7 +81,7 @@ func (h *serving) take(path string) (held, done bool) {
 		f, err = os.OpenFile(path, os.O_CREATE|os.O_RDWR, 0o600)
 	}
 	if err != nil {
-		log.Printf("gateway: can't open %s (%v): doing the serving magpie's work without it", path, err)
+		log.Printf("gateway: can't open %s (%v): doing the serving sparrow's work without it", path, err)
 		return true, false
 	}
 	got, err := filelock.TryLock(f)
@@ -89,7 +89,7 @@ func (h *serving) take(path string) (held, done bool) {
 		// a file system without locks (an NFS volume with no lockd): as
 		// before there was a lock
 		f.Close()
-		log.Printf("gateway: %s can't be locked here (%v): doing the serving magpie's work without it; run one magpie on this folder at a time", path, err)
+		log.Printf("gateway: %s can't be locked here (%v): doing the serving sparrow's work without it; run one sparrow on this folder at a time", path, err)
 		return true, false
 	}
 	if !got {
@@ -112,7 +112,7 @@ func holdServing(ctx context.Context, path string, work func()) (release func())
 		}
 		return h.release
 	}
-	log.Printf("gateway: another magpie serves from %s (a rolling update's old pod, or another instance): this one answers requests now, and renews sign-ins, checks in and updates plugins once that one ends", filepath.Dir(path))
+	log.Printf("gateway: another sparrow serves from %s (a rolling update's old pod, or another instance): this one answers requests now, and renews sign-ins, checks in and updates plugins once that one ends", filepath.Dir(path))
 	every := servingRetry // read here: this gateway may end before the loop below begins
 	go func() {
 		t := time.NewTicker(every)
@@ -132,7 +132,7 @@ func holdServing(ctx context.Context, path string, work func()) (release func())
 					h.release()
 					return
 				}
-				log.Printf("gateway: the other magpie on %s let go: this one does its work now", filepath.Dir(path))
+				log.Printf("gateway: the other sparrow on %s let go: this one does its work now", filepath.Dir(path))
 				work()
 				return
 			}

@@ -1,5 +1,5 @@
 // A plugin's sheet, opened from outside the Plugins page: a
-// magpie://plugin?name=<package or github:owner/repo> link (the window
+// sparrow://plugin?name=<package or github:owner/repo> link (the window
 // comes up on Plugins with ?plugin=, importlink.go) or a plugin page's
 // magpie.openPlugin(name) (pluginpages.js), where the sheet comes up over
 // the page the reader is on. Also builds the shareable usemagpie.ai/p/…

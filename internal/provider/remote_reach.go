@@ -1,10 +1,10 @@
 package provider
 
-// A Remote magpie this computer couldn't connect to failed in Go's words
+// A Remote sparrow this computer couldn't connect to failed in Go's words
 // only: `Post "http://192.168.1.159:3425/v1/chat/completions": dial tcp
 // 192.168.1.159:3425: i/o timeout` reached the agent, the request log and
 // a quota card's hover, and nothing said what to change on which computer
-// (EKvan on Discord: a WorkBuddy model through a Remote magpie on a mini
+// (EKvan on Discord: a WorkBuddy model through a Remote sparrow on a mini
 // host). The other magpie listens on its own computer only until Share on
 // local network is turned on there, and a firewall there, a sleeping
 // computer or a new address look the same from here. So a connection that
@@ -25,7 +25,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
-// Unreach is the kind of connection to a Remote magpie that wasn't had.
+// Unreach is the kind of connection to a Remote sparrow that wasn't had.
 type Unreach string
 
 const (
@@ -54,7 +54,7 @@ var (
 )
 
 // RemoteUnreach is the kind of failure err is when it says a connection
-// to a Remote magpie was never made, and "" when it says anything else.
+// to a Remote sparrow was never made, and "" when it says anything else.
 func RemoteUnreach(err error) Unreach {
 	if err == nil {
 		return ""
@@ -106,7 +106,7 @@ func remoteHostPort(p Provider, err error) (host, port string) {
 	return host, port
 }
 
-// RemoteReach is what the GUI is told of a Remote magpie it couldn't
+// RemoteReach is what the GUI is told of a Remote sparrow it couldn't
 // connect to, to say in the user's language.
 type RemoteReach struct {
 	Kind Unreach `json:"kind"`
@@ -114,7 +114,7 @@ type RemoteReach struct {
 	Port string  `json:"port"`
 }
 
-// RemoteReachOf is err's RemoteReach, nil when p isn't a Remote magpie or
+// RemoteReachOf is err's RemoteReach, nil when p isn't a Remote sparrow or
 // err isn't a connection never made.
 func RemoteReachOf(p Provider, err error) *RemoteReach {
 	if !p.IsRemoteMagpie() {
@@ -128,7 +128,7 @@ func RemoteReachOf(p Provider, err error) *RemoteReach {
 	return &RemoteReach{Kind: k, Host: h, Port: pt}
 }
 
-// RemoteReachHint is what to check when err says p, a Remote magpie,
+// RemoteReachHint is what to check when err says p, a Remote sparrow,
 // couldn't be connected to, and "" otherwise.
 func RemoteReachHint(p Provider, err error) string {
 	r := RemoteReachOf(p, err)
@@ -137,9 +137,9 @@ func RemoteReachHint(p Provider, err error) string {
 	}
 	switch r.Kind {
 	case UnreachRefused:
-		return fmt.Sprintf("nothing on %s takes connections on port %s: check that magpie is running there with Settings › Network and sharing › Share on local network on (while it is off, magpie there listens on that computer only), and the port in this provider's address", r.Host, r.Port)
+		return fmt.Sprintf("nothing on %s takes connections on port %s: check that sparrow is running there with Settings › Network and sharing › Share on local network on (while it is off, sparrow there listens on that computer only), and the port in this provider's address", r.Host, r.Port)
 	case UnreachSilent:
-		return fmt.Sprintf("%s didn't answer on port %s: that computer may be off or asleep, at another address now or on another network, or its firewall drops the port (on Windows, allow magpie on private networks and check the network is set to Private); Share on local network must be on there too", r.Host, r.Port)
+		return fmt.Sprintf("%s didn't answer on port %s: that computer may be off or asleep, at another address now or on another network, or its firewall drops the port (on Windows, allow sparrow on private networks and check the network is set to Private); Share on local network must be on there too", r.Host, r.Port)
 	case UnreachName:
 		return fmt.Sprintf("this computer couldn't find %s on the network: give this provider that computer's IP address, as Share on local network's Address row there shows it", r.Host)
 	}

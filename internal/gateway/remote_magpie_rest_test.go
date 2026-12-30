@@ -166,7 +166,7 @@ func TestMagpieAddedByHandRateLimitSinksTheModel(t *testing.T) {
 		io.WriteString(w, `{"id":"x","choices":[{"index":0,"message":{"role":"assistant","content":"from `+req.Model+`"},"finish_reason":"stop"}]}`)
 	}))
 	t.Cleanup(remote.Close)
-	if err := provider.Save(provider.Provider{ID: "rm", Name: "Remote Magpie", Key: "k",
+	if err := provider.Save(provider.Provider{ID: "rm", Name: "Remote Sparrow", Key: "k",
 		Chat: remote.URL + "/v1", Models: []string{"glm/glm-5", "kimi/kimi-k3"}}); err != nil {
 		t.Fatal(err)
 	}

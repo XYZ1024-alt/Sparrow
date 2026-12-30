@@ -79,7 +79,7 @@ export async function onResponse(body,ctx){await fetch(ctx.options.url,{method:"
 	// Client reads the first delta while upstream generation is still blocked.
 	go func() {
 		req, _ := http.NewRequestWithContext(t.Context(), "POST", gw.URL+"/v1/chat/completions", strings.NewReader(`{"model":"fake/m1","stream":true,"messages":[{"role":"user","content":"question"}]}`))
-		req.Header.Set("Authorization", "Bearer magpie")
+		req.Header.Set("Authorization", "Bearer sparrow")
 		res, err := gw.Client().Do(req)
 		if err != nil {
 			first <- err.Error()
@@ -190,7 +190,7 @@ export async function onRequest(body,ctx) {
 			t.Fatal(err)
 		}
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("Authorization", "Bearer magpie-codex")
+		req.Header.Set("Authorization", "Bearer sparrow-codex")
 		req.Header.Set(SessionHeader, session)
 		res, err := gw.Client().Do(req)
 		if err != nil {
@@ -368,7 +368,7 @@ export async function onResponse(reply,ctx){await fetch(ctx.options.url,{method:
 			t.Setenv("SPARROW_ADDR", "0.0.0.0:3425")
 			req := httptest.NewRequest("POST", "http://127.0.0.1/v1/chat/completions", strings.NewReader(`{"model":"fake/m1","origin":"local","messages":[{"role":"user","content":"hello"}]}`))
 			req.RemoteAddr = tc.peer
-			req.Header.Set("X-Magpie-Origin", "local")
+			req.Header.Set("X-Sparrow-Origin", "local")
 			if tc.header != "" {
 				req.Header.Set(tc.header, "remote-client")
 			}
@@ -609,7 +609,7 @@ export async function onResponse(body,ctx){await fetch(ctx.options.url,{method:"
 	ask := func(h map[string]string) string {
 		t.Helper()
 		req, _ := http.NewRequestWithContext(t.Context(), "POST", gw.URL+"/v1/chat/completions", strings.NewReader(`{"model":"fake/m1","messages":[{"role":"user","content":"question"}]}`))
-		req.Header.Set("Authorization", "Bearer magpie")
+		req.Header.Set("Authorization", "Bearer sparrow")
 		for k, v := range h {
 			req.Header.Set(k, v)
 		}
@@ -726,9 +726,9 @@ export async function onResponse(body,ctx){await fetch(ctx.options.url,{method:"
 		want string
 	}{
 		{"an agent here, by its token", map[string]string{"Authorization": "Bearer " + TokenFor("alma")}, `{"agent":"alma","request":` + alma + `,"response":` + alma + `}`},
-		{"passed on through two magpies", map[string]string{"Authorization": "Bearer magpie", "User-Agent": "magpie/0.1.0", AgentHeader: "alma", ViaHeader: "MacBook-Pro", ViaChainHeader: "MacBook-Pro,office-mini", HopsHeader: "2"}, `{"agent":"magpie","request":` + chained + `,"response":` + chained + `}`},
+		{"passed on through two magpies", map[string]string{"Authorization": "Bearer sparrow", "User-Agent": "sparrow/0.1.0", AgentHeader: "alma", ViaHeader: "MacBook-Pro", ViaChainHeader: "MacBook-Pro,office-mini", HopsHeader: "2"}, `{"agent":"magpie","request":` + chained + `,"response":` + chained + `}`},
 		// as a plugin's chat.headers is told it: the gateway's "other"
-		{"an agent magpie doesn't know", map[string]string{"Authorization": "Bearer magpie", "User-Agent": ""}, `{"agent":"other","request":` + other + `,"response":` + other + `}`},
+		{"an agent magpie doesn't know", map[string]string{"Authorization": "Bearer sparrow", "User-Agent": ""}, `{"agent":"other","request":` + other + `,"response":` + other + `}`},
 	} {
 		if got := ask(c.h); got != c.want {
 			t.Errorf("%s: hook saw %s, want %s", c.name, got, c.want)

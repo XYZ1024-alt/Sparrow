@@ -154,7 +154,7 @@ func ownSizes(e map[string]any, m catalog.Model, work settings.Settings) {
 	// at picked for Codex, which holds on Codex's own models too;
 	// under magpie's default another magpie's model keeps the
 	// limit that magpie gave it, as listedEntry keeps it.
-	// hxy920830 on X: a Remote magpie's codex/gpt-6.2-astra, 872K
+	// hxy920830 on X: a Remote sparrow's codex/gpt-6.2-astra, 872K
 	// window, took this branch from the local Codex's cache and
 	// lost both the remote's 272K and the local 272K picked, so
 	// Codex ran it toward 90% of 872K

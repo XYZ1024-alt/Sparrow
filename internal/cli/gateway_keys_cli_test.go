@@ -103,7 +103,7 @@ func TestGatewayKeyCLIOwnValue(t *testing.T) {
 
 func TestGatewayKeyListWithReadOnlyMigration(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
-	s := settings.Settings{LAN: true, LANKey: "sk-magpie-fixture-cli"}
+	s := settings.Settings{LAN: true, LANKey: "sk-sparrow-fixture-cli"}
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}

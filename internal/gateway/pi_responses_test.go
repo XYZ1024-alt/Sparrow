@@ -149,7 +149,7 @@ func TestDshResponsesReachChatVendor(t *testing.T) {
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("POST", "/v1/responses", strings.NewReader(fmt.Sprintf(piResponses, "fake/m1")))
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer magpie")
+	req.Header.Set("Authorization", "Bearer sparrow")
 	req.Header.Set("User-Agent", "deepseek-harness/0.2.0")
 	New().Handler().ServeHTTP(rec, req)
 	body := rec.Body.String()

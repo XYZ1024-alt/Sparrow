@@ -128,7 +128,7 @@ func TestBridgeCarriesThroughSOCKS(t *testing.T) {
 		if again, _ := Bridge(socks); again != b {
 			t.Fatalf("a second bridge %s for the same proxy, not %s", again, b)
 		}
-		if ForBun(socks.String()) != b || !strings.HasPrefix(b, "http://magpie:") {
+		if ForBun(socks.String()) != b || !strings.HasPrefix(b, "http://sparrow:") {
 			t.Fatalf("ForBun(%s) = %s, want %s", socks, ForBun(socks.String()), b)
 		}
 		pu, _ := url.Parse(b)
@@ -279,10 +279,10 @@ func TestBridgeWantsItsLogin(t *testing.T) {
 		for what, header := range map[string]string{
 			"no login":              "",
 			"an empty one":          basic("", ""),
-			"another word":          basic("magpie", strings.Repeat("0", len(word))),
+			"another word":          basic("sparrow", strings.Repeat("0", len(word))),
 			"another name":          basic("me", word),
 			"the SOCKS proxy's own": basic("me", "secret"),
-			"in Authorization":      strings.TrimPrefix(basic("magpie", word), "Proxy-"),
+			"in Authorization":      strings.TrimPrefix(basic("sparrow", word), "Proxy-"),
 		} {
 			if got := ask(line, header); got != http.StatusProxyAuthRequired {
 				t.Errorf("%s with %s: %d, want 407", strings.Fields(line)[0], what, got)
@@ -293,7 +293,7 @@ func TestBridgeWantsItsLogin(t *testing.T) {
 		t.Fatalf("without its login the bridge carried %d connections and %d requests", n.Load(), sent.Load())
 	}
 	for _, line := range lines {
-		if got := ask(line, basic("magpie", word)); got != http.StatusOK {
+		if got := ask(line, basic("sparrow", word)); got != http.StatusOK {
 			t.Errorf("%s with the bridge's login: %d", strings.Fields(line)[0], got)
 		}
 	}
@@ -348,7 +348,7 @@ func TestEnvForBunBridgesSystemSOCKS(t *testing.T) {
 		k, v, _ := strings.Cut(kv, "=")
 		switch strings.ToUpper(k) {
 		case "HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY":
-			if !strings.HasPrefix(v, "http://magpie:") || (bridge != "" && v != bridge) {
+			if !strings.HasPrefix(v, "http://sparrow:") || (bridge != "" && v != bridge) {
 				t.Fatalf("bun is given %s", kv)
 			}
 			bridge = v
@@ -394,7 +394,7 @@ func TestEnvForBunWithBridgesTheProvidersSOCKS(t *testing.T) {
 		k, v, _ := strings.Cut(kv, "=")
 		switch strings.ToUpper(k) {
 		case "HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY":
-			if !strings.HasPrefix(v, "http://magpie:") {
+			if !strings.HasPrefix(v, "http://sparrow:") {
 				t.Fatalf("the CLI is given %s", kv)
 			}
 			bridge = v

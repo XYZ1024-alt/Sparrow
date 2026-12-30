@@ -81,7 +81,7 @@ func TestPluginUnlistedModelOnMessagesTakesClaudeRoute(t *testing.T) {
 		paths = nil
 		mu.Unlock()
 		req := httptest.NewRequest("POST", path, strings.NewReader(body))
-		req.Header.Set("Authorization", "Bearer magpie")
+		req.Header.Set("Authorization", "Bearer sparrow")
 		req.Header.Set("anthropic-version", "2023-06-01")
 		rec := httptest.NewRecorder()
 		h.ServeHTTP(rec, req)

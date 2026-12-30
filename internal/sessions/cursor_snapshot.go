@@ -22,7 +22,7 @@ import (
 var (
 	cursorSnapLinger       = 30 * time.Second
 	cursorSnapMin    int64 = 16 << 20
-	// a magpie-cursor-* folder older than this is a copy a killed magpie
+	// a sparrow-cursor-* folder older than this is a copy a killed magpie
 	// left behind; a shared copy in use is touched on every reuse
 	cursorSnapStale      = time.Hour
 	cursorSnapSweepEvery = 10 * time.Minute
@@ -154,7 +154,7 @@ func (s *cursorSnap) drop() {
 	removeSnapDir(s.dir)
 }
 
-// removeSnapDir removes a temporary magpie-cursor-* snapshot directory. On
+// removeSnapDir removes a temporary sparrow-cursor-* snapshot directory. On
 // Windows, antivirus scanners or delayed SQLite handle release can transiently
 // lock a freshly copied multi-GB store.db (-shm) right after db.Close(), so
 // failed removals are retried shortly and queued in cursorSnaps.pending rather
@@ -253,7 +253,7 @@ func drainPendingSnapRemovals() {
 	}
 }
 
-// maybeSweepCursorSnaps sweeps orphaned magpie-cursor-* directories on first
+// maybeSweepCursorSnaps sweeps orphaned sparrow-cursor-* directories on first
 // use and periodically while magpie stays running, plus drains any snapshot
 // directories whose previous removal failed transiently (#10951).
 func maybeSweepCursorSnaps() {
@@ -279,7 +279,7 @@ func maybeSweepCursorSnaps() {
 // own, cloning where the file system can so the copy takes no space.
 func snapshotCursorStore(path string, open func(string, string) (*sql.DB, error)) (*sql.DB, string, error) {
 	maybeSweepCursorSnaps()
-	tmp, err := appdir.MkdirTemp("", "magpie-cursor-")
+	tmp, err := appdir.MkdirTemp("", "sparrow-cursor-")
 	if err != nil {
 		return nil, "", err
 	}
@@ -314,7 +314,7 @@ func sweepCursorSnaps() {
 		}
 	}
 	cursorSnaps.Unlock()
-	old, _ := filepath.Glob(filepath.Join(os.TempDir(), "magpie-cursor-*"))
+	old, _ := filepath.Glob(filepath.Join(os.TempDir(), "sparrow-cursor-*"))
 	rm := snapRemoveFn()
 	for _, d := range old {
 		if _, inUse := active[filepath.Clean(d)]; inUse {

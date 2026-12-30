@@ -10,7 +10,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// linkaww on Discord, a magpie in Docker added as a Remote magpie: its
+// linkaww on Discord, a magpie in Docker added as a Remote sparrow: its
 // Codex card on the computer reading it told no whole for the week. The
 // whole is reckoned from the calls routed through the account, which only
 // the magpie holding it has; the computer reading the card leaves a card
@@ -44,7 +44,7 @@ func TestRemoteMagpieCardsCarryTheirWholes(t *testing.T) {
 	}
 	gw := httptest.NewServer(lanGuard(New().Handler()))
 	defer gw.Close()
-	if err := provider.Save(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-office", Chat: gw.URL}); err != nil {
+	if err := provider.Save(provider.Provider{ID: "office", Name: "Office", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-office", Chat: gw.URL}); err != nil {
 		t.Fatal(err)
 	}
 	ctx := context.Background()

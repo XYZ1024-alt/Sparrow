@@ -128,7 +128,7 @@ func Find() string {
 
 // InstallHint is what an error about a missing Claude Code adds: how to
 // have magpie download it.
-const InstallHint = "or run `magpie claude-code install` to download Anthropic's own build for magpie"
+const InstallHint = "or run `sparrow claude-code install` to download Anthropic's own build for sparrow"
 
 // DownloadOff is whether magpie downloads no Claude Code of its own:
 // "Download Claude Code automatically" turned off in the Claude
@@ -159,7 +159,7 @@ func Hint() string {
 
 // ErrDownloadOff is a download refused because the user turned magpie's
 // download of Claude Code off.
-var ErrDownloadOff = errors.New("magpie downloads no Claude Code: \"Download Claude Code automatically\" is off")
+var ErrDownloadOff = errors.New("sparrow downloads no Claude Code: \"Download Claude Code automatically\" is off")
 
 // Platform is the name Anthropic's manifest gives the build for goos/goarch
 // (musl: a Linux whose C library is musl, as Alpine's).
@@ -337,7 +337,7 @@ func installLoading(ctx context.Context, r Release, progress func(done int64)) (
 	b, err := keep.latest(lctx)
 	cancel()
 	if err != nil {
-		log.Printf("Claude Code %s doesn't load magpie's tap (#9445), so its replies are told whole; the release before it couldn't be found: %v", r.Version, err)
+		log.Printf("Claude Code %s doesn't load sparrow's tap (#9445), so its replies are told whole; the release before it couldn't be found: %v", r.Version, err)
 		return exe, nil
 	}
 	if b.Version == r.Version {
@@ -346,7 +346,7 @@ func installLoading(ctx context.Context, r Release, progress func(done int64)) (
 	held := filepath.Join(Root(), b.Version, exeName(runtime.GOOS))
 	if st, err := os.Stat(held); err != nil || st.IsDir() {
 		if held, err = install(ctx, b, progress); err != nil {
-			log.Printf("Claude Code %s doesn't load magpie's tap (#9445), so its replies are told whole; %s couldn't be downloaded in its place: %v", r.Version, b.Version, err)
+			log.Printf("Claude Code %s doesn't load sparrow's tap (#9445), so its replies are told whole; %s couldn't be downloaded in its place: %v", r.Version, b.Version, err)
 			return exe, nil
 		}
 	}

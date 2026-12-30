@@ -40,7 +40,7 @@ func TestPublicURLInConsole(t *testing.T) {
 	fx.Reset()
 	t.Cleanup(fx.Reset)
 
-	if err := settings.Save(settings.Settings{LAN: true, LANKey: "sk-magpie-test"}); err != nil {
+	if err := settings.Save(settings.Settings{LAN: true, LANKey: "sk-sparrow-test"}); err != nil {
 		t.Fatal(err)
 	}
 	want := "https://magpie.example.com/magpie"

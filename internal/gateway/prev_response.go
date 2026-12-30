@@ -18,9 +18,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/access"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/tidwall/gjson"
 )
 
 // A Responses client may send only a turn's new input and name the
@@ -568,7 +568,7 @@ func previousResponse(w http.ResponseWriter, r *http.Request, from provider.Prot
 		r = r.WithContext(context.WithValue(r.Context(), prevAskKey{}, ask))
 	}
 	sink := &conversationWriter{captureResponseWriter: &captureResponseWriter{ResponseWriter: w}}
-	sink.events = newReplyEvents(&spool{limit: prevReplyMax, pattern: "magpie-prevresp-*"}, func() string { return sink.Header().Get("Content-Type") })
+	sink.events = newReplyEvents(&spool{limit: prevReplyMax, pattern: "sparrow-prevresp-*"}, func() string { return sink.Header().Get("Content-Type") })
 	return sink, r, body, func() {
 		defer sink.events.sp.discard()
 		sink.events.end()

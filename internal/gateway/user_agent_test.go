@@ -125,7 +125,7 @@ func askAs(t *testing.T, s *Server, path, body, ua string) {
 // over both.
 func TestUserAgentPassedOn(t *testing.T) {
 	const pi = "pi-coding-agent/0.9.1 (darwin; arm64)"
-	magpie := "magpie/" + Version
+	magpie := "sparrow/" + Version
 	for _, tt := range []struct {
 		name    string
 		pass    bool
@@ -180,7 +180,7 @@ func TestUserAgentClaudeCodeAsBefore(t *testing.T) {
 // signs as.
 func TestUserAgentFor(t *testing.T) {
 	const pi = "pi/1"
-	magpie := "magpie/" + Version
+	magpie := "sparrow/" + Version
 	for _, tt := range []struct {
 		name string
 		p    provider.Provider
@@ -207,7 +207,7 @@ func TestUserAgentFor(t *testing.T) {
 	}
 }
 
-// Through another computer's magpie (a Remote magpie provider), the vendor
+// Through another computer's magpie (a Remote sparrow provider), the vendor
 // at the far end is asked with the agent's User-Agent too, not the near
 // magpie's (nb5p on Discord): the near one hands it over in a header of
 // magpie's own, which the far one takes only from a magpie, and which no

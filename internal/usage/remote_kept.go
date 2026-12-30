@@ -1,11 +1,11 @@
 package usage
 
-// The days of a Remote magpie's computer, as it told them
+// The days of a Remote sparrow's computer, as it told them
 // (remote_days.go), kept in usage-remote beside the ones a sync brings
 // (usage-others), so the Usage pages count them like any other computer's
 // and go on showing the last known ones while that computer is off.
 //
-// A computer can be both synced and read through its Remote magpie. A day
+// A computer can be both synced and read through its Remote sparrow. A day
 // counts once then, by the copy that knows more of it (fuller): a day is in
 // usage-remote only while its copy there is the one that counts, which is
 // settled when either copy is written, so no reader compares them. Equal
@@ -32,7 +32,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/edit"
 )
 
-// RemoteDir is where the days read through Remote magpies are kept: one
+// RemoteDir is where the days read through Remote sparrows are kept: one
 // folder a computer, a file a day (keptDay) and its remoteAbout.
 func RemoteDir() string { return filepath.Join(dir(), "usage-remote") }
 
@@ -44,7 +44,7 @@ func remoteFile(computer, day string) string {
 // beside its calls.
 type remoteAbout struct {
 	Name string `json:"name"`
-	// Through are the Remote magpies (provider ids) it is read through:
+	// Through are the Remote sparrows (provider ids) it is read through:
 	// one computer can be set up at two addresses.
 	Through []string `json:"through"`
 	// Days are the days asked for, one with no calls too.
@@ -91,7 +91,7 @@ func writeKept(f string, b []byte) error {
 	return os.Chmod(f, 0o600)
 }
 
-// remoteAbouts are the computers read through Remote magpies, by id.
+// remoteAbouts are the computers read through Remote sparrows, by id.
 func remoteAbouts() map[string]remoteAbout {
 	out := map[string]remoteAbout{}
 	cs, _ := os.ReadDir(RemoteDir())
@@ -103,14 +103,14 @@ func remoteAbouts() map[string]remoteAbout {
 	return out
 }
 
-// RemoteComputer is a computer whose usage is read through a Remote magpie.
+// RemoteComputer is a computer whose usage is read through a Remote sparrow.
 type RemoteComputer struct {
 	ID string
 	// At is when the newest day of its usage was last told.
 	At time.Time
 }
 
-// RemoteThrough is the computer read through the Remote magpie with this
+// RemoteThrough is the computer read through the Remote sparrow with this
 // provider id, if its usage was ever told.
 func RemoteThrough(id string) (RemoteComputer, bool) {
 	for c, a := range remoteAbouts() {
@@ -141,7 +141,7 @@ func RemoteFaces() map[string]RemoteFace {
 	return out
 }
 
-// RemoteOnly are the computers whose usage is here through a Remote magpie
+// RemoteOnly are the computers whose usage is here through a Remote sparrow
 // alone, no sync bringing any of it.
 func RemoteOnly() []string {
 	var out []string
@@ -171,7 +171,7 @@ const (
 // a cost past it, or one that isn't a number, is none said.
 const remoteCostMost = 1e6
 
-// RemoteNext are the days to ask the Remote magpie id for next, the newest
+// RemoteNext are the days to ask the Remote sparrow id for next, the newest
 // ones that are out of date, at most remoteStep of them; false when all
 // the days kept are good. The computer there can be a day ahead or behind.
 func RemoteNext(id string, now time.Time) (from, to string, ok bool) {
@@ -210,7 +210,7 @@ func RemoteNext(id string, now time.Time) (from, to string, ok bool) {
 	return from, to, to != ""
 }
 
-// KeepRemote keeps what the Remote magpie through answered when asked for
+// KeepRemote keeps what the Remote sparrow through answered when asked for
 // the days up to asked, and says whether any of it is new. name is what
 // that computer is called here, "" for what it calls itself.
 func KeepRemote(through, name, asked string, a RemoteAnswer, now time.Time) (changed bool, err error) {
@@ -417,7 +417,7 @@ func syncedOver(d SharedDay) {
 	}
 }
 
-// KeepRemotes drops the days of the computers no Remote magpie keep says
+// KeepRemotes drops the days of the computers no Remote sparrow keep says
 // yes to leads to any more.
 func KeepRemotes(keep func(id string) bool) {
 	if _, err := os.Stat(RemoteDir()); err != nil {

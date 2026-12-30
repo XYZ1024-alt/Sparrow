@@ -23,7 +23,7 @@ import (
 
 // claudeAuthLapse is why a saved Claude account whose credential Anthropic
 // refused can't be used.
-const claudeAuthLapse = "Claude Code could not authenticate this account; sign in again in magpie"
+const claudeAuthLapse = "Claude Code could not authenticate this account; sign in again in sparrow"
 
 // ClaudeSignInRequired says message is Claude Code's, or magpie's, word that
 // a Claude sign-in is gone and has to be made again: not a failure of the
@@ -61,7 +61,7 @@ func ClaudeSignInRequired(message string) bool {
 // run's sign-in is gone (ClaudeSignInLostWords): its "Please run /login"
 // is for Claude Code's own window, which magpie's accounts aren't signed
 // in from.
-const claudeSignInAgain = "sign in to this account again in magpie"
+const claudeSignInAgain = "sign in to this account again in sparrow"
 
 // ClaudeCodeSignInLost says a Claude Code run failed for its account's
 // sign-in: its words say so (ClaudeSignInRequired), or Claude Code told
@@ -84,7 +84,7 @@ func ClaudeCodeSignInLost(kind string, status int, message string) bool {
 // ClaudeSignInLostWords is message, a Claude Code run's word that its
 // sign-in is gone, with where to sign in again: the account in magpie.
 func ClaudeSignInLostWords(message string) string {
-	if strings.Contains(message, "magpie") {
+	if strings.Contains(message, "sparrow") {
 		return message
 	}
 	return strings.TrimRight(message, " .") + " · " + claudeSignInAgain

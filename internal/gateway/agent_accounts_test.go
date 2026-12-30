@@ -76,7 +76,7 @@ func agentAsk(t *testing.T, h http.Handler, agent, path, body string) *httptest.
 	r := httptest.NewRequest("POST", path, strings.NewReader(body))
 	r.RemoteAddr = "127.0.0.1:1234"
 	r.Header.Set("Content-Type", "application/json")
-	r.Header.Set("Authorization", "Bearer magpie-"+agent)
+	r.Header.Set("Authorization", "Bearer sparrow-"+agent)
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, r)
 	return w
@@ -233,7 +233,7 @@ func TestAgentAccountsWithAGatewayKey(t *testing.T) {
 	// the models listed to the agent are its usual ones
 	r := httptest.NewRequest("GET", "/v1/models", nil)
 	r.RemoteAddr = "127.0.0.1:1234"
-	r.Header.Set("Authorization", "Bearer magpie-claude")
+	r.Header.Set("Authorization", "Bearer sparrow-claude")
 	w := httptest.NewRecorder()
 	h.ServeHTTP(w, r)
 	if w.Code != 200 || !strings.Contains(w.Body.String(), `"relay/m"`) || !strings.Contains(w.Body.String(), `"spare/m"`) {
@@ -297,7 +297,7 @@ func TestOwnAccountOnPicksMagpiesKey(t *testing.T) {
 // #8635 (ManTouMT): Claude Code set to one key of a relay (Accounts by
 // agent) and reaching magpie with a gateway key held to nothing was told
 // 403 gateway_key_held by the quotas, the usage and the status line, and
-// /v1/magpie/limit said "heldTo":["accounts"] without "full": the agent's
+// /v1/sparrow/limit said "heldTo":["accounts"] without "full": the agent's
 // choice of account read as the key's hold. It says which account serves
 // the agent, never what the key is: a key held to nothing is told what it
 // is told with the agent set to none, on every /v1/magpie route that
@@ -333,14 +333,14 @@ func TestAgentAccountsDoNotHoldGatewayKey(t *testing.T) {
 	}
 	h := lanGuard(New().Handler())
 	const claudeUA = "claude-cli/2.1.0 (external, cli)"
-	routes := []string{"/v1/magpie/quotas", "/v1/magpie/quotas/history", "/v1/magpie/usage", StatuslinePath,
-		AccountsPath, provider.RemoteCardsPath, "/v1/magpie/concurrency"}
+	routes := []string{"/v1/sparrow/quotas", "/v1/sparrow/quotas/history", "/v1/sparrow/usage", StatuslinePath,
+		AccountsPath, provider.RemoteCardsPath, "/v1/sparrow/concurrency"}
 	type limit struct {
 		Full   bool     `json:"full"`
 		HeldTo []string `json:"heldTo"`
 	}
 	limitOf := func(secret, ua string) (limit, string) {
-		w := keysCall(h, "GET", "/v1/magpie/limit", fromThere, secret, "", "User-Agent", ua)
+		w := keysCall(h, "GET", "/v1/sparrow/limit", fromThere, secret, "", "User-Agent", ua)
 		var got limit
 		if w.Code != 200 || json.Unmarshal(w.Body.Bytes(), &got) != nil {
 			t.Fatalf("limit as %s: %d %s", ua, w.Code, w.Body.String())
@@ -361,7 +361,7 @@ func TestAgentAccountsDoNotHoldGatewayKey(t *testing.T) {
 			t.Errorf("a free key's models as %s: %d %s", ua, w.Code, w.Body.String())
 		}
 		// a key held to some accounts is held, the agent set or not
-		for _, path := range []string{"/v1/magpie/quotas", "/v1/magpie/usage", StatuslinePath} {
+		for _, path := range []string{"/v1/sparrow/quotas", "/v1/sparrow/usage", StatuslinePath} {
 			w := keysCall(h, "GET", path, fromThere, secrets[1], "", "User-Agent", ua)
 			if w.Code != http.StatusForbidden || !strings.Contains(w.Body.String(), provider.KeyHeldCode) {
 				t.Errorf("a key held to accounts as %s on %s: %d %s", ua, path, w.Code, w.Body.String())
@@ -385,7 +385,7 @@ func TestAgentAccountsDoNotHoldGatewayKey(t *testing.T) {
 	// a key told its quotas (a budget, Quotas on) is told those of every
 	// relay key it may use, not only the one its agent was set to
 	budgeted := access.Identity{KeyID: keys[0].ID, KeyName: keys[0].Name, Limit: &access.Limit{Period: "day", Tokens: 1_000_000}, Quotas: true}
-	r := httptest.NewRequest("GET", "/v1/magpie/quotas", nil)
+	r := httptest.NewRequest("GET", "/v1/sparrow/quotas", nil)
 	r = r.WithContext(access.WithIdentity(r.Context(), budgeted.HeldToAgent("claude", set)))
 	scope, ok := scopeQuotas(httptest.NewRecorder(), r)
 	if !ok || scope == nil {

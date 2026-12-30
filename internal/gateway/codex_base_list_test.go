@@ -157,7 +157,7 @@ func TestCodexBaseListFitsHTTPS(t *testing.T) {
 		if err := json.Unmarshal(w.Body.Bytes(), &list); err != nil {
 			t.Fatal(err)
 		}
-		out, _ := strconv.Atoi(w.Header().Get("X-Magpie-Left-Out"))
+		out, _ := strconv.Atoi(w.Header().Get("X-Sparrow-Left-Out"))
 		return len(list.Models), out
 	}
 	if n, out := ask("127.0.0.1:3425", false); n != 300 || out != 0 {

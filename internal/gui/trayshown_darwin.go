@@ -78,7 +78,7 @@ static int mpTrayItemsNow(int rename) {
 			if (![t respondsToSelector:@selector(statusItem)]) continue;
 			id it = [t performSelector:@selector(statusItem)];
 			if (![it isKindOfClass:[NSStatusItem class]]) continue;
-			if (rename) ((NSStatusItem *)it).autosaveName = [NSString stringWithFormat:@"magpie quitting %d", n];
+			if (rename) ((NSStatusItem *)it).autosaveName = [NSString stringWithFormat:@"sparrow quitting %d", n];
 			n++;
 		}
 	}
@@ -164,7 +164,7 @@ func mainSettled() { C.mpMainSettled() }
 
 // trayBroughtBackKey marks, in the Mac's defaults (this computer's, never
 // in a backup), that the hidden icon a handover left was brought back.
-const trayBroughtBackKey = "magpie tray brought back after a handover"
+const trayBroughtBackKey = "sparrow tray brought back after a handover"
 
 // bringTrayBack, once per computer, brings back the menu bar icon a restart
 // to update hid: from v0.1.1354 the magpie before hid its own item with

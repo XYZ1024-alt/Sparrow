@@ -146,7 +146,7 @@ func unroutedProto(path string) provider.Protocol {
 var heldAnswered atomic.Pointer[func(u *unroutedHold)]
 
 // errUnrouted ends a request's context when magpie stopped holding it.
-var errUnrouted = errors.New("magpie held the request too long before routing it")
+var errUnrouted = errors.New("sparrow held the request too long before routing it")
 
 // heldWriter is the client's writer while magpie may still answer for its
 // handler: what the handler writes goes through it, and once magpie has
@@ -638,7 +638,7 @@ func (b waitedBody) Read(p []byte) (int, error) {
 
 // errBodyStopped is a body read after magpie answered for its request
 // while the body was still arriving.
-var errBodyStopped = errors.New("magpie stopped reading this request's body: it was still arriving when magpie answered for it")
+var errBodyStopped = errors.New("sparrow stopped reading this request's body: it was still arriving when sparrow answered for it")
 
 // inBody is whether u's request is reading its body now.
 func (u *unroutedHold) inBody() bool {
@@ -726,7 +726,7 @@ func unroutedBodyMsg(held time.Duration, body string, from bodyFrom) string {
 	if from.remoteHint() {
 		hint = remoteHintSay
 	}
-	return fmt.Sprintf("magpie stopped this request after %s because its body was still arriving from the client (%s; read: %s), before it could be routed to any provider. The gateway has a fixed upload allowance of two minutes plus one second per 32 KiB received, up to eight extra minutes. Check the connection or proxy between the client and magpie, or compact the conversation and reduce inline images before retrying.%s "+heldSay, held, from.said(), body, hint, heldWhere())
+	return fmt.Sprintf("sparrow stopped this request after %s because its body was still arriving from the client (%s; read: %s), before it could be routed to any provider. The gateway has a fixed upload allowance of two minutes plus one second per 32 KiB received, up to eight extra minutes. Check the connection or proxy between the client and sparrow, or compact the conversation and reduce inline images before retrying.%s "+heldSay, held, from.said(), body, hint, heldWhere())
 }
 
 // watchUnrouted watches r, counted as f, until the func it answers is
@@ -823,7 +823,7 @@ func (u *unroutedHold) show() {
 // showLocked begins the route that shows it; f.mu is held.
 func (u *unroutedHold) showLocked() {
 	asked, _ := u.asked.Load().(string)
-	rt := Route{Time: u.f.start, Agent: u.agent, Session: u.f.session, Model: asked, Provider: "magpie"}
+	rt := Route{Time: u.f.start, Agent: u.agent, Session: u.f.session, Model: asked, Provider: "sparrow"}
 	if rt.Agent == "" {
 		rt.Agent = u.f.agent
 	}
@@ -857,7 +857,7 @@ func (u *unroutedHold) giveUp(unknown bool) {
 	msg, where, status := unroutedMsg(held, u.masking.Load() > 0), "", http.StatusGatewayTimeout
 	switch {
 	case unknown:
-		where = fmt.Sprintf(" %s of it in no wait magpie knows of", unroutedUnknown)
+		where = fmt.Sprintf(" %s of it in no wait sparrow knows of", unroutedUnknown)
 	case u.masking.Load() > 0:
 		where = " masking it"
 	case u.inBody() || u.bodyArriving():
@@ -936,7 +936,7 @@ func stoodSaid(d time.Duration) string {
 	if d <= 0 {
 		return ""
 	}
-	return fmt.Sprintf("; magpie stood still %s of it, not counted", d.Round(100*time.Millisecond))
+	return fmt.Sprintf("; sparrow stood still %s of it, not counted", d.Round(100*time.Millisecond))
 }
 
 // unroutedMsg is the error of a request held for held before routing:
@@ -950,18 +950,18 @@ func unroutedMsg(held time.Duration, masking bool) string {
 		if b := modelBusy(); b != "" {
 			why = " (" + b + ")"
 		}
-		return fmt.Sprintf("magpie held this request for %s waiting for the local masking model (Settings → Privacy & Security) to mask it%s, so it was stopped rather than sent masked by the rules alone. Send it again. To send requests without waiting for the model, turn it off in Settings → Privacy & Security.", held, why)
+		return fmt.Sprintf("sparrow held this request for %s waiting for the local masking model (Settings → Privacy & Security) to mask it%s, so it was stopped rather than sent masked by the rules alone. Send it again. To send requests without waiting for the model, turn it off in Settings → Privacy & Security.", held, why)
 	}
 	if masking {
-		return fmt.Sprintf("magpie held this request for %s while masking it (Settings → Privacy & Security), before routing it to any provider, so it was stopped rather than left waiting. Send it again. "+heldSay, held, heldWhere())
+		return fmt.Sprintf("sparrow held this request for %s while masking it (Settings → Privacy & Security), before routing it to any provider, so it was stopped rather than left waiting. Send it again. "+heldSay, held, heldWhere())
 	}
-	return fmt.Sprintf("magpie held this request for %s without routing it to any provider, so it was stopped rather than left waiting. Send it again. "+heldSay, held, heldWhere())
+	return fmt.Sprintf("sparrow held this request for %s without routing it to any provider, so it was stopped rather than left waiting. Send it again. "+heldSay, held, heldWhere())
 }
 
 // heldSay is where the error of a request held too long sends its user:
 // the report magpie saved of it (heldReport), which a desktop app's user
 // can reach, where its log goes only to a stderr nobody sees.
-const heldSay = "If it keeps happening, report it with the report magpie saved of where it was held: Copy Report on this request on magpie's Routing page, or the newest file in %s."
+const heldSay = "If it keeps happening, report it with the report sparrow saved of where it was held: Copy Report on this request on sparrow's Routing page, or the newest file in %s."
 
 var (
 	modelOn   = func() bool { return false }

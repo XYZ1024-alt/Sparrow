@@ -203,7 +203,7 @@ func SetKeepLogin(id string, keep bool) error {
 		return err
 	}
 	if p.Account == nil || p.Account.Agent != p.ID || !slices.Contains(switchedAgents, p.ID) {
-		return fmt.Errorf("magpie doesn't sign %s in to another of its accounts", p.Name)
+		return fmt.Errorf("sparrow doesn't sign %s in to another of its accounts", p.Name)
 	}
 	if keep && p.SwitchOnly {
 		return errSwitchOnly(*p)
@@ -237,7 +237,7 @@ func SetSwitchOnly(id string, on bool) error {
 	}
 	agy := p.ID == agyCLIID && p.IsPlugin()
 	if !agy && (p.Account == nil || p.Account.Agent != p.ID || p.ID != "codex" && p.ID != "claude") {
-		return fmt.Errorf("magpie doesn't route %s's own requests for account failover", p.Name)
+		return fmt.Errorf("sparrow doesn't route %s's own requests for account failover", p.Name)
 	}
 	if on && p.ID == "claude" && p.Isolated {
 		return errClaudeIsolated
@@ -296,16 +296,16 @@ func SetAutoSwitch(id string, on bool) error {
 	}
 	if slices.Contains(switchedAgents, p.ID) && p.Account != nil && p.Account.Agent == p.ID {
 		if on && !p.SwitchOnly {
-			return fmt.Errorf("turn on \"Only switch %s's sign-in\" first: magpie switches %s's account by itself only then", loginAgentName(p.ID), loginAgentName(p.ID))
+			return fmt.Errorf("turn on \"Only switch %s's sign-in\" first: sparrow switches %s's account by itself only then", loginAgentName(p.ID), loginAgentName(p.ID))
 		}
 		p.AutoSwitch, p.AutoSwitchSet = on, true
 		return Save(*p)
 	}
 	if p.ID != agyCLIID || !p.IsPlugin() {
-		return fmt.Errorf("magpie switches no sign-in of %s's by itself this way", p.Name)
+		return fmt.Errorf("sparrow switches no sign-in of %s's by itself this way", p.Name)
 	}
 	if on && !p.SwitchOnly {
-		return fmt.Errorf("tick \"Only switch agy's sign-in\" under %s first: magpie switches agy's own account only then", p.Name)
+		return fmt.Errorf("tick \"Only switch agy's sign-in\" under %s first: sparrow switches agy's own account only then", p.Name)
 	}
 	p.AutoSwitch = on
 	return Save(*p)
@@ -326,7 +326,7 @@ func SetSwitchNext(id, next string) error {
 		return err
 	}
 	if !slices.Contains(switchedAgents, p.ID) || p.Account == nil || p.Account.Agent != p.ID {
-		return fmt.Errorf("magpie switches no sign-in of %s's by itself this way", p.Name)
+		return fmt.Errorf("sparrow switches no sign-in of %s's by itself this way", p.Name)
 	}
 	if next != "" && next != SwitchSoonest {
 		return fmt.Errorf("unknown order %q: use %q, or none for the list's order", next, SwitchSoonest)
@@ -362,7 +362,7 @@ func SetRestartApp(id string, on bool) error {
 		return err
 	}
 	if p.ID != "codex" || p.Account == nil || p.Account.Agent != p.ID {
-		return fmt.Errorf("magpie restarts no app of %s's", p.Name)
+		return fmt.Errorf("sparrow restarts no app of %s's", p.Name)
 	}
 	p.RestartApp = on
 	return Save(*p)

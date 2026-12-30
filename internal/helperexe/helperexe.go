@@ -41,7 +41,7 @@ func Carried() bool { return len(bin) > 0 && len(sum) >= 16 }
 const staleAfter = 24 * time.Hour
 
 // ready returns the path of the program under tmp, writing it there
-// unless it is there already: tmp/magpie-helper-<uid>/<sum>/magpie. Each
+// unless it is there already: tmp/sparrow-helper-<uid>/<sum>/magpie. Each
 // folder of it must be the user's own and no one else's to write (a
 // folder someone else made in a shared /tmp is an error, not a place to
 // run a program from).
@@ -49,19 +49,19 @@ func ready(tmp string, b []byte, s string) (string, error) {
 	if len(b) == 0 || len(s) < 16 {
 		return "", errors.New("no helper program in this build")
 	}
-	root := filepath.Join(tmp, "magpie-helper-"+strconv.Itoa(os.Getuid()))
+	root := filepath.Join(tmp, "sparrow-helper-"+strconv.Itoa(os.Getuid()))
 	if err := ownDir(root); err != nil {
 		return "", err
 	}
 	dir := filepath.Join(root, s[:16])
-	path := filepath.Join(dir, "magpie")
+	path := filepath.Join(dir, "sparrow")
 	if fi, err := os.Lstat(path); err == nil && fi.Mode().IsRegular() && fi.Size() == int64(len(b)) && ownedByMe(fi) {
 		return path, nil
 	}
 	if err := ownDir(dir); err != nil {
 		return "", err
 	}
-	f, err := os.CreateTemp(dir, ".magpie-*")
+	f, err := os.CreateTemp(dir, ".sparrow-*")
 	if err != nil {
 		return "", err
 	}

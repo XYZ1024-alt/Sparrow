@@ -20,7 +20,7 @@ import (
 
 // #9883 (Infinitary, jinpwng on X): a client showing what is left of a
 // model's allowance finds the accounts that serve the model in
-// /v1/magpie/accounts?models=1 and each one's card in /v1/magpie/quotas by
+// /v1/sparrow/accounts?models=1 and each one's card in /v1/sparrow/quotas by
 // its pin. Before, a card named its account by User alone: two keys of
 // one name read the same, and a provider's one key's card named none, so
 // no client could tell whose allowance a card was.
@@ -92,7 +92,7 @@ func TestQuotaCardsNameTheirAccountPin(t *testing.T) {
 	}
 	cards := func(secret string) []card {
 		var out struct{ Data []card }
-		if err := json.Unmarshal(get("/v1/magpie/quotas?kept=1", secret), &out); err != nil {
+		if err := json.Unmarshal(get("/v1/sparrow/quotas?kept=1", secret), &out); err != nil {
 			t.Fatal(err)
 		}
 		return out.Data

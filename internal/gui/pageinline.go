@@ -86,7 +86,7 @@ func inlinePage(html []byte, dir string) (out []byte, hashes []string) {
 	}
 	read := func(ref string) (string, bool) {
 		if ref == pluginBridgePath {
-			return "globalThis.__magpieInlined=1;\n" + string(pageBridgeJS), true
+			return "globalThis.__sparrowInlined=1;\n" + string(pageBridgeJS), true
 		}
 		file, ok := plugin.FileIn(dir, ref)
 		if !ok {

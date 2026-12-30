@@ -32,10 +32,10 @@ const periodHelp = "today, 7d, 30d, all, days picked as YYYY-MM-DD..YYYY-MM-DD (
 
 // Accepted query parameters of each gateway usage read.
 var (
-	// requestsParams are GET /v1/magpie/usage/requests': the page, the
+	// requestsParams are GET /v1/sparrow/usage/requests': the page, the
 	// feed and its stream, and the Requests log's filters
 	requestsParams = []string{"period", "day", "offset", "limit", "cursor", "stream", "route", "model", "agent", "provider", "purpose", "account", "callerKey", "failed", "retried", "q", "via", "computer"}
-	// summaryParams are GET /v1/magpie/usage's: the period, and the
+	// summaryParams are GET /v1/sparrow/usage's: the period, and the
 	// filters a summary can be narrowed by, together (#10921)
 	summaryParams = []string{"period", "agent", "callerKey", "model", "provider", "account", "purpose", "computer"}
 )
@@ -113,7 +113,7 @@ var windowHints = map[string]string{
 	"to":     "use period=YYYY-MM-DD..YYYY-MM-DD",
 	"start":  "use period=YYYY-MM-DD..YYYY-MM-DD",
 	"end":    "use period=YYYY-MM-DD..YYYY-MM-DD",
-	"tz":     "the days are read in this magpie's own time zone",
+	"tz":     "the days are read in this sparrow's own time zone",
 	"key":    "use callerKey=<gateway key id>, or callerKey=none",
 	"agents": "use agent=",
 	"models": "use model=",
@@ -175,9 +175,9 @@ func PeriodParam(q url.Values) (usage.Period, *ParamError) {
 	if p := usage.Period(s); p.Known() {
 		return p, nil
 	}
-	msg := fmt.Sprintf("period %q is not a period magpie reads: it takes %s", s, periodHelp)
+	msg := fmt.Sprintf("period %q is not a period sparrow reads: it takes %s", s, periodHelp)
 	if d, ok := looseWindow(s); ok {
-		msg = fmt.Sprintf("period %q is not a period magpie reads: a rolling window is written period=last:%s; it also takes today, 7d, 30d, all and YYYY-MM-DD..YYYY-MM-DD", s, d)
+		msg = fmt.Sprintf("period %q is not a period sparrow reads: a rolling window is written period=last:%s; it also takes today, 7d, 30d, all and YYYY-MM-DD..YYYY-MM-DD", s, d)
 	}
 	return "", &ParamError{Param: "period", Message: msg}
 }
@@ -235,7 +235,7 @@ func countParam(q url.Values, name string) (int, *ParamError) {
 	return n, nil
 }
 
-// SummaryQuery reads GET /v1/magpie/usage's query: the period it asks for
+// SummaryQuery reads GET /v1/sparrow/usage's query: the period it asks for
 // and the calls it keeps, or the parameter it can't take.
 func SummaryQuery(u *url.URL) (usage.Period, usage.Filter, *ParamError) {
 	q := u.Query()
@@ -249,7 +249,7 @@ func SummaryQuery(u *url.URL) (usage.Period, usage.Filter, *ParamError) {
 	return p, summaryFilter(q), nil
 }
 
-// RequestsQuery is what GET /v1/magpie/usage/requests asks for: the
+// RequestsQuery is what GET /v1/sparrow/usage/requests asks for: the
 // period, the Requests log's filter, and a page's offset and limit.
 type RequestsQuery struct {
 	Period        usage.Period
@@ -257,7 +257,7 @@ type RequestsQuery struct {
 	Offset, Limit int
 }
 
-// ReadRequestsQuery reads GET /v1/magpie/usage/requests' query, or names
+// ReadRequestsQuery reads GET /v1/sparrow/usage/requests' query, or names
 // the parameter it can't take.
 func ReadRequestsQuery(u *url.URL) (RequestsQuery, *ParamError) {
 	q := u.Query()

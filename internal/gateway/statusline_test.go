@@ -159,10 +159,10 @@ func seedKeptPlans(t *testing.T) {
 }
 
 // steven_4422 (Discord): a key held to Claude's models got 403 from the
-// status line while /v1/magpie/limit said {"limited":false}. A held key
+// status line while /v1/sparrow/limit said {"limited":false}. A held key
 // its owner lets see quotas gets the line of what it may use and of
 // nothing else, as text and as JSON; one whose owner hasn't is told how
-// to; /v1/magpie/limit says what holds a key and which providers it is
+// to; /v1/sparrow/limit says what holds a key and which providers it is
 // told; a key held to nothing, and this computer, see every account.
 func TestStatuslineHeldKeyScope(t *testing.T) {
 	fresh(t)
@@ -275,10 +275,10 @@ func TestStatuslineHeldKeyScope(t *testing.T) {
 		}
 	}
 
-	// /v1/magpie/limit agrees
+	// /v1/sparrow/limit agrees
 	limit := func(secret string) map[string]any {
 		t.Helper()
-		code, b := do("/v1/magpie/limit", host, secret)
+		code, b := do("/v1/sparrow/limit", host, secret)
 		var out map[string]any
 		if code != 200 || json.Unmarshal([]byte(b), &out) != nil {
 			t.Fatalf("limit: %d %s", code, b)

@@ -127,7 +127,7 @@ func Note(ctx context.Context, u, method string, start time.Time, status int, er
 		r.Provider = host // a provider being added has no id yet
 	}
 	if r.Provider == "" {
-		r.Provider = "magpie" // never "": the log reads that as turned away
+		r.Provider = "sparrow" // never "": the log reads that as turned away
 	}
 	write(r)
 }
@@ -143,7 +143,7 @@ func NoteResult(ctx context.Context, endpoint string, start time.Time, status in
 	r := Row{Time: start, Kind: m.kind, Provider: m.provider, Account: m.account, Model: m.model,
 		Endpoint: endpoint, Status: status, Millis: time.Since(start).Milliseconds(), Error: errText}
 	if r.Provider == "" {
-		r.Provider = "magpie"
+		r.Provider = "sparrow"
 	}
 	write(r)
 }

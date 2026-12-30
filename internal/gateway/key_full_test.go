@@ -8,10 +8,10 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/access"
 )
 
-// GET /v1/magpie/limit says "full" for a caller that may use all of this
+// GET /v1/sparrow/limit says "full" for a caller that may use all of this
 // magpie, as its owner does: this computer, the sharing key, a key held to
 // nothing. A key that gives someone a part of it is not, whatever the part
-// (starballl on X: a magpie added as a Remote magpie with a full key is the
+// (starballl on X: a magpie added as a Remote sparrow with a full key is the
 // user's own hub, and takes its MCP servers, skills and prompts at once).
 func TestKeyLimitSaysFull(t *testing.T) {
 	codexSignedIn(t, "spare@example.com") // an account to hold a key to
@@ -46,7 +46,7 @@ func TestKeyLimitSaysFull(t *testing.T) {
 	issued := issuedFrom(t, keysCall(h, "POST", KeysPath, fromThere, secrets[7], `{"ttl":"1h"}`))
 
 	full := func(from, secret string) (bool, int, string) {
-		w := keysCall(h, "GET", "/v1/magpie/limit", from, secret, "")
+		w := keysCall(h, "GET", "/v1/sparrow/limit", from, secret, "")
 		var got struct {
 			Full bool `json:"full"`
 		}

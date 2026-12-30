@@ -21,7 +21,7 @@ import (
 
 // ErrQueryBusy is the answer to a page asked for while queryRunning are
 // being worked out and queryWaiting more wait.
-var ErrQueryBusy = errors.New("magpie is working out usage for too many requests at once; ask again in a moment")
+var ErrQueryBusy = errors.New("sparrow is working out usage for too many requests at once; ask again in a moment")
 
 const (
 	queryRunning = 3

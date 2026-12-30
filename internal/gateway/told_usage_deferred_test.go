@@ -59,8 +59,8 @@ func assertAnthropicDeferred(t *testing.T, label string, stream bool, raw string
 	t.Helper()
 	startU, finalU := extractFinalAnthropicUsage(t, stream, raw)
 	if stream && startU != nil {
-		if _, dup := startU["magpie_deferred"]; dup {
-			t.Fatalf("%s anthropic stream: message_start leaked magpie_deferred: %v", label, startU)
+		if _, dup := startU["sparrow_deferred"]; dup {
+			t.Fatalf("%s anthropic stream: message_start leaked sparrow_deferred: %v", label, startU)
 		}
 	}
 	// Context size invariant (Kelivo 1.3.9): input_tokens and cache_* must equal strictly the last call's context.
@@ -71,38 +71,38 @@ func assertAnthropicDeferred(t *testing.T, label string, stream bool, raw string
 		t.Fatalf("%s anthropic stream=%t: told own counts=%v, want in=%d read=%d write=%d out=%d",
 			label, stream, finalU, want.ownInput, want.ownRead, want.ownWrite, want.ownOutput)
 	}
-	rawDef, has := finalU["magpie_deferred"]
+	rawDef, has := finalU["sparrow_deferred"]
 	if !want.hasDeferred {
-		if has || strings.Contains(raw, `"magpie_deferred"`) {
-			t.Fatalf("%s anthropic stream=%t: unexpected magpie_deferred in %s", label, stream, raw)
+		if has || strings.Contains(raw, `"sparrow_deferred"`) {
+			t.Fatalf("%s anthropic stream=%t: unexpected sparrow_deferred in %s", label, stream, raw)
 		}
 		return
 	}
-	if strings.Count(raw, `"magpie_deferred"`) != 1 {
-		t.Fatalf("%s anthropic stream=%t: magpie_deferred count=%d, want 1:\n%s", label, stream, strings.Count(raw, `"magpie_deferred"`), raw)
+	if strings.Count(raw, `"sparrow_deferred"`) != 1 {
+		t.Fatalf("%s anthropic stream=%t: sparrow_deferred count=%d, want 1:\n%s", label, stream, strings.Count(raw, `"sparrow_deferred"`), raw)
 	}
 	d, ok := rawDef.(map[string]any)
 	if !ok {
-		t.Fatalf("%s anthropic stream=%t: missing magpie_deferred in %v", label, stream, finalU)
+		t.Fatalf("%s anthropic stream=%t: missing sparrow_deferred in %v", label, stream, finalU)
 	}
 	if d["input_tokens"] != float64(want.defInput) ||
 		d["cache_read_input_tokens"] != float64(want.defRead) ||
 		d["cache_creation_input_tokens"] != float64(want.defWrite) ||
 		d["output_tokens"] != float64(want.defOutput) {
-		t.Fatalf("%s anthropic stream=%t: magpie_deferred=%v, want in=%d read=%d write=%d out=%d",
+		t.Fatalf("%s anthropic stream=%t: sparrow_deferred=%v, want in=%d read=%d write=%d out=%d",
 			label, stream, d, want.defInput, want.defRead, want.defWrite, want.defOutput)
 	}
 	rawCC, hasCC := d["cache_creation"]
 	if want.defWrite1h == 0 {
 		if hasCC {
-			t.Fatalf("%s anthropic stream=%t: unexpected cache_creation in magpie_deferred when defWrite1h=0: %v", label, stream, rawCC)
+			t.Fatalf("%s anthropic stream=%t: unexpected cache_creation in sparrow_deferred when defWrite1h=0: %v", label, stream, rawCC)
 		}
 	} else {
 		cc, ok := rawCC.(map[string]any)
 		if !ok ||
 			cc["ephemeral_1h_input_tokens"] != float64(want.defWrite1h) ||
 			cc["ephemeral_5m_input_tokens"] != float64(want.defWrite-want.defWrite1h) {
-			t.Fatalf("%s anthropic stream=%t: magpie_deferred.cache_creation=%v, want 5m=%d 1h=%d (full=%v)",
+			t.Fatalf("%s anthropic stream=%t: sparrow_deferred.cache_creation=%v, want 5m=%d 1h=%d (full=%v)",
 				label, stream, rawCC, want.defWrite-want.defWrite1h, want.defWrite1h, d)
 		}
 	}
@@ -134,26 +134,26 @@ func assertChatDeferred(t *testing.T, label string, stream bool, raw string, wan
 		t.Fatalf("%s chat stream=%t: told own counts=%v, want prompt=%d read=%d write=%d out=%d",
 			label, stream, u, wantOwnPrompt, want.ownRead, want.ownWrite, want.ownOutput)
 	}
-	rawDef, has := u["magpie_deferred"]
+	rawDef, has := u["sparrow_deferred"]
 	if !want.hasDeferred {
-		if has || strings.Contains(raw, `"magpie_deferred"`) {
-			t.Fatalf("%s chat stream=%t: unexpected magpie_deferred in %s", label, stream, raw)
+		if has || strings.Contains(raw, `"sparrow_deferred"`) {
+			t.Fatalf("%s chat stream=%t: unexpected sparrow_deferred in %s", label, stream, raw)
 		}
 		return
 	}
-	if strings.Count(raw, `"magpie_deferred"`) != 1 {
-		t.Fatalf("%s chat stream=%t: magpie_deferred count=%d, want 1:\n%s", label, stream, strings.Count(raw, `"magpie_deferred"`), raw)
+	if strings.Count(raw, `"sparrow_deferred"`) != 1 {
+		t.Fatalf("%s chat stream=%t: sparrow_deferred count=%d, want 1:\n%s", label, stream, strings.Count(raw, `"sparrow_deferred"`), raw)
 	}
 	d, ok := rawDef.(map[string]any)
 	if !ok {
-		t.Fatalf("%s chat stream=%t: missing magpie_deferred in %v", label, stream, u)
+		t.Fatalf("%s chat stream=%t: missing sparrow_deferred in %v", label, stream, u)
 	}
 	wantDefPrompt := want.defInput + want.defRead + want.defWrite
 	if d["prompt_tokens"] != float64(wantDefPrompt) ||
 		d["completion_tokens"] != float64(want.defOutput) ||
 		d["cached_tokens"] != float64(want.defRead) ||
 		d["cache_write_tokens"] != float64(want.defWrite) {
-		t.Fatalf("%s chat stream=%t: magpie_deferred=%v, want prompt=%d read=%d write=%d out=%d",
+		t.Fatalf("%s chat stream=%t: sparrow_deferred=%v, want prompt=%d read=%d write=%d out=%d",
 			label, stream, d, wantDefPrompt, want.defRead, want.defWrite, want.defOutput)
 	}
 }
@@ -164,8 +164,8 @@ func assertResponsesDeferred(t *testing.T, label string, stream bool, raw string
 	for _, ev := range events {
 		if ev["type"] != "response.completed" {
 			b, _ := json.Marshal(ev)
-			if strings.Contains(string(b), "magpie_deferred") {
-				t.Fatalf("%s responses stream: non-terminal event %v leaked magpie_deferred", label, ev["type"])
+			if strings.Contains(string(b), "sparrow_deferred") {
+				t.Fatalf("%s responses stream: non-terminal event %v leaked sparrow_deferred", label, ev["type"])
 			}
 		}
 	}
@@ -179,26 +179,26 @@ func assertResponsesDeferred(t *testing.T, label string, stream bool, raw string
 		t.Fatalf("%s responses stream=%t: told own counts=%v, want input=%d read=%d write=%d out=%d",
 			label, stream, u, wantOwnPrompt, want.ownRead, want.ownWrite, want.ownOutput)
 	}
-	rawDef, has := u["magpie_deferred"]
+	rawDef, has := u["sparrow_deferred"]
 	if !want.hasDeferred {
-		if has || strings.Contains(raw, `"magpie_deferred"`) {
-			t.Fatalf("%s responses stream=%t: unexpected magpie_deferred in %s", label, stream, raw)
+		if has || strings.Contains(raw, `"sparrow_deferred"`) {
+			t.Fatalf("%s responses stream=%t: unexpected sparrow_deferred in %s", label, stream, raw)
 		}
 		return
 	}
-	if strings.Count(raw, `"magpie_deferred"`) != 1 {
-		t.Fatalf("%s responses stream=%t: magpie_deferred count=%d, want 1:\n%s", label, stream, strings.Count(raw, `"magpie_deferred"`), raw)
+	if strings.Count(raw, `"sparrow_deferred"`) != 1 {
+		t.Fatalf("%s responses stream=%t: sparrow_deferred count=%d, want 1:\n%s", label, stream, strings.Count(raw, `"sparrow_deferred"`), raw)
 	}
 	d, ok := rawDef.(map[string]any)
 	if !ok {
-		t.Fatalf("%s responses stream=%t: missing magpie_deferred in %v", label, stream, u)
+		t.Fatalf("%s responses stream=%t: missing sparrow_deferred in %v", label, stream, u)
 	}
 	wantDefPrompt := want.defInput + want.defRead + want.defWrite
 	if d["input_tokens"] != float64(wantDefPrompt) ||
 		d["output_tokens"] != float64(want.defOutput) ||
 		d["cached_tokens"] != float64(want.defRead) ||
 		d["cache_write_tokens"] != float64(want.defWrite) {
-		t.Fatalf("%s responses stream=%t: magpie_deferred=%v, want input=%d read=%d write=%d out=%d",
+		t.Fatalf("%s responses stream=%t: sparrow_deferred=%v, want input=%d read=%d write=%d out=%d",
 			label, stream, d, wantDefPrompt, want.defRead, want.defWrite, want.defOutput)
 	}
 }
@@ -326,7 +326,7 @@ done
 		}
 	}
 
-	// Lossless round-trip of Anthropic magpie_deferred 1h cache writes through aUsage.
+	// Lossless round-trip of Anthropic sparrow_deferred 1h cache writes through aUsage.
 	u1h := Usage{Input: 14, CacheRead: 150, CacheWrite: 5, Output: 32,
 		Deferred: &Usage{Input: 10, CacheRead: 100, CacheWrite: 50, CacheWrite1h: 30}}
 	ab, err := json.Marshal(u1h.anthropic())
@@ -343,8 +343,8 @@ done
 	}
 }
 
-// Source 2: agy-cli Anthropic plugin reporting magpie_deferred (passthrough on
-// Anthropic without duplicating magpie_deferred, and translated on Anthropic,
+// Source 2: agy-cli Anthropic plugin reporting sparrow_deferred (passthrough on
+// Anthropic without duplicating sparrow_deferred, and translated on Anthropic,
 // Chat and Responses), streamed and whole, plus omitted when absent (#9584).
 func TestDeferredToldFromAgyPluginAllFormats(t *testing.T) {
 	bun := testenv.Bun(t)
@@ -363,7 +363,7 @@ func TestDeferredToldFromAgyPluginAllFormats(t *testing.T) {
 		_ = json.Unmarshal(b, &q)
 		defField := ""
 		if withDef.Load() {
-			defField = `,"magpie_deferred":{"input_tokens":9412,"cache_read_input_tokens":500,"cache_creation_input_tokens":30,"output_tokens":90}`
+			defField = `,"sparrow_deferred":{"input_tokens":9412,"cache_read_input_tokens":500,"cache_creation_input_tokens":30,"output_tokens":90}`
 		}
 		usageJSON := `{"input_tokens":3133,"cache_read_input_tokens":7177,"cache_creation_input_tokens":40,"output_tokens":331` + defField + `}`
 		if q.Stream {
@@ -414,4 +414,4 @@ func TestDeferredToldFromAgyPluginAllFormats(t *testing.T) {
 
 // Source 3: magpie's own searchRounds across all 3 inbound formats (Anthropic,
 // Chat, Responses), streamed and whole, plus omitted when no search round ran
-// (#9584). Also checks rUsage lossless round-trip of magpie_deferred.
+// (#9584). Also checks rUsage lossless round-trip of sparrow_deferred.

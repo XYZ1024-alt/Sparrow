@@ -81,9 +81,9 @@ func PatternTooSlow(p string) bool {
 // patternScopeOf is pattern p without its "free:" and "magpie/", as
 // CleanPattern reads it.
 func patternScopeOf(p string) string {
-	p = strings.TrimPrefix(strings.TrimSpace(p), "magpie/")
+	p = strings.TrimPrefix(strings.TrimSpace(p), "sparrow/")
 	if scope, ok := strings.CutPrefix(p, FreePrefix); ok {
-		p = strings.TrimPrefix(strings.TrimSpace(scope), "magpie/")
+		p = strings.TrimPrefix(strings.TrimSpace(scope), "sparrow/")
 	}
 	return p
 }

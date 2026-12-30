@@ -175,7 +175,7 @@
 .rt-accts li.rt-sub em { flex: 1 0 100%; min-width: 0; white-space: normal; padding-left: 21px; }
 .rt-accts li.rt-sub:focus { outline: none; }
 .rt-accts li.rt-sub:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
-/* a Remote magpie's own routing, hung under its seat (client.js
+/* a Remote sparrow's own routing, hung under its seat (client.js
    farLines): its group's heading folds, the lines under it are read only.
    Read after the seat was drawn, they come in rather than appear */
 .rt-accts li.rt-far:not(.rt-farhead) { cursor: default; }
@@ -394,7 +394,7 @@
 .rt-steps li.aside::before { background: none; border: 1px solid var(--muted); width: 4px; height: 4px; }
 .rt-steps li.ok::before { background: var(--green); }
 .rt-steps li.bad::before { background: var(--red); -webkit-mask: var(--x-mark) center / contain no-repeat; mask: var(--x-mark) center / contain no-repeat; border-radius: 0; transform: scale(1.5); }
-/* a Remote magpie's own routing of a try, unfolded under its line: the
+/* a Remote sparrow's own routing of a try, unfolded under its line: the
    same steps, a step in */
 .rt-steps .rt-there { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
 .rt-steps .rt-there[hidden] { display: none; }
@@ -1579,7 +1579,7 @@ body:not(.side-nav) #view-groups .rt-gedit > .ehead { top: calc(var(--rt-ghead, 
    and its two gaps leave at most (50% - (40px + 2 × 38px) / 2), so magpie
    stands one gap past the agents as the providers stand one gap past it,
    and the providers get the rest (Will, #feedback: short agents had wires
-   three times the providers' while "Remote Magpie (…)" was cut). */
+   three times the providers' while "Remote Sparrow (…)" was cut). */
 .pr-stage { position: relative; display: grid; grid-template-columns: minmax(0, max-content) 40px minmax(calc(50% - 58px), 1fr); column-gap: 38px; align-items: center; height: 104px; padding: 0 10px; border-radius: 11px; background: var(--card); box-shadow: var(--card-edge); overflow: hidden; }
 .ps-wires, .ps-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .ps-wire { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; transition: stroke .25s; }

@@ -25,7 +25,7 @@ import (
 )
 
 // The Usage page's JSON is built in usageapi, which the gateway's
-// /v1/magpie/usage answers from too.
+// /v1/sparrow/usage answers from too.
 type (
 	usageGroup = usageapi.Group
 	usageJSON  = usageapi.Usage
@@ -464,7 +464,7 @@ func usageRoutes(mux *http.ServeMux, w Windows) {
 			ctx = provider.Asked(ctx)
 		}
 		// its cards are looked at now, and it asks again while a read is
-		// under way (X-Magpie-Reading)
+		// under way (X-Sparrow-Reading)
 		provider.UsageSeen()
 		ctx, cancel := context.WithTimeout(provider.InParts(ctx), 12*time.Second)
 		defer cancel()
@@ -499,7 +499,7 @@ func usageRoutes(mux *http.ServeMux, w Windows) {
 		// an account's card may be the stale copy a read under way will
 		// replace: the page asks again until it has landed (#959)
 		if provider.SubscriptionUsageReading() {
-			rw.Header().Set("X-Magpie-Reading", "1")
+			rw.Header().Set("X-Sparrow-Reading", "1")
 		}
 		writeJSON(rw, qs)
 	})

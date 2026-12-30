@@ -17,7 +17,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// A request one magpie passes on to another computer's (a Remote magpie
+// A request one magpie passes on to another computer's (a Remote sparrow
 // provider) is recorded there as the agent's that made it, by the computer
 // it came through, not as "magpie"'s (Jorben on Discord). The names go in
 // headers of magpie's own, which a vendor never sees, and which a request
@@ -29,7 +29,7 @@ func TestRemoteMagpieAgent(t *testing.T) {
 		io.Copy(io.Discard, r.Body)
 		mu.Lock()
 		for k := range r.Header {
-			if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+			if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 				leaked = append(leaked, k)
 			}
 		}
@@ -137,11 +137,11 @@ func TestLastSeenNotVia(t *testing.T) {
 	}
 }
 
-// #10790: a real Remote magpie pair forwards X-Magpie-Via-ID even when
+// #10790: a real Remote sparrow pair forwards X-Sparrow-Via-ID even when
 // hostName() is empty (so Via falls back to the caller's IP address) and
 // the sender's display name contains spaces; once the sender's shared day is
 // kept, the serving magpie deduplicates its IP-Via row without leaking
-// X-Magpie-Via-ID to the vendor.
+// X-Sparrow-Via-ID to the vendor.
 func TestRemoteMagpieViaIDAndIPFallback(t *testing.T) {
 	var mu sync.Mutex
 	var leaked []string
@@ -149,7 +149,7 @@ func TestRemoteMagpieViaIDAndIPFallback(t *testing.T) {
 		io.Copy(io.Discard, r.Body)
 		mu.Lock()
 		for k := range r.Header {
-			if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+			if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 				leaked = append(leaked, k)
 			}
 		}
@@ -166,7 +166,7 @@ func TestRemoteMagpieViaIDAndIPFallback(t *testing.T) {
 	t.Cleanup(up.Close)
 
 	// Force hostName() == "" and give this computer a hand-set name with a space
-	// so X-Magpie-Via is omitted and the remote falls back to caller IP.
+	// so X-Sparrow-Via is omitted and the remote falls back to caller IP.
 	oldHost := hostName
 	hostName = func() string { return "" }
 	t.Cleanup(func() { hostName = oldHost })

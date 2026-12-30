@@ -27,7 +27,7 @@ import (
 // matched afterwards.
 
 // ocGatewayProvider is whether an OpenCode provider id is magpie's gateway.
-func ocGatewayProvider(id string) bool { return id == "magpie" || id == "dial" }
+func ocGatewayProvider(id string) bool { return id == "sparrow" || id == "dial" }
 
 // ocCallList is the last listing of OpenCode's database, kept while the
 // database and its WAL are as they were.

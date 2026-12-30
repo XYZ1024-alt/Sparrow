@@ -352,12 +352,12 @@ export const FakePlugin = async ({ client, magpie }) => ({
         // where magpie said the agent works, as the plugin read it; its own
         // headers go on too, as a plugin that sends on what it got sends
         // them, for the host to take off
-        for (const k of ["x-magpie-work-dir", "x-magpie-work-git", "x-magpie-fallback", "x-magpie-session", "x-magpie-subagent", "x-magpie-parent-subagent", "x-magpie-effort", "x-magpie-caller-agent", "x-magpie-caller-name", "x-magpie-caller-via", "x-magpie-caller-elsewhere", "x-magpie-caller-api"]) if (h.has(k)) h.set("x-saw-" + k.slice(9), h.get(k))
+        for (const k of ["x-sparrow-work-dir", "x-sparrow-work-git", "x-sparrow-fallback", "x-sparrow-session", "x-sparrow-subagent", "x-sparrow-parent-subagent", "x-sparrow-effort", "x-sparrow-caller-agent", "x-sparrow-caller-name", "x-sparrow-caller-via", "x-sparrow-caller-elsewhere", "x-sparrow-caller-api"]) if (h.has(k)) h.set("x-saw-" + k.slice(10), h.get(k))
         // $FAKE_QUEUE: that model is queued at the vendor, as Qoder's free
         // models are: waited out (here until magpie gives up) unless magpie
         // said it needn't be, then said at once with the queue's 503
         if (process.env.FAKE_QUEUE && typeof init.body === "string" && JSON.parse(init.body).model === process.env.FAKE_QUEUE) {
-          if (h.get("x-magpie-fallback") === "1") {
+          if (h.get("x-sparrow-fallback") === "1") {
             return new Response(JSON.stringify({ error: { message: `FakeCo queued the request for ${process.env.FAKE_QUEUE}; try again in 30s`, type: "queued" } }), { status: 503, headers: { "content-type": "application/json", "retry-after": "30" } })
           }
           await new Promise((_, no) => {
@@ -372,13 +372,13 @@ export const FakePlugin = async ({ client, magpie }) => ({
         if (process.env.FAKE_PIN_OFF) {
           const [pid] = process.env.FAKE_PIN_OFF.split("/")
           const base = "http://" + process.env.SPARROW_ADDR
-          const { data } = await (await fetch(base + "/v1/magpie/accounts?provider=" + pid)).json()
+          const { data } = await (await fetch(base + "/v1/sparrow/accounts?provider=" + pid)).json()
           const off = data.find((a) => !a.on)
           if (!off) return new Response(JSON.stringify({ error: { message: "FakeCo: none of " + pid + " is off" } }), { status: 404, headers: { "content-type": "application/json" } })
           return fetch(base + "/v1/chat/completions", {
             method: "POST",
             signal: init.signal,
-            headers: { authorization: "Bearer magpie", "content-type": "application/json", "x-magpie-account": encodeURIComponent(off.pin) },
+            headers: { authorization: "Bearer sparrow", "content-type": "application/json", "x-sparrow-account": encodeURIComponent(off.pin) },
             body: JSON.stringify({ ...JSON.parse(init.body), model: process.env.FAKE_PIN_OFF }),
           })
         }

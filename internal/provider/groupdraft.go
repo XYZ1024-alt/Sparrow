@@ -126,7 +126,7 @@ func cutDraftModels(ms []rated, text string) []rated {
 }
 
 // draftSystem is what the model is told a group is and how to answer.
-const draftSystem = `You make a routing group for magpie, a local LLM gateway. An agent (Claude Code, Codex, …) picks the group as if it were one model; magpie sends each request to one of the group's members.
+const draftSystem = `You make a routing group for sparrow, a local LLM gateway. An agent (Claude Code, Codex, …) picks the group as if it were one model; sparrow sends each request to one of the group's members.
 
 How a group routes:
 - "members": the models, in order. The first is the default; when one fails (rate limit, quota used up, error) the next is asked, so the agent never sees the error.
@@ -292,7 +292,7 @@ func readDraftAnswer(answer string) (DraftAnswer, error) {
 // members), a name and id no group has, the user's zone on a rule's hours,
 // then CheckGroup.
 func groupOfDraft(a DraftAnswer, ask DraftAsk, known, classifiers map[string]bool, groups []Group) (Group, error) {
-	clean := func(id string) string { return strings.TrimPrefix(strings.TrimSpace(id), "magpie/") }
+	clean := func(id string) string { return strings.TrimPrefix(strings.TrimSpace(id), "sparrow/") }
 	var unknown, deciding []string
 	check := func(id string) {
 		base, _ := memberEffortIn(nil, id)
@@ -423,7 +423,7 @@ func DraftGroup(ctx context.Context, ask DraftAsk, model func(ctx context.Contex
 		if err == nil {
 			roles := map[string]string{}
 			for k, v := range a.Roles {
-				if k = strings.TrimPrefix(strings.TrimSpace(k), "magpie/"); slices.Contains(g.Members, k) && strings.TrimSpace(v) != "" {
+				if k = strings.TrimPrefix(strings.TrimSpace(k), "sparrow/"); slices.Contains(g.Members, k) && strings.TrimSpace(v) != "" {
 					roles[k] = strings.TrimSpace(v)
 				}
 			}
@@ -435,7 +435,7 @@ func DraftGroup(ctx context.Context, ask DraftAsk, model func(ctx context.Contex
 			return Draft{}, ctx.Err()
 		}
 		user = draftUser(ask, ms, ds, missing, groups) + "\n\nYour answer was:\n" + strings.TrimSpace(answer) +
-			"\n\nmagpie refused it: " + err.Error() + "\nAnswer again with the whole JSON object, fixed."
+			"\n\nsparrow refused it: " + err.Error() + "\nAnswer again with the whole JSON object, fixed."
 	}
 	if errors.Is(why, errDraftEmpty) {
 		// nothing of the group was refused: what helps is another model

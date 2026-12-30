@@ -56,7 +56,7 @@ func dshCompactTo(r *http.Request, agent, kind, asked string) string {
 // gateway key's to use; "" when it can.
 func compactRefused(r *http.Request, to string) string {
 	if _, off := idOff(to); off {
-		return "it is disabled in magpie"
+		return "it is disabled in sparrow"
 	}
 	if w := provider.Unserved(to); w != "" {
 		return w

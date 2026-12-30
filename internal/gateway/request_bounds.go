@@ -12,10 +12,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/klauspost/compress/zstd"
 	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/shelf"
+	"github.com/klauspost/compress/zstd"
 )
 
 // Bound a single body and its read time without limiting how long a client
@@ -176,7 +176,7 @@ func decodedBody(r *http.Request) (io.ReadCloser, error) {
 		// only one keptBodyRequests found for this request
 		dict := dictOf(r.Context())
 		if dict == nil {
-			return nil, fmt.Errorf("%w: magpie can't read a %q body; send it as identity, gzip or zstd", errBodyEncoding, enc)
+			return nil, fmt.Errorf("%w: sparrow can't read a %q body; send it as identity, gzip or zstd", errBodyEncoding, enc)
 		}
 		d, err := dczReader(r.Body, dict)
 		if err != nil {
@@ -190,7 +190,7 @@ func decodedBody(r *http.Request) (io.ReadCloser, error) {
 		}
 		rd = g
 	default:
-		return nil, fmt.Errorf("%w: magpie can't read a %q body; send it as identity, gzip or zstd", errBodyEncoding, enc)
+		return nil, fmt.Errorf("%w: sparrow can't read a %q body; send it as identity, gzip or zstd", errBodyEncoding, enc)
 	}
 	r.Header.Del("Content-Encoding")
 	return rd, nil
@@ -401,7 +401,7 @@ func readSized(r io.Reader, declared int64) ([]byte, error) {
 // and a bare "Payload Too Large" read as the model's or the vendor's
 // (#1422). writeError adds what to do about it.
 func overLimit(limit int64) error {
-	return fmt.Errorf("request body is over magpie's gateway limit of %s (decoded); the provider was not asked", sizeWord(limit))
+	return fmt.Errorf("request body is over sparrow's gateway limit of %s (decoded); the provider was not asked", sizeWord(limit))
 }
 
 // sizeWord is a byte count in MB, or in KB or bytes when it is smaller,

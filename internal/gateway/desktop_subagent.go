@@ -35,7 +35,7 @@ func desktopSubagentPick(r *http.Request, agent, named, resolved string, body []
 	}
 	pick := &SubagentPick{Asked: named, To: to}
 	if _, off := idOff(to); off {
-		pick.Kept = "it is disabled in magpie"
+		pick.Kept = "it is disabled in sparrow"
 		return pick
 	}
 	if why := provider.DesktopSubagentUnserved(to); why != "" {

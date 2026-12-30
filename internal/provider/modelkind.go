@@ -173,7 +173,7 @@ func setModelKind(ref, kind string) (bool, error) {
 			return false, errors.New(p.ID + " makes images, videos and speech only as its own API does: none of its models can be said to make them")
 		}
 		if !p.hasKindable(model) {
-			return false, fmt.Errorf("%s has no model %s (magpie provider %s lists them)", p.ID, model, p.ID)
+			return false, fmt.Errorf("%s has no model %s (sparrow provider %s lists them)", p.ID, model, p.ID)
 		}
 	}
 	s := settings.Load()

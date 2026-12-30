@@ -95,11 +95,11 @@ type modelJSON struct {
 	// for one magpie doesn't know: the editor draws its models by maker
 	// (modelorder.js; WJaunita45604 on X)
 	Maker string `json:"maker,omitempty"`
-	// Route: one of a Remote magpie's routing groups, as its list said
+	// Route: one of a Remote sparrow's routing groups, as its list said
 	// (catalog.Model.RoutingGroup), which the editor draws first under
 	// Routing groups, not by a maker its name looks like (maohy915 on X)
 	Route bool `json:"route,omitempty"`
-	// Local: a server on a computer of the Remote magpie's user runs it
+	// Local: a server on a computer of the Remote sparrow's user runs it
 	// there, as its list said (catalog.Model.Local), which the editor
 	// draws after the routing groups under that server's name (By), not
 	// among the makers (maohy915 on X)
@@ -163,7 +163,7 @@ type modelJSON struct {
 	Price *catalog.Price `json:"price,omitempty"`
 	List  *catalog.Price `json:"list,omitempty"`
 	// RemoteList says the list price is what the other magpie counts the
-	// model at, as its list told (a Remote magpie's), not models.dev's
+	// model at, as its list told (a Remote sparrow's), not models.dev's
 	RemoteList bool `json:"remoteList,omitempty"`
 	// PeakHours, for a list price with peak hours, says whether now is in
 	// them and when that next changes, holidays counted here so the GUI
@@ -280,7 +280,7 @@ type providerJSON struct {
 	TakesHTTP1 bool `json:"takesHTTP1"`
 	// the client certificate, its key and the server CA it is reached
 	// with (provider.ClientCert, #5596), as shown; TakesClientCert: it
-	// may have them, being the user's own or Remote magpie
+	// may have them, being the user's own or Remote sparrow
 	ClientCert      string `json:"clientCert,omitempty"`
 	ClientKey       string `json:"clientKey,omitempty"`
 	ServerCA        string `json:"serverCA,omitempty"`
@@ -292,7 +292,7 @@ type providerJSON struct {
 	// TakesResolve: it may have them
 	Resolve      map[string][]string `json:"resolve,omitempty"`
 	TakesResolve bool                `json:"takesResolve,omitempty"`
-	// Addresses: a Remote magpie's other addresses, or a custom
+	// Addresses: a Remote sparrow's other addresses, or a custom
 	// provider's backup base URLs (provider.Addresses); TakesAddresses:
 	// it may have them
 	Addresses      []string `json:"addresses,omitempty"`
@@ -327,7 +327,7 @@ type providerJSON struct {
 	RetryCount *int   `json:"retryCount,omitempty"`
 	RetryCodes string `json:"retryCodes,omitempty"`
 	PassCodes  string `json:"passCodes,omitempty"`
-	// a Remote magpie's models named by the provider serving each there
+	// a Remote sparrow's models named by the provider serving each there
 	// (provider.UpstreamProviders, lcc580 on X)
 	UpstreamProviders bool `json:"upstreamProviders,omitempty"`
 	// DeepSeek's own API sent an agent's images inline on every turn, not
@@ -615,7 +615,7 @@ type providerJSON struct {
 	// AgyWait: the switch AutoSwitch waits to make until agy and the
 	// Antigravity app have quit (provider.AgyWaiting)
 	AgyWait *provider.AgyWait `json:"agyWait,omitempty"`
-	// Self: a Remote magpie that turned out to be this magpie (sync
+	// Self: a Remote sparrow that turned out to be this magpie (sync
 	// brought it from the computer that uses this one), left out of
 	// routing unless KeepSelf (provider.Provider.SelfAnswered)
 	Self     bool `json:"self,omitempty"`
@@ -623,10 +623,10 @@ type providerJSON struct {
 	// ThisDevice: kept on this computer, out of sync: marked so, or on its
 	// loopback (provider.Provider.OnThisDevice)
 	ThisDevice bool `json:"thisDevice,omitempty"`
-	// LibraryMCP: a Remote magpie whose router is a Library server, or
+	// LibraryMCP: a Remote sparrow whose router is a Library server, or
 	// is to be one (library.RemoteMCPOn)
 	LibraryMCP bool `json:"libraryMCP,omitempty"`
-	// LibraryShared: a Remote magpie whose Library's skills and prompts
+	// LibraryShared: a Remote sparrow whose Library's skills and prompts
 	// are used here (library.BorrowedOn), and LibraryNote what its last
 	// read said went wrong or was left as the user's (KoiLx0 on X)
 	LibraryShared bool   `json:"libraryShared,omitempty"`
@@ -636,13 +636,13 @@ type providerJSON struct {
 	// Bring back (library.TakenOut, Blues on Discord)
 	LibraryTakenOut  []string `json:"libraryTakenOut,omitempty"`
 	LibraryTakenSets int      `json:"libraryTakenSets,omitempty"`
-	// ConnectAgents: a Remote magpie whose connected agents are
+	// ConnectAgents: a Remote sparrow whose connected agents are
 	// connected here too, those installed here (agent.ConnectsAgents)
 	ConnectAgents bool `json:"connectAgents,omitempty"`
-	// ReportAgents: a Remote magpie told this computer's agents, for its
+	// ReportAgents: a Remote sparrow told this computer's agents, for its
 	// Agents page (agent.ReportsAgents)
 	ReportAgents bool `json:"reportAgents,omitempty"`
-	// RemoteUpdate: a Remote magpie's word on its last ask to follow
+	// RemoteUpdate: a Remote sparrow's word on its last ask to follow
 	// this magpie's version (remoteUpdateNote)
 	RemoteUpdate *remoteUpdateJSON `json:"remoteUpdate,omitempty"`
 	// CapStop and CapCareful: how its accounts end at their caps
@@ -1333,7 +1333,7 @@ type providersJSON struct {
 	// Placed names the region of its preset a provider saved was moved to,
 	// its key refused where it was and taken there (MoveToKeyPlace).
 	Placed string `json:"placed,omitempty"`
-	// Unreached is a Remote magpie just saved that this computer couldn't
+	// Unreached is a Remote sparrow just saved that this computer couldn't
 	// connect to, and how (provider.RemoteReachOf), for the page to say
 	// what to check on its computer.
 	Unreached *provider.RemoteReach `json:"unreached,omitempty"`
@@ -2732,7 +2732,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 			// Resolve is the connect addresses of its hosts
 			// (provider.Resolve); left out keeps what it had
 			Resolve *map[string][]string `json:"resolve"`
-			// Addresses are a Remote magpie's other addresses, or a
+			// Addresses are a Remote sparrow's other addresses, or a
 			// custom provider's backup base URLs (provider.Addresses);
 			// left out keeps what it had
 			Addresses *[]string `json:"addresses"`
@@ -2774,7 +2774,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 			// NoBalanceProbe turns off the look for a relay's balance query;
 			// a save that leaves it out keeps it
 			NoBalanceProbe *bool `json:"noBalanceProbe"`
-			// UpstreamProviders, on a Remote magpie, names its models by the
+			// UpstreamProviders, on a Remote sparrow, names its models by the
 			// provider serving each there; a save that leaves it out keeps it
 			UpstreamProviders *bool `json:"upstreamProviders"`
 			// ImageFilesOff is whether DeepSeek's own API is sent an
@@ -2878,7 +2878,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 			ClearSessionToken bool `json:"clearSessionToken"`
 			// From is the id the provider had: another is a rename
 			From string `json:"from"`
-			// LibraryMCP, on a Remote magpie, is its editor's switch: its
+			// LibraryMCP, on a Remote sparrow, is its editor's switch: its
 			// router a Library server (library.SetRemoteMCP); left out,
 			// it stays as it is
 			LibraryMCP *bool `json:"libraryMCP"`
@@ -2890,14 +2890,14 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 			// QuotaGroups are a custom provider's named allowances
 			// (quotagroups.js), [] for none; left out, they are kept
 			QuotaGroups *[]provider.QuotaGroup `json:"quotaGroups"`
-			// LibraryShared, on a Remote magpie, is the switch for its
+			// LibraryShared, on a Remote sparrow, is the switch for its
 			// Library's skills and prompts (library.SetBorrow)
 			LibraryShared *bool `json:"libraryShared"`
-			// ConnectAgents, on a Remote magpie, is the switch that
+			// ConnectAgents, on a Remote sparrow, is the switch that
 			// connects here the agents it has connected
 			// (agent.SetConnectAgents)
 			ConnectAgents *bool `json:"connectAgents"`
-			// ReportAgents, on a Remote magpie, is the switch that tells
+			// ReportAgents, on a Remote sparrow, is the switch that tells
 			// it this computer's agents (agent.SetReportAgents)
 			ReportAgents *bool `json:"reportAgents"`
 			// CopyOf, with New, is the provider the new one is a copy of
@@ -3107,7 +3107,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 		}
 		var agyMoved []provider.ImportedAccount
 		var placed string // the name of the region a saved provider was moved to, its key being that place's
-		// a Remote magpie saved that this computer couldn't connect to
+		// a Remote sparrow saved that this computer couldn't connect to
 		var unreached *provider.RemoteReach
 		switch r.PathValue("action") {
 		case "show":
@@ -3986,7 +3986,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 				}
 				if old == nil || old.Key != p.Key {
 					if _, err := p.FetchNewKeys(ctx, had); err != nil {
-						// a Remote magpie this computer couldn't connect
+						// a Remote sparrow this computer couldn't connect
 						// to is saved all the same, and the page says
 						// what to check on its computer (remote_reach.go;
 						// EKvan on Discord)
@@ -4291,7 +4291,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 			}
 
 		case "keepself":
-			// a Remote magpie that is this magpie, used anyway or left out
+			// a Remote sparrow that is this magpie, used anyway or left out
 			// (hanslin1666 on Discord)
 			if err := provider.SetKeepSelf(in.ID, in.KeepSelf); err != nil {
 				fail(rw, err)
@@ -4574,7 +4574,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 				return
 			}
 		case "pushlook", "pushupdate":
-			// a Remote magpie's update pushed from here (KaCli on Discord,
+			// a Remote sparrow's update pushed from here (KaCli on Discord,
 			// provider.PushRemoteUpdate): pushlook is whether it is behind
 			// and can take one, pushupdate the push
 			p, err := provider.Find(in.ID)
@@ -4706,7 +4706,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 			ctx, keys := provider.CountKeysRead(ctx)
 			ms, dropped, err := ask.Refetch(ctx)
 			if err != nil {
-				// a Remote magpie not connected to: what to check there
+				// a Remote sparrow not connected to: what to check there
 				fail(rw, provider.WithRemoteReachHint(ask, err))
 				return
 			}
@@ -4770,7 +4770,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 		// Usage page does
 		read, more := provider.LoginUsageParts(ctx, agent)
 		if more {
-			rw.Header().Set("X-Magpie-Reading", "1")
+			rw.Header().Set("X-Sparrow-Reading", "1")
 		}
 		// each named as the user named its account, as the Usage page does
 		writeJSON(rw, provider.NamedBy(provider.LoginCheckins(agent, provider.WithWindowStartsOf(provider.WithCapped(read), usage.Clock()))))
@@ -5176,7 +5176,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 		stamp := time.Now().Format("2006-01-02")
 		if in.Format == provider.ExportCLIProxy {
 			// one file an account, in a folder of their own
-			base := filepath.Join(dir, "magpie-cliproxyapi-"+in.Agent+"-"+stamp)
+			base := filepath.Join(dir, "sparrow-cliproxyapi-"+in.Agent+"-"+stamp)
 			dir = base
 			for i := 2; ; i++ {
 				if _, err := os.Stat(dir); err != nil {
@@ -5185,7 +5185,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 				dir = fmt.Sprintf("%s-%d", base, i)
 			}
 		} else {
-			res.Files[0].Name = "magpie-sub2api-" + in.Agent + "-" + stamp + ".json"
+			res.Files[0].Name = "sparrow-sub2api-" + in.Agent + "-" + stamp + ".json"
 		}
 		paths, err := provider.WriteExport(res, dir)
 		if err != nil {
@@ -5595,7 +5595,7 @@ func typed(p, in provider.Provider, decisions, proxy *string, insecureTLS, http1
 
 // withCerts is p with the client certificate, key and server CA a save
 // or an unsaved test typed (#5596; the connect addresses, Resolve, and a
-// Remote magpie's other addresses with them), each one left out kept from old (nil:
+// Remote sparrow's other addresses with them), each one left out kept from old (nil:
 // none); a ~ is taken as home, as a save keeps it, so an unsaved test
 // reads the same files.
 func withCerts(p provider.Provider, old *provider.Provider, cert, key, ca, pin *string, resolve *map[string][]string, addrs *[]string) provider.Provider {
@@ -5830,7 +5830,7 @@ func withdrawnLines() []withdrawnJSON {
 	return out
 }
 
-// remoteLibraryRead reads the Library of the Remote magpie id, its "Use
+// remoteLibraryRead reads the Library of the Remote sparrow id, its "Use
 // its skills and prompts" switch just turned on; a variable for the tests.
 
 // agentChoiceJSON is an account or key an agent may be set to use

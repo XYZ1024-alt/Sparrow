@@ -36,7 +36,7 @@ func Restore(ps []Provider) (added, replaced int, err error) {
 	}
 	for _, p := range ps {
 		p.IconURL = ""
-		if p.ID == "" || p.ID != Slug(p.ID) || p.ID == "magpie" {
+		if p.ID == "" || p.ID != Slug(p.ID) || p.ID == "sparrow" {
 			continue
 		}
 		i := -1
@@ -109,7 +109,7 @@ func RestoreGroups(gs []Group) error {
 // keys keeps the keys it has here, and an access key or balance token it
 // came without is kept too (KeepSecrets). Which account an agent is kept
 // signed in to (KeepLogin, KeepLoginAs, SwitchOnly, AutoSwitch, SwitchNext, Isolated), whether its app is
-// restarted to follow (RestartApp), and whether a Remote magpie that is
+// restarted to follow (RestartApp), and whether a Remote sparrow that is
 // this magpie is used anyway (KeepSelf), is this computer's own:
 // one person signs in to a personal account at home and a work account at
 // the office, and sync set each computer to the other's every day. A
@@ -136,7 +136,7 @@ func mirror(ps []Provider, gs []Group, settingsHere bool) error {
 	out := []Provider{}
 	for _, p := range ps {
 		p.IconURL = ""
-		if p.ID == "" || p.ID != Slug(p.ID) || p.ID == "magpie" {
+		if p.ID == "" || p.ID != Slug(p.ID) || p.ID == "sparrow" {
 			continue
 		}
 		// a provider kept on this computer isn't replaced by another

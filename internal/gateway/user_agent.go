@@ -9,7 +9,7 @@ import (
 )
 
 // magpieUA is the User-Agent magpie's requests go to a vendor with.
-func magpieUA() string { return "magpie/" + Version }
+func magpieUA() string { return "sparrow/" + Version }
 
 // userAgentFor is the User-Agent a request to p goes with, ua being the
 // one the request came to magpie with: the agent's own, as it sent it,
@@ -33,7 +33,7 @@ func userAgentFor(p provider.Provider, ua string) string {
 // agent it draws for before its own (claude-code/2.1.0 magpie-image/1)
 // from what the agent told it, not from a User-Agent the agent sent.
 func magpiesOwn(ua string) bool {
-	return strings.HasPrefix(ua, "magpie/") || strings.HasPrefix(ua, "magpie-") || strings.HasSuffix(ua, " "+DrawAgent)
+	return strings.HasPrefix(ua, "sparrow/") || strings.HasPrefix(ua, "sparrow-") || strings.HasSuffix(ua, " "+DrawAgent)
 }
 
 // callerUA is the User-Agent the request ctx is for came with (withCaller),
@@ -61,7 +61,7 @@ func stampUA(ctx context.Context, p provider.Provider, h http.Header) {
 // here (magpie-router/1, …) keep theirs.
 func agentUA(ctx context.Context, in http.Header) string {
 	ua := in.Get("User-Agent")
-	if c, ok := ctx.Value(callerCtx{}).(caller); ok && c.relayed && strings.HasPrefix(ua, "magpie/") {
+	if c, ok := ctx.Value(callerCtx{}).(caller); ok && c.relayed && strings.HasPrefix(ua, "sparrow/") {
 		return c.ua
 	}
 	return ua

@@ -10,7 +10,7 @@ import (
 
 // A read-only gateway key (access.Key.ReadOnly) reads this magpie's stats
 // and uses nothing (Steven on Discord: an ESP32 desk display polling
-// /v1/magpie/quotas and /v1/magpie/usage every 15s, its key kept in the
+// /v1/sparrow/quotas and /v1/sparrow/usage every 15s, its key kept in the
 // device's flash, which had to be a key that could spend every account).
 // It is answered the routes below alone, by the pattern the request is
 // routed to, so a route added later is refused it until it is put here:
@@ -26,11 +26,11 @@ import (
 // joe21_eee's display, #3387). None of these routes tells a gateway
 // key's secret.
 var readOnlyRoutes = map[string]bool{
-	"GET /{$}":                      true,
-	"GET /v1":                       true,
-	"GET /v1/{$}":                   true,
-	"GET /v1/magpie/quotas":         true,
-	"GET /v1/magpie/quotas/history": true,
+	"GET /{$}":                       true,
+	"GET /v1":                        true,
+	"GET /v1/{$}":                    true,
+	"GET /v1/sparrow/quotas":         true,
+	"GET /v1/sparrow/quotas/history": true,
 	// the quotas as CLIProxyAPI's management API tells them, an
 	// api-call answered from them and sent on nowhere (cliproxy_mgmt.go)
 	mgmtAuthFilesPattern:              true,
@@ -39,14 +39,14 @@ var readOnlyRoutes = map[string]bool{
 	"GET " + StatuslinePath:           true,
 	"POST " + StatuslinePath:          true,
 	"GET " + provider.RemoteCardsPath: true,
-	"GET /v1/magpie/usage":            true,
-	"GET /v1/magpie/usage/requests":   true,
-	"GET /v1/magpie/limit":            true,
-	"GET /v1/magpie/concurrency":      true,
+	"GET /v1/sparrow/usage":           true,
+	"GET /v1/sparrow/usage/requests":  true,
+	"GET /v1/sparrow/limit":           true,
+	"GET /v1/sparrow/concurrency":     true,
 	"GET " + routeSnapshotPath:        true,
 	"GET " + routeEventsPath:          true,
 	"GET " + KeyPagePath:              true,
-	"GET " + keyPageData:                 true,
+	"GET " + keyPageData:              true,
 	// the join carries a password, not a key (join.go)
 	"GET " + JoinPagePath: true,
 	"GET " + joinData:     true,
@@ -91,9 +91,9 @@ func readOnlyGuard(mux *routeMux, next http.Handler) http.Handler {
 		who := access.Caller(r.Context())
 		if who.Browser {
 			if _, pattern := mux.Handler(r); pattern != browserKeyRoute {
-				log.Printf("refused %s %s: gateway key %q is Magpie Browser's", r.Method, r.URL.Path, who.KeyName)
+				log.Printf("refused %s %s: gateway key %q is Sparrow Browser's", r.Method, r.URL.Path, who.KeyName)
 				writeJSON(w, http.StatusForbidden, map[string]any{"error": map[string]any{
-					"message": "this gateway key is the Magpie Browser extension's: it connects the extension and nothing else, no model, MCP server, stats or write. Use another gateway key for those (Gateway → Gateway keys)",
+					"message": "this gateway key is the Sparrow Browser extension's: it connects the extension and nothing else, no model, MCP server, stats or write. Use another gateway key for those (Gateway → Gateway keys)",
 					"type":    "permission_error", "code": BrowserKeyCode}})
 				return
 			}
@@ -106,7 +106,7 @@ func readOnlyGuard(mux *routeMux, next http.Handler) http.Handler {
 			if _, pattern := mux.Handler(r); !readOnlyRoutes[pattern] {
 				log.Printf("refused %s %s: gateway key %q is read-only", r.Method, r.URL.Path, who.KeyName)
 				writeJSON(w, http.StatusForbidden, map[string]any{"error": map[string]any{
-					"message": "this gateway key is read-only: it may read magpie's quotas and usage (GET /v1/magpie/quotas, /v1/magpie/quotas/history, /v1/magpie/accounts, /v1/magpie/usage, /v1/magpie/usage/requests, /v1/magpie/limit, /v1/magpie/route-events) and use no model, MCP server or write. Use a key with full access for that (Gateway → Gateway keys, or magpie gateway-key access <id> full)",
+					"message": "this gateway key is read-only: it may read sparrow's quotas and usage (GET /v1/sparrow/quotas, /v1/sparrow/quotas/history, /v1/sparrow/accounts, /v1/sparrow/usage, /v1/sparrow/usage/requests, /v1/sparrow/limit, /v1/sparrow/route-events) and use no model, MCP server or write. Use a key with full access for that (Gateway → Gateway keys, or sparrow gateway-key access <id> full)",
 					"type":    "permission_error", "code": ReadOnlyCode}})
 				return
 			}

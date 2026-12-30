@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tidwall/jsonc"
 	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
+	"github.com/tidwall/jsonc"
 )
 
 // Pi's and omp's calls (#1951, Elenoxe: Pi in WSL on its own provider
@@ -69,7 +69,7 @@ func piCallFiles() []file {
 
 // piGateway is whether a provider is magpie's own entry, in agent's files.
 func piGateway(agent, provider string) bool {
-	if provider == "magpie" || provider == "dial" {
+	if provider == "sparrow" || provider == "dial" {
 		return true
 	}
 	return agent == "cindy" && cindyGatewayProvider(provider)
@@ -174,7 +174,7 @@ func piModelsGateway(dir string) *piGateways {
 // provider the user adds in Cindy by hand under the name Magpie is
 // "magpie", or "magpie-2" beside another (its slug), never this shape.
 func cindyGatewayProvider(id string) bool {
-	rest, ok := strings.CutPrefix(id, "magpie-")
+	rest, ok := strings.CutPrefix(id, "sparrow-")
 	if !ok || len(rest) != 8 {
 		return false
 	}

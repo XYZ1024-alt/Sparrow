@@ -102,7 +102,7 @@ func agentRedacted(r *http.Request) *http.Request {
 // the agent), Codex's own titles, summaries and compaction, an image an
 // agent's tool draws, a Settings check (it checks the route an agent's call
 // takes), and a page's or a tool's own agent (artifacts, billion-context).
-const OwnAgent = "magpie"
+const OwnAgent = "sparrow"
 
 // TranslateAgent and GroupDraftAgent are the User-Agents of two of
 // magpie's own asks sent as OwnAgent, so a row says what it was for
@@ -111,8 +111,8 @@ const OwnAgent = "magpie"
 // tell that the Plugins page's descriptions were being translated.
 // magpiesOwn keeps either from reaching a vendor.
 const (
-	TranslateAgent  = "magpie-translate/1"
-	GroupDraftAgent = "magpie-group-draft/1"
+	TranslateAgent  = "sparrow-translate/1"
+	GroupDraftAgent = "sparrow-group-draft/1"
 )
 
 // holdAgent is the agent whose accounts hold a request of agent: magpie's
@@ -361,12 +361,12 @@ func agentRef(agent, pid string) string {
 // errOwnAccountOff is magpie's own ask of a plan's own service while the
 // account or key magpie's own requests are set to use on it is off.
 func errOwnAccountOff(p provider.Provider) error {
-	return cantServe{fmt.Errorf("%s: the account or key magpie's own requests are set to use is off (the provider's settings in magpie, Advanced, Accounts by agent)", p.Name)}
+	return cantServe{fmt.Errorf("%s: the account or key sparrow's own requests are set to use is off (the provider's settings in sparrow, Advanced, Accounts by agent)", p.Name)}
 }
 
 // errOwnBarred is magpie's own ask of a plan's own service whose provider
 // is kept to other agents than the one it is for and magpie's own requests
 // (ownBarred).
 func errOwnBarred(p provider.Provider) error {
-	return cantServe{fmt.Errorf("%s is kept to other agents (the provider's settings in magpie, Advanced, Allowed agents)", p.Name)}
+	return cantServe{fmt.Errorf("%s is kept to other agents (the provider's settings in sparrow, Advanced, Allowed agents)", p.Name)}
 }

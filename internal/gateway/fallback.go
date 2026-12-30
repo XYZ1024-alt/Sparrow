@@ -1448,13 +1448,13 @@ func cappedError(model string, ws []Weighed, now time.Time) (string, time.Time) 
 	held, soonest := heldReasons(ws, now)
 	if spendOnly(ws) {
 		if spendUnreadOnly(ws) {
-			return fmt.Sprintf("spend unknown: every key that serves %q has a spend cap set on it in magpie that can't be checked right now — %s. magpie reads its usage again in a minute; %s", model, strings.Join(held, "; "), spendAdvice), soonest
+			return fmt.Sprintf("spend unknown: every key that serves %q has a spend cap set on it in sparrow that can't be checked right now — %s. sparrow reads its usage again in a minute; %s", model, strings.Join(held, "; "), spendAdvice), soonest
 		}
 		again := "once that period renews"
 		if soonest.IsZero() {
 			again = "once its cap is raised"
 		}
-		return fmt.Sprintf("spend cap reached: every key that serves %q has spent the spend cap set on it in magpie%s — %s. magpie uses it again %s; %s", model, orUnread(ws), strings.Join(held, "; "), again, spendAdvice), soonest
+		return fmt.Sprintf("spend cap reached: every key that serves %q has spent the spend cap set on it in sparrow%s — %s. sparrow uses it again %s; %s", model, orUnread(ws), strings.Join(held, "; "), again, spendAdvice), soonest
 	}
 	capped, noCredits := heldBy(ws)
 	if slices.ContainsFunc(ws, func(w Weighed) bool { return w.SpendCap > 0 }) {
@@ -1469,15 +1469,15 @@ func cappedError(model string, ws []Weighed, now time.Time) (string, time.Time) 
 		return msg + "; and " + strings.Join(spends, "; ") + " (to use it, " + spendAdvice + ")", soonest
 	}
 	if unread(ws) {
-		return fmt.Sprintf("usage cap reached: every account that serves %q is held at the usage cap set on it in magpie, or held as its usage can't be told right now — %s. magpie reads it again at the next request and uses it once it is under its cap; %s, or turn off Check usage near the cap (Providers → the provider's accounts, or magpie provider pool <id> --careful off)", model, strings.Join(held, "; "), heldAdvice(ws)), soonest
+		return fmt.Sprintf("usage cap reached: every account that serves %q is held at the usage cap set on it in sparrow, or held as its usage can't be told right now — %s. sparrow reads it again at the next request and uses it once it is under its cap; %s, or turn off Check usage near the cap (Providers → the provider's accounts, or sparrow provider pool <id> --careful off)", model, strings.Join(held, "; "), heldAdvice(ws)), soonest
 	}
 	switch {
 	case !noCredits:
-		return fmt.Sprintf("usage cap reached: every account that serves %q is held at the usage cap set on it in magpie — %s. magpie uses it again once %s; %s", model, strings.Join(held, "; "), heldUntil(ws, "that window"), heldAdvice(ws)), soonest
+		return fmt.Sprintf("usage cap reached: every account that serves %q is held at the usage cap set on it in sparrow — %s. sparrow uses it again once %s; %s", model, strings.Join(held, "; "), heldUntil(ws, "that window"), heldAdvice(ws)), soonest
 	case !capped:
-		return fmt.Sprintf("usage limit reached: every account that serves %q has used up its allowance and is set in magpie not to spend %s — %s. magpie uses it again once that window renews; %s", model, notSpent(ws), strings.Join(held, "; "), heldAdvice(ws)), soonest
+		return fmt.Sprintf("usage limit reached: every account that serves %q has used up its allowance and is set in sparrow not to spend %s — %s. sparrow uses it again once that window renews; %s", model, notSpent(ws), strings.Join(held, "; "), heldAdvice(ws)), soonest
 	}
-	return fmt.Sprintf("usage limit reached: every account that serves %q is held by magpie — %s. magpie uses it again once %s; %s", model, strings.Join(held, "; "), heldUntil(ws, "that window"), heldAdvice(ws)), soonest
+	return fmt.Sprintf("usage limit reached: every account that serves %q is held by sparrow — %s. sparrow uses it again once %s; %s", model, strings.Join(held, "; "), heldUntil(ws, "that window"), heldAdvice(ws)), soonest
 }
 
 // checkpointCappedError is cappedError for a request whose native
@@ -1493,9 +1493,9 @@ func checkpointCappedError(model string, cp checkpointWriter, ws []Weighed, now 
 		if len(held) > 1 {
 			which, them, window = "every account", "them", "a window"
 		}
-		return fmt.Sprintf("usage limit reached on %s this conversation can go to — %s. The conversation was compacted natively by %s, and only that account, or another account of the same subscription, can read the compaction it sealed, so magpie doesn't send it to another provider that serves %q, which would refuse it; the routing mode and how conversations stay don't change that. magpie uses %s again once %s; %s, or start a new conversation", which, strings.Join(held, "; "), provider.RestShown(cp.Who), model, them, heldUntil(ws, window), heldAdvice(ws)), soonest
+		return fmt.Sprintf("usage limit reached on %s this conversation can go to — %s. The conversation was compacted natively by %s, and only that account, or another account of the same subscription, can read the compaction it sealed, so sparrow doesn't send it to another provider that serves %q, which would refuse it; the routing mode and how conversations stay don't change that. sparrow uses %s again once %s; %s, or start a new conversation", which, strings.Join(held, "; "), provider.RestShown(cp.Who), model, them, heldUntil(ws, window), heldAdvice(ws)), soonest
 	}
-	return fmt.Sprintf("usage limit reached on the one account this conversation can go to — %s. The conversation was compacted natively by %s, and only that key or account can read the compaction it sealed, so magpie doesn't send it to another account that serves %q, which would refuse it; the routing mode and how conversations stay don't change that. magpie uses it again once %s; %s, or start a new conversation", strings.Join(held, "; "), provider.RestShown(cp.Who), model, heldUntil(ws, "that window"), heldAdvice(ws)), soonest
+	return fmt.Sprintf("usage limit reached on the one account this conversation can go to — %s. The conversation was compacted natively by %s, and only that key or account can read the compaction it sealed, so sparrow doesn't send it to another account that serves %q, which would refuse it; the routing mode and how conversations stay don't change that. sparrow uses it again once %s; %s, or start a new conversation", strings.Join(held, "; "), provider.RestShown(cp.Who), model, heldUntil(ws, "that window"), heldAdvice(ws)), soonest
 }
 
 // heldUntil is what lets the accounts of ws held go on, as a refusal says
@@ -1556,7 +1556,7 @@ func heldReasons(ws []Weighed, now time.Time) ([]string, time.Time) {
 					spentText = moneyIn(w.Spent*w.SpendRate, "cny")
 				}
 			}
-			s = fmt.Sprintf("%s (%s) has spent %s of the %s spend cap set on it %s, as magpie's usage prices its calls", w.Name, w.shown(), spentText, capText, spendPeriod(w.SpendPeriod, w.SpendSince, now))
+			s = fmt.Sprintf("%s (%s) has spent %s of the %s spend cap set on it %s, as sparrow's usage prices its calls", w.Name, w.shown(), spentText, capText, spendPeriod(w.SpendPeriod, w.SpendSince, now))
 			if w.SpendUnread != "" {
 				s = fmt.Sprintf("%s (%s)'s spend cap of %s %s can't be checked, as %s, so the key is held rather than spend past it", w.Name, w.shown(), capText, spendPeriod(w.SpendPeriod, w.SpendSince, now), w.SpendUnread)
 			}
@@ -1567,7 +1567,7 @@ func heldReasons(ws []Weighed, now time.Time) ([]string, time.Time) {
 				s = fmt.Sprintf("%s (%s) has used up a usage window and is set not to spend extra usage", w.Name, w.shown())
 			}
 			if w.Wallet {
-				s = fmt.Sprintf("%s (%s) has used up a usage window, and magpie doesn't spend its wallet balance past the plan unless it is let", w.Name, w.shown())
+				s = fmt.Sprintf("%s (%s) has used up a usage window, and sparrow doesn't spend its wallet balance past the plan unless it is let", w.Name, w.shown())
 			}
 		}
 		if w.Unread != "" {
@@ -1585,7 +1585,7 @@ func heldReasons(ws []Weighed, now time.Time) ([]string, time.Time) {
 }
 
 // spendAdvice is how to go on past a key's spend cap.
-const spendAdvice = "raise or lift the key's spend cap in magpie (Providers → the key's spend cap, or magpie provider spend-cap), or add a fallback"
+const spendAdvice = "raise or lift the key's spend cap in sparrow (Providers → the key's spend cap, or sparrow provider spend-cap), or add a fallback"
 
 // spendOnly says whether every one of ws held is held at a key's spend
 // cap.
@@ -1679,17 +1679,17 @@ func capAdvice(ws []Weighed) string {
 		if w.shown() == w.Who {
 			who = shellWord(w.Who)
 		}
-		where, cmd := "Providers → the account's Usage cap", fmt.Sprintf("magpie provider account-cap %s %s <percent|off>", w.Provider, who)
+		where, cmd := "Providers → the account's Usage cap", fmt.Sprintf("sparrow provider account-cap %s %s <percent|off>", w.Provider, who)
 		if w.CapPace {
-			return fmt.Sprintf("turn off Keep pace on that window in magpie (Providers → the account's %s meter, or magpie provider account-cap %s %s --window %s no-pace)", strconv.Quote(w.CapWindow), w.Provider, who, shellWord(w.CapWindow))
+			return fmt.Sprintf("turn off Keep pace on that window in sparrow (Providers → the account's %s meter, or sparrow provider account-cap %s %s --window %s no-pace)", strconv.Quote(w.CapWindow), w.Provider, who, shellWord(w.CapWindow))
 		}
 		if w.CapOwn {
 			where = fmt.Sprintf("Providers → the account's %s meter", strconv.Quote(w.CapWindow))
-			cmd = fmt.Sprintf("magpie provider account-cap %s %s --window %s <percent|none>", w.Provider, who, shellWord(w.CapWindow))
+			cmd = fmt.Sprintf("sparrow provider account-cap %s %s --window %s <percent|none>", w.Provider, who, shellWord(w.CapWindow))
 		}
-		return fmt.Sprintf("raise or lift the cap in magpie (%s, or %s)", where, cmd)
+		return fmt.Sprintf("raise or lift the cap in sparrow (%s, or %s)", where, cmd)
 	}
-	return "raise or lift the cap in magpie (Providers → the account's cap, or magpie provider account-cap)"
+	return "raise or lift the cap in sparrow (Providers → the account's cap, or sparrow provider account-cap)"
 }
 
 // heldAdvice is how to go on now past what heldBy says holds, by what
@@ -1706,15 +1706,15 @@ func heldAdvice(ws []Weighed) string {
 		let = append(let, "let the account spend its wallet balance past the plan (Usage → the account's Use wallet balance)")
 	}
 	if credits {
-		let = append(let, "if an account holds credits, let it spend them (Usage → the account's Use credits, or magpie quota credits <account> on)")
+		let = append(let, "if an account holds credits, let it spend them (Usage → the account's Use credits, or sparrow quota credits <account> on)")
 	}
 	if extra {
-		let = append(let, "let a Claude account spend extra usage (Providers → Claude → Advanced → Spend extra usage on, or magpie settings set claudeNoExtraUsage off) or lift the cap on its Usage credits")
+		let = append(let, "let a Claude account spend extra usage (Providers → Claude → Advanced → Spend extra usage on, or sparrow settings set claudeNoExtraUsage off) or lift the cap on its Usage credits")
 	}
 	if !capped {
 		return "to go on now, " + strings.Join(let, ", or ")
 	}
-	return "to go on now, raise or lift a cap (Providers → the account's cap, or magpie provider account-cap) or " + strings.Join(let, ", or ")
+	return "to go on now, raise or lift a cap (Providers → the account's cap, or sparrow provider account-cap) or " + strings.Join(let, ", or ")
 }
 
 // heldSpends says what the accounts of ws held at 100% are held from
@@ -1899,7 +1899,7 @@ func barredError(model string, ws []Weighed) string {
 			names = append(names, w.Name)
 		}
 	}
-	return fmt.Sprintf("model %q is set not to be served by any account or key of %s: each one's own list of models leaves it out. To let one serve it, in magpie's Providers click the model count on that account's or key's row (such as “2 models”), tick the model and Save, or choose All models; or pick another model", model, strings.Join(names, ", "))
+	return fmt.Sprintf("model %q is set not to be served by any account or key of %s: each one's own list of models leaves it out. To let one serve it, in sparrow's Providers click the model count on that account's or key's row (such as “2 models”), tick the model and Save, or choose All models; or pick another model", model, strings.Join(names, ", "))
 }
 
 // asideOf is how the trace tells the keys made for another protocol than
@@ -2913,7 +2913,7 @@ func shapeRefused(status int, body []byte) bool {
 // loop, that a plugin said its error was over something it alone can't
 // send on (provider.ShapeRefusedHeader): the next member is asked, as for
 // shapeRefused, and the plugin doesn't rest.
-const shapeToldHeader = "X-Magpie-Shape-Told"
+const shapeToldHeader = "X-Sparrow-Shape-Told"
 
 // notePluginShape takes provider.ShapeRefusedHeader off a reply, and
 // keeps it as shapeToldHeader only when p is a plugin and the reply a 400
@@ -3048,7 +3048,7 @@ func retentionRefused(status int, body []byte) bool {
 // that a vendor's error was zdrRefused: the error the agent gets keeps
 // Command Code's words but, in Anthropic's shape or for the 400 whose
 // code is a number, not its code.
-const zdrHeader = "X-Magpie-ZDR-Refused"
+const zdrHeader = "X-Sparrow-ZDR-Refused"
 
 // notMates is, of the candidates left, those not c's model at c's
 // provider: its other accounts are sent the same Zero Data Retention
@@ -4153,7 +4153,7 @@ type holdWriter struct {
 	// upstreamKeys are the headers of the vendor's reply heardUpstream put
 	// in header (#4145)
 	upstreamKeys []string
-	// there: what a Remote magpie's reply said of its own routing
+	// there: what a Remote sparrow's reply said of its own routing
 	// (setThere), for the try's Try.Remote; under mu
 	there RemoteRoute
 	// tierStamp, on a try for another magpie, says on the reply's header
@@ -5026,8 +5026,8 @@ func (h *holdWriter) keepAlive() {
 				return
 			}
 			a.cacheReportUntil = time.Time{}
-			h.header.Del("X-Magpie-Cache-Marks-Dropped")
-			h.notes.Del("X-Magpie-Cache-Marks-Dropped")
+			h.header.Del("X-Sparrow-Cache-Marks-Dropped")
+			h.notes.Del("X-Sparrow-Cache-Marks-Dropped")
 			log.Printf("claude: cache-mark report timed out before run selection; streaming without the dropped-mark header")
 		}
 		// the try's header is whole once it has its status (WriteHeader,
@@ -6560,7 +6560,7 @@ func safeguardsAUPRefusal(note string) bool {
 // answered it (refusalTold, refusedError): "magpie: <model> refused this
 // request (safety filter: <code>) via <provider>", in a 400 with no code
 // of its own. Its code is the submatch.
-var magpieRefusedLine = lazyre.New(`(?:^|\n)magpie: [^\n]* refused this request \(safety filter: ([^)\s]+)\) via `)
+var magpieRefusedLine = lazyre.New(`(?:^|\n)sparrow: [^\n]* refused this request \(safety filter: ([^)\s]+)\) via `)
 
 // policyRefusal tells whether an error — an error object, a body holding
 // one, or a stream's error event — is the vendor's safety filter refusing
@@ -7251,7 +7251,7 @@ func pinTo(raw string, cands []candidate, pl planned, from provider.Protocol, of
 	// the plan's wording sent a user to the vendor's plan for a list
 	// magpie kept (#8603)
 	localList := func(w Weighed) string {
-		return fmt.Sprintf("%s: %s's own list of models in magpie leaves out %s. Add it in Providers → the account's Models, or with magpie provider account-models %s", AccountHeader, name(w), w.Model, w.Provider)
+		return fmt.Sprintf("%s: %s's own list of models in sparrow leaves out %s. Add it in Providers → the account's Models, or with sparrow provider account-models %s", AccountHeader, name(w), w.Model, w.Provider)
 	}
 	for _, w := range pl.left {
 		if !match(&w, nil) {
@@ -7266,7 +7266,7 @@ func pinTo(raw string, cands []candidate, pl planned, from provider.Protocol, of
 			msg, _ := cappedError(w.Model, toldTo(sc != nil && sc.keyed, []Weighed{w}), time.Now())
 			return nil, pl, http.StatusTooManyRequests, AccountHeader + ": " + msg + "; no other account is tried in its place"
 		case w.Capped > 0:
-			return nil, pl, http.StatusTooManyRequests, fmt.Sprintf("%s: %s is past the cap magpie sets on it; no other account is tried in its place", AccountHeader, name(w))
+			return nil, pl, http.StatusTooManyRequests, fmt.Sprintf("%s: %s is past the cap sparrow sets on it; no other account is tried in its place", AccountHeader, name(w))
 		case w.Barred:
 			return nil, pl, http.StatusBadRequest, localList(w)
 		default:
@@ -7278,7 +7278,7 @@ func pinTo(raw string, cands []candidate, pl planned, from provider.Protocol, of
 		case !uses(w):
 			return nil, pl, http.StatusNotFound, notFound()
 		case !offOK:
-			return nil, pl, http.StatusForbidden, fmt.Sprintf("%s: %s is turned off in magpie, and a gateway key held to limits doesn't send to an account that is off", AccountHeader, name(w))
+			return nil, pl, http.StatusForbidden, fmt.Sprintf("%s: %s is turned off in sparrow, and a gateway key held to limits doesn't send to an account that is off", AccountHeader, name(w))
 		case w.Unlisted:
 			return nil, pl, http.StatusBadRequest, localList(w)
 		}

@@ -25,7 +25,7 @@ import (
 // way by a reason the page says in its language, and the process it was.
 type gatewayFixJSON struct {
 	OK bool `json:"ok"`
-	// Reason: "not-magpie" (the port is another program's), "container"
+	// Reason: "not-sparrow" (the port is another program's), "container"
 	// (a container's or a VM's: the magpie answering runs in it, which
 	// its own tools stop — docker stop, OrbStack's window), "unseen" (no
 	// process of this user's listens: another user's, an administrator's),
@@ -198,7 +198,7 @@ func quitMagpieOnPort(version string) gatewayFixJSON {
 			return out
 		}
 		if !proc.RunsMagpie(pid, path) {
-			out.Reason = "not-magpie"
+			out.Reason = "not-sparrow"
 			if proc.IsForwarder(path) {
 				out.Reason = "container"
 			}

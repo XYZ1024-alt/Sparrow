@@ -134,7 +134,7 @@ func TestZenFreeCallerHereAsBefore(t *testing.T) {
 		{"IPv6 loopback", "[::1]:51000", nil},
 		{"its own network address", "192.168.50.7:51000", nil},
 		{"a WSL distro's address", "172.28.85.4:51000", nil},
-		{"a magpie here", "127.0.0.1:51000", []string{"User-Agent", "magpie/1", AgentHeader, "opencode", ViaHeader, "here", ViaIDHeader, self}},
+		{"a magpie here", "127.0.0.1:51000", []string{"User-Agent", "sparrow/1", AgentHeader, "opencode", ViaHeader, "here", ViaIDHeader, self}},
 	} {
 		for _, b := range zenPlaceBodies {
 			// what it says of a repository and its system isn't taken: they

@@ -16,12 +16,12 @@ import (
 // gateway keeps this in step with the ids it lists.
 func MagpieAlias(id string) bool {
 	id = strings.TrimSuffix(id, "[1m]")
-	for _, p := range []string{"anthropic/magpie-", "mythos-magpie-", "claude-magpie-"} {
+	for _, p := range []string{"anthropic/sparrow-", "mythos-sparrow-", "claude-sparrow-"} {
 		if n, ok := strings.CutPrefix(id, p); ok {
 			return tenDigits(n)
 		}
 	}
-	if rest, ok := strings.CutPrefix(id, "magpie-"); ok {
+	if rest, ok := strings.CutPrefix(id, "sparrow-"); ok {
 		if n, _, ok := strings.Cut(rest, ".anthropic."); ok {
 			return tenDigits(n)
 		}
@@ -62,7 +62,7 @@ func viaGateway(c sessions.Call) bool {
 // that writes "<provider>/<model>" puts it. No vendor serves such a model.
 // A found group's "auto/<model>" isn't taken: a relay may name a model so.
 func magpieOnly(id string) bool {
-	id = strings.TrimPrefix(id, "magpie/")
+	id = strings.TrimPrefix(id, "sparrow/")
 	return len(id) > len(provider.GroupPrefix) && strings.EqualFold(id[:len(provider.GroupPrefix)], provider.GroupPrefix)
 }
 

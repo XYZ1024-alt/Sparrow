@@ -121,12 +121,12 @@ func readAsked() (*asked, error) {
 // and that is neither in magpie's folders nor holds them. "" is home.
 func Target(dir string) (string, error) {
 	if Portable() != "" {
-		return "", errors.New("this magpie is portable: its files are in the data folder beside it, which moves with it")
+		return "", errors.New("this sparrow is portable: its files are in the data folder beside it, which moves with it")
 	}
 	if dir == "" {
 		if _, ok := linkOf(Config()); !ok {
 			if _, ok := linkOf(Cache()); !ok {
-				return "", errors.New("magpie's files are in their default folder already")
+				return "", errors.New("sparrow's files are in their default folder already")
 			}
 		}
 		return "", nil
@@ -147,7 +147,7 @@ func Target(dir string) (string, error) {
 	}
 	root := filepath.Join(dir, MoveName)
 	if cur, ok := linkOf(Config()); ok && same(filepath.Dir(cur), root) {
-		return "", fmt.Errorf("magpie's files are in %s already", root)
+		return "", fmt.Errorf("sparrow's files are in %s already", root)
 	}
 	real := func(p string) string {
 		if r, err := filepath.EvalSymlinks(p); err == nil {
@@ -158,7 +158,7 @@ func Target(dir string) (string, error) {
 	d := real(dir)
 	for _, at := range []string{Config(), Cache()} {
 		if a := real(at); same(a, d) || within(d, a) {
-			return "", fmt.Errorf("%s is in magpie's folder %s", dir, at)
+			return "", fmt.Errorf("%s is in sparrow's folder %s", dir, at)
 		}
 	}
 	if err := emptyOrNone(root); err != nil {
@@ -169,7 +169,7 @@ func Target(dir string) (string, error) {
 
 // canWrite says whether a file can be made in dir.
 func canWrite(dir string) error {
-	f, err := os.CreateTemp(dir, ".magpie-write-*")
+	f, err := os.CreateTemp(dir, ".sparrow-write-*")
 	if err != nil {
 		return fmt.Errorf("can't write in %s: %w", dir, err)
 	}
@@ -247,11 +247,11 @@ func MovePending() (bool, error) {
 	if err != nil {
 		b, _ := json.Marshal(map[string]string{"error": err.Error()})
 		os.WriteFile(filepath.Join(Config(), moveResult), b, 0o600)
-		log.Printf("appdir: magpie's folders weren't moved: %v", err)
+		log.Printf("appdir: sparrow's folders weren't moved: %v", err)
 		return false, err
 	}
 	os.Remove(filepath.Join(Config(), moveResult))
-	log.Printf("appdir: magpie's folders are in %s now", Where().Moved)
+	log.Printf("appdir: sparrow's folders are in %s now", Where().Moved)
 	return true, nil
 }
 
@@ -259,7 +259,7 @@ func MovePending() (bool, error) {
 // home for "", now. Nothing of magpie's may be running.
 func Move(root string) error {
 	if Portable() != "" {
-		return errors.New("this magpie is portable: its files are in the data folder beside it, which moves with it")
+		return errors.New("this sparrow is portable: its files are in the data folder beside it, which moves with it")
 	}
 	waitFree() // what ran under the magpie that just quit may still be ending
 	cfg, cache := Config(), Cache()
@@ -272,7 +272,7 @@ func Move(root string) error {
 		return err
 	}
 	if err := moveOne(cache, cacheTo); err != nil {
-		return fmt.Errorf("magpie's files moved, but its cache didn't: %w", err)
+		return fmt.Errorf("sparrow's files moved, but its cache didn't: %w", err)
 	}
 	if root == "" && prev != "" {
 		// the folder they were in on the other disk, if nothing else is in it
@@ -485,7 +485,7 @@ type UnreachableError struct {
 }
 
 func (e *UnreachableError) Error() string {
-	return fmt.Sprintf("magpie's files were moved to %s, which isn't there now: connect the disk it is on, then open magpie again (%s links to it)", e.Target, e.Link)
+	return fmt.Sprintf("sparrow's files were moved to %s, which isn't there now: connect the disk it is on, then open sparrow again (%s links to it)", e.Target, e.Link)
 }
 
 // Unreachable is an UnreachableError when magpie's folder, or its cache,

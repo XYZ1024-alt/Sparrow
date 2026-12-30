@@ -37,7 +37,7 @@ func movedMagpie(t *testing.T, key, lister string, hits *atomic.Int32) string {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		io.WriteString(w, `{"object":"list","data":[{"id":"own/m1","object":"model","magpie_via":["`+lister+`"]}]}`)
+		io.WriteString(w, `{"object":"list","data":[{"id":"own/m1","object":"model","sparrow_via":["`+lister+`"]}]}`)
 	}))
 	t.Cleanup(srv.Close)
 	return strings.TrimPrefix(srv.URL, "http://")
@@ -123,7 +123,7 @@ func seekHere(t *testing.T, ats ...string) *atomic.Int32 {
 	return asked
 }
 
-// A Remote magpie whose computer came back at another address
+// A Remote sparrow whose computer came back at another address
 // (luckymanjc): its list, finding no one at the old one, is asked at the
 // address that lists for its key and isn't this magpie, and the
 // provider is saved there. A magpie that refuses the key, and this
@@ -242,7 +242,7 @@ func TestDialable(t *testing.T) {
 func TestRemoteMagpieKeyGoesToNoNeighbour(t *testing.T) {
 	isolate(t)
 	isolateFetchHome(t)
-	const key, header = "sk-magpie-key-secret-of-a", "X-Office-Proxy"
+	const key, header = "sk-sparrow-key-secret-of-a", "X-Office-Proxy"
 	real := movedMagpie(t, key, "a", nil)
 	silent, silentHeard := impostor(t, nil)
 	// a proof made the right way under a key of its own
@@ -252,7 +252,7 @@ func TestRemoteMagpieKeyGoesToNoNeighbour(t *testing.T) {
 		}
 		json.NewDecoder(r.Body).Decode(&in)
 		at := r.Context().Value(http.LocalAddrContextKey).(net.Addr).String()
-		io.WriteString(w, `{"proof":"`+hex.EncodeToString(RemoteProof("sk-magpie-key-a-guess", in.Nonce, at))+`"}`)
+		io.WriteString(w, `{"proof":"`+hex.EncodeToString(RemoteProof("sk-sparrow-key-a-guess", in.Nonce, at))+`"}`)
 	})
 	garbled, garbledHeard := impostor(t, func(w http.ResponseWriter, r *http.Request) {
 		io.WriteString(w, `{"proof":"`+strings.Repeat("ab", 32)+`"}`)
@@ -323,7 +323,7 @@ func TestRemoteProof(t *testing.T) {
 	}
 }
 
-// A request that read a Remote magpie at its old address, whose new one
+// A request that read a Remote sparrow at its old address, whose new one
 // was saved since (typed in by the user, or found by a look within
 // seekEvery), finds no one there: it is asked at the saved one, with no
 // look made (le13ure on X: a request asked the old address again and

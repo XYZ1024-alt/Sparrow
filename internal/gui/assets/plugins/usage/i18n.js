@@ -142,7 +142,7 @@ magpie.strings({
     "{n} largest write": "最大写入 {n}",
     "{n} cache read": "缓存读取 {n}",
     "reported by apps": "由应用上报",
-    "Reported by the app that made it, through POST /v1/magpie/usage/requests: the call went straight to its vendor, not through sparrow.": "由发起请求的应用通过 POST /v1/magpie/usage/requests 上报：这次请求直接发给了供应商，没有经过 sparrow。",
+    "Reported by the app that made it, through POST /v1/sparrow/usage/requests: the call went straight to its vendor, not through sparrow.": "由发起请求的应用通过 POST /v1/sparrow/usage/requests 上报：这次请求直接发给了供应商，没有经过 sparrow。",
     "sparrow sent this itself to test the provider (Test, Detect APIs or a model list), not for an agent. It is not counted in any total.": "这是 sparrow 自己为测试供应商发出的请求（测试、检测协议或模型列表），不是 Agent 发出的，不计入任何汇总。",
     "{agent} called the tool {tool} of sparrow's MCP server {server}. Its arguments are not kept, and it is not counted in any total: the model requests it made are rows of their own.": "{agent} 调用了 sparrow 的 MCP 服务器 {server} 的工具 {tool}。不保存调用参数，也不计入任何汇总：它发出的模型请求各有自己的一行。",
     "sparrow asked {api} to search the web for {agent}. The query is not kept, and it is not counted in any total.": "sparrow 为 {agent} 请 {api} 做了一次联网搜索。不保存搜索内容，也不计入任何汇总。",

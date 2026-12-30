@@ -1,6 +1,6 @@
 package gateway
 
-// GET /v1/magpie/doctor: what `magpie doctor` asks the magpie that serves
+// GET /v1/sparrow/doctor: what `magpie doctor` asks the magpie that serves
 // the gateway, since only that one knows who is resting and why (#10922).
 // It reads what magpie already holds: no model is asked, no list or usage
 // is read again and nothing is written. The one thing that leaves the
@@ -29,10 +29,10 @@ import (
 
 // DoctorPath is where it is read, by this computer alone: it names every
 // provider and account, and why each can't serve.
-const DoctorPath = "/v1/magpie/doctor"
+const DoctorPath = "/v1/sparrow/doctor"
 
 // doctorHeader marks every answer of doctor's own, a refusal too.
-const doctorHeader = "X-Magpie-Doctor"
+const doctorHeader = "X-Sparrow-Doctor"
 
 // DoctorAnswered is whether res, to DoctorPath, is doctor's own answer: not
 // an older magpie's, nor of another program that holds its address.
@@ -345,7 +345,7 @@ func (d *doctorLook) model(p provider.Provider, model string) (best seatState, f
 // nobody can, unless none of them can.
 func (d *doctorLook) models(entries []provider.Entry) []Finding {
 	if provider.DisabledUnknown() {
-		return []Finding{{Check: "models", State: DoctorProblem, Why: "settings.json can't be read, so magpie refuses every model until it can: any of them may be one you turned off"}}
+		return []Finding{{Check: "models", State: DoctorProblem, Why: "settings.json can't be read, so sparrow refuses every model until it can: any of them may be one you turned off"}}
 	}
 	type mine struct {
 		p              *provider.Provider
@@ -646,7 +646,7 @@ func reachPlan(p provider.Provider, seats []candidate) reachOf {
 	r := reachOf{p: p}
 	switch {
 	case p.IsPlugin():
-		r.why = "its plugin makes its requests, and magpie doesn't know where to"
+		r.why = "its plugin makes its requests, and sparrow doesn't know where to"
 		return r
 	case p.Account != nil && p.Account.Agent == "claude":
 		r.why = "Claude Code makes its requests"
@@ -665,7 +665,7 @@ func reachPlan(p provider.Provider, seats []candidate) reachOf {
 		}
 	}
 	if len(r.ways) == 0 {
-		r.why = "it has no address magpie knows"
+		r.why = "it has no address sparrow knows"
 	}
 	return r
 }
@@ -794,7 +794,7 @@ func (s *Server) Doctor(ctx context.Context, named bool) []Finding {
 
 func (s *Server) doctor(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set(doctorHeader, "1") // DoctorAnswered
-	if refused := profileRefused(r, "check of its setup", "magpie doctor"); refused != "" {
+	if refused := profileRefused(r, "check of its setup", "sparrow doctor"); refused != "" {
 		writeError(w, provider.Chat, http.StatusForbidden, refused)
 		return
 	}

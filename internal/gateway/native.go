@@ -6,7 +6,7 @@ package gateway
 // vendor's API grows faster than magpie maps it. A caller who wants all of
 // it asks
 //
-//	<METHOD> /v1/magpie/native/<provider>/<path>
+//	<METHOD> /v1/sparrow/native/<provider>/<path>
 //
 // and magpie sends it to the provider's host, at /<path> as the caller
 // wrote it (not under the configured base's /v1 or /api/v3: a vendor's
@@ -60,7 +60,7 @@ import (
 )
 
 // NativePath is where a provider's own API is reached.
-const NativePath = "/v1/magpie/native/"
+const NativePath = "/v1/sparrow/native/"
 
 // nativeMethods are the methods the native route takes.
 var nativeMethods = []string{http.MethodGet, http.MethodPost, http.MethodPut, http.MethodPatch, http.MethodDelete}
@@ -104,16 +104,16 @@ func (s *Server) native(w http.ResponseWriter, r *http.Request) {
 	}
 	refuse := refusing(call, fail)
 	if k := access.Caller(r.Context()); nativeHeld(k) {
-		refuse(http.StatusForbidden, fmt.Sprintf("The gateway key %q is held to some models, accounts or a spend limit, which magpie can't hold a vendor's own API to: use /v1/images/generations and /v1/videos, which pass on the vendor's own fields too", k.KeyName))
+		refuse(http.StatusForbidden, fmt.Sprintf("The gateway key %q is held to some models, accounts or a spend limit, which sparrow can't hold a vendor's own API to: use /v1/images/generations and /v1/videos, which pass on the vendor's own fields too", k.KeyName))
 		return
 	}
 	found, err := provider.Find(id)
 	if err != nil || !found.On() || found.DecideOnly() {
-		refuse(http.StatusNotFound, fmt.Sprintf("magpie has no provider %q turned on", id))
+		refuse(http.StatusNotFound, fmt.Sprintf("sparrow has no provider %q turned on", id))
 		return
 	}
 	if slices.Contains(barredFor(heldAs(r)), found.ID) {
-		refuse(http.StatusForbidden, fmt.Sprintf("%s is kept to other agents (the provider's settings in magpie, Advanced, Allowed agents)", found.ID))
+		refuse(http.StatusForbidden, fmt.Sprintf("%s is kept to other agents (the provider's settings in sparrow, Advanced, Allowed agents)", found.ID))
 		return
 	}
 	// on the account or key its agent is set to use (agentHeld)
@@ -332,7 +332,7 @@ var nativeDropped = map[string]bool{
 
 func nativeHeaderDropped(k string) bool {
 	k = http.CanonicalHeaderKey(k)
-	return nativeDropped[k] || proxyIdentity(k) || strings.HasPrefix(k, "X-Magpie-") || strings.HasPrefix(k, "Sec-")
+	return nativeDropped[k] || proxyIdentity(k) || strings.HasPrefix(k, "X-Sparrow-") || strings.HasPrefix(k, "Sec-")
 }
 
 // proxyIdentity says k is what a proxy or tunnel in front of magpie says

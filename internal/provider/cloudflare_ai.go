@@ -429,7 +429,7 @@ func (p Provider) DrawsOnCloudflare(model string) (takes, url string) {
 }
 
 // formBoundary parts the forms magpie writes itself for a test.
-const formBoundary = "magpie-form-boundary"
+const formBoundary = "sparrow-form-boundary"
 
 // tinyCloudflare is the smallest drawing asked of a model that takes takes.
 func tinyCloudflare(takes string) string {

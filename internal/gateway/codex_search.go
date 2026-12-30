@@ -67,7 +67,7 @@ func (s *Server) alphaSearch(w http.ResponseWriter, r *http.Request) {
 func (s *Server) alphaSearchBody(w http.ResponseWriter, r *http.Request, body []byte) {
 	var q alphaSearchRequest
 	if err := json.Unmarshal(body, &q); err != nil {
-		writeError(w, provider.Responses, http.StatusBadRequest, "magpie couldn't read the web search request: "+err.Error())
+		writeError(w, provider.Responses, http.StatusBadRequest, "sparrow couldn't read the web search request: "+err.Error())
 		return
 	}
 	if q.Model == "" {
@@ -86,14 +86,14 @@ func (s *Server) alphaSearchBody(w http.ResponseWriter, r *http.Request, body []
 		}
 		// a failure would end the turn: magpie searches in its place
 		log.Printf("web search on ChatGPT for %s: %s", q.Model, why)
-		note = "ChatGPT's web search failed (" + why + "); magpie searched in its place.\n\n"
+		note = "ChatGPT's web search failed (" + why + "); sparrow searched in its place.\n\n"
 	} else if ts := s.relaySearchers(r, q.Model); len(ts) > 0 {
 		answered, why := s.alphaSearchOn(w, r, body, ts)
 		if answered {
 			return
 		}
 		log.Printf("web search on %s for %s: %s", ts[0].p.Name, q.Model, why)
-		note = ts[0].p.Name + "'s web search failed (" + why + "); magpie searched in its place.\n\n"
+		note = ts[0].p.Name + "'s web search failed (" + why + "); sparrow searched in its place.\n\n"
 	}
 	s.alphaSearchHere(w, r, q, note)
 }

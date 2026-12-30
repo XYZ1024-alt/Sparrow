@@ -12,8 +12,8 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// Anifalak on Discord: a group of two Remote Magpie providers, each
-// pinned to one account on the same remote by its X-Magpie-Account
+// Anifalak on Discord: a group of two Remote Sparrow providers, each
+// pinned to one account on the same remote by its X-Sparrow-Account
 // header, set to Stays: Strict. Once the account a conversation is on is
 // gone (switched off, deleted, taken out of the group, or its member
 // pinned to another account), Strict routed the conversation anew, and
@@ -22,7 +22,7 @@ import (
 // start a new one, which the group routes as usual.
 
 // goneVendor answers each request "from <who>", who being the account a
-// request pins by X-Magpie-Account, else its key, and keeps who it was
+// request pins by X-Sparrow-Account, else its key, and keeps who it was
 // asked by.
 type goneVendor struct {
 	srv   *httptest.Server
@@ -71,11 +71,11 @@ func (v *goneVendor) post(t *testing.T, s *Server, session string) (int, string,
 	return rec.Code, rec.Body.String(), strings.Join(v.tried, ",")
 }
 
-// remotePinned saves id, a Remote Magpie provider on v pinned to account.
+// remotePinned saves id, a Remote Sparrow provider on v pinned to account.
 func remotePinned(t *testing.T, v *goneVendor, id, account string) {
 	t.Helper()
 	if err := provider.Save(provider.Provider{ID: id, Name: strings.ToUpper(id[:1]) + id[1:], Preset: provider.RemoteMagpiePreset, Key: "sk-office", Chat: v.srv.URL,
-		Models: []string{"m"}, Headers: map[string]string{"X-Magpie-Account": account}}); err != nil {
+		Models: []string{"m"}, Headers: map[string]string{"X-Sparrow-Account": account}}); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -208,7 +208,7 @@ func TestStrictRepinnedMemberIsGone(t *testing.T) {
 			// the expired account replaced in the member's header
 			remotePinned(t, v, "office-a", "c@example.com")
 			code, body, tried := v.post(t, s, "s1")
-			isGone(t, s, "re-pinned", code, body, tried, "X-Magpie-Account: a@example.com")
+			isGone(t, s, "re-pinned", code, body, tried, "X-Sparrow-Account: a@example.com")
 			if code, body, tried := v.post(t, s, "s2"); code != 200 || tried != "c@example.com" {
 				t.Fatalf("a new conversation: %d %s tried %s", code, body, tried)
 			}
@@ -257,8 +257,8 @@ func TestPinOf(t *testing.T) {
 		want string
 	}{
 		{nil, ""},
-		{map[string]string{"X-Magpie-Account": " a@example.com "}, "a@example.com"},
-		{map[string]string{"x-magpie-account": "b"}, "b"},
+		{map[string]string{"X-Sparrow-Account": " a@example.com "}, "a@example.com"},
+		{map[string]string{"x-sparrow-account": "b"}, "b"},
 		{map[string]string{"X-Other": "c"}, ""},
 	} {
 		if got := pinOf(provider.Provider{Headers: c.h}); got != c.want {

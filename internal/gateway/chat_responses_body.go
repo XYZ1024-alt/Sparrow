@@ -75,7 +75,7 @@ func chatFromResponses(body []byte) ([]byte, error) {
 	}
 	for _, k := range []string{"previous_response_id", "conversation"} {
 		if v := top[k]; len(v) > 0 && string(v) != "null" && string(v) != `""` {
-			return nil, fmt.Errorf("%s names a stored conversation, which magpie keeps none of on /v1/chat/completions; send the whole conversation in input with store false", k)
+			return nil, fmt.Errorf("%s names a stored conversation, which sparrow keeps none of on /v1/chat/completions; send the whole conversation in input with store false", k)
 		}
 	}
 	out := map[string]json.RawMessage{}

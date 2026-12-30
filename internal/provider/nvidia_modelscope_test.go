@@ -78,7 +78,7 @@ func TestNvidiaModelScopeLiveList(t *testing.T) {
 // saved before the regions sits at China's, as it did, and a key may be on
 // the other site's (KeyPlans).
 func TestModelScopeGlobal(t *testing.T) {
-	g, err := ParseImport("magpie://import?preset=modelscope&region=intl")
+	g, err := ParseImport("sparrow://import?preset=modelscope&region=intl")
 	if err != nil {
 		t.Fatal(err)
 	}

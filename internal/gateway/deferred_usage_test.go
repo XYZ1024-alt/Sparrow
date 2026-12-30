@@ -9,11 +9,11 @@ import (
 )
 
 // The Cursor plugin's step that collected an earlier step's late usage
-// event (yetone/magpie#1053) tells it apart, as magpie_deferred: the
+// event (yetone/magpie#1053) tells it apart, as sparrow_deferred: the
 // step's prompt_tokens stay its own, which a client reads as how full its
 // context is (pi read 366940 = 181270 + 185670 of a 300k window, where
 // 185670 was used), and magpie bills both.
-const deferredJSON = `{"id":"c","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":185670,"completion_tokens":2240,"total_tokens":187910,"prompt_tokens_details":{"cached_tokens":181266,"cache_write_tokens":4400},"magpie_deferred":{"prompt_tokens":181270,"completion_tokens":1913,"cached_tokens":177533,"cache_write_tokens":3735}}}`
+const deferredJSON = `{"id":"c","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":185670,"completion_tokens":2240,"total_tokens":187910,"prompt_tokens_details":{"cached_tokens":181266,"cache_write_tokens":4400},"sparrow_deferred":{"prompt_tokens":181270,"completion_tokens":1913,"cached_tokens":177533,"cache_write_tokens":3735}}}`
 
 var deferredStream = "data: " + deferredJSON + "\n\ndata: [DONE]\n\n"
 
@@ -94,7 +94,7 @@ func TestNoDeferredUsageAsBefore(t *testing.T) {
 
 // a real step of the Cursor plugin, its tool steps' events collected late
 // (STEP_WAIT shortened): its own prompt 1371, and 2619 of earlier steps
-const realDeferredChunk = `{"id":"chatcmpl-71dd4976e7f654f774cd7619","object":"chat.completion.chunk","created":1791866687,"model":"composer-2.5","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1371,"completion_tokens":48,"total_tokens":1419,"prompt_tokens_details":{"cached_tokens":1328,"cache_write_tokens":0},"magpie_deferred":{"prompt_tokens":2619,"completion_tokens":106,"cached_tokens":2533,"cache_write_tokens":0}}}`
+const realDeferredChunk = `{"id":"chatcmpl-71dd4976e7f654f774cd7619","object":"chat.completion.chunk","created":1791866687,"model":"composer-2.5","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1371,"completion_tokens":48,"total_tokens":1419,"prompt_tokens_details":{"cached_tokens":1328,"cache_write_tokens":0},"sparrow_deferred":{"prompt_tokens":2619,"completion_tokens":106,"cached_tokens":2533,"cache_write_tokens":0}}}`
 
 // Claude Code on Cursor: the chat reply is translated, and Claude Code is
 // told the step's own prompt, while magpie bills the earlier steps' too
@@ -113,7 +113,7 @@ func TestTranslatedReplyTellsOwnUsageBillsDeferred(t *testing.T) {
 		t.Fatalf("told Claude Code %+v", a)
 	}
 	if a.Deferred == nil || a.Deferred.InputTokens+a.Deferred.CacheReadInputTokens+a.Deferred.CacheCreationInputTokens != 2619 || a.Deferred.OutputTokens != 106 {
-		t.Fatalf("told magpie_deferred %+v", a.Deferred)
+		t.Fatalf("told sparrow_deferred %+v", a.Deferred)
 	}
 	if b := res.Usage.billed(); b.prompt() != 1371+2619 || b.Output != 48+106 {
 		t.Fatalf("billed %+v", b)
@@ -121,12 +121,12 @@ func TestTranslatedReplyTellsOwnUsageBillsDeferred(t *testing.T) {
 }
 
 // Through the whole gateway: a client's standard input and cache fields tell
-// strictly the request's own context size while magpie_deferred carries the
+// strictly the request's own context size while sparrow_deferred carries the
 // earlier calls' billable counts, and the ledger and the OTel span carry both
 // (#1053, #9584). own 0 is a step whose event showed late: only its deferred
 // is in the reply.
 func TestDeferredUsageThroughTheGateway(t *testing.T) {
-	const deferred = `"magpie_deferred":{"prompt_tokens":181270,"completion_tokens":1913,"cached_tokens":177533,"cache_write_tokens":3735}`
+	const deferred = `"sparrow_deferred":{"prompt_tokens":181270,"completion_tokens":1913,"cached_tokens":177533,"cache_write_tokens":3735}`
 	own := `"usage":{"prompt_tokens":185670,"completion_tokens":2240,"prompt_tokens_details":{"cached_tokens":181266,"cache_write_tokens":4400},` + deferred + `}`
 	none := `"usage":{"prompt_tokens":0,"completion_tokens":0,` + deferred + `}`
 	chat := func(usage string) string {
@@ -152,7 +152,7 @@ func TestDeferredUsageThroughTheGateway(t *testing.T) {
 			if code != 200 {
 				t.Fatalf("gateway: %d %s", code, body)
 			}
-			if c.path == "/v1/messages" && (strings.Count(body, `"magpie_deferred"`) != 1 || !strings.Contains(body, `"input_tokens":4,"output_tokens":2240,"cache_read_input_tokens":181266,"cache_creation_input_tokens":4400`)) {
+			if c.path == "/v1/messages" && (strings.Count(body, `"sparrow_deferred"`) != 1 || !strings.Contains(body, `"input_tokens":4,"output_tokens":2240,"cache_read_input_tokens":181266,"cache_creation_input_tokens":4400`)) {
 				t.Errorf("Claude Code usage wrong: %s", body)
 			}
 			if r := lastUsage(t); r.Input != c.in || r.Output != c.out || r.CacheRead != c.read || r.CacheWrite != c.write {
@@ -167,7 +167,7 @@ func TestDeferredUsageThroughTheGateway(t *testing.T) {
 func TestChatDecoderKeepsDeferredUsageWithNoOwn(t *testing.T) {
 	d := &chatDecoder{}
 	var got []Usage
-	line := `{"id":"c","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"magpie_deferred":{"prompt_tokens":1148,"completion_tokens":50,"cached_tokens":1100,"cache_write_tokens":0}}}`
+	line := `{"id":"c","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":0,"completion_tokens":0,"sparrow_deferred":{"prompt_tokens":1148,"completion_tokens":50,"cached_tokens":1100,"cache_write_tokens":0}}}`
 	if err := d.decode(line, func(ev Event) {
 		if ev.Kind == KUsage {
 			got = append(got, ev.Usage)

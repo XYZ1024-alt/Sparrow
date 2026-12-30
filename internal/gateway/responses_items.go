@@ -268,10 +268,10 @@ func (d *responsesDecoder) noteItem(typ string) {
 // can't give. "" when it can.
 func (d *responsesDecoder) unrun() string {
 	if len(d.dropped) > 0 {
-		return "the model called " + kindsSaid(d.dropped) + ", which magpie can't hand to this client; the turn would end with the call never run"
+		return "the model called " + kindsSaid(d.dropped) + ", which sparrow can't hand to this client; the turn would end with the call never run"
 	}
 	if len(d.unknown) > 0 && !d.gave {
-		return "the model answered with " + kindsSaid(d.unknown) + " alone, which magpie can't hand to this client"
+		return "the model answered with " + kindsSaid(d.unknown) + " alone, which sparrow can't hand to this client"
 	}
 	return ""
 }

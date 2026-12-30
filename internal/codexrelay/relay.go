@@ -45,8 +45,8 @@ const Command = "codex-relay"
 // LeavePath is where the next magpie tells the relay to leave; with
 // TokenHeader holding the token the relay wrote in its state file.
 const (
-	LeavePath   = "/.magpie-codex-relay/leave"
-	TokenHeader = "X-Magpie-Relay-Token"
+	LeavePath   = "/.sparrow-codex-relay/leave"
+	TokenHeader = "X-Sparrow-Relay-Token"
 )
 
 // Timings, vars for tests.
@@ -115,11 +115,11 @@ func Main(args []string, h http.Handler) error {
 				i++
 			}
 		default:
-			return fmt.Errorf("codex-relay: unknown argument %q (magpie starts this itself when it quits)", args[i])
+			return fmt.Errorf("codex-relay: unknown argument %q (sparrow starts this itself when it quits)", args[i])
 		}
 	}
 	if addr == "" || len(pids) == 0 {
-		return errors.New("usage: magpie codex-relay --addr host:port --pids pid,… (magpie starts this itself when it quits)")
+		return errors.New("usage: sparrow codex-relay --addr host:port --pids pid,… (sparrow starts this itself when it quits)")
 	}
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, os.Interrupt, syscall.SIGTERM)

@@ -19,7 +19,7 @@ func NativeEndpoints(e Entry) []string {
 }
 
 // PreferredEndpoint is the path a request for the model is best asked on
-// (/v1/models' magpie_prefers, for another magpie that has this one as its
+// (/v1/models' sparrow_prefers, for another magpie that has this one as its
 // provider): its provider's Native API, or for a routing group the one
 // GroupAPI wires an agent to, Responses where its members are best there.
 // "" for a model translated anyway, or a group that stays on Chat.

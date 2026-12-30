@@ -102,7 +102,7 @@ func Apply(base []byte, patch io.Reader, w io.Writer) error {
 // follows (uvarint) and that: a file's bytes, or a symlink's target.
 // Folders aren't in it; a file's are made for it. A file's mode is only
 // whether it runs: 'x' (0755) or 'f' (0644).
-const treeHeader = "magpie tree 1\n"
+const treeHeader = "sparrow tree 1\n"
 
 const (
 	kindFile = 'f'

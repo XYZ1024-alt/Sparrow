@@ -43,8 +43,8 @@ func setUpdater(t *testing.T, out provider.RemoteUpdate) *asks {
 	return a
 }
 
-// nnlrl_75403 on Discord: once magpie here updates, the Remote magpie it
-// uses updates too. POST /v1/magpie/update replaces the program there, so
+// nnlrl_75403 on Discord: once magpie here updates, the Remote sparrow it
+// uses updates too. POST /v1/sparrow/update replaces the program there, so
 // only the owner asks it: a gateway key of full access, from this computer
 // or another while magpie is shared. Never a request with no key (a page
 // or app the gateway lets in on loopback without one), a page with the
@@ -92,7 +92,7 @@ func TestRemoteUpdateNeedsAFullKey(t *testing.T) {
 		{"a foreign page, no key", loop, gw, "https://evil.example", ""},
 		{"a foreign page with the full key", loop, gw, "https://evil.example", secrets[0]},
 		{"another machine, no key", lan, gw, "", ""},
-		{"another machine, a wrong key", lan, gw, "", "sk-magpie-wrong"},
+		{"another machine, a wrong key", lan, gw, "", "sk-sparrow-wrong"},
 		{"a read-only key", lan, gw, "", secrets[1]},
 		{"a read-only key, this computer", loop, gw, "", secrets[1]},
 		{"a held key", lan, gw, "", secrets[2]},
@@ -143,7 +143,7 @@ func TestRemoteUpdateNeedsAFullKey(t *testing.T) {
 	}
 }
 
-// The office's magpie updated; the home server's, its Remote magpie, is
+// The office's magpie updated; the home server's, its Remote sparrow, is
 // asked to follow through the provider's key, once a version, and only
 // when it is behind. The row keeps what it answered.
 func TestRemoteMagpieAskedToFollow(t *testing.T) {
@@ -238,7 +238,7 @@ func TestRemoteMagpieAskedToFollow(t *testing.T) {
 	// a magpie from before the route: too old to be asked
 	old := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == "GET" && r.URL.Path == "/v1" {
-			writeJSON(w, 200, map[string]any{"name": "magpie", "version": "v0.1.50"})
+			writeJSON(w, 200, map[string]any{"name": "sparrow", "version": "v0.1.50"})
 			return
 		}
 		writeError(w, provider.Chat, http.StatusNotFound, "magpie serves /v1/chat/completions")

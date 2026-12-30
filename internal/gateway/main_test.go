@@ -34,7 +34,7 @@ func TestMain(m *testing.M) {
 	// nor downloads Claude Code for a Claude account's run
 	// (claude_code_fetch_test.go stands in for it)
 	fetchClaudeCode = func() (bool, error) { return false, nil }
-	// the tests serve their Remote magpie from this process, which is
+	// the tests serve their Remote sparrow from this process, which is
 	// then this magpie itself (remote_self_test.go turns it on again)
 	provider.LeaveOutSelf = false
 	// a test never reaches the network: a request from a LAN address
@@ -227,7 +227,6 @@ func withoutGroups(t *testing.T) {
 // searchOn is plugins/search on: the gateway's tests offer and answer
 // magpie's web search, as a user with it on has.
 var searchOn func()
-
 
 // withoutSearch is plugins/search off for t, in a process serving the
 // gateway (gwtool.Gate): magpie's web search is neither offered nor

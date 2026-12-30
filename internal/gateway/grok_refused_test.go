@@ -799,7 +799,7 @@ func TestXAIRefusalReadFromARemote(t *testing.T) {
 				`{"type":"error","error":{"type":"invalid_request_error","message":` + quote(told) + `}}`,
 			} {
 				note, ok := policyRefusal([]byte(body))
-				if !ok || !strings.Contains(note, said.words) || strings.Contains(note, "magpie:") || (refusalFail(note) == failRefused) != said.content {
+				if !ok || !strings.Contains(note, said.words) || strings.Contains(note, "sparrow:") || (refusalFail(note) == failRefused) != said.content {
 					t.Errorf("read %v %q from %s", ok, note, body)
 				}
 			}

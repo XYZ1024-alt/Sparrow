@@ -29,23 +29,23 @@ type fakeGitHub struct {
 
 func newFakeGitHub(t *testing.T) *fakeGitHub {
 	t.Helper()
-	g := &fakeGitHub{body: []byte(strings.Repeat("magpie release ", 8192))}
+	g := &fakeGitHub{body: []byte(strings.Repeat("sparrow release ", 8192))}
 	g.served = g.body
 	s := sha256.Sum256(g.body)
 	g.sum = hex.EncodeToString(s[:])
 	g.srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/yetone/magpie-releases/releases/download/v0.1.9/magpie.zip":
+		case "/XYZ1024-alt/Sparrow/releases/download/v0.1.9/magpie.zip":
 			g.direct.Add(1)
 			if g.directServes {
 				w.Write(g.served)
 				return
 			}
 			w.WriteHeader(http.StatusGatewayTimeout)
-		case "/repos/yetone/magpie-releases/releases/tags/v0.1.9":
+		case "/repos/XYZ1024-alt/Sparrow/releases/tags/v0.1.9":
 			g.tags.Add(1)
-			fmt.Fprintf(w, `{"tag_name":"v0.1.9","assets":[{"url":"%[1]s/repos/yetone/magpie-releases/releases/assets/6","name":"SHA256SUMS"},{"url":"%[1]s/repos/yetone/magpie-releases/releases/assets/7","name":"magpie.zip","uploader":{"url":"%[1]s/users/x"}}]}`, g.srv.URL)
-		case "/repos/yetone/magpie-releases/releases/assets/7":
+			fmt.Fprintf(w, `{"tag_name":"v0.1.9","assets":[{"url":"%[1]s/repos/XYZ1024-alt/Sparrow/releases/assets/6","name":"SHA256SUMS"},{"url":"%[1]s/repos/XYZ1024-alt/Sparrow/releases/assets/7","name":"magpie.zip","uploader":{"url":"%[1]s/users/x"}}]}`, g.srv.URL)
+		case "/repos/XYZ1024-alt/Sparrow/releases/assets/7":
 			g.asset.Add(1)
 			if r.Header.Get("Accept") != "application/octet-stream" {
 				// GitHub describes the file instead
@@ -70,7 +70,7 @@ func newFakeGitHub(t *testing.T) *fakeGitHub {
 }
 
 func (g *fakeGitHub) asset0() Asset {
-	return Asset{URL: g.srv.URL + "/yetone/magpie-releases/releases/download/v0.1.9/magpie.zip", SHA256: g.sum}
+	return Asset{URL: g.srv.URL + "/XYZ1024-alt/Sparrow/releases/download/v0.1.9/magpie.zip", SHA256: g.sum}
 }
 
 // github.com's download address answers 504 on every try: the download
@@ -102,7 +102,7 @@ func TestDownloadGoesThroughTheAPIWhenGitHubIsBusy(t *testing.T) {
 func TestDownloadTakesTheFeedsAPIAddress(t *testing.T) {
 	g := newFakeGitHub(t)
 	a := g.asset0()
-	a.API = g.srv.URL + "/repos/yetone/magpie-releases/releases/assets/7"
+	a.API = g.srv.URL + "/repos/XYZ1024-alt/Sparrow/releases/assets/7"
 	path := filepath.Join(t.TempDir(), "magpie.zip")
 	if err := download(context.Background(), a, path); err != nil {
 		t.Fatal(err)
@@ -237,7 +237,7 @@ func TestMirrorTakesTheGitHubAddressAfterTheSite(t *testing.T) {
 	t.Cleanup(func() { githubWeb = oldWeb })
 	a := g.onR2(s.URL)
 	// the github.com address as the feed gives it, for mirrored to know
-	a.GitHub = "https://github.com/yetone/magpie-releases/releases/download/v0.1.9/magpie.zip"
+	a.GitHub = "https://github.com/XYZ1024-alt/Sparrow/releases/download/v0.1.9/magpie.zip"
 	ctx := WithMirror(context.Background(), m.URL+"/")
 	if err := download(ctx, a, filepath.Join(t.TempDir(), "magpie.zip")); err == nil {
 		t.Fatal("download went through")

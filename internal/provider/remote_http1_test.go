@@ -12,7 +12,7 @@ import (
 	"testing"
 )
 
-// Remote magpie may select HTTP/1.1 for its endpoint without changing
+// Remote sparrow may select HTTP/1.1 for its endpoint without changing
 // certificate verification or the default protocol for another provider.
 func TestRemoteMagpieHTTP1KeepsTLSVerification(t *testing.T) {
 	azureHome(t)
@@ -46,7 +46,7 @@ func TestRemoteMagpieHTTP1KeepsTLSVerification(t *testing.T) {
 	}
 	p.HTTP1 = true
 	if err := Save(p); err != nil {
-		t.Fatalf("Remote magpie cannot select HTTP/1.1: %v", err)
+		t.Fatalf("Remote sparrow cannot select HTTP/1.1: %v", err)
 	}
 	kept, err := Find(p.ID)
 	if err != nil || !kept.HTTP1 {
@@ -62,7 +62,7 @@ func TestRemoteMagpieHTTP1KeepsTLSVerification(t *testing.T) {
 	}
 	p.InsecureTLS = true
 	if err := Save(p); err == nil {
-		t.Fatal("Remote magpie accepted InsecureTLS")
+		t.Fatal("Remote sparrow accepted InsecureTLS")
 	}
 	// A setting written by hand must not turn certificate verification off.
 	p.ServerCA = ""

@@ -3,7 +3,7 @@ package cli
 // magpie route: why one request went where it did, from its route id
 // (Arobotmaster, #10922: "why was this one slow, retried or downgraded" had
 // meant reading logs by hand). The running magpie tells it, from its trace
-// or the history it keeps (GET /v1/magpie/route?id=).
+// or the history it keeps (GET /v1/sparrow/route?id=).
 
 import (
 	"encoding/json"
@@ -25,7 +25,7 @@ const routeUsage = `usage: sparrow route <route id> [--json] [--accounts]
   why a request went where it did: the model and effort asked for and sent, every
   account, key or provider it could go to in the order they were to be tried, those left
   out or resting and why, each try, and where the time went.
-  The id is the route_id of sparrow usage --csv, of GET /v1/magpie/usage/requests and of
+  The id is the route_id of sparrow usage --csv, of GET /v1/sparrow/usage/requests and of
   usage.jsonl. Requests are found as long as Routing's history keeps them.
   --accounts  name each account and key, and give a vendor's error as it came. Without it
               an account is told by its id, and emails, phone numbers, keys, public IP
@@ -66,7 +66,7 @@ func routeTo(out io.Writer, args []string, now time.Time) error {
 		return fmt.Errorf("%q is not a route id: it is a number, the route_id of sparrow usage --csv", word)
 	}
 	base := gateway.ClientURL()
-	u := base + "/v1/magpie/route?id=" + strconv.FormatInt(id, 10)
+	u := base + "/v1/sparrow/route?id=" + strconv.FormatInt(id, 10)
 	if !named {
 		u += "&redact=1"
 	}

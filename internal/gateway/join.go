@@ -28,7 +28,7 @@ const JoinPagePath = "/join"
 
 // joinData is the join's own route: GET says whether joining is open,
 // POST {password, name} makes the key.
-const joinData = "/v1/magpie/join"
+const joinData = "/v1/sparrow/join"
 
 // joinPageOpen: r asks for the join page itself, the key page's bytes,
 // which lanGuard serves to another machine without a key while magpie is
@@ -138,7 +138,7 @@ func (s *Server) joinKey(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !access.JoinOn() {
-		writeError(w, provider.Chat, http.StatusNotFound, "joining with a password is off on this magpie")
+		writeError(w, provider.Chat, http.StatusNotFound, "joining with a password is off on this sparrow")
 		return
 	}
 	if !local(r) {

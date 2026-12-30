@@ -62,7 +62,7 @@ func StoreIcon(data []byte) (string, error) {
 	}
 	ext := iconExt(data)
 	if ext == "" {
-		return "", errors.New("not a picture magpie can show: use PNG, JPEG, GIF, WebP, ICO or SVG")
+		return "", errors.New("not a picture sparrow can show: use PNG, JPEG, GIF, WebP, ICO or SVG")
 	}
 	sum := sha256.Sum256(data)
 	name := hex.EncodeToString(sum[:8]) + "." + ext

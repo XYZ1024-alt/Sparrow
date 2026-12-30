@@ -189,7 +189,7 @@ func claudeEndsShown(now time.Time) map[string]time.Time {
 
 // withSignInEnds is qs with SignInEnds set on the card of each Claude
 // account of this computer's whose sign-in ends soon or has ended
-// (claudeEndShown). A Remote magpie's cards keep what it told: the
+// (claudeEndShown). A Remote sparrow's cards keep what it told: the
 // account's end goes to the magpie reading its cards with them.
 func withSignInEnds(qs []SubscriptionQuota, now time.Time) []SubscriptionQuota {
 	var ends map[string]time.Time

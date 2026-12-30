@@ -50,7 +50,7 @@ func TestProbeRowsListedNotCounted(t *testing.T) {
 		t.Fatalf("probe rows %+v", page.Rows)
 	}
 	test := probes[1] // newest first
-	if probes[0].Kind != probelog.KindList || test.Kind != probelog.KindTest || test.Agent != "magpie" || test.Provider != "relay" ||
+	if probes[0].Kind != probelog.KindList || test.Kind != probelog.KindTest || test.Agent != "sparrow" || test.Provider != "relay" ||
 		test.ProviderAccount != "me" || test.Model != "gpt-9" || test.Status != 401 || test.Endpoint != "/v1/chat/completions" {
 		t.Fatalf("probe rows %+v", probes)
 	}
@@ -94,7 +94,7 @@ func TestProbeRowsListedNotCounted(t *testing.T) {
 }
 
 // ferock on Discord: Usage > Requests filled with "Model list" rows, 0
-// tokens and 200, one every 10 minutes for a Remote magpie, that no agent
+// tokens and 200, one every 10 minutes for a Remote sparrow, that no agent
 // sent. A model list that was answered is no row, neither written nor
 // read back from a log that has it from before; one that failed is still
 // listed (it is why models are missing), and so is every Test.

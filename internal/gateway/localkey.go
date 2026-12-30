@@ -36,7 +36,7 @@ import (
 // answers here (GET / and /v1, which every magpie on this computer asks,
 // whatever its version, before it takes the port).
 
-// localKeyPrefix starts the local key: neither sk-magpie- (a named gateway
+// localKeyPrefix starts the local key: neither sk-sparrow- (a named gateway
 // key's), magpie- (the token with an agent's id after it) nor wsl- (the
 // WSL key's).
 const localKeyPrefix = "local-"
@@ -261,7 +261,7 @@ func keylessHere(r *http.Request) bool {
 
 // keyHereRefusal is what a request from this computer without a key is
 // told while one is asked here.
-const keyHereRefusal = "magpie asks a key of the apps on this computer too (Settings → Network and sharing → Advanced → Require a key on this computer): send the key magpie wrote into the agents it connected, or an enabled gateway key (Gateway → Gateway keys), as Authorization: Bearer <key> or x-api-key; connect the agent again from magpie to have it written"
+const keyHereRefusal = "sparrow asks a key of the apps on this computer too (Settings → Network and sharing → Advanced → Require a key on this computer): send the key sparrow wrote into the agents it connected, or an enabled gateway key (Gateway → Gateway keys), as Authorization: Bearer <key> or x-api-key; connect the agent again from sparrow to have it written"
 
 // keyHereRefused is keyHereRefusal for r: an app whose key the user pastes
 // in it (appkey.go) is told where to copy it, as connecting it again writes
@@ -269,7 +269,7 @@ const keyHereRefusal = "magpie asks a key of the apps on this computer too (Sett
 func keyHereRefused(r *http.Request) string {
 	if id := pathAgent(r); HasAppKey(id) {
 		name := usage.AgentName(id)
-		return "magpie asks a key of the apps on this computer too (Settings → Network and sharing → Advanced → Require a key on this computer): copy " + name + "'s key from its row on magpie's Agents page (Copy key) and paste it in " + name
+		return "sparrow asks a key of the apps on this computer too (Settings → Network and sharing → Advanced → Require a key on this computer): copy " + name + "'s key from its row on sparrow's Agents page (Copy key) and paste it in " + name
 	}
 	return keyHereRefusal
 }

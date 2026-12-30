@@ -86,7 +86,7 @@ func pastHolding(err error) bool {
 // tooLongToHold ends what magpie says of a reply, or an event of one, that
 // it gave up on for its length. The same one isn't asked again for it
 // (passing).
-const tooLongToHold = "than magpie holds"
+const tooLongToHold = "than sparrow holds"
 
 // heldWhole reads a reply that is held until its end, wholeMost of it at
 // most. Every stage it passes keeps a copy of its own (the try's hold, the

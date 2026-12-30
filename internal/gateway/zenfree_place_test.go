@@ -88,7 +88,7 @@ func TestZenFreeCallerElsewhereToldItsOwnPlace(t *testing.T) {
 	said := zenPlaceBodies[0].body("\n - Primary working directory: " + dir + "\n - Platform: linux")
 	for name, header := range map[string][]string{
 		"a proxy or tunnel here": {"X-Forwarded-For", "192.0.2.7"},
-		"its own magpie":         {"User-Agent", "magpie/1", AgentHeader, "opencode", ViaHeader, "other", ViaIDHeader, foreignComputer},
+		"its own magpie":         {"User-Agent", "sparrow/1", AgentHeader, "opencode", ViaHeader, "other", ViaIDHeader, foreignComputer},
 	} {
 		check(name, send("127.0.0.1:51000", "/v1/chat/completions", said, header...), env(dir, dir, "no", "linux", "/tmp/opencode"), dir)
 	}

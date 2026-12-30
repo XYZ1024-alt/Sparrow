@@ -1,4 +1,4 @@
-// A Remote magpie's editor rows that only it has, drawn where app.js left
+// A Remote sparrow's editor rows that only it has, drawn where app.js left
 // `at` once this loads, so they weigh nothing on the core:
 // - its switches, on one not under an account: its MCP servers, skills
 //   and prompts start ticked and send nothing until changed, for magpie to

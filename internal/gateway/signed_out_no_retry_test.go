@@ -204,7 +204,7 @@ func TestRefusedKeySaysNotToRetry(t *testing.T) {
 	})
 }
 
-// A Remote magpie's 401 may be an account's of its own that it renews for
+// A Remote sparrow's 401 may be an account's of its own that it renews for
 // the next request: it is told not to be asked again only when that magpie
 // said so.
 func TestRemoteMagpies401SaysWhatItSaid(t *testing.T) {

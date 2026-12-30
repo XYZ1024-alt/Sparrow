@@ -144,7 +144,7 @@ func TestStepPlanEachKey(t *testing.T) {
 	if got, want := cards(KeyBalances(ctx)), []string{"main||¥1.00", "payg||¥26.00", "second||¥2.00"}; !slices.Equal(got, want) {
 		t.Fatalf("balance cards %q, want %q", got, want)
 	}
-	// magpie quota and /v1/magpie/quotas tell the same
+	// magpie quota and /v1/sparrow/quotas tell the same
 	var told []string
 	for _, q := range QuotaReport(ctx, time.Now()) {
 		if q.Provider == p.ID && q.Kind == "plan" {

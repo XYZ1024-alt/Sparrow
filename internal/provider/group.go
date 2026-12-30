@@ -254,7 +254,7 @@ type Group struct {
 	// NoReroute is, under Stays: Strict, that a conversation whose key or
 	// account is gone (switched off, removed, taken out of the group, or,
 	// for a member that pins one account on another magpie by its own
-	// X-Magpie-Account header, pinned to another) is refused rather than
+	// X-Sparrow-Account header, pinned to another) is refused rather than
 	// routed anew: the agent is told to start a new conversation, which
 	// is routed as usual (Anifalak on Discord). Unset under any other
 	// Stays.
@@ -3191,7 +3191,7 @@ func cleanGroup(g Group, f file, whole bool) (Group, error) {
 	if g.Affinity != AffinityStrict {
 		g.NoReroute = false
 	}
-	if g.Pick = strings.TrimPrefix(strings.TrimSpace(g.Pick), "magpie/"); g.Pick != "" {
+	if g.Pick = strings.TrimPrefix(strings.TrimSpace(g.Pick), "sparrow/"); g.Pick != "" {
 		g.Pick = cleanMember(entries, g.Pick)
 	}
 	if !g.holds(entries, g.Pick) {
@@ -3200,7 +3200,7 @@ func cleanGroup(g Group, f file, whole bool) (Group, error) {
 	if g.Routing == Manual && g.Pick == "" && len(g.Members) > 0 {
 		g.Pick = g.Members[0]
 	}
-	if g.Review = strings.TrimPrefix(strings.TrimSpace(g.Review), "magpie/"); g.Review != "" {
+	if g.Review = strings.TrimPrefix(strings.TrimSpace(g.Review), "sparrow/"); g.Review != "" {
 		g.Review = cleanMember(entries, g.Review)
 	}
 	if !g.holds(entries, g.Review) || len(g.Members) < 2 && len(g.Match) == 0 {
@@ -3340,7 +3340,7 @@ func groupsInGroup(entries []Entry, g Group, all []Group) error {
 		// release or a merge changed is still its model's
 		sub, ok := linkedSub(entries, all, gid)
 		if !ok {
-			return fmt.Errorf("magpie has no group %q to put in %s", gid, g.Name)
+			return fmt.Errorf("sparrow has no group %q to put in %s", gid, g.Name)
 		}
 		if sub.ID == g.ID {
 			return fmt.Errorf("%s can't be in itself", g.Name)
@@ -3592,9 +3592,9 @@ func SwitchGroup(id string, on bool) error {
 	i := slices.IndexFunc(f.Groups, func(g Group) bool { return g.ID == id && !g.Hidden })
 	if i < 0 {
 		if g, ok := groupOf(groupsIn(providerEntries()), id); ok && g.Auto {
-			return fmt.Errorf("%s was found by magpie: remove it, or change it to make it yours, to switch it off", g.Name)
+			return fmt.Errorf("%s was found by sparrow: remove it, or change it to make it yours, to switch it off", g.Name)
 		}
-		return fmt.Errorf("magpie has no group %q", id)
+		return fmt.Errorf("sparrow has no group %q", id)
 	}
 	if f.Groups[i].Disabled == !on {
 		return nil
@@ -3623,9 +3623,9 @@ func PinGroup(id string, on bool) error {
 	i := slices.IndexFunc(f.Groups, func(g Group) bool { return g.ID == id && !g.Hidden })
 	if i < 0 {
 		if g, ok := groupOf(groupsIn(providerEntries()), id); ok && g.Auto {
-			return fmt.Errorf("%s was found by magpie: change it to make it yours, to pin it", g.Name)
+			return fmt.Errorf("%s was found by sparrow: change it to make it yours, to pin it", g.Name)
 		}
-		return fmt.Errorf("magpie has no group %q", id)
+		return fmt.Errorf("sparrow has no group %q", id)
 	}
 	if f.Groups[i].Pinned == on {
 		return nil
@@ -3645,7 +3645,7 @@ func PickGroup(id, pick string) error {
 	}
 	i := slices.IndexFunc(f.Groups, func(g Group) bool { return g.ID == id && !g.Hidden })
 	if i < 0 {
-		return fmt.Errorf("magpie has no group %q", id)
+		return fmt.Errorf("sparrow has no group %q", id)
 	}
 	g := &f.Groups[i]
 	if g.Routing != Manual {
@@ -3714,9 +3714,9 @@ func FirstInGroup(id, account string) error {
 	i := slices.IndexFunc(f.Groups, func(g Group) bool { return g.ID == id && !g.Hidden })
 	if i < 0 {
 		if g, ok := groupOf(groupsIn(providerEntries()), id); ok && g.Auto {
-			return fmt.Errorf("%s was found by magpie: change it to make it yours, to put an account of it first", g.Name)
+			return fmt.Errorf("%s was found by sparrow: change it to make it yours, to put an account of it first", g.Name)
 		}
-		return fmt.Errorf("magpie has no group %q", id)
+		return fmt.Errorf("sparrow has no group %q", id)
 	}
 	g := &f.Groups[i]
 	if strings.EqualFold(g.First, account) {

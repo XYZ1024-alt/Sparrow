@@ -42,14 +42,14 @@ func TestHoldsKey(t *testing.T) {
 		`"apiKey": "magpie"`:                    false,
 		"Bearer local-" + hex48:                 true,
 		"local-" + hex48 + "-codex":             true,
-		"sk-magpie-key-" + hex48:                true,
-		"sk-magpie-" + hex48:                    true,
+		"sk-sparrow-key-" + hex48:               true,
+		"sk-sparrow-" + hex48:                   true,
 		"/local-" + hex48 + "/v1":               true,
 		"local-" + hex48[1:]:                    false,
 		"local-model local-" + hex48:            true,
-		"sk-magpie-revoked-" + hex48:            false,
+		"sk-sparrow-revoked-" + hex48:           false,
 		"local-" + strings.ToUpper(hex48):       false,
-		"a local-first app, sk-magpie-key-…":    false,
+		"a local-first app, sk-sparrow-key-…":   false,
 		"local-" + hex48[1:] + "\nlocal-abcdef": false,
 	} {
 		if got := holdsKey([]byte(in)); got != want {

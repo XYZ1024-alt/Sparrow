@@ -54,7 +54,7 @@ func awaitGone(pid int) {
 		}
 	}
 	if !awaitExit(self, uint32(pid), predecessorMax) {
-		logPredecessor("the magpie before (%d) is still running after %s; going on", pid, predecessorMax)
+		logPredecessor("the sparrow before (%d) is still running after %s; going on", pid, predecessorMax)
 		return
 	}
 	deadline := time.Now().Add(predecessorWebMax)
@@ -66,9 +66,9 @@ func awaitGone(pid int) {
 	}
 	switch {
 	case left > 0:
-		logPredecessor("%d of the magpie before's %d WebView2 processes still run after %s; going on", left, len(webs), predecessorWebMax)
+		logPredecessor("%d of the sparrow before's %d WebView2 processes still run after %s; going on", left, len(webs), predecessorWebMax)
 	case time.Since(start) > time.Second:
-		logPredecessor("waited %s for the magpie before (%d) and its %d WebView2 processes to end", time.Since(start).Round(100*time.Millisecond), pid, len(webs))
+		logPredecessor("waited %s for the sparrow before (%d) and its %d WebView2 processes to end", time.Since(start).Round(100*time.Millisecond), pid, len(webs))
 	}
 }
 
@@ -102,9 +102,9 @@ func awaitExit(h windows.Handle, pid uint32, limit time.Duration) bool {
 		if time.Since(oneSince) < stuckFor {
 			continue
 		}
-		logPredecessor("the magpie before (%d) is stuck in its exit with one thread left; ending it", pid)
+		logPredecessor("the sparrow before (%d) is stuck in its exit with one thread left; ending it", pid)
 		if err := windows.TerminateProcess(h, 1); err != nil {
-			logPredecessor("ending the magpie before (%d): %v", pid, err)
+			logPredecessor("ending the sparrow before (%d): %v", pid, err)
 			oneSince = time.Time{}
 			continue
 		}
@@ -135,7 +135,7 @@ func threads(pid uint32) uint32 {
 }
 
 func logPredecessor(format string, a ...any) {
-	fmt.Fprintf(os.Stderr, "magpie: "+format+"\n", a...)
+	fmt.Fprintf(os.Stderr, "sparrow: "+format+"\n", a...)
 }
 
 // waitHandle waits up to max for the process h to end.

@@ -153,7 +153,7 @@ func (c *clearSet) clearedSince(first time.Time) time.Time {
 	return c.all
 }
 
-// Calls another magpie passed on here (a Remote magpie provider; rgb_cn on
+// Calls another magpie passed on here (a Remote sparrow provider; rgb_cn on
 // X). The computer the agent is on records the call as its own, and when
 // it shares its usage it puts that row in its days; this computer's
 // gateway records the same call again, with Via naming that computer. Both

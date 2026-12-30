@@ -29,7 +29,7 @@ func panicked(what string, e any) bool {
 }
 
 // errBroke is what someone waiting on a goroutine that panicked is told.
-var errBroke = errors.New("magpie broke on this (its log says where)")
+var errBroke = errors.New("sparrow broke on this (its log says where)")
 
 // brokeAs, deferred, gives a panic to whoever reads err once the goroutine
 // is done.

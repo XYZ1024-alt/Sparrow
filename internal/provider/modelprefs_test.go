@@ -683,7 +683,7 @@ func TestHasUpstreamNameReadsTheKeyHoweverItIsSpelled(t *testing.T) {
 	if err := SetUpstreamName("b/*", "vendor-c/*"); err != nil {
 		t.Fatal(err)
 	}
-	for _, key := range []string{"b/sol", "magpie/b/sol", "  b/sol  ", "magpie/b/*"} {
+	for _, key := range []string{"b/sol", "sparrow/b/sol", "  b/sol  ", "sparrow/b/*"} {
 		if !HasUpstreamName(key) {
 			t.Errorf("a name is kept under %q; HasUpstreamName says none is", key)
 		}

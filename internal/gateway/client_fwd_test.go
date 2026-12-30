@@ -104,7 +104,7 @@ func fwdServer(t *testing.T, look func(netip.Addr) string) (*Server, http.Handle
 		t.Fatal(err)
 	}
 	s := settings.Load()
-	s.LAN, s.LANKey = true, "sk-magpie-test-lan-fwd"
+	s.LAN, s.LANKey = true, "sk-sparrow-test-lan-fwd"
 	if err := settings.Save(s); err != nil {
 		t.Fatal(err)
 	}
@@ -145,7 +145,7 @@ func TestRouteNamesTheForwardedClient(t *testing.T) {
 	}
 
 	// as the trace tells it, which the Routing page plays
-	w = fwdDo(srv.Handler(), "GET", "/v1/magpie/trace", "127.0.0.1:50123", nil)
+	w = fwdDo(srv.Handler(), "GET", "/v1/sparrow/trace", "127.0.0.1:50123", nil)
 	var tr struct {
 		Routes []struct {
 			Client    string `json:"client"`
@@ -207,7 +207,7 @@ func TestForwardedClientGainsNothing(t *testing.T) {
 				t.Fatalf("%s: %s without a key: %d %s", hdr, v, w.Code, w.Body)
 			}
 			// the trace stays this computer's
-			if w := fwdDo(h, "GET", "/v1/magpie/trace", "10.42.0.7:40000", nil, "Authorization", "Bearer "+key, hdr, v); w.Code != http.StatusForbidden {
+			if w := fwdDo(h, "GET", "/v1/sparrow/trace", "10.42.0.7:40000", nil, "Authorization", "Bearer "+key, hdr, v); w.Code != http.StatusForbidden {
 				t.Fatalf("%s: %s reached the trace: %d %s", hdr, v, w.Code, w.Body)
 			}
 		}

@@ -133,7 +133,7 @@ const (
 	SourceGateway = "through"
 	SourceSession = "direct"
 	// SourceReported is the third: the calls a client reported through
-	// POST /v1/magpie/usage/requests (#1874), which went straight to their
+	// POST /v1/sparrow/usage/requests (#1874), which went straight to their
 	// vendor. Record.Source and Row.Source spell it the same, as does via=.
 	SourceReported = "reported"
 )

@@ -104,9 +104,9 @@ func noteSignIn(agent string) {
 		if s.Seen != "" && !strings.EqualFold(s.Seen, on) {
 			s.Chose = on
 			if agent == "claude" {
-				log.Printf("%s: signed in to %s, not by magpie's switch: magpie leaves it there while it runs low, and moves it on to an account with room once it is used up", agent, on)
+				log.Printf("%s: signed in to %s, not by sparrow's switch: sparrow leaves it there while it runs low, and moves it on to an account with room once it is used up", agent, on)
 			} else {
-				log.Printf("%s: signed in to %s, not by magpie's switch: magpie leaves it there while it is spent, and moves it on once it has run out after having room", agent, on)
+				log.Printf("%s: signed in to %s, not by sparrow's switch: sparrow leaves it there while it is spent, and moves it on once it has run out after having room", agent, on)
 			}
 		}
 		s.Seen = on

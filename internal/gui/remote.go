@@ -28,20 +28,20 @@ import (
 // magpie's own web page, signed in with its own key as a browser is
 // (webGuard there): nothing is served here, and the page in the window
 // talks to that magpie alone. The address and key live in
-// remote-magpie.json beside settings.json, this computer's alone, never
+// remote-sparrow.json beside settings.json, this computer's alone, never
 // in settings.json: a sync or a backup never carries the key elsewhere.
 
 // remoteFile is where the other magpie's address and key are kept, 0600.
-func remoteFile() string { return filepath.Join(settings.Dir(), "remote-magpie.json") }
+func remoteFile() string { return filepath.Join(settings.Dir(), "remote-sparrow.json") }
 
-// remoteConf is remote-magpie.json: URL is the page's address without the
+// remoteConf is remote-sparrow.json: URL is the page's address without the
 // key, Key the key its link carries.
 type remoteConf struct {
 	URL string `json:"url,omitempty"`
 	Key string `json:"key,omitempty"`
 }
 
-// loadRemote reads remote-magpie.json; none is an empty conf.
+// loadRemote reads remote-sparrow.json; none is an empty conf.
 func loadRemote() (remoteConf, error) {
 	var c remoteConf
 	b, err := os.ReadFile(remoteFile())
@@ -61,7 +61,7 @@ func loadRemote() (remoteConf, error) {
 	return c, nil
 }
 
-// saveRemote writes remote-magpie.json readable by its owner alone: the
+// saveRemote writes remote-sparrow.json readable by its owner alone: the
 // key opens every setting and key the other magpie has.
 func saveRemote(c remoteConf) error {
 	p := remoteFile()
@@ -245,7 +245,7 @@ var remoteProbe = func(c remoteConf) error {
 // remoteSignedIn: the answer sets magpie web's cookie.
 func remoteSignedIn(resp *http.Response) bool {
 	for _, c := range resp.Cookies() {
-		if strings.HasPrefix(c.Name, "magpie_web_") {
+		if strings.HasPrefix(c.Name, "sparrow_web_") {
 			return true
 		}
 	}

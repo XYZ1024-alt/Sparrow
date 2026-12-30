@@ -84,14 +84,14 @@ func TestLivePromptHasItsWindow(t *testing.T) {
 		up := httptest.NewServer(h)
 		t.Cleanup(up.Close)
 		t.Cleanup(let) // before the server's Close, which waits on it
-		if err := provider.Save(provider.Provider{ID: "remote-magpie", Name: "Remote", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-x", Chat: up.URL}); err != nil {
+		if err := provider.Save(provider.Provider{ID: "remote-sparrow", Name: "Remote", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-x", Chat: up.URL}); err != nil {
 			t.Fatal(err)
 		}
 		// the other magpie's /v1/models, which says the window
-		if err := catalog.SaveLive("remote-magpie", up.URL+"/v1", []catalog.Model{{ID: "claude/claude-opus-5-5", Context: 1000000}}); err != nil {
+		if err := catalog.SaveLive("remote-sparrow", up.URL+"/v1", []catalog.Model{{ID: "claude/claude-opus-5-5", Context: 1000000}}); err != nil {
 			t.Fatal(err)
 		}
-		req := httptest.NewRequest("POST", "/v1/chat/completions", strings.NewReader(`{"model":"remote-magpie/claude/claude-opus-5-5","stream":true,"messages":[{"role":"user","content":"refactor the parser"}]}`))
+		req := httptest.NewRequest("POST", "/v1/chat/completions", strings.NewReader(`{"model":"remote-sparrow/claude/claude-opus-5-5","stream":true,"messages":[{"role":"user","content":"refactor the parser"}]}`))
 		live, done := inFlight(t, New(), req, let)
 		if live == nil || live.Window != 1000000 {
 			t.Errorf("in flight: prompt %+v, want the window 1000000", live)

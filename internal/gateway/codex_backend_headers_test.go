@@ -28,7 +28,7 @@ func TestCodexPoolTurnToldWhatTheBackendSays(t *testing.T) {
 	heardBackend(t, backendSays)
 	s := New()
 	rec := codexPoolTurn(t, s)
-	if rec.Header().Get("X-Magpie-Provider") != "codex" {
+	if rec.Header().Get("X-Sparrow-Provider") != "codex" {
 		t.Fatalf("not served on magpie's account: %v", rec.Header())
 	}
 	for k, vs := range backendSays {

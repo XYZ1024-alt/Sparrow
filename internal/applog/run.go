@@ -100,7 +100,7 @@ func Quitting() {
 	m.Quitting = time.Now()
 	c := *m
 	mineMu.Unlock()
-	log.Printf("magpie %s (pid %d) quitting", c.Version, c.PID)
+	log.Printf("sparrow %s (pid %d) quitting", c.Version, c.PID)
 	b, _ := json.Marshal(c)
 	_ = edit.WriteAtomic(markPath(c.dir, c.PID), b)
 }
@@ -117,7 +117,7 @@ func Ended(why string) {
 	ended = true
 	c := *m
 	mineMu.Unlock()
-	log.Printf("magpie %s (pid %d) ended: %s, after %s", c.Version, c.PID, why, time.Since(c.Started).Round(time.Second))
+	log.Printf("sparrow %s (pid %d) ended: %s, after %s", c.Version, c.PID, why, time.Since(c.Started).Round(time.Second))
 	_ = os.Remove(markPath(c.dir, c.PID))
 }
 
@@ -296,7 +296,7 @@ func crashTrace(b []byte, pid int) string {
 // system recorded of its end.
 func unendedLine(m runMark, crash, system string) string {
 	var who strings.Builder
-	who.WriteString("magpie")
+	who.WriteString("sparrow")
 	if m.Version != "" {
 		who.WriteString(" " + m.Version)
 	}

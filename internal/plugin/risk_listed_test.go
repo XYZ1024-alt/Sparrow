@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// geminiRisk is magpie-gemini-app 0.6.2's own note, as npm has its
+// geminiRisk is sparrow-gemini-app 0.6.2's own note, as npm has its
 // package.json (2026-12-24).
 const geminiRisk = "Google 可能封禁在 Gemini 之外使用的 Gemini App 账号。本插件通过 Gemini App 的非公开接口转发请求，可能被 Google 视为第三方使用并停用账号，请使用丢了也不心疼的账号。"
 
@@ -30,9 +30,9 @@ func TestListedPluginsCarryRisk(t *testing.T) {
 	}
 
 	n := &kindNPM{pkgs: map[string][]byte{
-		"magpie-gemini-app@0.6.2": []byte(`{"name":"magpie-gemini-app","version":"0.6.2","main":"index.js",` + gemini + `}`),
-		"magpie-plain@1.0.0":      []byte(`{"name":"magpie-plain","version":"1.0.0","magpie":{"providers":{"plain":{"risk":true}}}}`),
-		"magpie-none@1.0.0":       []byte(`{"name":"magpie-none","version":"1.0.0","magpie":{"providers":{"none":{"risk":false}}}}`),
+		"sparrow-gemini-app@0.6.2": []byte(`{"name":"sparrow-gemini-app","version":"0.6.2","main":"index.js",` + gemini + `}`),
+		"magpie-plain@1.0.0":       []byte(`{"name":"magpie-plain","version":"1.0.0","magpie":{"providers":{"plain":{"risk":true}}}}`),
+		"magpie-none@1.0.0":        []byte(`{"name":"magpie-none","version":"1.0.0","magpie":{"providers":{"none":{"risk":false}}}}`),
 		// a field of another shape is no risk, and the hit is read all the same
 		"magpie-odd@1.0.0": []byte(`{"name":"magpie-odd","version":"1.0.0","magpie":{"middleware":"mw.js","providers":["odd"]}}`),
 	}, asked: map[string]int{}}
@@ -40,7 +40,7 @@ func TestListedPluginsCarryRisk(t *testing.T) {
 	// the second time from what was kept
 	for range 2 {
 		hits := []Hit{}
-		for _, nv := range []string{"magpie-gemini-app@0.6.2", "magpie-plain@1.0.0", "magpie-none@1.0.0", "magpie-odd@1.0.0"} {
+		for _, nv := range []string{"sparrow-gemini-app@0.6.2", "magpie-plain@1.0.0", "magpie-none@1.0.0", "magpie-odd@1.0.0"} {
 			name, v, _ := strings.Cut(nv, "@")
 			hits = append(hits, Hit{Package: name, NPM: NPM{Version: v}})
 		}
@@ -70,9 +70,9 @@ func TestListedPluginsCarryRisk(t *testing.T) {
 			case strings.HasSuffix(r.URL.Path, "/"+PluginFile), npm == "" && strings.HasPrefix(r.URL.Path, "/npm/"):
 				http.Error(w, `"Not Found"`, 404)
 			case strings.HasSuffix(r.URL.Path, "/package.json"):
-				w.Write([]byte(`{"name":"magpie-gemini-app","version":"0.6.2","main":"index.js",` + pkg + `}`))
+				w.Write([]byte(`{"name":"sparrow-gemini-app","version":"0.6.2","main":"index.js",` + pkg + `}`))
 			case strings.HasPrefix(r.URL.Path, "/npm/"):
-				w.Write([]byte(`{"version":"0.6.1","main":"index.js","repository":"github:someone/magpie-gemini-app",` + npm + `}`))
+				w.Write([]byte(`{"version":"0.6.1","main":"index.js","repository":"github:someone/sparrow-gemini-app",` + npm + `}`))
 			default:
 				w.Write([]byte("module.exports = {}"))
 			}
@@ -81,7 +81,7 @@ func TestListedPluginsCarryRisk(t *testing.T) {
 		raw, reg := githubRaw, npmRegistry
 		githubRaw, npmRegistry = srv.URL+"/raw", srv.URL+"/npm"
 		defer func() { githubRaw, npmRegistry = raw, reg }()
-		got, keep, _, err := readTagged(context.Background(), Tagged{Spec: "github:someone/magpie-gemini-app", Repo: "someone/magpie-gemini-app"}, "main")
+		got, keep, _, err := readTagged(context.Background(), Tagged{Spec: "github:someone/sparrow-gemini-app", Repo: "someone/sparrow-gemini-app"}, "main")
 		if err != nil || !keep {
 			t.Fatalf("%s: %v kept %v", pkg, err, keep)
 		}

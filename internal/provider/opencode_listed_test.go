@@ -205,7 +205,7 @@ func TestOpenCodeReplacementNamed(t *testing.T) {
 		return string(got)
 	}
 	got := answer(goKey, http.StatusGone, body)
-	if !strings.Contains(got, "Use step-5 instead. magpie serves it as opencode-go/step-5.") || !strings.Contains(got, `"type":"ModelDeprecated"`) {
+	if !strings.Contains(got, "Use step-5 instead. sparrow serves it as opencode-go/step-5.") || !strings.Contains(got, `"type":"ModelDeprecated"`) {
 		t.Errorf("Go: %s", got)
 	}
 	other := Provider{ID: "relay", Name: "Relay", Key: "sk", Chat: "https://relay.example/v1"}

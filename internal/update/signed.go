@@ -70,7 +70,7 @@ func (rel *Release) verify() error {
 	if err != nil || len(sig) != ed25519.SignatureSize {
 		return fmt.Errorf("release %s: the signature is not valid; not installed", rel.Version)
 	}
-	msg := "magpie release " + rel.Version + "\n" + rel.Signed.Sums
+	msg := "sparrow release " + rel.Version + "\n" + rel.Signed.Sums
 	if !ed25519.Verify(pub, []byte(msg), sig) {
 		return fmt.Errorf("release %s: the signature does not match; not installed", rel.Version)
 	}

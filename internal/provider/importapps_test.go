@@ -175,11 +175,11 @@ func TestImportCodexConfig(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(config), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	data := `model_provider = "magpie"
+	data := `model_provider = "sparrow"
 model = "deepseek/deepseek-chat"
-model_catalog_json = "magpie-models.json"
+model_catalog_json = "sparrow-models.json"
 
-[model_providers.magpie]
+[model_providers.sparrow]
 base_url = "http://127.0.0.1:3448/v1"
 experimental_bearer_token = "magpie"
 
@@ -224,7 +224,7 @@ model = "gpt-6-sol"
 [profiles.magpiecatalog]
 model_provider = "deepseek"
 model = "gpt-6-sol"
-model_catalog_json = "magpie-models.json"
+model_catalog_json = "sparrow-models.json"
 `
 	if err := os.WriteFile(config, []byte(data), 0o600); err != nil {
 		t.Fatal(err)
@@ -232,7 +232,7 @@ model_catalog_json = "magpie-models.json"
 	if err := os.WriteFile(filepath.Join(filepath.Dir(config), "models.json"), []byte(`{"models":[{"slug":"deepseek-chat","visibility":"list"},{"slug":"deepseek-reasoner","visibility":"list"},{"slug":"old-model","visibility":"hide"}]}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(filepath.Dir(config), "magpie-models.json"), []byte(`{"models":[{"slug":"openrouter/x-ai/grok-4.7","visibility":"list"},{"slug":"group/auto-glm-5-3","visibility":"list"}]}`), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(filepath.Dir(config), "sparrow-models.json"), []byte(`{"models":[{"slug":"openrouter/x-ai/grok-4.7","visibility":"list"},{"slug":"group/auto-glm-5-3","visibility":"list"}]}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	items := itemsOf(t, "codex")
@@ -245,8 +245,8 @@ model_catalog_json = "magpie-models.json"
 	if p := items["openrouter"].Provider; p.Preset != "openrouter" || p.Headers["X-Org"] != "preset" {
 		t.Fatalf("preset import should keep the preset and its headers: %+v", p)
 	}
-	if items["magpie"].Skip == "" || items["unkeyed"].Skip == "" {
-		t.Fatalf("gateway or env-key provider offered: %+v %+v", items["magpie"], items["unkeyed"])
+	if items["sparrow"].Skip == "" || items["unkeyed"].Skip == "" {
+		t.Fatalf("gateway or env-key provider offered: %+v %+v", items["sparrow"], items["unkeyed"])
 	}
 	ds := items["deepseek"]
 	if ds.Skip != "" || ds.Provider.Key != "sk-explicit" || ds.Provider.Responses != "https://relay.example.com/v1" || strings.Join(ds.Provider.Models, ",") != "deepseek-chat,deepseek-reasoner,gpt-6-sol" {
@@ -344,8 +344,8 @@ func TestCodexImportModelsSameBasename(t *testing.T) {
 	config := filepath.Join(home, "other", "config.toml")
 	models := []byte(`{"models":[{"slug":"custom-model","visibility":"list"}]}`)
 	for _, path := range []string{
-		filepath.Join(home, ".codex", "magpie-models.json"),
-		filepath.Join(home, "other", "magpie-models.json"),
+		filepath.Join(home, ".codex", "sparrow-models.json"),
+		filepath.Join(home, "other", "sparrow-models.json"),
 	} {
 		if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 			t.Fatal(err)
@@ -354,10 +354,10 @@ func TestCodexImportModelsSameBasename(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if got := codexImportModels(config, "../.codex/magpie-models.json"); len(got) != 0 {
+	if got := codexImportModels(config, "../.codex/sparrow-models.json"); len(got) != 0 {
 		t.Fatalf("magpie's own catalog was imported: %v", got)
 	}
-	if got := codexImportModels(config, "magpie-models.json"); len(got) != 1 || got[0] != "custom-model" {
+	if got := codexImportModels(config, "sparrow-models.json"); len(got) != 1 || got[0] != "custom-model" {
 		t.Fatalf("user catalog with the same basename was skipped: %v", got)
 	}
 }

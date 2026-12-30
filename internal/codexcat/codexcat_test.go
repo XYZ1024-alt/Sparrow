@@ -245,7 +245,7 @@ func TestCodexCatalogSaysTextOnly(t *testing.T) {
 	if !strings.Contains(text.Description, "text only") || !strings.Contains(text.Description, "Model settings") || !catalog.MagpieAdded("", text.Slug, text.Description) {
 		t.Errorf("text-only model: %q", text.Description)
 	}
-	if sees.Description != "Sees via magpie" || group.Description != "Words via magpie" || found.Description != "Found via magpie" {
+	if sees.Description != "Sees via sparrow" || group.Description != "Words via sparrow" || found.Description != "Found via sparrow" {
 		t.Errorf("a model that sees, a group and a found one: %q, %q, %q", sees.Description, group.Description, found.Description)
 	}
 }

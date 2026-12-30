@@ -1326,7 +1326,7 @@ func gatewayKeyAccess(out io.Writer, args []string) error {
 }
 
 // gatewayKeyAdmin shows or sets whether a key may call the management API
-// (/v1/magpie/admin/), which adds, changes and removes providers, accounts
+// (/v1/sparrow/admin/), which adds, changes and removes providers, accounts
 // and gateway keys:
 //
 //	magpie gateway-key admin <id> [off | local | any]
@@ -1357,9 +1357,9 @@ func gatewayKeyAdmin(out io.Writer, args []string) error {
 	k := keys[i]
 	switch k.Admin {
 	case access.AdminLocal:
-		_, err = fmt.Fprintf(out, "%s: may manage sparrow (/v1/magpie/admin/) from this computer\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: may manage sparrow (/v1/sparrow/admin/) from this computer\n", k.Name)
 	case access.AdminAny:
-		_, err = fmt.Fprintf(out, "%s: may manage sparrow (/v1/magpie/admin/) from this computer and, while sparrow is shared, from other machines\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: may manage sparrow (/v1/sparrow/admin/) from this computer and, while sparrow is shared, from other machines\n", k.Name)
 	default:
 		_, err = fmt.Fprintf(out, "%s: may not manage sparrow\n", k.Name)
 	}
@@ -1398,9 +1398,9 @@ func gatewayKeyLibrary(out io.Writer, args []string) error {
 	k := keys[i]
 	switch k.Library {
 	case access.AdminLocal:
-		_, err = fmt.Fprintf(out, "%s: may write the Library's instructions and skills (/v1/magpie/admin/library/) from this computer\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: may write the Library's instructions and skills (/v1/sparrow/admin/library/) from this computer\n", k.Name)
 	case access.AdminAny:
-		_, err = fmt.Fprintf(out, "%s: may write the Library's instructions and skills (/v1/magpie/admin/library/) from this computer and, while sparrow is shared, from other machines\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: may write the Library's instructions and skills (/v1/sparrow/admin/library/) from this computer and, while sparrow is shared, from other machines\n", k.Name)
 	default:
 		_, err = fmt.Fprintf(out, "%s: may not write the Library\n", k.Name)
 	}
@@ -1521,7 +1521,7 @@ func gatewayKeyMove(out io.Writer, args []string) error {
 //	                         [--tokens N] [--cost USD] [--read-only] [--from <id>]
 //
 // --from issues it under a key that may issue keys (issuer <id> on), held
-// to that key as POST /v1/magpie/keys with it would be.
+// to that key as POST /v1/sparrow/keys with it would be.
 func gatewayKeyIssue(out io.Writer, args []string) error {
 	usage := fmt.Errorf("usage: sparrow gateway-key issue --ttl <duration, e.g. 1h> [--name <name>] [--models <provider>/<model>,...] [--accounts <provider>/<account>,...] [--tokens N] [--cost USD] [--read-only] [--from <id>] [--json]")
 	var in access.Issue
@@ -1597,7 +1597,7 @@ func gatewayKeyIssue(out io.Writer, args []string) error {
 }
 
 // gatewayKeyIssuer shows or sets whether a key may issue short-lived keys
-// under itself (POST /v1/magpie/keys with it), each held to it:
+// under itself (POST /v1/sparrow/keys with it), each held to it:
 //
 //	magpie gateway-key issuer <id> [on | off]
 func gatewayKeyIssuer(out io.Writer, args []string) error {

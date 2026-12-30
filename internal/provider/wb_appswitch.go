@@ -271,7 +271,7 @@ func appSignIn(w *wbSite, who string) (AppSignIn, error) {
 			return l, nil
 		}
 	}
-	return AppSignIn{}, fmt.Errorf("%s has no sign-in %q that magpie keeps", w.name, who)
+	return AppSignIn{}, fmt.Errorf("%s has no sign-in %q that sparrow keeps", w.name, who)
 }
 
 // SwitchAppSignIn signs the agent's app in to one of its sign-ins magpie
@@ -280,7 +280,7 @@ func appSignIn(w *wbSite, who string) (AppSignIn, error) {
 func SwitchAppSignIn(agent, who string) error {
 	w := wbAppSite(agent)
 	if w == nil {
-		return fmt.Errorf("magpie doesn't switch %s's sign-in", agent)
+		return fmt.Errorf("sparrow doesn't switch %s's sign-in", agent)
 	}
 	wbAppMu.Lock()
 	defer wbAppMu.Unlock()
@@ -299,7 +299,7 @@ func SwitchAppSignIn(agent, who string) error {
 			if !ok {
 				// sealed whole, or not a session magpie knows: written
 				// over, it would be lost
-				return fmt.Errorf("%s keeps its sign-in in a form magpie can't read, so it is left as it is", w.name)
+				return fmt.Errorf("%s keeps its sign-in in a form sparrow can't read, so it is left as it is", w.name)
 			}
 			if fi, err := os.Stat(p); err == nil {
 				wbKeep(w, s.uid, b, fi.ModTime())
@@ -325,7 +325,7 @@ func SwitchAppSignIn(agent, who string) error {
 func ForgetAppSignIn(agent, who string) error {
 	w := wbAppSite(agent)
 	if w == nil {
-		return fmt.Errorf("magpie doesn't switch %s's sign-in", agent)
+		return fmt.Errorf("sparrow doesn't switch %s's sign-in", agent)
 	}
 	wbAppMu.Lock()
 	defer wbAppMu.Unlock()

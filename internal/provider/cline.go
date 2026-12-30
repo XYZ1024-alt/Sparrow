@@ -60,7 +60,7 @@ var clineHeaders = map[string]string{
 // resolveClineClientVersion). So a newer version doesn't help; a new key
 // does, made where Cline's docs make one (docs/getting-started/
 // clinepass.mdx: app.cline.bot, Settings › API Keys).
-const ClineKeyHint = "Cline didn't take this provider's API key: it is mistyped, deleted, or not a Cline API key. Its advice to update applies to Cline's own app, not to magpie; make a key at app.cline.bot under Settings › API Keys and paste it into this provider"
+const ClineKeyHint = "Cline didn't take this provider's API key: it is mistyped, deleted, or not a Cline API key. Its advice to update applies to Cline's own app, not to sparrow; make a key at app.cline.bot under Settings › API Keys and paste it into this provider"
 
 // clineKeyRefused is ClineKeyHint when status is the Cline API's refusal
 // of p's own key, else "". A plugin's or a signed-in account's 401 (an

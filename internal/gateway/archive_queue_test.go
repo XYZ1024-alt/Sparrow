@@ -128,7 +128,7 @@ func TestArchiveKeepsABurst(t *testing.T) {
 
 // archiveTemps are the bodies' files in the temporary folder.
 func archiveTemps() []string {
-	left, _ := filepath.Glob(filepath.Join(os.TempDir(), "magpie-archive-*"))
+	left, _ := filepath.Glob(filepath.Join(os.TempDir(), "sparrow-archive-*"))
 	return left
 }
 

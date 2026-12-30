@@ -17,7 +17,7 @@ function keptView() {
   const asked = earlyView || params.get("view");
   if (OPEN_VIEWS.includes(asked)) return asked;
   let v = "";
-  try { v = localStorage.getItem("magpie.lastView") || ""; } catch { /* none kept */ }
+  try { v = localStorage.getItem("sparrow.lastView") || ""; } catch { /* none kept */ }
   if (navMine().includes(v)) v = "";
   startWant = asked || v;
   return OPEN_VIEWS.includes(v) ? v : "";

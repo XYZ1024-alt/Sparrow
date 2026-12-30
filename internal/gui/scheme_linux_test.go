@@ -60,7 +60,7 @@ func TestRegisterScheme(t *testing.T) {
 			fakeDesktopTools(t, bin, calls, true)
 			dir := filepath.Join(data, "applications")
 			path := filepath.Join(dir, "sparrow.desktop")
-			const old = "[Desktop Entry]\nExec=/usr/bin/sparrow %u\nMimeType=x-scheme-handler/magpie;\n"
+			const old = "[Desktop Entry]\nExec=/usr/bin/sparrow %u\nMimeType=x-scheme-handler/sparrow;\n"
 			if tc.existing {
 				if err := os.MkdirAll(dir, 0o755); err != nil {
 					t.Fatal(err)
@@ -93,7 +93,7 @@ func TestRegisterScheme(t *testing.T) {
 				t.Fatal(err)
 			}
 			got, err := os.ReadFile(path)
-			if err != nil || !strings.Contains(string(got), "Exec="+exe+" %u\n") || !strings.Contains(string(got), "MimeType=x-scheme-handler/magpie;\n") {
+			if err != nil || !strings.Contains(string(got), "Exec="+exe+" %u\n") || !strings.Contains(string(got), "MimeType=x-scheme-handler/sparrow;\n") {
 				t.Fatalf("desktop entry: %q, %v", got, err)
 			}
 			checkDesktopBinding(t, data, string(got))
@@ -102,7 +102,7 @@ func TestRegisterScheme(t *testing.T) {
 				t.Fatal(err)
 			}
 			// ccswitch:// is CC Switch's: never asked about or claimed
-			want := "update-desktop-database\n" + dir + "\n" + "xdg-mime\ndefault\nsparrow.desktop\nx-scheme-handler/magpie\n"
+			want := "update-desktop-database\n" + dir + "\n" + "xdg-mime\ndefault\nsparrow.desktop\nx-scheme-handler/sparrow\n"
 			if got, err := os.ReadFile(calls); err != nil || string(got) != want {
 				t.Fatalf("registration calls: %q, want %q (%v)", got, want, err)
 			}
@@ -158,7 +158,7 @@ func TestRegisterSchemeBindsAnOlderEntry(t *testing.T) {
 	dir := filepath.Join(data, "applications")
 	path := filepath.Join(dir, "sparrow.desktop")
 	older := "[Desktop Entry]\nType=Application\nName=sparrow\nComment=Every agent's model. One place.\nExec=" + exe +
-		" %u\nIcon=sparrow\nCategories=Development;Utility;\nMimeType=x-scheme-handler/magpie;\nTerminal=false\n"
+		" %u\nIcon=sparrow\nCategories=Development;Utility;\nMimeType=x-scheme-handler/sparrow;\nTerminal=false\n"
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}

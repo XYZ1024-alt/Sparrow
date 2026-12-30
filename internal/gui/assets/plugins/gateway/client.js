@@ -10,15 +10,15 @@
 
 // the gateway tab's choices, kept per machine
 const gwParams = new URLSearchParams(location.search);
-let flavor = gwParams.get("flavor") || localStorage.getItem("magpie.flavor") || "openai"; // which API the snippets speak
-let lang = gwParams.get("lang") || localStorage.getItem("magpie.lang") || "shell";        // which snippet
-let snipOS = localStorage.getItem("magpie.snipOS") || "";                               // the shell the Shell and curl snippets are for (#1514)
-let exampleModel = localStorage.getItem("magpie.model") || "";  // the model picked for the snippets, "" none
-let decideModel = localStorage.getItem("magpie.decideModel") || ""; // the System One snippets' decision model
+let flavor = gwParams.get("flavor") || localStorage.getItem("sparrow.flavor") || "openai"; // which API the snippets speak
+let lang = gwParams.get("lang") || localStorage.getItem("sparrow.lang") || "shell";        // which snippet
+let snipOS = localStorage.getItem("sparrow.snipOS") || "";                               // the shell the Shell and curl snippets are for (#1514)
+let exampleModel = localStorage.getItem("sparrow.model") || "";  // the model picked for the snippets, "" none
+let decideModel = localStorage.getItem("sparrow.decideModel") || ""; // the System One snippets' decision model
 // Connect folded away under its heading: folded until it is opened, as it
 // is set up once and seldom read again (the owner)
 let connectFolded = true;
-try { connectFolded = localStorage.getItem("magpie.gwConnectFolded") !== "0"; } catch {}
+try { connectFolded = localStorage.getItem("sparrow.gwConnectFolded") !== "0"; } catch {}
 if (gwParams.get("connect") === "1") connectFolded = false;
 const expandedCalls = new Set(); // recent-call ids whose wire bodies are open
 const callBodies = new Map(); // callRow → its bodies, read when it is opened (#1521)
@@ -210,7 +210,7 @@ function gatewayFixButton(g, older) {
 function gatewayFixSays(o) {
   const p = { port: o.port || "", pid: o.pid || "", path: o.path || "", v: o.version || "", error: o.error || "", name: o.name || "", alt: o.alt || "8443" };
   switch (o.reason) {
-    case "not-magpie": return t("Port {port} is held by {path} (pid {pid}), which isn't sparrow, so sparrow leaves it alone. Quit it yourself, or move the gateway to another port in Settings.", p);
+    case "not-sparrow": return t("Port {port} is held by {path} (pid {pid}), which isn't sparrow, so sparrow leaves it alone. Quit it yourself, or move the gateway to another port in Settings.", p);
     // leslie_luo on Discord: an old magpie in OrbStack, its helper named
     // as the program to quit
     case "container": return t("Port {port} is forwarded by {path} (pid {pid}) to a container or a VM: the sparrow {v} answering there runs inside it, out of this sparrow's reach. Stop that container (docker ps lists it, docker stop <name> stops it, or stop it in OrbStack or Docker Desktop), or move this sparrow's gateway to another port in Settings.", p);
@@ -775,12 +775,12 @@ function renderConnect() {
   else note.textContent = t(remote ? "Local network · an enabled gateway key is required" : g.lan && gatewayKeys?.length ? "Use a gateway key to track usage" : "Loopback only · the key can be anything");
 
   // System One has a pick of its own, so the list below lights another row
-  box.append(...field("API", segs(Object.entries(FLAVORS).map(([k, v]) => [k, v.name]), flavor, (id) => { flavor = id; localStorage.setItem("magpie.flavor", id); renderConnect(); renderGatewayModels(); }), t(f.note)));
+  box.append(...field("API", segs(Object.entries(FLAVORS).map(([k, v]) => [k, v.name]), flavor, (id) => { flavor = id; localStorage.setItem("sparrow.flavor", id); renderConnect(); renderGatewayModels(); }), t(f.note)));
 
   const b = el("div", "val");
   if (urls.length > 1) b.append(connectPick("connectAddress", "Address", base,
     urls.map((u) => ({ v: u, name: f.base(u), note: addrWho(g, u, gwLAN(g).others) })), connectURL,
-    (u) => { connectWant = u; keepPick("magpie.connectAddress", u); renderConnect(); }));
+    (u) => { connectWant = u; keepPick("sparrow.connectAddress", u); renderConnect(); }));
   else b.append(el("code", "", base));
   b.append(copyBtn(base, "Base URL"));
   box.append(...field("Base URL", b, f.baseEnv ? t("What {env} takes.", { env: f.baseEnv }) : t("Requests go to POST {url}.", { url: base + "/systemone" })));
@@ -791,7 +791,7 @@ function renderConnect() {
   const keyLabel = remote || key ? "Gateway key" : "API key";
   if (!g.lan) k.append(el("code", "", "magpie"));
   else if (options.length) k.append(connectPick("connectKey", keyLabel, key ? key.name : remote ? t("Choose a gateway key") : t("This computer"),
-    options, connectKeyID, (id) => { connectKeyWant = id; keepPick("magpie.connectKey", id); selectConnectKey(id); }));
+    options, connectKeyID, (id) => { connectKeyWant = id; keepPick("sparrow.connectKey", id); selectConnectKey(id); }));
   else k.append(el("code", "", t("Create a gateway key above to connect")));
   if (key) k.append(copyCallerKeyBtn(key));
   else if (!remote) k.append(copyBtn("magpie", t("Key")));
@@ -821,12 +821,12 @@ function renderConnect() {
 
   const ex = el("div", "stack");
   const tabs = el("div", "snip-tabs");
-  tabs.append(segs(langs, snipLang, (id) => { lang = id; localStorage.setItem("magpie.lang", id); renderConnect(); }));
+  tabs.append(segs(langs, snipLang, (id) => { lang = id; localStorage.setItem("sparrow.lang", id); renderConnect(); }));
   // the shell the Shell and curl snippets are for; Python and Node read the same everywhere
   if (snipLang === "shell" || snipLang === "curl") {
     const os = segs(SNIP_OSES.map(([id, name]) => [id, t(name)]), snipWin() ? "windows" : "unix", (id) => {
       snipOS = id;
-      try { localStorage.setItem("magpie.snipOS", id); } catch {}
+      try { localStorage.setItem("sparrow.snipOS", id); } catch {}
       renderConnect();
     });
     os.classList.add("snip-os");
@@ -860,8 +860,8 @@ const exampleRef = (m) => ({ id: m.id, name: m.name, providerName: m.provider.na
 // useExampleModel puts a model in the snippets: a decision model in System
 // One's, any other in the other APIs'; kept, and lit in the list below
 function useExampleModel(id, so) {
-  if (so) { decideModel = id; localStorage.setItem("magpie.decideModel", id); }
-  else { exampleModel = id; localStorage.setItem("magpie.model", id); }
+  if (so) { decideModel = id; localStorage.setItem("sparrow.decideModel", id); }
+  else { exampleModel = id; localStorage.setItem("sparrow.model", id); }
   renderConnect(); renderGatewayModels();
 }
 
@@ -877,7 +877,7 @@ async function setAgentsOff() {}
 // The model list can be folded away, so Recent calls sits under Connect;
 // the fold is remembered.
 let modelsFolded = false;
-try { modelsFolded = localStorage.getItem("magpie.gwModelsFolded") === "1"; } catch {}
+try { modelsFolded = localStorage.getItem("sparrow.gwModelsFolded") === "1"; } catch {}
 
 // The kinds of model agents don't chat with, under the chat models, in the
 // provider editor's order and words, each with the route the gateway serves
@@ -888,7 +888,7 @@ try { modelsFolded = localStorage.getItem("magpie.gwModelsFolded") === "1"; } ca
 // one that chats too is among the chat models as well.
 const MEDIA_KINDS = [["image", "Image models"], ["video", "Video models"], ["embedding", "Embedding models"], ["rerank", "Rerank models"], ["transcription", "Speech to text"], ["speech", "Text to speech"], ["decision", "Decisions models"]];
 let kindsFolded = {};
-try { kindsFolded = JSON.parse(localStorage.getItem("magpie.gwKindsFolded") || "{}") || {}; } catch {}
+try { kindsFolded = JSON.parse(localStorage.getItem("sparrow.gwKindsFolded") || "{}") || {}; } catch {}
 let modelKind = "";
 
 function gatewayMedia() {
@@ -928,7 +928,7 @@ function renderGatewayMedia(media, words, hidden, onlyKind = "") {
     fold.append(el("span", "label", t(label)), el("span", "note", String(shown.length)), svg(CHEV_R, 11, 1.6));
     fold.onclick = () => {
       kindsFolded[kind] = !folded;
-      try { localStorage.setItem("magpie.gwKindsFolded", JSON.stringify(kindsFolded)); } catch {}
+      try { localStorage.setItem("sparrow.gwKindsFolded", JSON.stringify(kindsFolded)); } catch {}
       renderGatewayModels();
       backToReader($("#view-gateway"));
     };
@@ -1065,7 +1065,7 @@ function renderGatewayModels() {
       const selection = window.getSelection();
       if (selection && !selection.isCollapsed && row.contains(selection.anchorNode)) return;
       const so = decideEntry(m);
-      if (so !== !!FLAVORS[flavor]?.decide) { flavor = so ? "systemone" : "openai"; localStorage.setItem("magpie.flavor", flavor); }
+      if (so !== !!FLAVORS[flavor]?.decide) { flavor = so ? "systemone" : "openai"; localStorage.setItem("sparrow.flavor", flavor); }
       useExampleModel(m.id, so);
     };
     list.append(row);
@@ -1264,7 +1264,7 @@ magpie.plugin("gateway", (ctx) => {
       $("#foldConnect").append(svg(CHEV_R, 11, 1.6));
       $("#foldConnect").onclick = () => {
         connectFolded = !connectFolded;
-        try { localStorage.setItem("magpie.gwConnectFolded", connectFolded ? "1" : "0"); } catch {}
+        try { localStorage.setItem("sparrow.gwConnectFolded", connectFolded ? "1" : "0"); } catch {}
         renderConnect();
         backToReader($("#view-gateway"));
       };
@@ -1272,7 +1272,7 @@ magpie.plugin("gateway", (ctx) => {
       $("#foldModels").append(svg(CHEV_R, 11, 1.6));
       $("#foldModels").onclick = () => {
         modelsFolded = !modelsFolded;
-        try { localStorage.setItem("magpie.gwModelsFolded", modelsFolded ? "1" : "0"); } catch {}
+        try { localStorage.setItem("sparrow.gwModelsFolded", modelsFolded ? "1" : "0"); } catch {}
         renderGatewayModels();
         backToReader($("#view-gateway"));
       };
@@ -1375,7 +1375,7 @@ magpie.plugin("gateway", (ctx) => {
 // a streamed reply's body is read as its reply, its events or as it came;
 // the pick is one for every call and kept, the events drawn per call
 let sseView = "events";
-try { sseView = localStorage.getItem("magpie.sseView") || "events"; } catch {}
+try { sseView = localStorage.getItem("sparrow.sseView") || "events"; } catch {}
 const sseShown = new Map(); // call id → how many events are drawn
 
 function formatWireBody(raw) {
@@ -1636,7 +1636,7 @@ function sseBodyPanel(label, raw, truncated, id) {
   const views = [["reply", t("Reply")], ["events", t("Events")], ["raw", t("Raw")]].filter(([v]) => v !== "reply" || reply);
   let view = views.some(([v]) => v === sseView) ? sseView : "events";
   const count = el("span", "call-body-count", t(events.length === 1 ? "1 event" : "{n} events", { n: events.length }));
-  const pick = segs(views, view, (v) => { view = sseView = v; try { localStorage.setItem("magpie.sseView", v); } catch {} draw(); });
+  const pick = segs(views, view, (v) => { view = sseView = v; try { localStorage.setItem("sparrow.sseView", v); } catch {} draw(); });
   pick.classList.add("sse-views");
   const copyB = copyBtn("", t(label)); // what it copies is set below
   head.append(count, el("span", "grow"), pick, copyB);

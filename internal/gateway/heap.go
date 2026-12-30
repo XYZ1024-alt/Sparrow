@@ -1,6 +1,6 @@
 package gateway
 
-// GET /v1/magpie/heap: a Go heap profile of the process serving the
+// GET /v1/sparrow/heap: a Go heap profile of the process serving the
 // gateway, for a report of magpie holding too much memory. A macOS
 // `sample` of the app names none of Go's frames, so this is the one way
 // to see what the Go side holds; `magpie heap` asks for it and writes the
@@ -22,10 +22,10 @@ import (
 )
 
 // HeapPath is where the gateway answers a heap profile.
-const HeapPath = "/v1/magpie/heap"
+const HeapPath = "/v1/sparrow/heap"
 
 // HeapStatsHeader carries HeapStats, as JSON, beside the profile.
-const HeapStatsHeader = "X-Magpie-Heap-Stats"
+const HeapStatsHeader = "X-Sparrow-Heap-Stats"
 
 // HeapStats is what Go's runtime says of the process's memory when the
 // profile was taken. HeapAlloc and the others are read before the
@@ -107,7 +107,7 @@ func (s *Server) heapProfile(w http.ResponseWriter, r *http.Request) {
 	})
 	h := w.Header()
 	h.Set("Content-Type", "application/octet-stream")
-	h.Set("Content-Disposition", `attachment; filename="magpie-heap.pb.gz"`)
+	h.Set("Content-Disposition", `attachment; filename="sparrow-heap.pb.gz"`)
 	h.Set("Cache-Control", "no-store")
 	h.Set(HeapStatsHeader, string(stats))
 	w.Write(buf.Bytes())
@@ -122,7 +122,7 @@ func (s *Server) heapProfile(w http.ResponseWriter, r *http.Request) {
 // and corsGuard turn most of these away first; this holds where Handler
 // is served without them too.
 func heapRefused(r *http.Request) string {
-	return profileRefused(r, "heap profile", "magpie heap")
+	return profileRefused(r, "heap profile", "sparrow heap")
 }
 
 // profileRefused is heapRefused for any profile of this process (cpuRefused
@@ -130,11 +130,11 @@ func heapRefused(r *http.Request) string {
 func profileRefused(r *http.Request, what, cmd string) string {
 	switch {
 	case !local(r):
-		return "magpie hands its " + what + " only to a program on this computer, over loopback: run " + cmd + " there"
+		return "sparrow hands its " + what + " only to a program on this computer, over loopback: run " + cmd + " there"
 	case fromBrowser(r):
-		return "magpie doesn't hand its " + what + " to a web page: run " + cmd + " in a terminal"
+		return "sparrow doesn't hand its " + what + " to a web page: run " + cmd + " in a terminal"
 	case !loopbackHost(r.Host):
-		return "magpie hands its " + what + " only to a call to localhost or a loopback address, not " + r.Host + ": run " + cmd
+		return "sparrow hands its " + what + " only to a call to localhost or a loopback address, not " + r.Host + ": run " + cmd
 	}
 	return ""
 }

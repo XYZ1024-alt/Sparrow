@@ -367,7 +367,7 @@ const panelStart = 520
 // Run starts the desktop app: a menu bar icon whose click drops down a compact
 // panel, plus a regular window for when you want it to stay around.
 // showMain opens the window immediately; otherwise only the tray icon appears.
-// link is a magpie:// link the app was started with, to confirm and import.
+// link is a sparrow:// link the app was started with, to confirm and import.
 func Run(version string, showMain bool, link string) error {
 	Version = version
 	webkitDefaults()
@@ -428,7 +428,7 @@ func Run(version string, showMain bool, link string) error {
 	keepWebData()
 	go func() {
 		if err := registerScheme(); err != nil {
-			log.Println("magpie:// links:", err)
+			log.Println("sparrow:// links:", err)
 		}
 		// Open at login as this version writes it (the Mac's, so a restart
 		// to update from a magpie opened at login comes back)
@@ -467,7 +467,7 @@ func Run(version string, showMain bool, link string) error {
 	policy := dockPolicy(settings.Shared().Dock && !quiet)
 	webView2Prepare()
 	h.app = application.New(application.Options{
-		// Windows and Linux start a new process for a magpie:// link (or a
+		// Windows and Linux start a new process for a sparrow:// link (or a
 		// second launch); it hands its arguments to the running one and quits.
 		// The Mac sends the link to the running app itself.
 		SingleInstance: singleInstance(h),
@@ -724,7 +724,7 @@ func Run(version string, showMain bool, link string) error {
 				awaitExit(before, handedOffWait)
 				<-h.ready
 				if forgetTrayHidden() > 0 {
-					log.Println("tray: brought back the menu bar icon the magpie before hid")
+					log.Println("tray: brought back the menu bar icon the sparrow before hid")
 				}
 				h.tray.Show()
 			}()

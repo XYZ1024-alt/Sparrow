@@ -36,36 +36,36 @@ func TestUsageParamsRefused(t *testing.T) {
 		return w.Code, p, b
 	}
 	for _, path := range []string{
-		"/v1/magpie/usage", "/v1/magpie/usage?period=today", "/v1/magpie/usage?period=7d",
-		"/v1/magpie/usage?period=30d", "/v1/magpie/usage?period=all",
-		"/v1/magpie/usage?period=last:24h", "/v1/magpie/usage?period=2026-12-01..2026-12-20",
-		"/v1/magpie/usage/requests?period=last:90m&limit=5&offset=0&failed=1&retried=0&via=through",
-		"/v1/magpie/usage/requests?period=today&failed=true&day=2026-12-20&route=3",
+		"/v1/sparrow/usage", "/v1/sparrow/usage?period=today", "/v1/sparrow/usage?period=7d",
+		"/v1/sparrow/usage?period=30d", "/v1/sparrow/usage?period=all",
+		"/v1/sparrow/usage?period=last:24h", "/v1/sparrow/usage?period=2026-12-01..2026-12-20",
+		"/v1/sparrow/usage/requests?period=last:90m&limit=5&offset=0&failed=1&retried=0&via=through",
+		"/v1/sparrow/usage/requests?period=today&failed=true&day=2026-12-20&route=3",
 	} {
 		if c, _, b := get(path); c != 200 {
 			t.Errorf("%s: %d %s", path, c, b)
 		}
 	}
 	for _, tc := range []struct{ path, param, says string }{
-		{"/v1/magpie/usage?period=1d", "period", "period=last:24h;"},
-		{"/v1/magpie/usage?period=24h", "period", "period=last:24h;"},
-		{"/v1/magpie/usage?period=1.5d", "period", "period=last:36h;"},
-		{"/v1/magpie/usage?period=90m", "period", "period=last:1h30m;"},
-		{"/v1/magpie/usage?period=yesterday", "period", "last:<duration>"},
-		{"/v1/magpie/usage?last=24h", "last", "period=last:24h"},
-		{"/v1/magpie/usage?days=3", "days", "period=last:72h"},
-		{"/v1/magpie/usage?period=today&tz=Asia/Shanghai", "tz", "tz"},
-		{"/v1/magpie/usage/requests?period=1d", "period", "period=last:"},
-		{"/v1/magpie/usage/requests?last=24h", "last", "period=last:"},
-		{"/v1/magpie/usage/requests?since=2026-12-01", "since", "YYYY-MM-DD..YYYY-MM-DD"},
-		{"/v1/magpie/usage/requests?key=abc", "key", "callerKey"},
-		{"/v1/magpie/usage/requests?limit=ten", "limit", "limit"},
-		{"/v1/magpie/usage/requests?offset=-1", "offset", "offset"},
-		{"/v1/magpie/usage/requests?failed=yes", "failed", "failed"},
-		{"/v1/magpie/usage/requests?via=proxy", "via", "via"},
-		{"/v1/magpie/usage/requests?day=12/20", "day", "YYYY-MM-DD"},
-		{"/v1/magpie/usage/requests?route=main", "route", "route"},
-		{"/v1/magpie/usage/requests?period=today&cursor=x&stream=yes", "stream", "stream"},
+		{"/v1/sparrow/usage?period=1d", "period", "period=last:24h;"},
+		{"/v1/sparrow/usage?period=24h", "period", "period=last:24h;"},
+		{"/v1/sparrow/usage?period=1.5d", "period", "period=last:36h;"},
+		{"/v1/sparrow/usage?period=90m", "period", "period=last:1h30m;"},
+		{"/v1/sparrow/usage?period=yesterday", "period", "last:<duration>"},
+		{"/v1/sparrow/usage?last=24h", "last", "period=last:24h"},
+		{"/v1/sparrow/usage?days=3", "days", "period=last:72h"},
+		{"/v1/sparrow/usage?period=today&tz=Asia/Shanghai", "tz", "tz"},
+		{"/v1/sparrow/usage/requests?period=1d", "period", "period=last:"},
+		{"/v1/sparrow/usage/requests?last=24h", "last", "period=last:"},
+		{"/v1/sparrow/usage/requests?since=2026-12-01", "since", "YYYY-MM-DD..YYYY-MM-DD"},
+		{"/v1/sparrow/usage/requests?key=abc", "key", "callerKey"},
+		{"/v1/sparrow/usage/requests?limit=ten", "limit", "limit"},
+		{"/v1/sparrow/usage/requests?offset=-1", "offset", "offset"},
+		{"/v1/sparrow/usage/requests?failed=yes", "failed", "failed"},
+		{"/v1/sparrow/usage/requests?via=proxy", "via", "via"},
+		{"/v1/sparrow/usage/requests?day=12/20", "day", "YYYY-MM-DD"},
+		{"/v1/sparrow/usage/requests?route=main", "route", "route"},
+		{"/v1/sparrow/usage/requests?period=today&cursor=x&stream=yes", "stream", "stream"},
 	} {
 		c, p, b := get(tc.path)
 		if c != http.StatusBadRequest || p != tc.param || !strings.Contains(b, tc.says) || !strings.Contains(b, "invalid_request_error") {

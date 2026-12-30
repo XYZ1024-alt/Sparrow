@@ -58,7 +58,7 @@ func inputsOf(f Filter) []int {
 	return in
 }
 
-// A day of the Studio's that a sync brings and its Remote magpie tells too
+// A day of the Studio's that a sync brings and its Remote sparrow tells too
 // (#6211) counts once, by the copy that knows more of it, whichever came
 // last: one that is behind never takes a call away. The same calls count
 // by the synced copy, which knows their repository. Each reader of the
@@ -143,7 +143,7 @@ func TestToldDayHidesWhatItPassedOnHere(t *testing.T) {
 }
 
 // What the Studio told goes with its last way here: the key turned off
-// there or the Remote magpie removed; and when the address answers as
+// there or the Remote sparrow removed; and when the address answers as
 // another computer. What a sync brought stays.
 func TestToldDaysGoWithTheRemoteMagpie(t *testing.T) {
 	noon := remoteHome(t)
@@ -162,7 +162,7 @@ func TestToldDaysGoWithTheRemoteMagpie(t *testing.T) {
 		t.Error("still read through the one removed")
 	}
 	if got := RemoteOnly(); !slices.Equal(got, []string{studioID}) {
-		t.Errorf("read through a Remote magpie alone: %v", got)
+		t.Errorf("read through a Remote sparrow alone: %v", got)
 	}
 	syncTold(t, told(noon.AddDate(0, 0, -1), 7, 7))
 	if got := RemoteOnly(); len(got) != 0 {

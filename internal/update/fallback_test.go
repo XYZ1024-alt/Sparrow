@@ -54,7 +54,7 @@ func newFallbackWorld(t *testing.T, version string) *fallbackWorld {
 	old := signingKey
 	signingKey = base64.StdEncoding.EncodeToString(pub)
 	t.Cleanup(func() { signingKey = old })
-	w.sig = base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("magpie release "+version+"\n"+w.sums)))
+	w.sig = base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("sparrow release "+version+"\n"+w.sums)))
 
 	tag := "v" + version
 	dl := "/" + releaseRepo + "/releases/download/" + tag + "/"
@@ -193,7 +193,7 @@ func TestGitHubFallbackRefusesABadSignature(t *testing.T) {
 				switch bad {
 				case "wrong key":
 					_, priv, _ := ed25519.GenerateKey(nil)
-					w.sig = base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("magpie release 0.1.4000\n"+w.sums)))
+					w.sig = base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("sparrow release 0.1.4000\n"+w.sums)))
 				case "other sums": // a swapped file with a hash that matches it
 					h := sha256.Sum256([]byte("evil"))
 					w.sums = hex.EncodeToString(h[:]) + "  " + w.asset + "\n"
@@ -218,7 +218,7 @@ func TestGitHubFallbackBindsTheVersion(t *testing.T) {
 	w := newFallbackWorld(t, "0.1.4000")
 	pub, priv, _ := ed25519.GenerateKey(nil)
 	signingKey = base64.StdEncoding.EncodeToString(pub)
-	w.sig = base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("magpie release 0.1.3999\n"+w.sums)))
+	w.sig = base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("sparrow release 0.1.3999\n"+w.sums)))
 	if _, err := Latest(context.Background()); err == nil {
 		t.Fatal("accepted a signature for another version")
 	}

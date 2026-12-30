@@ -12,7 +12,7 @@ import (
 // plugins#2699: Pi on a local magpie whose group routes to a second
 // magpie that serves agy-cli. A tool the agy-cli plugin drains from a
 // generation that already ran answers with message_start's usage 0 and
-// message_delta's input 0, the window as read and marked magpie_estimated
+// message_delta's input 0, the window as read and marked sparrow_estimated
 // (the plugin's literal shape, index.mjs). The second magpie fills the
 // zero message_start with its estimate of the request (startFill), all
 // of it as input. The reporter's call #75: magpie's estimate 189,513, the
@@ -40,7 +40,7 @@ func agyDrainedStream(delta string) string {
 
 // agyDrainedDelta is the plugin's usage for a drained tool, context the
 // window it tells as read
-const agyDrainedDelta = `{"input_tokens":0,"cache_read_input_tokens":198996,"cache_creation_input_tokens":0,"output_tokens":0,"magpie_estimated":{"input_tokens":0,"cache_read_input_tokens":198996,"cache_creation_input_tokens":0,"output_tokens":0}}`
+const agyDrainedDelta = `{"input_tokens":0,"cache_read_input_tokens":198996,"cache_creation_input_tokens":0,"output_tokens":0,"sparrow_estimated":{"input_tokens":0,"cache_read_input_tokens":198996,"cache_creation_input_tokens":0,"output_tokens":0}}`
 
 // relayedByMagpie is the stream as a second magpie relayed it to the first
 // until it stopped telling a magpie its estimate (usage_marks.go), as an

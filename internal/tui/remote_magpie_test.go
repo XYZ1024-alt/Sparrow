@@ -12,7 +12,7 @@ import (
 )
 
 // A remote magpie is added from the TUI with its address, as the app's
-// editor and magpie provider add remote-magpie … url=… add it, and its
+// editor and magpie provider add remote-sparrow … url=… add it, and its
 // address is changed there later (akic404 on Discord: the TUI had no place
 // for it, only the key).
 func TestTUIAddsARemoteMagpieWithItsAddress(t *testing.T) {
@@ -21,44 +21,44 @@ func TestTUIAddsARemoteMagpieWithItsAddress(t *testing.T) {
 	if m.mode != modePick {
 		t.Fatalf("a opened mode %v, not the vendors", m.mode)
 	}
-	m = typeIn(m, "remote-magpie")
+	m = typeIn(m, "remote-sparrow")
 	m = press(t, m, "enter")
 	if m.mode != modeAsk || m.ask.input.Placeholder != "http://192.168.1.20:3425" {
-		t.Fatalf("picking Remote magpie asked %q (mode %v), not its address", m.ask.input.Placeholder, m.mode)
+		t.Fatalf("picking Remote sparrow asked %q (mode %v), not its address", m.ask.input.Placeholder, m.mode)
 	}
 	// nothing typed: said to be needed, nothing added
 	m = press(t, m, "enter")
-	wantFlash(t, m, false, "The other magpie's address is needed")
-	if _, err := provider.Find("remote-magpie"); err == nil {
+	wantFlash(t, m, false, "The other sparrow's address is needed")
+	if _, err := provider.Find("remote-sparrow"); err == nil {
 		t.Fatal("added without an address")
 	}
 
 	m = press(t, m, "a")
-	m = typeIn(m, "remote-magpie")
+	m = typeIn(m, "remote-sparrow")
 	m = press(t, m, "enter")
 	m = typeIn(m, "127.0.0.1:1")
 	m = press(t, m, "enter")
 	if m.mode != modeAsk || m.ask.input.Placeholder != "the API key" {
 		t.Fatalf("after the address it asked %q (mode %v), not the key", m.ask.input.Placeholder, m.mode)
 	}
-	m = typeIn(m, "sk-magpie-test")
+	m = typeIn(m, "sk-sparrow-test")
 	m = press(t, m, "enter")
 	// nothing takes the port there: added, and said what to check on that
 	// computer (remote_reach.go; EKvan on Discord)
-	wantFlash(t, m, false, "added Remote magpie · nothing on 127.0.0.1 takes connections on port 1")
+	wantFlash(t, m, false, "added Remote sparrow · nothing on 127.0.0.1 takes connections on port 1")
 	wantFlash(t, m, false, "Share on local network")
-	p, err := provider.Find("remote-magpie")
+	p, err := provider.Find("remote-sparrow")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p.Chat != "http://127.0.0.1:1/v1" || p.Responses != "http://127.0.0.1:1/v1" || p.Anthropic != "http://127.0.0.1:1" || p.Key != "sk-magpie-test" {
+	if p.Chat != "http://127.0.0.1:1/v1" || p.Responses != "http://127.0.0.1:1/v1" || p.Anthropic != "http://127.0.0.1:1" || p.Key != "sk-sparrow-test" {
 		t.Fatalf("saved %q %q %q key %q", p.Chat, p.Responses, p.Anthropic, p.Key)
 	}
 
 	// w changes its address, the one there now in the line
 	m.reloadProviders()
 	for i, q := range m.provs {
-		if q.ID == "remote-magpie" {
+		if q.ID == "remote-sparrow" {
 			m.prow = i
 		}
 	}
@@ -70,14 +70,14 @@ func TestTUIAddsARemoteMagpieWithItsAddress(t *testing.T) {
 	m = typeIn(m, "http://127.0.0.1:2/v1")
 	m = press(t, m, "enter")
 	wantFlash(t, m, true, "address")
-	p, _ = provider.Find("remote-magpie")
-	if p.Chat != "http://127.0.0.1:2/v1" || p.Anthropic != "http://127.0.0.1:2" || p.Key != "sk-magpie-test" {
+	p, _ = provider.Find("remote-sparrow")
+	if p.Chat != "http://127.0.0.1:2/v1" || p.Anthropic != "http://127.0.0.1:2" || p.Key != "sk-sparrow-test" {
 		t.Fatalf("after w: %q %q key %q", p.Chat, p.Anthropic, p.Key)
 	}
 	// m fetches its list again: nothing there still, and said what to
 	// check on that computer
 	m = press(t, m, "m")
-	wantFlash(t, m, false, "Remote magpie: no model list · nothing on 127.0.0.1 takes connections on port 2")
+	wantFlash(t, m, false, "Remote sparrow: no model list · nothing on 127.0.0.1 takes connections on port 2")
 	wantFlash(t, m, false, "m asks again")
 
 	// a vendor of its own address has none to change (a provider of the
@@ -102,9 +102,9 @@ func TestTUIAddsARemoteMagpieWithItsAddress(t *testing.T) {
 // the app editor's Fetch models does (akic404 on Discord: added from the TUI,
 // a remote magpie had 0 models, with nothing said and no way to fetch
 // them).
-// The add list says what Remote magpie is, another computer's magpie, and
+// The add list says what Remote sparrow is, another computer's magpie, and
 // doesn't file it under the relays (Avalon on Discord: "供应商添加中没有
-// Remote magpie 的选项").
+// Remote sparrow 的选项").
 func TestTUIAddListSaysRemoteMagpieIsAnotherComputers(t *testing.T) {
 	home(t)
 	m := press(t, model{w: 120, h: 40}, "1", "a")
@@ -112,12 +112,12 @@ func TestTUIAddListSaysRemoteMagpieIsAnotherComputers(t *testing.T) {
 		if o.Value != provider.RemoteMagpiePreset {
 			continue
 		}
-		if o.Note != "Remote magpie · another computer's sparrow, shared on its network" {
-			t.Fatalf("Remote magpie is listed as %q", o.Note)
+		if o.Note != "Remote sparrow · another computer's sparrow, shared on its network" {
+			t.Fatalf("Remote sparrow is listed as %q", o.Note)
 		}
 		return
 	}
-	t.Fatal("Remote magpie is not in the add list")
+	t.Fatal("Remote sparrow is not in the add list")
 }
 
 func TestTUIFetchesAProvidersModels(t *testing.T) {
@@ -138,7 +138,7 @@ func TestTUIFetchesAProvidersModels(t *testing.T) {
 		}
 		var data []map[string]any
 		for _, id := range ids {
-			data = append(data, map[string]any{"id": id, "object": "model", "display_name": id, "magpie_label": id + " · 中转站"})
+			data = append(data, map[string]any{"id": id, "object": "model", "display_name": id, "sparrow_label": id + " · 中转站"})
 		}
 		json.NewEncoder(w).Encode(map[string]any{"object": "list", "data": data})
 	}))
@@ -162,14 +162,14 @@ func TestTUIFetchesAProvidersModels(t *testing.T) {
 	}
 
 	m := press(t, model{w: 160, h: 40}, "1", "a")
-	m = typeIn(m, "remote-magpie")
+	m = typeIn(m, "remote-sparrow")
 	m = press(t, m, "enter")
 	m = typeIn(m, strings.TrimPrefix(srv.URL, "http://"))
 	m = press(t, m, "enter")
-	m = typeIn(m, "sk-magpie-test")
+	m = typeIn(m, "sk-sparrow-test")
 	m = press(t, m, "enter")
-	wantFlash(t, m, true, "added Remote magpie · 2 models from its list · 2 for agents")
-	p, err := provider.Find("remote-magpie")
+	wantFlash(t, m, true, "added Remote sparrow · 2 models from its list · 2 for agents")
+	p, err := provider.Find("remote-sparrow")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -183,9 +183,9 @@ func TestTUIFetchesAProvidersModels(t *testing.T) {
 
 	// the other magpie's list grows: m fetches it again
 	set(false, "custom/qwen3.6-max", "custom/glm-5.3", "custom/kimi-k3")
-	m = at(m, "remote-magpie")
+	m = at(m, "remote-sparrow")
 	m = press(t, m, "m")
-	wantFlash(t, m, true, "Remote magpie: 3 models from its list · 3 for agents")
+	wantFlash(t, m, true, "Remote sparrow: 3 models from its list · 3 for agents")
 	if !strings.Contains(m.View(), "3 models") {
 		t.Fatalf("the row doesn't say 3 models after m:\n%s", m.View())
 	}
@@ -195,14 +195,14 @@ func TestTUIFetchesAProvidersModels(t *testing.T) {
 	m = press(t, m, "m")
 	wantFlash(t, m, false, "no model list")
 	wantFlash(t, m, false, "m asks again")
-	if p, _ := provider.Find("remote-magpie"); len(p.Exposed()) != 3 {
+	if p, _ := provider.Find("remote-sparrow"); len(p.Exposed()) != 3 {
 		t.Fatalf("a failed fetch left %d models", len(p.Exposed()))
 	}
 
 	// from the provider's models, where a free list is looked at, ctrl+r
 	// fetches it again and the list open shows it (#2113)
 	set(false, "custom/qwen3.6-max", "custom/glm-5.3", "custom/kimi-k3", "custom/ling-3.1-flash-free")
-	m = at(m, "remote-magpie")
+	m = at(m, "remote-sparrow")
 	m = press(t, m, "enter")
 	if m.mode != modePick || !strings.Contains(m.View(), "ctrl+r") {
 		t.Fatalf("the models view doesn't offer ctrl+r:\n%s", m.View())
@@ -211,7 +211,7 @@ func TestTUIFetchesAProvidersModels(t *testing.T) {
 		t.Fatalf("listed before it was fetched:\n%s", m.View())
 	}
 	m = press(t, m, "ctrl+r")
-	wantFlash(t, m, true, "Remote magpie: 4 models from its list")
+	wantFlash(t, m, true, "Remote sparrow: 4 models from its list")
 	if m.mode != modePick || !strings.Contains(m.View(), "custom/ling-3.1-flash-free") {
 		t.Fatalf("the models view doesn't list what ctrl+r fetched:\n%s", m.View())
 	}

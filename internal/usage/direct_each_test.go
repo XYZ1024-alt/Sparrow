@@ -285,7 +285,7 @@ func TestOwnCallsInPlace(t *testing.T) {
 			case 2:
 				cs[i].Model = "magpie/group/fast"
 			case 5:
-				cs[i].Requested = "claude-magpie-0123456789"
+				cs[i].Requested = "claude-sparrow-0123456789"
 			}
 		}
 		return cs

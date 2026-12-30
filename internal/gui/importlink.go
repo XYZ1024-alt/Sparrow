@@ -14,7 +14,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// An import link (magpie://import?…, see provider.ParseImport) is parsed
+// An import link (sparrow://import?…, see provider.ParseImport) is parsed
 // here, parked under a random id, and the window opens on the Providers tab
 // with that id; the page fetches it once and asks the user before saving
 // anything.
@@ -62,7 +62,7 @@ var pluginLinks = struct {
 
 const pluginLinkGap = 2 * time.Second
 
-// pluginView is the window's address for a magpie://plugin link: Plugins,
+// pluginView is the window's address for a sparrow://plugin link: Plugins,
 // with the package's sheet open over it (plugins.js). ok is false for a
 // link that names no package (stashImport says why) or one that came too
 // soon after the last.
@@ -81,7 +81,7 @@ func pluginView(link string, now time.Time) (view string, ok bool) {
 }
 
 // groupView is the window's address for a link to a routing group shared
-// on usemagpie.ai (magpie://group?id=…, the Open in magpie of its page):
+// on usemagpie.ai (sparrow://group?id=…, the Open in magpie of its page):
 // Routing, with its import preview over it (routing's client.js). ok is
 // false for any other link, and, opening nothing, for one that came too
 // soon after the last, as pluginView.
@@ -89,8 +89,8 @@ func groupView(link string, now time.Time) (view string, ok bool) { return "", f
 
 func libView(link string, now time.Time) (view string, ok bool) { return "", false }
 
-// isLibLink reports whether link is a magpie://rule or
-// magpie://instructions link, one that names an item or not.
+// isLibLink reports whether link is a sparrow://rule or
+// sparrow://instructions link, one that names an item or not.
 func isLibLink(link string) bool {
 	u, err := url.Parse(strings.TrimSpace(link))
 	if err != nil || !strings.EqualFold(u.Scheme, provider.Scheme) {
@@ -100,7 +100,7 @@ func isLibLink(link string) bool {
 	return host == "rule" || host == "instructions"
 }
 
-// isGroupLink reports whether link is a magpie://group link, one that
+// isGroupLink reports whether link is a sparrow://group link, one that
 // names a group or not.
 func isGroupLink(link string) bool {
 	u, err := url.Parse(strings.TrimSpace(link))

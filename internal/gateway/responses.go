@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/claudeseal"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/tidwall/gjson"
 )
 
 // ---- OpenAI Responses -------------------------------------------------------
@@ -2314,11 +2314,11 @@ type rUsage struct {
 	// MagpieDeferred: earlier calls of the turn, booked with this reply
 	// and told apart from input_tokens as billable usage that never counts
 	// toward context size (#9584)
-	MagpieDeferred *rCounts `json:"magpie_deferred,omitempty"`
+	MagpieDeferred *rCounts `json:"sparrow_deferred,omitempty"`
 	// MagpieEstimated and MagpieCacheUnknown: as cUsage's. No plugin
 	// answers in Responses: another magpie says them (usage_marks.go)
-	MagpieEstimated    *rCounts `json:"magpie_estimated,omitempty"`
-	MagpieCacheUnknown bool     `json:"magpie_cache_unknown"`
+	MagpieEstimated    *rCounts `json:"sparrow_estimated,omitempty"`
+	MagpieCacheUnknown bool     `json:"sparrow_cache_unknown"`
 }
 
 // rCounts is cCounts in Responses' names.
@@ -2353,16 +2353,16 @@ func (u Usage) responses() map[string]any {
 		"input_tokens_details":  map[string]any{"cached_tokens": u.CacheRead, "cache_write_tokens": u.CacheWrite},
 		"output_tokens_details": map[string]any{"reasoning_tokens": u.Reasoning}}
 	if d := u.Deferred; d != nil && d.prompt()+d.Output > 0 {
-		out["magpie_deferred"] = map[string]any{"input_tokens": d.prompt(), "output_tokens": d.Output,
+		out["sparrow_deferred"] = map[string]any{"input_tokens": d.prompt(), "output_tokens": d.Output,
 			"cached_tokens": d.CacheRead, "cache_write_tokens": d.CacheWrite}
 	}
 	if u.marked {
 		if e := u.Estimated.chatCounts(); e != nil {
-			out["magpie_estimated"] = &rCounts{InputTokens: e.PromptTokens, OutputTokens: e.CompletionTokens,
+			out["sparrow_estimated"] = &rCounts{InputTokens: e.PromptTokens, OutputTokens: e.CompletionTokens,
 				CachedTokens: e.CachedTokens, CacheWriteTokens: e.CacheWriteTokens}
 		}
 		if u.cacheUnknown {
-			out["magpie_cache_unknown"] = true
+			out["sparrow_cache_unknown"] = true
 		}
 	}
 	return out

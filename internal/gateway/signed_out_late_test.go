@@ -96,12 +96,12 @@ func (v *lapsing) answer(who string, w http.ResponseWriter, r *http.Request) {
 	switch {
 	case gone:
 		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("X-Magpie-Sign-In", "expired")
+		w.Header().Set("X-Sparrow-Sign-In", "expired")
 		w.WriteHeader(http.StatusUnauthorized)
 		io.WriteString(w, heldSignedOut)
 	case status != 0:
 		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("X-Magpie-Sign-In", "kept")
+		w.Header().Set("X-Sparrow-Sign-In", "kept")
 		w.WriteHeader(status)
 		io.WriteString(w, `{"error":{"message":"insufficient balance"}}`)
 	default:
@@ -476,7 +476,7 @@ func TestSignedOutChosenByNone(t *testing.T) {
 	}
 }
 
-// A 401 that isn't a lapse, as the plugin says (X-Magpie-Sign-In: kept),
+// A 401 that isn't a lapse, as the plugin says (X-Sparrow-Sign-In: kept),
 // marks nothing: the account stays in the pool, and is asked again.
 func TestRefusedOnceIsNotSignedOut(t *testing.T) {
 	v := newLapsing(t, "a")

@@ -17,7 +17,7 @@ var limitClock = time.Now
 // remoteKeyLimitHeader marks a 429 as the gateway key's own limit, not a
 // provider's: a magpie that uses this one as a remote rests its key on it,
 // and only its model on any other refusal (#2077).
-const remoteKeyLimitHeader = "X-Magpie-Limit-Reset"
+const remoteKeyLimitHeader = "X-Sparrow-Limit-Reset"
 
 // keyLimited holds a gateway key's requests to its limit (#585, see
 // package budget for the rules): one that would go over is refused with a
@@ -63,7 +63,7 @@ func protoOfPath(path string) provider.Protocol {
 	return provider.Chat
 }
 
-// keyLimit answers GET /v1/magpie/limit: the calling gateway key's limit,
+// keyLimit answers GET /v1/sparrow/limit: the calling gateway key's limit,
 // what it has used and when it resets; {"limited":false} for a key with
 // none or a request without one. "limits" is each of a key's limits
 // (#2227), and "limit" the one holding it most (budget.Binding), which is
@@ -138,7 +138,7 @@ func (s *Server) keyLimit(w http.ResponseWriter, r *http.Request) {
 // or MCP server, neither read-only nor the Magpie Browser extension's,
 // not issued under another, never expiring and with no cap on requests or
 // conversations at once, while magpie is shared. Another magpie adding this one as its
-// Remote magpie with such a key takes its MCP servers, skills and prompts
+// Remote sparrow with such a key takes its MCP servers, skills and prompts
 // too (library.AddedRemote; starballl on X: a hub's, set up once there);
 // a key held to anything was made to give someone a part, and is not.
 func fullCaller(r *http.Request, who access.Identity) bool {

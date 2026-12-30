@@ -799,7 +799,7 @@ type Settings struct {
 	// asked-for name (ZoeCats on Discord). One the vendor named as asked
 	// keeps the vendor's name, a dated one too. Each is for every agent,
 	// Claude Code, Claude Desktop and Codex included (gateway's
-	// replyNamingOf). A request's X-Magpie-Response-Model says it for
+	// replyNamingOf). A request's X-Sparrow-Response-Model says it for
 	// that request alone. "asked" is read as "".
 	ReplyModel string `json:"replyModel,omitempty"`
 	// ConciseOutput asks every model to compress only its final answer:
@@ -1533,7 +1533,7 @@ type Settings struct {
 	DesktopLongest bool `json:"desktopLongest,omitempty"`
 	// DesktopIsolated runs Claude Desktop on magpie in a folder of its own
 	// (#5671): magpie's 3p mode goes into
-	// ~/Library/Application Support/Claude-Magpie-3p instead of Claude and
+	// ~/Library/Application Support/Claude-Sparrow-3p instead of Claude and
 	// Claude-3p, and ~/Applications/Claude Magpie.app starts Desktop with
 	// --user-data-dir set to it, beside the user's own signed-in Desktop,
 	// which is left as it is. macOS only (desktopdir.Isolated).
@@ -1544,7 +1544,7 @@ type Settings struct {
 	// and magpie writes the windows and capabilities of Desktop's models
 	// there instead of ~/.claude/settings.json. The folder starts with none
 	// of ~/.claude's CLAUDE.md, skills, plugins or history. Turned on when
-	// a Claude Magpie is made new (no Claude-Magpie-3p yet) and the user
+	// a Claude Magpie is made new (no Claude-Sparrow-3p yet) and the user
 	// never chose (xMopf7RF on X: a twin like a phone's app clone); one
 	// made before keeps what it had.
 	DesktopIsolatedClaude bool `json:"desktopIsolatedClaude,omitempty"`
@@ -4069,7 +4069,7 @@ func saveOwn(s Settings, recording, reads bool) error {
 		return fmt.Errorf("the menu bar's usage is refreshed every %v minutes, not %d", TrayEvery, s.TrayUsageEvery)
 	}
 	if !slices.Contains(UpdateEveries, s.UpdateEvery) {
-		return fmt.Errorf("magpie checks for updates every %v minutes, not %d", UpdateEveries, s.UpdateEvery)
+		return fmt.Errorf("sparrow checks for updates every %v minutes, not %d", UpdateEveries, s.UpdateEvery)
 	}
 	if !slices.Contains(WhatsNewWhens, s.WhatsNew) {
 		return fmt.Errorf("the release notes open %q, %q or %q, not %q", WhatsNewOff, WhatsNewBefore, WhatsNewAfter, s.WhatsNew)
@@ -4171,7 +4171,7 @@ func saveOwn(s Settings, recording, reads bool) error {
 		return fmt.Errorf("allowances are read in the background every %v minutes (0 for off), not %d", QuotaEveries, s.QuotaEvery)
 	}
 	if s.QuotaReads != "" && s.QuotaReads != "asked" {
-		return fmt.Errorf(`allowances are read "" (whenever magpie needs them) or "asked" (only when asked), not %q`, s.QuotaReads)
+		return fmt.Errorf(`allowances are read "" (whenever sparrow needs them) or "asked" (only when asked), not %q`, s.QuotaReads)
 	}
 	if s.ClaudeReads != "" && s.ClaudeReads != "asked" {
 		return fmt.Errorf(`Claude's allowance is read "" (as the others are) or "asked" (only when asked), not %q`, s.ClaudeReads)
@@ -4437,7 +4437,7 @@ func saveOwn(s Settings, recording, reads bool) error {
 	// edit (sarosaka1023 on X)
 	if err := lastgood.KeepEdited(Path(), validSettings, 0o600); err != nil {
 		if e := (*lastgood.EditedError)(nil); errors.As(err, &e) {
-			return fmt.Errorf("could not read settings at %s (%s); magpie left it unchanged and runs on its last good copy: repair or move that file aside before saving", Path(), e.Why)
+			return fmt.Errorf("could not read settings at %s (%s); sparrow left it unchanged and runs on its last good copy: repair or move that file aside before saving", Path(), e.Why)
 		}
 		return err
 	}

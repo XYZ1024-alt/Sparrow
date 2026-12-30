@@ -10,7 +10,7 @@ import (
 
 // The Kiro plugin's real replies (opencode-kiro-auth 0.1.16 against
 // Kiro, 10-24): Kiro caches but counts no tokens, cache included, so the
-// plugin says magpie_cache_unknown and the Routing page shows no hit rate
+// plugin says sparrow_cache_unknown and the Routing page shows no hit rate
 // where it showed 0% (zeewell on X).
 const (
 	kiroStream = "event: message_start\n" +
@@ -22,10 +22,10 @@ const (
 		"event: content_block_stop\n" +
 		`data: {"type":"content_block_stop","index":0}` + "\n\n" +
 		"event: message_delta\n" +
-		`data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"input_tokens":0,"output_tokens":19,"magpie_cache_unknown":true}}` + "\n\n" +
+		`data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"input_tokens":0,"output_tokens":19,"sparrow_cache_unknown":true}}` + "\n\n" +
 		"event: message_stop\n" +
 		`data: {"type":"message_stop"}` + "\n\n"
-	kiroJSON = `{"id":"msg_e6ad400ac6ed0f3febe5125d","type":"message","role":"assistant","model":"claude-sonnet-4.5","content":[{"type":"text","text":"OK."}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":0,"output_tokens":1,"magpie_cache_unknown":true}}`
+	kiroJSON = `{"id":"msg_e6ad400ac6ed0f3febe5125d","type":"message","role":"assistant","model":"claude-sonnet-4.5","content":[{"type":"text","text":"OK."}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":0,"output_tokens":1,"sparrow_cache_unknown":true}}`
 	// a vendor that counts its cache and read none of it: a real 0%
 	missJSON = `{"id":"msg_1","type":"message","role":"assistant","model":"m1","content":[{"type":"text","text":"OK."}],"stop_reason":"end_turn","usage":{"input_tokens":1200,"output_tokens":1,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}`
 )
@@ -94,20 +94,20 @@ func TestCacheUnknownNotTold(t *testing.T) {
 // The Trae plugin's replies (opencode-trae-auth 0.2.26) to a token_usage
 // naming no cache field, chansee97's real one in plugins#455
 // ({"prompt_tokens":1717,"completion_tokens":2,"total_tokens":1719}): a
-// Chat usage saying magpie_cache_unknown, which magpie read as a counted
+// Chat usage saying sparrow_cache_unknown, which magpie read as a counted
 // 0% miss on every Trae CN call (yetone/magpie#3991, #3979).
 const (
 	traeStream = `data: {"id":"chatcmpl-1","object":"chat.completion.chunk","model":"deepseek-v3.1","choices":[{"index":0,"delta":{"role":"assistant","content":"OK"},"finish_reason":null}]}` + "\n\n" +
 		`data: {"id":"chatcmpl-1","object":"chat.completion.chunk","model":"deepseek-v3.1","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}` + "\n\n" +
-		`data: {"id":"chatcmpl-1","object":"chat.completion.chunk","model":"deepseek-v3.1","choices":[],"usage":{"prompt_tokens":1717,"completion_tokens":2,"total_tokens":1719,"magpie_cache_unknown":true}}` + "\n\n" +
+		`data: {"id":"chatcmpl-1","object":"chat.completion.chunk","model":"deepseek-v3.1","choices":[],"usage":{"prompt_tokens":1717,"completion_tokens":2,"total_tokens":1719,"sparrow_cache_unknown":true}}` + "\n\n" +
 		"data: [DONE]\n\n"
-	traeJSON = `{"id":"chatcmpl-1","object":"chat.completion","model":"deepseek-v3.1","choices":[{"index":0,"message":{"role":"assistant","content":"OK"},"finish_reason":"stop"}],"usage":{"prompt_tokens":1717,"completion_tokens":2,"total_tokens":1719,"magpie_cache_unknown":true}}`
+	traeJSON = `{"id":"chatcmpl-1","object":"chat.completion","model":"deepseek-v3.1","choices":[{"index":0,"message":{"role":"assistant","content":"OK"},"finish_reason":"stop"}],"usage":{"prompt_tokens":1717,"completion_tokens":2,"total_tokens":1719,"sparrow_cache_unknown":true}}`
 	// a Chat vendor that counts its cache and read none of it: a real 0%
 	chatMissJSON = `{"id":"chatcmpl-2","object":"chat.completion","model":"m1","choices":[{"index":0,"message":{"role":"assistant","content":"OK"},"finish_reason":"stop"}],"usage":{"prompt_tokens":1717,"completion_tokens":2,"total_tokens":1719,"prompt_tokens_details":{"cached_tokens":0}}}`
 )
 
 // TestChatCacheUnknownReachesTheRoute: a Chat vendor's (a plugin's)
-// magpie_cache_unknown reaches the route and the ledger, as Kiro's does.
+// sparrow_cache_unknown reaches the route and the ledger, as Kiro's does.
 func TestChatCacheUnknownReachesTheRoute(t *testing.T) {
 	believeMarks(t)
 	chat := `{"model":"fake/m1","messages":[{"role":"user","content":"Say just OK."}]}`

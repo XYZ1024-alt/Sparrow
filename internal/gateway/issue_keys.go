@@ -28,7 +28,7 @@ import (
 // run magpie gateway-key itself. A page in a browser, another machine
 // without such a key, a held or read-only key and an issued key never
 // may.
-const KeysPath = "/v1/magpie/keys"
+const KeysPath = "/v1/sparrow/keys"
 
 // issuedKeyBody is a POST's body.
 type issuedKeyBody struct {
@@ -51,12 +51,12 @@ func keyIssuer(r *http.Request) (string, int, string) {
 			return "", http.StatusForbidden, "this gateway key was issued itself, so it can't issue keys"
 		}
 		if !who.Issues {
-			return "", http.StatusForbidden, "this gateway key can't issue keys: let it with magpie gateway-key issuer " + who.KeyID + " on"
+			return "", http.StatusForbidden, "this gateway key can't issue keys: let it with sparrow gateway-key issuer " + who.KeyID + " on"
 		}
 		return who.KeyID, 0, ""
 	}
-	if why := profileRefused(r, "keys", "magpie gateway-key issue"); why != "" {
-		return "", http.StatusForbidden, why + ", or send a gateway key that may issue keys (magpie gateway-key issuer <id> on)"
+	if why := profileRefused(r, "keys", "sparrow gateway-key issue"); why != "" {
+		return "", http.StatusForbidden, why + ", or send a gateway key that may issue keys (sparrow gateway-key issuer <id> on)"
 	}
 	return "", 0, ""
 }

@@ -23,7 +23,7 @@ import (
 )
 
 // ClaudeMagpie is the agent id for Claude Code launched on magpie's gateway.
-const ClaudeMagpie = "claude-magpie"
+const ClaudeMagpie = "claude-sparrow"
 
 const gatewayTitleLines = 16
 
@@ -503,8 +503,8 @@ func aliasEffort(es []ModelEffort, alias func(string) string) []ModelEffort {
 }
 
 // WSL session scanning removed in the slim build.
-func wslFound() []string          { return nil }
-func wslDirs() []string           { return nil }
-func wslFiles(...string) []file   { return nil }
+func wslFound() []string            { return nil }
+func wslDirs() []string             { return nil }
+func wslFiles(...string) []file     { return nil }
 func wslCallFiles(...string) []file { return nil }
-func wslCold(string) bool         { return false }
+func wslCold(string) bool           { return false }

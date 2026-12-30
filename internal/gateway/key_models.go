@@ -161,7 +161,7 @@ func keyModelRefusal(w http.ResponseWriter, who access.Identity, ref string) (in
 // groupKeysError is what a key is told of a routing group bound to other
 // keys (groupBarred).
 func groupKeysError(who access.Identity, g provider.Group) string {
-	return fmt.Sprintf("The gateway key %q may not use %s: the routing group is bound to other gateway keys. Bind this key to it in the group's editor on magpie's Routing page, or use another model.",
+	return fmt.Sprintf("The gateway key %q may not use %s: the routing group is bound to other gateway keys. Bind this key to it in the group's editor on sparrow's Routing page, or use another model.",
 		who.KeyName, g.Ref())
 }
 
@@ -650,7 +650,7 @@ func accountAllowed(who access.Identity, c *candidate) bool {
 	if len(who.Accounts) == 0 {
 		return true
 	}
-	// held to some of a Remote magpie's own accounts: it serves only when
+	// held to some of a Remote sparrow's own accounts: it serves only when
 	// it holds the request to them (passOnHold), which one from before
 	// wouldn't
 	if c.p.IsRemoteMagpie() {
@@ -833,7 +833,7 @@ func (s *Server) onKeysPlanned(r *http.Request, p provider.Provider, model, aske
 
 // keyModelError is what a request for a model its key may not use is told.
 func keyModelError(who access.Identity, model string) string {
-	return fmt.Sprintf("The gateway key %q may not use %s; it may use %s. Change the key's models in magpie's Gateway page, or use a model it has.",
+	return fmt.Sprintf("The gateway key %q may not use %s; it may use %s. Change the key's models in sparrow's Gateway page, or use a model it has.",
 		who.KeyName, model, strings.Join(who.Models, ", "))
 }
 
@@ -846,14 +846,14 @@ func keyAccountsError(who access.Identity, model string) string {
 	}
 	also := keyAgentAlso(who)
 	if who.Group != "" {
-		msg := fmt.Sprintf("The routing group %q is held to some accounts, and none of the accounts or keys behind %s is one of them; it may use %s. Change the group's accounts in magpie's Routing page",
+		msg := fmt.Sprintf("The routing group %q is held to some accounts, and none of the accounts or keys behind %s is one of them; it may use %s. Change the group's accounts in sparrow's Routing page",
 			who.Group, model, keyAccountNames(who))
 		if who.KeyName != "" {
 			msg += fmt.Sprintf(" (and the gateway key %q's in its Gateway page)", who.KeyName)
 		}
 		return msg + ", or use an account it has." + also
 	}
-	return fmt.Sprintf("The gateway key %q is not allowed to use the accounts behind %s: no account or key behind it is one the key may use; it may use %s. Change the key's accounts in magpie's Gateway page, or use an account it has.",
+	return fmt.Sprintf("The gateway key %q is not allowed to use the accounts behind %s: no account or key behind it is one the key may use; it may use %s. Change the key's accounts in sparrow's Gateway page, or use an account it has.",
 		who.KeyName, model, keyAccountNames(who)) + also
 }
 
@@ -867,9 +867,9 @@ func keyAgentAlso(who access.Identity) string {
 		return ""
 	}
 	if len(agentAccounts(who.Agent)) == 0 {
-		return fmt.Sprintf(" %s is kept from some providers, too (the provider's settings in magpie, Advanced, Allowed agents).", agentShown(who.Agent))
+		return fmt.Sprintf(" %s is kept from some providers, too (the provider's settings in sparrow, Advanced, Allowed agents).", agentShown(who.Agent))
 	}
-	return fmt.Sprintf(" %s is set to use other accounts alone (the provider's settings in magpie, Advanced, Accounts by agent).",
+	return fmt.Sprintf(" %s is set to use other accounts alone (the provider's settings in sparrow, Advanced, Accounts by agent).",
 		agentShown(who.Agent))
 }
 
@@ -931,14 +931,14 @@ func keyListsError(who access.Identity, model string, pl planned) string {
 			strings.Join(unlisted, ", "), model))
 	}
 	if len(barred) > 0 {
-		why = append(why, fmt.Sprintf("%s has its own list of models in magpie, which leaves out %s (add it in Providers → the account's Models, or with magpie provider account-models %s)",
+		why = append(why, fmt.Sprintf("%s has its own list of models in sparrow, which leaves out %s (add it in Providers → the account's Models, or with sparrow provider account-models %s)",
 			strings.Join(barred, ", "), model, pid))
 	}
 	held := fmt.Sprintf("The gateway key %q is held to some accounts (%s)", who.KeyName, keyAccountNames(who))
-	change := "Change the key's accounts in magpie's Gateway page"
+	change := "Change the key's accounts in sparrow's Gateway page"
 	if who.Group != "" {
 		held = fmt.Sprintf("The routing group %q is held to some accounts (%s)", who.Group, keyAccountNames(who))
-		change = "Change the group's accounts in magpie's Routing page"
+		change = "Change the group's accounts in sparrow's Routing page"
 	}
 	msg := held + ". Of those, " + strings.Join(why, "; and ") + "."
 	if serving {
@@ -969,7 +969,7 @@ func groupBarredError(who access.Identity, model string, left []Weighed) string 
 	if len(barred) == 0 {
 		return keyAccountsError(who, model)
 	}
-	return fmt.Sprintf("The routing group %q is held to some accounts (%s). Of those, %s has its own list of models in magpie, which leaves out %s, and the accounts or keys serving it are not the group's. Add it in Providers → the account's Models, or with magpie provider account-models %s; or change the group's accounts in magpie's Routing page.",
+	return fmt.Sprintf("The routing group %q is held to some accounts (%s). Of those, %s has its own list of models in sparrow, which leaves out %s, and the accounts or keys serving it are not the group's. Add it in Providers → the account's Models, or with sparrow provider account-models %s; or change the group's accounts in sparrow's Routing page.",
 		who.Group, keyAccountNames(who), strings.Join(barred, ", "), model, pid)
 }
 
@@ -984,9 +984,9 @@ func agentAccountsError(who access.Identity, model string) string {
 	}
 	set := agentShown(who.Agent) + " is"
 	if who.Agent == OwnAgent {
-		set = "magpie's own requests are"
+		set = "sparrow's own requests are"
 	}
-	return fmt.Sprintf("%s set to use %s alone, and none of the accounts or keys behind %s is one of them. Change it in the provider's settings in magpie (Advanced, Accounts by agent), or use a model it serves.",
+	return fmt.Sprintf("%s set to use %s alone, and none of the accounts or keys behind %s is one of them. Change it in the provider's settings in sparrow (Advanced, Accounts by agent), or use a model it serves.",
 		set, keyAccountNames(who), model)
 }
 
@@ -1005,11 +1005,11 @@ func keptError(who access.Identity, model string) string {
 	who1 := agentShown(who.Agent) + " may not use it"
 	switch who.Agent {
 	case OwnAgent:
-		who1 = "magpie's own requests may not use it"
+		who1 = "sparrow's own requests may not use it"
 	case "", "other": // agentOf's for a request that names none
-		who1 = "magpie can't tell which agent this request is from, so it may not use it"
+		who1 = "sparrow can't tell which agent this request is from, so it may not use it"
 	}
-	return fmt.Sprintf("%s is kept to other agents: %s. Change it in the provider's settings in magpie (Advanced, Allowed agents), or use another provider's model.", model, who1)
+	return fmt.Sprintf("%s is kept to other agents: %s. Change it in the provider's settings in sparrow (Advanced, Allowed agents), or use another provider's model.", model, who1)
 }
 
 // groupsHeldError is what a request is told when every account or key
@@ -1034,10 +1034,10 @@ func groupsHeldError(model string, left []Weighed) string {
 		pid = cmp.Or(pid, w.Provider)
 	}
 	if len(barred) > 0 {
-		return fmt.Sprintf("The routing group %s holds %s to some accounts. Of those, %s has its own list of models in magpie, which leaves out the model. Add it in Providers → the account's Models, or with magpie provider account-models %s; or change the group's accounts in magpie's Routing page.",
+		return fmt.Sprintf("The routing group %s holds %s to some accounts. Of those, %s has its own list of models in sparrow, which leaves out the model. Add it in Providers → the account's Models, or with sparrow provider account-models %s; or change the group's accounts in sparrow's Routing page.",
 			strings.Join(by, ", "), model, strings.Join(barred, ", "), pid)
 	}
-	return fmt.Sprintf("Every account or key behind %s is one the routing group %s is held away from: it is held to other accounts, or names another account for the model. Change the group's accounts in magpie's Routing page, or use an account it has.",
+	return fmt.Sprintf("Every account or key behind %s is one the routing group %s is held away from: it is held to other accounts, or names another account for the model. Change the group's accounts in sparrow's Routing page, or use an account it has.",
 		model, strings.Join(by, ", "))
 }
 

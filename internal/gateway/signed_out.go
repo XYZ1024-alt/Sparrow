@@ -77,7 +77,7 @@ func saidSignedOut(order []Weighed, c *candidate) []Weighed {
 // account the plugin just told so, a Copilot token GitHub just refused,
 // signedOutReply's local 401), or a plugin's 502 that marked it, the
 // host's answer to a renewal its plugin says was refused
-// (X-Magpie-Sign-In: expired).
+// (X-Sparrow-Sign-In: expired).
 func signedOutRefused(c *candidate, status int) bool {
 	switch {
 	case status == http.StatusUnauthorized || status == http.StatusForbidden:

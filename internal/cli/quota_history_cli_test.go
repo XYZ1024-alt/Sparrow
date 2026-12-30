@@ -31,7 +31,7 @@ func stdoutOf(t *testing.T, f func() error) (string, error) {
 
 // magpie quota history tells each account's windows over time as magpie
 // kept them, narrowed to a provider or an account and to --days; --json is
-// what GET /v1/magpie/quotas/history answers (#802).
+// what GET /v1/sparrow/quotas/history answers (#802).
 func TestQuotaHistoryCmd(t *testing.T) {
 	groupsHome(t)
 	now := time.Now().UTC().Truncate(time.Second)

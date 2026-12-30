@@ -146,7 +146,7 @@ func rexScript(command string) []string {
 func rexLabel(s string) string {
 	s = strings.Join(strings.Fields(s), " ")
 	if s == "" {
-		return "magpie"
+		return "sparrow"
 	}
 	if utf8.RuneCountInString(s) > 60 {
 		s = string([]rune(s)[:59]) + "…"
@@ -165,7 +165,7 @@ var rexRun = func(ctx context.Context, bin string, args ...string) ([]byte, erro
 var rexShow = func() { proc.Command("open", "-b", rexBundleID).Run() }
 
 // rexSessionLabel labels the Rex session magpie opens its tabs in.
-const rexSessionLabel = "magpie"
+const rexSessionLabel = "sparrow"
 
 // openInRex opens command in a new tab of Rex, through its CLI at bin.
 //

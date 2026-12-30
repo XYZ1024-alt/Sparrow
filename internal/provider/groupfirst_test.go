@@ -136,7 +136,7 @@ func TestFirstInGroup(t *testing.T) {
 			t.Fatalf("%q put first", bad)
 		}
 	}
-	if err := FirstInGroup("auto-y", acct); err == nil || !strings.Contains(err.Error(), "found by magpie") {
+	if err := FirstInGroup("auto-y", acct); err == nil || !strings.Contains(err.Error(), "found by sparrow") {
 		t.Fatalf("an account put first in a found group: %v", err)
 	}
 	if err := FirstInGroup("nope", acct); err == nil {

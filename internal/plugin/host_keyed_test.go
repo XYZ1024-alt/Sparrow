@@ -76,8 +76,8 @@ await go("localhost", fetch("http://localhost:" + new URL(gw).port + "/localhost
 await go("request", fetch(new Request(gw + "/request")))
 await go("token", fetch(gw + "/token", { headers: { authorization: "Bearer magpie-agent-console", "x-api-key": "magpie-agent-console" } }))
 await go("bare", fetch(gw + "/bare", { headers: { "x-api-key": "magpie" } }))
-await go("own", fetch(gw + "/own", { headers: { authorization: "Bearer sk-magpie-key-0123" } }))
-await go("query", fetch(gw + "/query?key=sk-magpie-key-0123"))
+await go("own", fetch(gw + "/own", { headers: { authorization: "Bearer sk-sparrow-key-0123" } }))
+await go("query", fetch(gw + "/query?key=sk-sparrow-key-0123"))
 await go("other", fetch(process.env.OTHER_URL + "/other"))
 await go("http", new Promise((ok, bad) => http.get(gw + "/http", (r) => { r.resume(); r.on("end", ok) }).on("error", bad)))
 await go("http-opts", new Promise((ok, bad) => http.request({ hostname: "127.0.0.1", port: Number(new URL(gw).port), path: "/http-opts", headers: { "x-api-key": "magpie-chat" } }, (r) => { r.resume(); r.on("end", ok) }).on("error", bad).end()))
@@ -129,7 +129,7 @@ export default { id: "keyed-probe", server: async () => ({}) }
 		"gw/bare":      "|" + key,
 		"gw/http-opts": "|" + key + "-chat",
 		// a key of the call's own, and another port, as they were
-		"gw/own":      "Bearer sk-magpie-key-0123|",
+		"gw/own":      "Bearer sk-sparrow-key-0123|",
 		"gw/query":    "|",
 		"other/other": "|",
 	} {

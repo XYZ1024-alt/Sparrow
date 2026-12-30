@@ -57,7 +57,7 @@ func commandCodeTakes(t *testing.T, body []byte) bool {
 func TestCodexCompactUnsupportedInputItemAsksAgainAsText(t *testing.T) {
 	// Mistral Responses API refusal for custom_tool_call items (#10313).
 	const mistralInputRefusal = `{"error":{"message":"input: Value error, Input items of type 'custom_tool_call' are not supported.","type":"invalid_request_error","code":"3051"}}`
-	remote := `{"error":{"message":` + quote("Remote magpie: Command Code: "+commandCodeInputRefusal) + `,"type":"invalid_request_error"}}`
+	remote := `{"error":{"message":` + quote("Remote sparrow: Command Code: "+commandCodeInputRefusal) + `,"type":"invalid_request_error"}}`
 	for _, tc := range []struct {
 		name   string
 		status int
@@ -190,7 +190,7 @@ func hy4Takes(t *testing.T, body []byte) bool {
 // which the whitelist takes, the patch call among it, and never counts
 // toward the guard's three.
 func TestCodexCompactInputTypeWhitelistRefusalAsksAgainAsText(t *testing.T) {
-	remote := `{"error":{"message":` + quote("Remote magpie: fake: "+hy4InputTypeRefusal) + `,"type":"invalid_input"}}`
+	remote := `{"error":{"message":` + quote("Remote sparrow: fake: "+hy4InputTypeRefusal) + `,"type":"invalid_input"}}`
 	for _, tc := range []struct {
 		name   string
 		status int

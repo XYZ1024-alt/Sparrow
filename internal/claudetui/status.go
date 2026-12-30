@@ -41,7 +41,7 @@ const StatusCommand = "claude-status-helper"
 // with "rate_limit_info" in its place tells the allowance the replies
 // said, in a rate_limit_event's form: its unifiedWindows only, each
 // window's utilization 0 to 1.
-const StatusSubtype = "magpie_status"
+const StatusSubtype = "sparrow_status"
 
 // statusMax bounds what the status line is handed: Claude Code's JSON is
 // about 2KB.

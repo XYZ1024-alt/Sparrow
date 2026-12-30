@@ -88,7 +88,7 @@ func logPartPath(path, name string) string { return filepath.Join(logArchiveDir(
 // end, so a hash of the log past it starts there instead of at the log's
 // first byte.
 type logPartHead struct {
-	Magpie int    `json:"magpie_usage"`
+	Magpie int    `json:"sparrow_usage"`
 	Start  int64  `json:"start"`
 	Size   int64  `json:"size"`
 	Sum    string `json:"sum"`

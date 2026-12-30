@@ -376,7 +376,7 @@ func cleanFast(entries []Entry, g *Group) error {
 			return fmt.Errorf("%s is a group: its models are sent as it says, so it takes no :%s", model, FastWord)
 		}
 		if p, m, ok := resolveIn(entries, model); ok && !CanFast(p, m) {
-			return fmt.Errorf("%s has no fast mode magpie can ask for (ChatGPT and OpenAI GPT models, a GPT model on a provider you added by its address, Cursor's with a fast one, a plugin's it says are served at priority, another magpie's it offers Fast on, and Claude Opus 5 and 5.5 and Fable 5.2 on an Anthropic key or a Claude subscription have)", model)
+			return fmt.Errorf("%s has no fast mode sparrow can ask for (ChatGPT and OpenAI GPT models, a GPT model on a provider you added by its address, Cursor's with a fast one, a plugin's it says are served at priority, another sparrow's it offers Fast on, and Claude Opus 5 and 5.5 and Fable 5.2 on an Anthropic key or a Claude subscription have)", model)
 		}
 		out = append(out, f)
 	}

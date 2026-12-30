@@ -278,9 +278,9 @@ func KiroAuthOf(ctx context.Context, key, home string, stale bool) (KiroAuth, er
 	if !ok {
 		delete(kiroAuthCache.m, id)
 		if home != "" {
-			return KiroAuth{}, errors.New("this Kiro account's sign-in is gone; add it again in magpie")
+			return KiroAuth{}, errors.New("this Kiro account's sign-in is gone; add it again in sparrow")
 		}
-		return KiroAuth{}, errors.New("Kiro isn't signed in; add the Kiro subscription in magpie, sign in with `kiro-cli login` or the Kiro IDE, or save a Kiro API key on the provider")
+		return KiroAuth{}, errors.New("Kiro isn't signed in; add the Kiro subscription in sparrow, sign in with `kiro-cli login` or the Kiro IDE, or save a Kiro API key on the provider")
 	}
 	if kiroAuthCache.m == nil {
 		kiroAuthCache.m = map[string]kiroCred{}

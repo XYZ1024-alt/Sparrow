@@ -18,9 +18,9 @@ import (
 )
 
 // A plugin is told the agent its request came from (@febsincos on X): its
-// fetch by magpie's x-magpie-caller-* headers, its chat.headers hook as
+// fetch by magpie's x-sparrow-caller-* headers, its chat.headers hook as
 // input.caller, with OpenCode's own input.agent left as it was. A request
-// another magpie passed on (a Remote magpie provider) names the agent on
+// another magpie passed on (a Remote sparrow provider) names the agent on
 // the first computer and the computers it came through, never the magpie
 // that passed it on. The vendor is told none of it, and its request is
 // the same whoever asked.
@@ -46,7 +46,7 @@ func TestPluginToldTheCaller(t *testing.T) {
 	}
 	t.Cleanup(func() { usage.PluginAgents = was })
 
-	// this computer's magpie is also the other computer's Remote magpie:
+	// this computer's magpie is also the other computer's Remote sparrow:
 	// a request to office/… is passed on to it, as magpie's own
 	remote := httptest.NewServer(New().Handler())
 	t.Cleanup(remote.Close)
@@ -76,9 +76,9 @@ func TestPluginToldTheCaller(t *testing.T) {
 	}{
 		{"an agent here, by its token", pid + "/fake-1", map[string]string{"Authorization": "Bearer " + TokenFor("alma")}, caller{"alma", "Alma", nil}},
 		{"an agent here, by its User-Agent", pid + "/fake-1", map[string]string{"User-Agent": "pi/0.9"}, caller{"pi", "Pi Agent", nil}},
-		{"passed on by this computer's Remote magpie", oid + "/" + pid + "/fake-1", map[string]string{"User-Agent": "pi/0.9"}, caller{"pi", "Pi Agent", []string{here}}},
-		{"passed on through two magpies", pid + "/fake-1", map[string]string{"User-Agent": "magpie/0.1.0", AgentHeader: "pi", ViaHeader: "MacBook-Pro", ViaChainHeader: "MacBook-Pro,office-mini", HopsHeader: "2"}, caller{"pi", "Pi Agent", []string{"MacBook-Pro", "office-mini"}}},
-		{"passed on by an older magpie", pid + "/fake-1", map[string]string{"User-Agent": "magpie/0.1.0", AgentHeader: "pi", ViaHeader: "笔记本", HopsHeader: "1"}, caller{"pi", "Pi Agent", []string{"笔记本"}}},
+		{"passed on by this computer's Remote sparrow", oid + "/" + pid + "/fake-1", map[string]string{"User-Agent": "pi/0.9"}, caller{"pi", "Pi Agent", []string{here}}},
+		{"passed on through two magpies", pid + "/fake-1", map[string]string{"User-Agent": "sparrow/0.1.0", AgentHeader: "pi", ViaHeader: "MacBook-Pro", ViaChainHeader: "MacBook-Pro,office-mini", HopsHeader: "2"}, caller{"pi", "Pi Agent", []string{"MacBook-Pro", "office-mini"}}},
+		{"passed on by an older magpie", pid + "/fake-1", map[string]string{"User-Agent": "sparrow/0.1.0", AgentHeader: "pi", ViaHeader: "笔记本", HopsHeader: "1"}, caller{"pi", "Pi Agent", []string{"笔记本"}}},
 		{"a client's own caller headers, not a magpie", pid + "/fake-1", map[string]string{"User-Agent": "pi/0.9", AgentHeader: "codex", ViaHeader: "elsewhere", provider.CallerAgentHeader: "codex", provider.CallerViaHeader: "elsewhere"}, caller{"pi", "Pi Agent", nil}},
 	}
 	var first sent
@@ -126,7 +126,7 @@ func TestPluginToldTheCaller(t *testing.T) {
 		}
 		// the vendor: none of it, and the same request whoever asked
 		for k := range h {
-			if strings.HasPrefix(strings.ToLower(k), "x-magpie-") {
+			if strings.HasPrefix(strings.ToLower(k), "x-sparrow-") {
 				t.Errorf("%s: the vendor got %s: %q", tc.name, k, h.Values(k))
 			}
 		}
@@ -221,7 +221,7 @@ func TestPassOnCallerAddsThisComputer(t *testing.T) {
 		// and the magpie after reads it back
 		in := httptest.NewRequest("POST", "/v1/chat/completions", nil)
 		in.Header = req.Header.Clone()
-		in.Header.Set("User-Agent", "magpie/0.1.0")
+		in.Header.Set("User-Agent", "sparrow/0.1.0")
 		if got := callerFrom(in).chain; strings.Join(got, ",") != tc.want {
 			t.Errorf("%s: the next magpie read the chain %q; want %q", tc.name, got, tc.want)
 		}
@@ -230,7 +230,7 @@ func TestPassOnCallerAddsThisComputer(t *testing.T) {
 	// that isn't a name, is the computer alone
 	for _, ch := range []string{"elsewhere,mini", "laptop,,mini", "laptop,a b", "laptop" + strings.Repeat(",x", catalog.MaxVia)} {
 		in := httptest.NewRequest("POST", "/v1/chat/completions", nil)
-		in.Header.Set("User-Agent", "magpie/0.1.0")
+		in.Header.Set("User-Agent", "sparrow/0.1.0")
 		in.Header.Set(AgentHeader, "pi")
 		in.Header.Set(ViaHeader, "laptop")
 		in.Header.Set(ViaChainHeader, ch)

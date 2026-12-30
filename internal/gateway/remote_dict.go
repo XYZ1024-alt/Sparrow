@@ -16,13 +16,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/klauspost/compress/zstd"
 	"github.com/XYZ1024-alt/Sparrow/internal/access"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/zstdidle"
+	"github.com/klauspost/compress/zstd"
 )
 
-// A magpie using another magpie in the cloud (a Remote magpie provider:
+// A magpie using another magpie in the cloud (a Remote sparrow provider:
 // a cloud or Docker deploy, a shared gateway) sent that magpie every
 // request whole and uncompressed, and an agent's request is the whole
 // conversation every turn: a long Claude Code session with a screenshot
@@ -54,18 +54,18 @@ import (
 const (
 	// KeepBodyHeader on a request to another magpie offers its body as a
 	// dictionary for the next ("dcz")
-	KeepBodyHeader = "X-Magpie-Keep-Body"
+	KeepBodyHeader = "X-Sparrow-Keep-Body"
 	// KeptBodyHeader on a magpie's reply is the SHA-256 of the request
 	// body it kept, as an RFC 8941 byte sequence
-	KeptBodyHeader = "X-Magpie-Kept-Body"
+	KeptBodyHeader = "X-Sparrow-Kept-Body"
 	// availableDictHeader is RFC 9842's: the SHA-256 of the dictionary a
 	// "dcz" body was compressed against
 	availableDictHeader = "Available-Dictionary"
 	// BodyDigestHeader is the SHA-256 of the decoded body, checked after
 	// decoding
-	BodyDigestHeader = "X-Magpie-Body-Digest"
+	BodyDigestHeader = "X-Sparrow-Body-Digest"
 	// DictMissHeader on a 400 says the body wasn't decoded: send it whole
-	DictMissHeader = "X-Magpie-Dictionary-Miss"
+	DictMissHeader = "X-Sparrow-Dictionary-Miss"
 
 	// dictMin is the smallest body offered as a dictionary or compressed
 	dictMin = 16 << 10
@@ -335,7 +335,7 @@ func dczReader(r io.Reader, dict []byte) (io.ReadCloser, error) {
 	return d.IOReadCloser(), nil
 }
 
-var errDictMiss = errors.New("magpie doesn't hold the dictionary this body was compressed against, or it doesn't decode against it; send it whole")
+var errDictMiss = errors.New("sparrow doesn't hold the dictionary this body was compressed against, or it doesn't decode against it; send it whole")
 
 // anchors are the places in a body chosen by its content alone, each
 // known by a hash of the bytes after it: two bodies that share content

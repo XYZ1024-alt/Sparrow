@@ -33,7 +33,7 @@ func TestKeyNote(t *testing.T) {
 			t.Errorf("SPARROW_ADDR=%q: %q", c.addr, n)
 		}
 	}
-	for _, key := range []string{"", "sk-magpie-k"} {
+	for _, key := range []string{"", "sk-sparrow-k"} {
 		if err := settings.Save(settings.Settings{LAN: true, LANKey: key}); err != nil {
 			t.Fatal(err)
 		}
@@ -78,7 +78,7 @@ func TestShareLines(t *testing.T) {
 	if l := shareLines(); len(l) != 0 {
 		t.Error("unshared:", l)
 	}
-	if err := settings.Save(settings.Settings{LAN: true, LANKey: "sk-magpie-k"}); err != nil {
+	if err := settings.Save(settings.Settings{LAN: true, LANKey: "sk-sparrow-k"}); err != nil {
 		t.Fatal(err)
 	}
 	if l := strings.Join(shareLines(), "\n"); !strings.Contains(l, "http://192.168.1.20:3425") || strings.Contains(l, "container") {

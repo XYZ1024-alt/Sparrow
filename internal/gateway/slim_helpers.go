@@ -31,10 +31,10 @@ import (
 // Retained internal agent / protocol constants.
 const (
 	CheckAgent        = "check"
-	SearchAgent       = "magpie-search/1"
-	VisionAgent       = "magpie-vision/1"
-	RouterAgent       = "magpie-router/1"
-	DrawAgent         = "magpie-image/1"
+	SearchAgent       = "sparrow-search/1"
+	VisionAgent       = "sparrow-vision/1"
+	RouterAgent       = "sparrow-router/1"
+	DrawAgent         = "sparrow-image/1"
 	arkHost           = "ark.cn-beijing.volces.com"
 	srvtoolPrefix     = "srvtoolu_"
 	budgetUnreadRetry = time.Minute
@@ -284,10 +284,10 @@ type searchTally struct {
 }
 
 func (t *searchTally) see(_ provider.Protocol, b []byte) {
-	if bodyHas(b, "magpie_searches") {
+	if bodyHas(b, "sparrow_searches") {
 		v := gjson.ParseBytes(b)
 		for _, u := range []gjson.Result{v.Get("usage"), v.Get("message.usage"), v.Get("response.usage")} {
-			t.said = max(t.said, int(u.Get("magpie_searches").Int()))
+			t.said = max(t.said, int(u.Get("sparrow_searches").Int()))
 		}
 	}
 }

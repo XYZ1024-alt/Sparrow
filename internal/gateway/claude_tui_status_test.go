@@ -22,7 +22,7 @@ func (u tuiUsage) json() string {
 // status is a line the helper tells what Claude Code's status line said
 // on (claudetui.StatusSubtype).
 func (u tuiUsage) status() string {
-	return `{"type":"system","subtype":"magpie_status","usage":` + u.json() + `}`
+	return `{"type":"system","subtype":"sparrow_status","usage":` + u.json() + `}`
 }
 
 func tuiRowUsed(id, block, stop string, u tuiUsage) string {

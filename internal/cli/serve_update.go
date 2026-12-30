@@ -67,7 +67,7 @@ func serveWhere(follow *serveFollow) (app, exe string, out provider.RemoteUpdate
 
 // serveUpdateAsked answers provider.RemoteUpdatePath for `magpie serve`,
 // as the app's updater does (gui's updateAsked): another magpie using
-// this one as its Remote magpie updated to want. The new version is put
+// this one as its Remote sparrow updated to want. The new version is put
 // in where serve runs from, and serve restarts into it once the gateway
 // is idle (serveFollow). Unattended, it never asks for a password: a
 // folder it can't write is said, as is a container (whose image is

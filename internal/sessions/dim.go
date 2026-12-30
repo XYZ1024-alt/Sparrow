@@ -16,9 +16,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/tidwall/gjson"
 )
 
 // Dim alpha (arcships/dim, the `dima` command of npm's dimcode-alpha;
@@ -304,7 +304,7 @@ func DimConv(text string) string {
 		return ""
 	}
 	sum := sha256.Sum256([]byte(text))
-	return "magpie-" + hex.EncodeToString(sum[:12])
+	return "sparrow-" + hex.EncodeToString(sum[:12])
 }
 
 // dimFirstText is the first text of a prompt's: its user content's first

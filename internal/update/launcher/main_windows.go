@@ -9,7 +9,7 @@
 // instead: a console program, which the shell waits for. It runs the app
 // with this console's standard handles, waits for it and exits with its
 // code. A command that opens the app's window (none, app, gui, tray,
-// panel, a magpie:// link) is started and left to run, as it was.
+// panel, a sparrow:// link) is started and left to run, as it was.
 //
 // The app it runs is named in this file's last bytes (update.comText),
 // so a download kept as magpie-windows-amd64.exe is run by its own name.

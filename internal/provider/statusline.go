@@ -3,7 +3,7 @@ package provider
 // The line Claude Code's status line shows (#1997, kensenzhao): the model a
 // session's latest turn went to, then each subscription and plan with the
 // windows magpie last read. `magpie statusline` and the gateway's
-// GET /v1/magpie/statusline (for a Claude Code on another computer than
+// GET /v1/sparrow/statusline (for a Claude Code on another computer than
 // the gateway, steven_4422 running magpie in Docker) both print it from
 // here, so the two never differ.
 

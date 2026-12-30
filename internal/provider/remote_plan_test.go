@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// A Remote magpie's plan is read once for everyone asking at once, kept
+// A Remote sparrow's plan is read once for everyone asking at once, kept
 // remotePlanFor, and read again early only when asked fresh once the
 // kept read is remotePlanFresh old (a member answered there that the
 // plan didn't have). It is asked with the key named, else the first.
@@ -101,6 +101,6 @@ func TestRemotePlanKeptAndShared(t *testing.T) {
 		t.Errorf("reads in all: %d, want 4", n)
 	}
 	if _, err := RemotePlan(context.Background(), Provider{ID: "x", Name: "X"}, "", "group/r", false); err == nil {
-		t.Error("a provider that isn't a Remote magpie was asked")
+		t.Error("a provider that isn't a Remote sparrow was asked")
 	}
 }

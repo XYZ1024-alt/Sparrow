@@ -64,7 +64,7 @@ func TestPanelToldItsSideWhenShown(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(page), "window.magpiePanelOpenAt = (side)") {
+	if !strings.Contains(string(page), "window.sparrowPanelOpenAt = (side)") {
 		t.Error("app.js has no magpiePanelOpenAt")
 	}
 }

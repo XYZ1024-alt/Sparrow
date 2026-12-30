@@ -1,11 +1,11 @@
 package provider
 
-// A Remote magpie that is this magpie itself (hanslin1666 on Discord):
-// computer B uses A through a Remote magpie provider, sync carries that
+// A Remote sparrow that is this magpie itself (hanslin1666 on Discord):
+// computer B uses A through a Remote sparrow provider, sync carries that
 // provider to A, and on A it points at A. Each of its models is one of
 // A's own, a request for it a pass more through A's gateway on its way
 // there, and each one stands beside the model it is in A's lists and
-// groups. The list A fetches from it says so: each model's magpie_via
+// groups. The list A fetches from it says so: each model's sparrow_via
 // ends with the magpie that listed it (catalog.ViaHere), and that is A's
 // own catalog.Self. So the fetch keeps, in remote-self.json, that this
 // provider at this address is this magpie, and the provider is left out
@@ -16,7 +16,7 @@ package provider
 // B's copy of the provider points at A, which is not B. Self is made up
 // again each run, so the record is what stands between runs, until the
 // next fetch: one whose lister is another magpie, or one from before
-// magpie_via, which names none, takes it away. An empty list or a failed
+// sparrow_via, which names none, takes it away. An empty list or a failed
 // fetch tells nothing and changes nothing. The record holds the address
 // it was found at: a provider moved to another address is not this
 // magpie until a fetch there says so.
@@ -38,8 +38,8 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/steady"
 )
 
-// LeaveOutSelf is whether a Remote magpie found to be this magpie is left
-// out. The gateway's tests serve their Remote magpie from their own
+// LeaveOutSelf is whether a Remote sparrow found to be this magpie is left
+// out. The gateway's tests serve their Remote sparrow from their own
 // process, and turn it off.
 var LeaveOutSelf = true
 
@@ -111,7 +111,7 @@ func anySelf() bool {
 // remoteMagpieEndpoints wrote it.
 func (p *Provider) selfRoot() string { return strings.TrimRight(strings.TrimSpace(p.Chat), "/") }
 
-// SelfAnswered says this Remote magpie was found to be this magpie, at
+// SelfAnswered says this Remote sparrow was found to be this magpie, at
 // the address it has now.
 func (p *Provider) SelfAnswered() bool {
 	if !p.IsRemoteMagpie() {
@@ -122,13 +122,13 @@ func (p *Provider) SelfAnswered() bool {
 }
 
 // SelfLeftOut is whether the provider is left out of routing and lists as
-// a Remote magpie that is this magpie, which the user didn't keep.
+// a Remote sparrow that is this magpie, which the user didn't keep.
 func (p *Provider) SelfLeftOut() bool {
 	return LeaveOutSelf && !p.KeepSelf && p.SelfAnswered()
 }
 
-// noteSelf keeps what a Remote magpie's fetched list says of whether it is
-// this magpie: the magpie that listed a model is its magpie_via's last.
+// noteSelf keeps what a Remote sparrow's fetched list says of whether it is
+// this magpie: the magpie that listed a model is its sparrow_via's last.
 func noteSelf(p Provider, ms []catalog.Model) {
 	if !p.IsRemoteMagpie() || len(ms) == 0 {
 		return
@@ -171,11 +171,11 @@ func noteSelf(p Provider, ms []catalog.Model) {
 	remoteSelf.path, remoteSelf.ids = path, ids
 	remoteSelf.Unlock()
 	if self {
-		log.Printf("%s: this Remote magpie is this magpie itself; left out of routing unless kept (Providers › %s › Use it anyway)", p.ID, p.Name)
+		log.Printf("%s: this Remote sparrow is this sparrow itself; left out of routing unless kept (Providers › %s › Use it anyway)", p.ID, p.Name)
 	}
 }
 
-// ThroughSelf is the model id a request names with a Remote magpie that is
+// ThroughSelf is the model id a request names with a Remote sparrow that is
 // this magpie, and left out, taken off the front: rem/own/m1 is own/m1
 // here, as it is on the other computer, whose agents' picks sync brings
 // over (hanslin1666).
@@ -200,7 +200,7 @@ func ThroughSelf(id string) string {
 	return id
 }
 
-// SetKeepSelf keeps a Remote magpie that is this magpie in routing, or
+// SetKeepSelf keeps a Remote sparrow that is this magpie in routing, or
 // leaves it out again (Provider.KeepSelf).
 func SetKeepSelf(id string, keep bool) error {
 	p, err := Find(id)
@@ -208,7 +208,7 @@ func SetKeepSelf(id string, keep bool) error {
 		return err
 	}
 	if !p.IsRemoteMagpie() {
-		return errors.New(p.Name + " is not a Remote magpie")
+		return errors.New(p.Name + " is not a Remote sparrow")
 	}
 	p.KeepSelf = keep
 	return Save(*p)

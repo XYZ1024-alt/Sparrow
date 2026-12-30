@@ -71,7 +71,7 @@ func TestCodexToldOfATurnTheBackendMoved(t *testing.T) {
 	s := New()
 	moved = true
 	rec := codexTurnAs(t, s, "gpt-5.5")
-	if rec.Header().Get("X-Magpie-Provider") != "codex" {
+	if rec.Header().Get("X-Sparrow-Provider") != "codex" {
 		t.Fatalf("not served on magpie's account: %v", rec.Header())
 	}
 	if got := rec.Header().Get("OpenAI-Model"); got != "gpt-5.2" {

@@ -27,7 +27,7 @@ func TestHeldModels(t *testing.T) {
 		// a model of the account's provider narrows it alone
 		{[]string{"claude/claude-opus-4-8", "devin/swe-2-1"}, []string{"Claude/acct-1", "zed/acct-2"}, []string{"claude/claude-opus-4-8", "devin/swe-2-1", "zed/*"}},
 		{[]string{"CLAUDE/*"}, []string{"claude/acct-1"}, []string{"CLAUDE/*"}},
-		// a Remote magpie's account is its provider "<remote>/<provider>"'s
+		// a Remote sparrow's account is its provider "<remote>/<provider>"'s
 		{[]string{"openai/gpt-5"}, []string{"office/codex/acct-1"}, []string{"openai/gpt-5", "office/codex/*"}},
 		{[]string{"office/codex/gpt-5.5"}, []string{"office/codex/acct-1"}, []string{"office/codex/gpt-5.5"}},
 		// a pattern that may name any provider's models adds none

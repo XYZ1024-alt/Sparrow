@@ -98,7 +98,7 @@ func TestSharedModelsAndAnOlderMagpie(t *testing.T) {
 	}
 	raw, _ := json.Marshal(s)
 	var old struct {
-		Magpie  string          `json:"magpie"`
+		Magpie  string          `json:"sparrow"`
 		Version int             `json:"version"`
 		Group   json.RawMessage `json:"group"`
 	}
@@ -127,7 +127,7 @@ func TestReadSharedModels(t *testing.T) {
 		{`,"models":[1,"a/x"],"unnamed":1.5`, nil, 0},
 		{`,"models":{"a":1},"unnamed":null`, nil, 0},
 	} {
-		s, err := ReadShared(`{"magpie":"routing-group","version":1,"group":{"name":"G","match":["a/*"]}` + c.say + `}`)
+		s, err := ReadShared(`{"sparrow":"routing-group","version":1,"group":{"name":"G","match":["a/*"]}` + c.say + `}`)
 		if err != nil || s.Group.Name != "G" || !slices.Equal(s.Models, c.models) || s.Unnamed != c.unnamed {
 			t.Errorf("%s: %q %d %+v %v", c.say, s.Models, s.Unnamed, s.Group, err)
 		}

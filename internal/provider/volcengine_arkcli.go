@@ -285,7 +285,7 @@ func readVolcArkCLIPlan(raw []byte, product string) (volcArkCLIPlan, error) {
 	}
 	var got volcArkCLIPlan
 	if err := json.Unmarshal(raw, &out); err != nil {
-		return got, fmt.Errorf("arkcli usage plan returned something magpie doesn't read: %s", volcHead(raw))
+		return got, fmt.Errorf("arkcli usage plan returned something sparrow doesn't read: %s", volcHead(raw))
 	}
 	got.profile = out.Viewer.Profile
 	var found bool

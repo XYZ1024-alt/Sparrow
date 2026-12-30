@@ -9,16 +9,16 @@ import (
 )
 
 // A reply tells the agent on this computer how magpie routed it: which of
-// the user's providers answered (X-Magpie-Provider), which model of it
-// (X-Magpie-Model, a group's member or a fallback's; #822), the route it is
-// in (X-Magpie-Route, routeHeader), and when a subscription out of quota is
-// back (X-Magpie-Resets-At). A caller the
+// the user's providers answered (X-Sparrow-Provider), which model of it
+// (X-Sparrow-Model, a group's member or a fallback's; #822), the route it is
+// in (X-Sparrow-Route, routeHeader), and when a subscription out of quota is
+// back (X-Sparrow-Resets-At). A caller the
 // gateway is shared with is told none of it: one with a gateway key, or
 // from another computer (the LAN, Tailscale, a tunnel, a share). It was
 // given models to use, not a view of the owner's subscriptions, and a key
 // held to a group or an alias learned from every reply which provider
 // and member stood behind it (an X user sharing magpie asked how to take
-// the headers off). Another magpie is still told: its Remote magpie
+// the headers off). Another magpie is still told: its Remote sparrow
 // provider reads them to rest the model that refused (answeredThere), as
 // it reads the tier it was sent at (stampTier), and its Routing page the
 // route the request is in here (routeHeader). Its User-Agent says so,

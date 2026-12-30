@@ -341,7 +341,7 @@ func TestAgySwitchRefusals(t *testing.T) {
 		}, "didn't keep"},
 		{"go-keyring's encoding read back", func(t *testing.T, w *agyWorldT) {
 			w.kr.value = "go-keyring-base64:" + base64.StdEncoding.EncodeToString([]byte("not json"))
-		}, "isn't one magpie can read"},
+		}, "isn't one sparrow can read"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -502,9 +502,9 @@ func TestAgySwitchWithNoOwnSignInListedPutsItFirst(t *testing.T) {
 	}
 }
 
-// JerryZ18909 on X: agy-cli 0.1.258 renamed ~/.local/state/magpie-agy-bridge
+// JerryZ18909 on X: agy-cli 0.1.258 renamed ~/.local/state/sparrow-agy-bridge
 // to agy-bridge on first use. Switching must read and write under agy-bridge,
-// while still finding accounts left under magpie-agy-bridge on older plugins
+// while still finding accounts left under sparrow-agy-bridge on older plugins
 // or when Windows prevented the rename.
 func TestAgySwitchStateDirResolution(t *testing.T) {
 	for _, tc := range []struct {
@@ -514,7 +514,7 @@ func TestAgySwitchStateDirResolution(t *testing.T) {
 		wantState string // expected state dir name for the written-back token
 	}{
 		{name: "agy-bridge", tokenDir: agyStateDir, wantState: agyStateDir},
-		{name: "legacy magpie-agy-bridge", tokenDir: agyOldStateDir, wantState: agyOldStateDir},
+		{name: "legacy sparrow-agy-bridge", tokenDir: agyOldStateDir, wantState: agyOldStateDir},
 		{name: "both exist with token in agy-bridge", tokenDir: agyStateDir, extraDir: agyOldStateDir, wantState: agyStateDir},
 		{name: "both exist with token only in legacy", tokenDir: agyOldStateDir, extraDir: agyStateDir, wantState: agyOldStateDir},
 	} {
@@ -553,7 +553,7 @@ func TestAgySwitchStateDirResolution(t *testing.T) {
 }
 
 // New account homes (e.g. from agySettleOwn) follow the active state folder:
-// agy-bridge when present or neither exists yet, magpie-agy-bridge when only
+// agy-bridge when present or neither exists yet, sparrow-agy-bridge when only
 // the legacy folder exists.
 func TestAgyAccountHomeNewFolderChoice(t *testing.T) {
 	base := filepath.Join(t.TempDir(), "state")

@@ -180,7 +180,7 @@ func TestTwoHopRemoteMagpieCodexSocketGoesAsDeltas(t *testing.T) {
 	}
 	relaySocket(t, up, provider.SocketOn)
 
-	// Remote magpie serving "relay/m1" over upstream Responses WebSocket
+	// Remote sparrow serving "relay/m1" over upstream Responses WebSocket
 	remoteSrv := httptest.NewServer(New().Handler())
 	t.Cleanup(remoteSrv.Close)
 

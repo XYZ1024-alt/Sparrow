@@ -96,7 +96,7 @@ func SetKeepLoginAs(id, user string) error {
 		return err
 	}
 	if p.Account == nil || p.Account.Agent != p.ID || !slices.Contains(switchedAgents, p.ID) {
-		return fmt.Errorf("magpie doesn't sign %s in to another of its accounts", p.Name)
+		return fmt.Errorf("sparrow doesn't sign %s in to another of its accounts", p.Name)
 	}
 	if p.SwitchOnly {
 		return errSwitchOnly(*p)
@@ -164,7 +164,7 @@ func (p *Provider) keepsLogin() bool {
 // errSwitchOnly refuses to keep p's agent on one account while magpie only
 // switches its sign-in (keepsLogin).
 func errSwitchOnly(p Provider) error {
-	return fmt.Errorf("magpie only switches %s's sign-in to the next account with room; untick that to keep it signed in to one account", p.Name)
+	return fmt.Errorf("sparrow only switches %s's sign-in to the next account with room; untick that to keep it signed in to one account", p.Name)
 }
 
 // rankLogins writes order as the order of agent's saved accounts.

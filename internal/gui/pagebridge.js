@@ -1,6 +1,6 @@
 // The page's side of a plugin page's messages to magpie's window
 // (docs/subsystems/plugin-runtime.md, P4). A plugin's page loads it with
-// <script src="_magpie/bridge.js"></script>; it is served beside every
+// <script src="_sparrow/bridge.js"></script>; it is served beside every
 // page's own files.
 //
 //   await magpie.ready            the window's theme, once it has answered
@@ -114,7 +114,7 @@
   // other files itself: a proxy that signs readers in by cookie turns away
   // a sandboxed frame's requests. A script it adds is fetched by the
   // window, which has the cookie, and loaded from a data: address.
-  if (globalThis.__magpieInlined) {
+  if (globalThis.__sparrowInlined) {
     const put = (node, ref) => {
       let abs;
       try { abs = new URL(ref, location.href).href; } catch { return false; }
@@ -320,5 +320,6 @@
 html[data-magpie-wall], html[data-magpie-wall] > body { background: transparent; }
 `;
   (document.head || document.documentElement).prepend(base);
+  window.sparrow = api;
   window.magpie = api;
 })();

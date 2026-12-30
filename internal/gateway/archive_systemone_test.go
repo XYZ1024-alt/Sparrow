@@ -55,7 +55,7 @@ func TestArchiveKeepsSystemOne(t *testing.T) {
 		t.Helper()
 		body := `{"model":"load-a/jev-latest","questions":{"intent":{"type":"choice","criteria":{"bug":"a bug report"}}},"state":{"message":"it crashes, token ` + archiveKey + `"}}`
 		req := httptest.NewRequest("POST", "/v1/systemone", strings.NewReader(body))
-		req.Header.Set("Authorization", "Bearer magpie-gateway-key")
+		req.Header.Set("Authorization", "Bearer sparrow-gateway-key")
 		rec := httptest.NewRecorder()
 		s.Handler().ServeHTTP(rec, req)
 		if rec.Code != 200 || !strings.Contains(rec.Body.String(), `"bug"`) {

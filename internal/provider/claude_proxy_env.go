@@ -29,11 +29,11 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/tidwall/gjson"
-	"github.com/tidwall/jsonc"
 	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 	"github.com/XYZ1024-alt/Sparrow/internal/edit"
 	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
+	"github.com/tidwall/gjson"
+	"github.com/tidwall/jsonc"
 )
 
 // claudeProxyAddr are the keys Claude Code takes its proxy from (Node's
@@ -175,7 +175,7 @@ func setClaudeProxyEnv(want string) (string, error) {
 			}
 		}
 		if userRoute && want != "" {
-			log.Printf("claude: settings.json's env has a proxy of the user's own; magpie leaves it, and writes no account's proxy")
+			log.Printf("claude: settings.json's env has a proxy of the user's own; sparrow leaves it, and writes no account's proxy")
 		}
 		want = ""
 	} else {

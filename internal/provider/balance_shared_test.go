@@ -110,7 +110,7 @@ func TestKeysOfOneAccountShareItsBalance(t *testing.T) {
 	if got := shared(); got != want {
 		t.Fatalf("after they moved together:\n%s\nwant\n%s", got, want)
 	}
-	// as magpie quota --json and /v1/magpie/quotas tell them
+	// as magpie quota --json and /v1/sparrow/quotas tell them
 	for _, q := range quotaReport(nil, nil, KeyBalances(context.Background()), time.Now()) {
 		if q.User == "2-S009-Plus" && q.SharedBalance != "1-A031-Pro" {
 			t.Fatalf("the report's card: %+v", q)

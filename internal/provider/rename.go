@@ -51,8 +51,8 @@ func Rename(from, to string) error {
 		return fmt.Errorf("%s is a subscription: its id is its agent's", from)
 	}
 	switch {
-	case to == "magpie":
-		return errors.New(`"magpie" is what agents call the gateway itself; pick another id`)
+	case to == "sparrow":
+		return errors.New(`"sparrow" is what agents call the gateway itself; pick another id`)
 	case to == strings.TrimSuffix(GroupPrefix, "/"):
 		return errors.New(`"group" starts the ids of routing groups; pick another id`)
 	case to == autoID:
@@ -215,8 +215,8 @@ func renamedFirst(first string, to func(string) string, memberOnly bool) string 
 // with the provider from named to instead.
 func renamedRef(ref, from, to string) string {
 	pre, rest := "", ref
-	if r, ok := strings.CutPrefix(ref, "magpie/"); ok {
-		pre, rest = "magpie/", r
+	if r, ok := strings.CutPrefix(ref, "sparrow/"); ok {
+		pre, rest = "sparrow/", r
 	}
 	if m, ok := strings.CutPrefix(rest, from+"/"); ok {
 		return pre + to + "/" + m

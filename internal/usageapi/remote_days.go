@@ -12,7 +12,7 @@ import (
 )
 
 // RemoteDays are this computer's calls of the days from from to to, as a
-// Remote magpie's key that may see them is told (usage.RemoteDays), with
+// Remote sparrow's key that may see them is told (usage.RemoteDays), with
 // what each provider in them is called here, or why there is no answer.
 func RemoteDays(from, to time.Time, most int) (usage.RemoteAnswer, *usage.LogFault) {
 	a, fault := usage.RemoteDays(from, to, most)

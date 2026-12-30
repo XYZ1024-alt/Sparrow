@@ -48,7 +48,7 @@ func assertChatFilePDF(t *testing.T, label string, body []byte, wantDataURL stri
 func TestChatPDFToPluginOnlyWhenModelTakesPDF(t *testing.T) {
 	fresh(t)
 
-	// Register a Chat-only plugin provider, a remote-magpie provider (with one
+	// Register a Chat-only plugin provider, a remote-sparrow provider (with one
 	// ChatPDF-advertised model, one non-ChatPDF model whose modalities still
 	// list pdf, and one non-PDF model), plus a regular third-party Chat provider.
 	plug := provider.PluginForTest("agy-tui-test", "agy-tui")
@@ -66,8 +66,8 @@ func TestChatPDFToPluginOnlyWhenModelTakesPDF(t *testing.T) {
 	}
 
 	remote := provider.Provider{
-		ID:        "remote-magpie-test",
-		Name:      "Remote Magpie Test",
+		ID:        "remote-sparrow-test",
+		Name:      "Remote Sparrow Test",
 		Preset:    provider.RemoteMagpiePreset,
 		Chat:      "http://127.0.0.1:3/v1",
 		Responses: "http://127.0.0.1:3/v1",
@@ -108,7 +108,7 @@ func TestChatPDFToPluginOnlyWhenModelTakesPDF(t *testing.T) {
 	if !takesPDF(remote.ID, "agy-tui/gemini-4-neon") || !takesPDF(remote.ID, "plain-chat/gemini-4-neon") || takesPDF(remote.ID, "agy-tui/claude-opus-5-5") {
 		t.Fatalf("remote takesPDF mismatch")
 	}
-	// what this magpie tells the next one (magpie_chat_pdf): its own PDF
+	// what this magpie tells the next one (sparrow_chat_pdf): its own PDF
 	// plugin model and a model the remote magpie says it of, so a third hop
 	// keeps the PDF too; never a third-party Chat provider's (#934)
 	for _, c := range []struct {
@@ -180,14 +180,14 @@ func TestChatPDFToPluginOnlyWhenModelTakesPDF(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			r := tc.req(t)
 
-			// 1. PDF-capable Chat plugin and ChatPDF-advertised remote-magpie model receive a Chat file part.
+			// 1. PDF-capable Chat plugin and ChatPDF-advertised remote-sparrow model receive a Chat file part.
 			for _, dst := range []struct {
 				label string
 				p     provider.Provider
 				model string
 			}{
 				{"plugin", plug, "gemini-4-neon"},
-				{"remote-magpie", remote, "agy-tui/gemini-4-neon"},
+				{"remote-sparrow", remote, "agy-tui/gemini-4-neon"},
 			} {
 				out, err := buildFor(dst.p, provider.Chat, r, dst.model)
 				if err != nil {
@@ -218,7 +218,7 @@ func TestChatPDFToPluginOnlyWhenModelTakesPDF(t *testing.T) {
 		})
 	}
 
-	// 3. URL-only PDFs (no inline base64 data) stay on attachmentText even on PDF-capable plugins and remote-magpies.
+	// 3. URL-only PDFs (no inline base64 data) stay on attachmentText even on PDF-capable plugins and remote-sparrows.
 	t.Run("url-only pdf stays attachmentText", func(t *testing.T) {
 		r, err := parseGemini([]byte(`{"contents":[{"role":"user","parts":[{"text":"Read it."},{"file_data":{"mime_type":"application/pdf","file_uri":"gs://b/doc.pdf"}}]}]}`))
 		if err != nil {
@@ -230,7 +230,7 @@ func TestChatPDFToPluginOnlyWhenModelTakesPDF(t *testing.T) {
 			model string
 		}{
 			{"plugin", plug, "gemini-4-neon"},
-			{"remote-magpie", remote, "agy-tui/gemini-4-neon"},
+			{"remote-sparrow", remote, "agy-tui/gemini-4-neon"},
 		} {
 			out, err := buildFor(tc.p, provider.Chat, r, tc.model)
 			if err != nil {
@@ -257,7 +257,7 @@ func TestChatPDFToPluginOnlyWhenModelTakesPDF(t *testing.T) {
 			model string
 		}{
 			{"plugin", plug, "gemini-4-neon"},
-			{"remote-magpie", remote, "agy-tui/gemini-4-neon"},
+			{"remote-sparrow", remote, "agy-tui/gemini-4-neon"},
 		} {
 			out, err := buildFor(tc.p, provider.Chat, r, tc.model)
 			if err != nil {
@@ -270,11 +270,11 @@ func TestChatPDFToPluginOnlyWhenModelTakesPDF(t *testing.T) {
 	})
 }
 
-// End-to-end two-hop check across a remote-magpie upstream:
+// End-to-end two-hop check across a remote-sparrow upstream:
 //  1. PDF-capable Chat-only plugin model receives a Chat file part at both hops.
 //  2. Non-PDF plugin model downgrades to "[attachment application/pdf]".
 //  3. Regular third-party Chat upstream (even with pdf in InputModalities) does
-//     not advertise magpie_chat_pdf and stays on attachmentText (#934).
+//     not advertise sparrow_chat_pdf and stays on attachmentText (#934).
 //  4. Mixed routing group (containing both a PDF plugin and a third-party Chat
 //     upstream) still downgrades to attachmentText when routed to the third-party
 //     Chat member, preventing raw relay of a translated Chat file part (#934).
@@ -465,7 +465,7 @@ export const TestPDFPlugin = async () => ({
 		}
 	}
 
-	// 1. PDF-capable plugin behind remote-magpie keeps the inline PDF as a Chat file part end-to-end.
+	// 1. PDF-capable plugin behind remote-sparrow keeps the inline PDF as a Chat file part end-to-end.
 	sendGemini(id + "/" + pid + "/gemini-4-neon")
 	mu.Lock()
 	if len(hopBodies) != 1 || len(pluginBodies) != 1 {
@@ -477,7 +477,7 @@ export const TestPDFPlugin = async () => ({
 	assertChatFilePDF(t, "case 1 inter-magpie hop", hop1, wantDataURL)
 	assertChatFilePDF(t, "case 1 plugin backend", plug1, wantDataURL)
 
-	// 2. Non-PDF plugin model behind remote-magpie stays on attachmentText.
+	// 2. Non-PDF plugin model behind remote-sparrow stays on attachmentText.
 	sendGemini(id + "/" + pid + "/claude-opus-5-5")
 	mu.Lock()
 	if len(hopBodies) != 2 || len(pluginBodies) != 2 {
@@ -492,7 +492,7 @@ export const TestPDFPlugin = async () => ({
 		}
 	}
 
-	// 3. Regular third-party Chat upstream behind remote-magpie (even with pdf modality) stays on attachmentText (#934).
+	// 3. Regular third-party Chat upstream behind remote-sparrow (even with pdf modality) stays on attachmentText (#934).
 	sendGemini(id + "/plain-chat/gemini-4-neon")
 	mu.Lock()
 	if len(hopBodies) != 3 || len(plainBodies) != 1 {
@@ -535,7 +535,7 @@ export const TestPDFPlugin = async () => ({
 		t.Fatalf("case 5 mixed-plugin-group non-PDF member must receive attachmentText, got: %s", plug3)
 	}
 
-	// 6. Direct Chat client sending a Chat file part to plain-chat stays relayed raw (guard applies only to cross-protocol remote-magpie translations).
+	// 6. Direct Chat client sending a Chat file part to plain-chat stays relayed raw (guard applies only to cross-protocol remote-sparrow translations).
 	chatBody := `{"model":"plain-chat/gemini-4-neon","stream":true,"messages":[{"role":"user","content":[{"type":"text","text":"Read it."},{"type":"file","file":{"file_data":"` + wantDataURL + `"}}]}]}`
 	recDirect := httptest.NewRecorder()
 	reqDirect := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", strings.NewReader(chatBody))

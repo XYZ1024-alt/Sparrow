@@ -136,7 +136,7 @@ func codexGlobalStatePath(home string) string {
 
 // errCodexStateUnknown is a state file that isn't the shape this reads:
 // nothing is written to it.
-var errCodexStateUnknown = errors.New("the Codex app's state file isn't the shape magpie knows")
+var errCodexStateUnknown = errors.New("the Codex app's state file isn't the shape sparrow knows")
 
 // codexProjectsRecordPath is what shareCodexProjects last saw of each
 // identity's projects, so a project the user removed is told apart from
@@ -448,7 +448,7 @@ func shareCodexProjects(home string, auths [][]byte, recordPath string) (int, er
 		mode = fi.Mode().Perm()
 	}
 	// the file as it was, once, beside it: magpie's write can be undone
-	backup := target + ".magpie-before-projects"
+	backup := target + ".sparrow-before-projects"
 	if _, err := os.Lstat(backup); errors.Is(err, os.ErrNotExist) {
 		if err := steady.WriteFile(backup, raw, mode); err != nil {
 			return 0, err

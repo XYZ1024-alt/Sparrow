@@ -387,7 +387,7 @@ func responsesPredictionReply(text string) string {
 func TestCodexPredictionInputRefusalRetriesAsPlainText(t *testing.T) {
 	prompt := "Predict the user's next message.\n\nReturn only JSON matching this schema: " + predictionSchema + "."
 	msgOnly := `{"error":{"message":"The provider rejected this request (type: invalid_request_error, param: input).","type":"invalid_request_error"}}`
-	remote := `{"error":{"message":` + quote("Remote magpie: Command Code Plan: The provider rejected this request (type: invalid_request_error, param: input).") + `,"type":"api_error"}}`
+	remote := `{"error":{"message":` + quote("Remote sparrow: Command Code Plan: The provider rejected this request (type: invalid_request_error, param: input).") + `,"type":"api_error"}}`
 	streamFail := sse(`data: {"type":"response.failed","response":{"id":"r1","status":"failed","error":{"message":"The provider rejected this request (type: invalid_request_error, param: input).","type":"invalid_request_error"}}}`)
 	for _, tc := range []struct {
 		name   string
@@ -540,7 +540,7 @@ func TestPredictionInputRefusedUnit(t *testing.T) {
 		{"400 item not found", 400, `{"error":{"message":"Item with id 'rs_123' not found."}}`, nil, true},
 		{"400 system refused", 400, `{"error":{"message":"System messages are not allowed"}}`, nil, true},
 		{"413 too large", 413, `{"error":{"message":"payload too large"}}`, nil, true},
-		{"502 remote magpie param input", 502, `{"error":{"message":"Remote magpie: Command Code Plan: The provider rejected this request (type: invalid_request_error, param: input)."}}`, nil, true},
+		{"502 remote magpie param input", 502, `{"error":{"message":"Remote sparrow: Command Code Plan: The provider rejected this request (type: invalid_request_error, param: input)."}}`, nil, true},
 		{"200 stream error param input", 200, `data: {"type":"error","message":"The provider rejected this request (type: invalid_request_error, param: input)."}`, errors.New("The provider rejected this request (type: invalid_request_error, param: input)."), true},
 		{"200 ok mentioning param input", 200, `{"output":[{"content":[{"text":"param: input"}]}]}`, nil, false},
 		{"401 with param input", 401, commandCodePredictionRefusal, nil, false},

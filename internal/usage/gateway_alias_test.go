@@ -17,11 +17,11 @@ func TestAliasCallsAreTheGatewaysNotDirect(t *testing.T) {
 	now := holdClock(t, time.Date(2026, 9, 30, 12, 0, 0, 0, time.Local)) // midnight never falls between a call and Today (#6486)
 	tk := sessions.Tokens{Input: 120, Output: 40}
 	logs := []sessions.Call{
-		{Time: now.Add(-1 * time.Minute), Agent: "claude-desktop", Session: "s1", Model: "magpie-7416897221.anthropic.claude-opus-5-5", Tokens: tk},
-		{Time: now.Add(-2 * time.Minute), Agent: "claude-desktop", Session: "s1", Model: "magpie-7416897221.anthropic.claude-opus-5-5[1m]", Tokens: tk},
-		{Time: now.Add(-3 * time.Minute), Agent: "claude-desktop", Session: "s1", Model: "mythos-magpie-0123456789", Tokens: tk},
-		{Time: now.Add(-4 * time.Minute), Agent: "claude-desktop", Session: "s1", Model: "anthropic/magpie-0123456789", Tokens: tk},
-		{Time: now.Add(-5 * time.Minute), Agent: "claude", Session: "s2", Model: "claude-sonnet-5-5", Requested: "claude-magpie-0123456789", Tokens: tk},
+		{Time: now.Add(-1 * time.Minute), Agent: "claude-desktop", Session: "s1", Model: "sparrow-7416897221.anthropic.claude-opus-5-5", Tokens: tk},
+		{Time: now.Add(-2 * time.Minute), Agent: "claude-desktop", Session: "s1", Model: "sparrow-7416897221.anthropic.claude-opus-5-5[1m]", Tokens: tk},
+		{Time: now.Add(-3 * time.Minute), Agent: "claude-desktop", Session: "s1", Model: "mythos-sparrow-0123456789", Tokens: tk},
+		{Time: now.Add(-4 * time.Minute), Agent: "claude-desktop", Session: "s1", Model: "anthropic/sparrow-0123456789", Tokens: tk},
+		{Time: now.Add(-5 * time.Minute), Agent: "claude", Session: "s2", Model: "claude-sonnet-5-5", Requested: "claude-sparrow-0123456789", Tokens: tk},
 		{Time: now.Add(-6 * time.Minute), Agent: "claude", Session: "s3", Model: "claude-opus-5-5", Tokens: tk}, // direct, never through the gateway
 	}
 	recs := []Record{{Time: now.Add(-time.Minute), Agent: "claude-desktop", Provider: "relay", Model: "claude-opus-5-5", Input: 120, Output: 40}}
@@ -50,16 +50,16 @@ func TestAliasCallsAreTheGatewaysNotDirect(t *testing.T) {
 
 func TestMagpieAliasForms(t *testing.T) {
 	for id, want := range map[string]bool{
-		"magpie-7416897221.anthropic.claude-opus-5-5":   true,
-		"magpie-7416897221.anthropic.claude-opus-5[1m]": true,
-		"mythos-magpie-0123456789":                      true,
-		"anthropic/magpie-0123456789":                   true,
-		"claude-magpie-0123456789[1m]":                  true,
-		"magpie":                                        false,
-		"magpie-123.anthropic.claude-opus-5-5":          false, // not ten digits
-		"claude-opus-5-5":                               false,
-		"magpie-agent/claude-opus-5-5":                  false,
-		"":                                              false,
+		"sparrow-7416897221.anthropic.claude-opus-5-5":   true,
+		"sparrow-7416897221.anthropic.claude-opus-5[1m]": true,
+		"mythos-sparrow-0123456789":                      true,
+		"anthropic/sparrow-0123456789":                   true,
+		"claude-sparrow-0123456789[1m]":                  true,
+		"sparrow":                                        false,
+		"sparrow-123.anthropic.claude-opus-5-5":          false, // not ten digits
+		"claude-opus-5-5":                                false,
+		"sparrow-agent/claude-opus-5-5":                  false,
+		"":                                               false,
 	} {
 		if got := MagpieAlias(id); got != want {
 			t.Errorf("MagpieAlias(%q) = %v, want %v", id, got, want)

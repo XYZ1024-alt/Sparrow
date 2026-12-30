@@ -338,7 +338,7 @@ func TestGoneProviderSpecPartsComeOffItsOwnKey(t *testing.T) {
 		{"override", func() (bool, error) {
 			return ChangeModelSpec("retired/sample", SpecChange{ReasoningOverride: new(Auto)})
 		}},
-		{"output", func() (bool, error) { return ChangeModelSpec("magpie/retired/sample", SpecChange{Output: new(0)}) }},
+		{"output", func() (bool, error) { return ChangeModelSpec("sparrow/retired/sample", SpecChange{Output: new(0)}) }},
 	}
 	left := slices.Clone(all)
 	for _, st := range steps {

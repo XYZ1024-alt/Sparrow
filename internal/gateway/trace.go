@@ -142,9 +142,9 @@ type Route struct {
 	Skydive bool      `json:"skydive,omitempty"`
 	Left    []Weighed `json:"left,omitempty"`
 	Tries   []Try     `json:"tries"`
-	Done   bool    `json:"done"`
-	Status int     `json:"status,omitempty"`
-	Error  string  `json:"error,omitempty"`
+	Done    bool      `json:"done"`
+	Status  int       `json:"status,omitempty"`
+	Error   string    `json:"error,omitempty"`
 	// CapHeld: the one account magpie's own 429 held at the usage cap
 	// set on it (Call.CapHeld), for the page to say in the reader's
 	// language which window, its use and the cap, and where to change it
@@ -688,7 +688,7 @@ type Try struct {
 	// Upstream: the provider an aggregator said answered behind it
 	// (OpenRouter's DeepInfra, Novita …)
 	Upstream string `json:"upstream,omitempty"`
-	// Remote: what a Remote magpie that answered it said of its own
+	// Remote: what a Remote sparrow that answered it said of its own
 	// routing: the member there, and its route's id (remote_route.go)
 	Remote *RemoteRoute `json:"remote,omitempty"`
 	// Counted: the model its reply's usage says the request was counted
@@ -1173,7 +1173,6 @@ func (t *trace) drop(rt *Route) {
 	}
 }
 
-
 func (t *trace) update(r *Route, f func(r *Route)) {
 	if r == nil {
 		return
@@ -1245,7 +1244,7 @@ func (t *trace) liveBytes(rt *Route, bytes, contentAt int64, est int, span int64
 // or tunnel on this computer isn't local, nor is a LAN one while shared.
 func (s *Server) gatewayTrace(w http.ResponseWriter, r *http.Request) {
 	if !local(r) {
-		writeError(w, provider.Chat, http.StatusForbidden, "magpie's routing is told to this computer alone")
+		writeError(w, provider.Chat, http.StatusForbidden, "sparrow's routing is told to this computer alone")
 		return
 	}
 	if refuseHeld(w, r, heldRefused) {
@@ -1300,7 +1299,7 @@ func OwnerTrace(ctx context.Context, after int64, wait time.Duration) (TraceStat
 	// the serving magpie holds a long poll up to 25s; a hung one is let go
 	// a few seconds past that, and at once when the page stops asking
 	c := SelfClient(wait + 5*time.Second)
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+"/v1/magpie/trace?"+q.Encode(), nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+"/v1/sparrow/trace?"+q.Encode(), nil)
 	if err != nil {
 		return TraceState{}, false
 	}
@@ -1342,7 +1341,7 @@ func OwnerLanes() (map[string]Lane, bool) {
 		return nil, false
 	}
 	c := SelfClient(700 * time.Millisecond)
-	res, err := c.Get(base + "/v1/magpie/concurrency")
+	res, err := c.Get(base + "/v1/sparrow/concurrency")
 	if err != nil {
 		return nil, false
 	}

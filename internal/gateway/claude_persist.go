@@ -162,7 +162,7 @@ func (b *subscriptionBridge) keepShelf() {
 	if path, err = edit.Target(path); err != nil {
 		return
 	}
-	tmp := path + ".magpie-tmp"
+	tmp := path + ".sparrow-tmp"
 	if os.WriteFile(tmp, data, 0o600) != nil {
 		return
 	}

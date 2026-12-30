@@ -15,10 +15,10 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
-// A Remote magpie's list says which magpie listed each model (the last of
-// its magpie_via). One this magpie listed is this magpie: the provider is
+// A Remote sparrow's list says which magpie listed each model (the last of
+// its sparrow_via). One this magpie listed is this magpie: the provider is
 // left out, and the record outlives the run (Self is made up again each
-// one) until a list another magpie gives, or one from before magpie_via,
+// one) until a list another magpie gives, or one from before sparrow_via,
 // says otherwise. An empty list or a failed fetch changes nothing, and a
 // provider moved to another address is not this magpie there.
 func TestRemoteSelfRecord(t *testing.T) {
@@ -42,7 +42,7 @@ func TestRemoteSelfRecord(t *testing.T) {
 	list := func(lister string) string {
 		via := ""
 		if lister != "" {
-			via = `,"magpie_via":["` + lister + `"]`
+			via = `,"sparrow_via":["` + lister + `"]`
 		}
 		return `{"object":"list","data":[{"id":"own/m1","object":"model"` + via + `}]}`
 	}
@@ -108,10 +108,10 @@ func TestRemoteSelfRecord(t *testing.T) {
 	if moved.SelfAnswered() {
 		t.Error("a provider at another address is taken for this magpie")
 	}
-	// a magpie from before magpie_via names none: no longer this one
+	// a magpie from before sparrow_via names none: no longer this one
 	answer.Store(list(""))
 	if p := fetch(); p.SelfAnswered() || !p.On() {
-		t.Errorf("a list from before magpie_via: self %v, on %v", p.SelfAnswered(), p.On())
+		t.Errorf("a list from before sparrow_via: self %v, on %v", p.SelfAnswered(), p.On())
 	}
 	if got := ThroughSelf("rem/own/m1"); got != "rem/own/m1" {
 		t.Errorf("ThroughSelf after the record went = %q", got)

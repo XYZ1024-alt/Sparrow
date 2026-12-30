@@ -62,7 +62,7 @@ func TestEveryXingchiPluginWarns(t *testing.T) {
 		"magpie-plugin-freemodel@0.15.14":              XingchiRisk,
 		"magpie-plugin-xin-om":                         XingchiRisk,
 		"opencode-teleagent-auth":                      TeleAgentRisk,
-		"magpie-checkin-auto":                          "",
+		"sparrow-checkin-auto":                         "",
 		"@magpie-community/opencode-gemini-web-auth":   "",
 	} {
 		if _, got := PluginAddRisk(spec); got != want {

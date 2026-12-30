@@ -60,7 +60,7 @@ func TestCopilotInputEnumRefusalIsNarrow(t *testing.T) {
 	}{
 		{"bad request", 400, copilotInputEnumRefusal, nil, true},
 		{"unprocessable", 422, copilotInputEnumRefusal, nil, true},
-		{"remote magpie", 502, "Remote magpie: " + copilotInputEnumRefusal, nil, true},
+		{"remote magpie", 502, "Remote sparrow: " + copilotInputEnumRefusal, nil, true},
 		{"stream", 200, copilotInputEnumRefusal, errors.New("stream refused"), true},
 		{"successful text", 200, copilotInputEnumRefusal, nil, false},
 		{"unauthorized", 401, copilotInputEnumRefusal, nil, false},

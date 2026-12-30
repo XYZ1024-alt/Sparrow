@@ -54,7 +54,7 @@ func TestUsageSummaryIsGatewayOnlyAndRequestsIncludeSessions(t *testing.T) {
 	}
 
 	var summary usageapi.Usage
-	get("/v1/magpie/usage?period=all", &summary)
+	get("/v1/sparrow/usage?period=all", &summary)
 	if summary.Calls != 1 || len(summary.Agents) != 1 || summary.Agents[0].ID != "local" {
 		t.Fatalf("summary included session-file calls: %+v", summary)
 	}
@@ -66,7 +66,7 @@ func TestUsageSummaryIsGatewayOnlyAndRequestsIncludeSessions(t *testing.T) {
 	}
 
 	var ledger usageapi.Ledger
-	get("/v1/magpie/usage/requests?period=all&q=mixed-session&limit=1", &ledger)
+	get("/v1/sparrow/usage/requests?period=all&q=mixed-session&limit=1", &ledger)
 	if ledger.Total != 2 || ledger.Calls != 2 || ledger.Through.Calls != 1 || ledger.Direct.Calls != 1 {
 		t.Fatalf("complete totals: total=%d calls=%d through=%+v direct=%+v", ledger.Total, ledger.Calls, ledger.Through, ledger.Direct)
 	}
@@ -108,7 +108,7 @@ func TestHeldKeyIsToldOfNoOtherComputer(t *testing.T) {
 	day("bbbbbbbbbbbbbbbb", "Home Mac", "")
 	handler := lanGuard(New().Handler())
 	for who, want := range map[string][]string{secrets[0]: {"", "Work Mac"}, "": {"", "Home Mac", "Work Mac"}} {
-		r := httptest.NewRequest(http.MethodGet, "/v1/magpie/usage/requests?period=all", nil)
+		r := httptest.NewRequest(http.MethodGet, "/v1/sparrow/usage/requests?period=all", nil)
 		r.RemoteAddr = "127.0.0.1:5000"
 		if who != "" {
 			r.Header.Set("x-api-key", who)

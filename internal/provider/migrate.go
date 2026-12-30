@@ -140,7 +140,7 @@ var unreachable = lazyre.New(`(?i)ConnectionRefused|ConnectionClosed|FailedToOpe
 func installFailed(pkg string, err error) error {
 	var newest *plugin.NewestUnknownError
 	if errors.As(err, &newest) || errors.As(err, new(*plugin.NoAnswerError)) || unreachable.MatchString(err.Error()) {
-		return &moveError{MoveWhy{Code: "offline"}, "magpie couldn't reach npm to install the plugin. Check the network or proxy, then try again.", err}
+		return &moveError{MoveWhy{Code: "offline"}, "sparrow couldn't reach npm to install the plugin. Check the network or proxy, then try again.", err}
 	}
 	line := strings.TrimSpace(err.Error())
 	if ls := strings.Split(line, "\n"); len(ls) > 1 {
@@ -203,18 +203,18 @@ func PluginServes(id string) bool { return BuiltinRetired(id) }
 // MovePackage is the community plugin package for a retired built-in id.
 func MovePackage(id string) string { return retiredPackages[id] }
 
-func Movable(string) bool                        { return false }
-func MovableIDs() []string                       { return nil }
-func MoveCandidates() []MoveCandidate            { return nil }
-func MigrationOf(string) (Migration, bool)       { return Migration{}, false }
-func Moved(string) bool                          { return false }
-func OnPlugins() []string                        { return nil }
-func MovedOnto(string) []string                  { return nil }
-func movingNow(string) bool                      { return false }
-func movedAgent(string) bool                     { return false }
-func MoveRetiring(context.Context) map[string]error { return nil }
+func Movable(string) bool                             { return false }
+func MovableIDs() []string                            { return nil }
+func MoveCandidates() []MoveCandidate                 { return nil }
+func MigrationOf(string) (Migration, bool)            { return Migration{}, false }
+func Moved(string) bool                               { return false }
+func OnPlugins() []string                             { return nil }
+func MovedOnto(string) []string                       { return nil }
+func movingNow(string) bool                           { return false }
+func movedAgent(string) bool                          { return false }
+func MoveRetiring(context.Context) map[string]error   { return nil }
 func HandOver(context.Context, bool) map[string]error { return nil }
-func KeepRetiringMoved(context.Context)          {}
+func KeepRetiringMoved(context.Context)               {}
 
 func Move(_ context.Context, id string) error {
 	return fmt.Errorf("%s: built-in migration is removed; install the community plugin directly", id)
@@ -234,7 +234,7 @@ func agentGoing(name, left string) error {
 		return nil
 	}
 	if err := PluginAgentGoing(spec); err != nil {
-		return fmt.Errorf("%s is left %s: magpie couldn't put back its agent's config as it was (%w); switch the agent off magpie first", name, left, err)
+		return fmt.Errorf("%s is left %s: sparrow couldn't put back its agent's config as it was (%w); switch the agent off sparrow first", name, left, err)
 	}
 	return nil
 }

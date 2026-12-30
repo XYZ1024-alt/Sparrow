@@ -2,7 +2,7 @@ package provider
 
 import "testing"
 
-// #9883: a card names its account by the pin GET /v1/magpie/accounts
+// #9883: a card names its account by the pin GET /v1/sparrow/accounts
 // lists, only when exactly one account or key of this computer's is it.
 func TestCardAccountIn(t *testing.T) {
 	sub := Provider{ID: "codex", Account: &Account{Agent: "codex"}}

@@ -336,7 +336,7 @@ func boolToInt(b bool) int {
 }
 
 // cacheHit is the share of the prompt read from the cache, as the Usage
-// page and /v1/magpie/usage's cache_hit_rate say it (#10921): "" when no
+// page and /v1/sparrow/usage's cache_hit_rate say it (#10921): "" when no
 // call's vendor counted its prompt.
 func cacheHit(t stats.Totals) string {
 	h, ok := t.HitRate()

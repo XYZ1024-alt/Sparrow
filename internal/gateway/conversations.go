@@ -79,7 +79,7 @@ func recordConversation(w http.ResponseWriter, r *http.Request, proto provider.P
 	body, _ = leanImages(body, false)
 	input := append([]byte(nil), body[:min(len(body), conversationBodyMax)]...)
 	sink := &conversationWriter{captureResponseWriter: &captureResponseWriter{
-		ResponseWriter: w, full: &spool{limit: conversationBodyMax, pattern: "magpie-conversation-*"},
+		ResponseWriter: w, full: &spool{limit: conversationBodyMax, pattern: "sparrow-conversation-*"},
 	}}
 	return sink, func() {
 		defer sink.full.discard()

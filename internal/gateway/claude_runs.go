@@ -1,6 +1,6 @@
 package gateway
 
-// GET /v1/magpie/claude-runs: the Claude Code processes the Claude
+// GET /v1/sparrow/claude-runs: the Claude Code processes the Claude
 // subscription's bridge has running, for `magpie claude-code runs`.
 //
 // Each conversation on a Claude account is answered by a real Claude Code
@@ -36,7 +36,7 @@ import (
 )
 
 // ClaudeRunsPath is where the gateway lists its Claude Code runs.
-const ClaudeRunsPath = "/v1/magpie/claude-runs"
+const ClaudeRunsPath = "/v1/sparrow/claude-runs"
 
 // ClaudeRun is one Claude Code process a conversation runs on.
 type ClaudeRun struct {
@@ -148,7 +148,7 @@ func (b *subscriptionBridge) claudeRunList(ctx context.Context, screens bool) Cl
 // claudeRuns answers ClaudeRunsPath, to a program on this computer only:
 // it names the accounts and models in use.
 func (s *Server) claudeRuns(w http.ResponseWriter, r *http.Request) {
-	if why := profileRefused(r, "list of Claude Code processes", "magpie claude-code runs"); why != "" {
+	if why := profileRefused(r, "list of Claude Code processes", "sparrow claude-code runs"); why != "" {
 		writeJSON(w, http.StatusForbidden, map[string]any{"error": map[string]any{"message": why}})
 		return
 	}

@@ -60,14 +60,14 @@ func CleanAccounts(in []string) ([]string, error) {
 		if len(a) > 300 {
 			return nil, errors.New("A key's account is at most 300 characters")
 		}
-		// a Remote magpie's own account, "<remote>/<its provider>/<id>"
+		// a Remote sparrow's own account, "<remote>/<its provider>/<id>"
 		// (equinox0253 on Discord): resolved against what the remote
 		// lists, the mark before its id
 		var kept string
 		if rpid, rref, remote := strings.Cut(ref, "/"); remote {
 			rref, excl := strings.CutPrefix(strings.TrimSpace(rref), ExcludeMark)
 			if rpid = strings.TrimSpace(rpid); rpid == "" || strings.TrimSpace(rref) == "" || strings.Contains(rref, "/") {
-				return nil, errors.New("A Remote magpie's account is <remote>/<provider>/<account>, like office/codex/me@example.com: " + a)
+				return nil, errors.New("A Remote sparrow's account is <remote>/<provider>/<account>, like office/codex/me@example.com: " + a)
 			}
 			var err error
 			if kept, err = provider.ResolveRemoteAccount(pid, rpid, strings.TrimSpace(rref)); err != nil {
@@ -131,7 +131,7 @@ func excludedEntry(a string) (pid, ref string, ok bool) {
 }
 
 // cutEntry is an account entry's provider and account, cut at its last
-// "/": "codex/<id>" is codex's, and a Remote magpie's own account,
+// "/": "codex/<id>" is codex's, and a Remote sparrow's own account,
 // "office/codex/<id>" (equinox0253 on Discord), is the provider
 // "office/codex"'s, which no candidate of this magpie is: the entry
 // holds what the remote serves, by the hold this magpie passes on to it
@@ -296,7 +296,7 @@ func (who Identity) HeldByRemote(entries []string) Identity {
 }
 
 // RemoteHeld is the entries of who's accounts that name provider pid's
-// own accounts on the Remote magpie pid ("<pid>/<provider>/<ref>", and
+// own accounts on the Remote sparrow pid ("<pid>/<provider>/<ref>", and
 // "<pid>/<provider>/!<ref>" kept out), each as that magpie's own
 // ("<provider>/<ref>"), for the hold passed on with a request to it
 // (HeldByRemote there). A provider of the remote held to none of its
@@ -357,7 +357,7 @@ func (who Identity) Elsewhere() bool { return who.elsewhere }
 // The agent's choice says which account serves its requests, never what
 // the key is: what it is told of this magpie's quotas, usage and limit,
 // and the models listed to it (#8635: an unrestricted key read 403
-// gateway_key_held on /v1/magpie/quotas from Claude Code set to one key
+// gateway_key_held on /v1/sparrow/quotas from Claude Code set to one key
 // of a relay). who itself when no agent's choice holds it.
 func (who Identity) BeforeAgent() Identity {
 	if !who.agentSet {

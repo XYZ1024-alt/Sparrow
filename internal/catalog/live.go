@@ -1216,7 +1216,7 @@ func fetchPage(ctx context.Context, url, key string, anthropic bool, headers map
 			return nil, nil, err
 		}
 		req.Header.Set("Accept", "application/json")
-		req.Header.Set("User-Agent", "magpie")
+		req.Header.Set("User-Agent", "sparrow")
 		if key != "" {
 			req.Header.Set("Authorization", "Bearer "+key)
 			req.Header.Set("x-api-key", key)
@@ -1329,7 +1329,7 @@ func fetchPage(ctx context.Context, url, key string, anthropic bool, headers map
 		if id == "" || strings.ContainsFunc(id, unicode.IsControl) {
 			continue
 		}
-		// one that goes from here and comes back (magpie_via.go)
+		// one that goes from here and comes back (sparrow_via.go)
 		if loops(r.Via) {
 			continue
 		}
@@ -1364,11 +1364,11 @@ func fetchPage(ctx context.Context, url, key string, anthropic bool, headers map
 		// modalities at all (#4954)
 		// and xAI's own grok-imagine-video, which its list marks as
 		// nothing (xaiFilms)
-		// another magpie (X-Magpie-Drawers) already classifies every row by
+		// another magpie (X-Sparrow-Drawers) already classifies every row by
 		// kind ("image", "video", "decision", or serving API) and prefixes ids
 		// with its upstream provider id, so trust its kind instead of re-running
 		// name heuristics against prefixed ids (#10826).
-		remote := headers["X-Magpie-Drawers"] != ""
+		remote := headers["X-Sparrow-Drawers"] != ""
 		films := r.Kind == "video" || !remote && (r.Kind == "" && (r.Domain == "VideoGeneration" || slices.Contains(outs, "video") && !slices.Contains(outs, "text")) || FilmsID(id) || r.Kind == "" && xaiFilms(url, id))
 		drawer := !films && !decision && (r.Kind == "image" || !remote && (DrawsID(id) && !strings.Contains(bareID(id), "deep-research") ||
 			r.Kind == "" && (r.Domain == "ImageGeneration" || slices.Contains(outs, "image") && !slices.Contains(outs, "text"))))
@@ -1380,7 +1380,7 @@ func fetchPage(ctx context.Context, url, key string, anthropic bool, headers map
 		// groups (#5339); another magpie's list keeps them as it lists
 		// them
 		serves := ""
-		if !drawer && !films && !decision && headers["X-Magpie-Drawers"] == "" {
+		if !drawer && !films && !decision && headers["X-Sparrow-Drawers"] == "" {
 			serves = ServesOf(id)
 		}
 		// Vercel's AI Gateway says what each row is (its "type"), which
@@ -1398,14 +1398,14 @@ func fetchPage(ctx context.Context, url, key string, anthropic bool, headers map
 		// "embedding" or "rerank" means the same
 		// a model whose only output is embeddings (Jina's jina-clip-v2 and
 		// jina-colbert-v2, whose ids don't say so) is one for that API
-		if serves == "" && !drawer && !films && !decision && headers["X-Magpie-Drawers"] == "" && !slices.Contains(outs, "text") &&
+		if serves == "" && !drawer && !films && !decision && headers["X-Sparrow-Drawers"] == "" && !slices.Contains(outs, "text") &&
 			(slices.Contains(outs, "embeddings") || slices.Contains(outs, "embedding")) {
 			serves = ServesEmbedding
 		}
 		// another magpie's row marked for one of those APIs
 		// (provider.ServingHeader): its TTS and ASR models, which no id
 		// rule here may know (Hank on Discord), as it serves them
-		if headers["X-Magpie-Drawers"] != "" {
+		if headers["X-Sparrow-Drawers"] != "" {
 			switch r.Kind {
 			case ServesEmbedding, ServesRerank, ServesSpeech, ServesTranscription:
 				drawer, films, serves = false, false, r.Kind
@@ -1454,7 +1454,7 @@ func fetchPage(ctx context.Context, url, key string, anthropic bool, headers map
 				serves = ServesTranscription
 			}
 		}
-		if !drawer && !films && !decision && serves == "" && headers["X-Magpie-Drawers"] == "" && !textModel(md) {
+		if !drawer && !films && !decision && serves == "" && headers["X-Sparrow-Drawers"] == "" && !textModel(md) {
 			continue
 		}
 		name, plain := r.DisplayName, ""
@@ -1504,7 +1504,7 @@ func fetchPage(ctx context.Context, url, key string, anthropic bool, headers map
 		if SyntheticAPI(url) {
 			syntheticFacts(&m, r)
 		}
-		if r.WebSearch == "native" || r.WebSearch == "magpie" {
+		if r.WebSearch == "native" || r.WebSearch == "sparrow" {
 			m.WebSearch = r.WebSearch
 		}
 		if input != nil {
@@ -1519,7 +1519,7 @@ func fetchPage(ctx context.Context, url, key string, anthropic bool, headers map
 		}
 		if codex != nil {
 			codexFacts(&m, r, codex)
-		} else if n, ok := positiveTokens(r.MaxWindow); ok && headers["X-Magpie-Drawers"] != "" && m.Context > 0 && n > m.Context {
+		} else if n, ok := positiveTokens(r.MaxWindow); ok && headers["X-Sparrow-Drawers"] != "" && m.Context > 0 && n > m.Context {
 			// another magpie's word on the most its model may be raised
 			// to above context_length (Copilot's tiered windows, #7296)
 			m.MaxContext = n
@@ -1665,18 +1665,18 @@ type liveModel struct {
 	Levels any      `json:"supported_reasoning_levels"`
 	// another magpie's name for the model with its provider there after
 	// it, and "image", "video" or "decision" for its other models
-	Label string `json:"magpie_label"`
+	Label string `json:"sparrow_label"`
 	// Label and By as that magpie's own lists say them, when the user
 	// gave the subscription a name there (Model.Shown, Model.ByShown)
-	LabelShown string `json:"magpie_label_shown"`
-	ByShown    string `json:"magpie_by_shown"`
+	LabelShown string `json:"sparrow_label_shown"`
+	ByShown    string `json:"sparrow_by_shown"`
 	// the provider serving the model there, the first in a chain of
 	// magpies (Model.By)
-	By string `json:"magpie_by"`
+	By string `json:"sparrow_by"`
 	// the logo of the server on one of that magpie's user's computers
 	// that runs the model there (Model.Local); any, as an odd value
 	// mustn't lose the whole list
-	Local any    `json:"magpie_local"`
+	Local any    `json:"sparrow_local"`
 	Kind  string `json:"kind"`
 	// how another magpie searches the web for the model: "native" or
 	// "magpie" (Model.WebSearch)
@@ -1687,26 +1687,26 @@ type liveModel struct {
 	// mustn't lose the whole list
 	Tiers any `json:"service_tiers"`
 	// what another magpie counts a call to the model at, asked for with
-	// its X-Magpie-Prices header: the price its user set, else its list
+	// its X-Sparrow-Prices header: the price its user set, else its list
 	// price. Raw, as an odd value mustn't lose the whole list
-	Price json.RawMessage `json:"magpie_price"`
+	Price json.RawMessage `json:"sparrow_price"`
 	// the magpies another magpie's model passes through to its vendor,
-	// itself last (magpie_via.go)
-	Via []string `json:"magpie_via"`
+	// itself last (sparrow_via.go)
+	Via []string `json:"sparrow_via"`
 	// an image or video model another magpie's Automatic never picks
 	// (Model.PickedOnly)
-	PickedOnly bool `json:"magpie_picked_only"`
+	PickedOnly bool `json:"sparrow_picked_only"`
 	// the provider paths there of a routing group's members (Model.Cards);
 	// nil when that magpie didn't say
-	Cards []string `json:"magpie_cards"`
-	// the path another magpie asks the model on best (magpie_prefers): its
+	Cards []string `json:"sparrow_cards"`
+	// the path another magpie asks the model on best (sparrow_prefers): its
 	// provider's own best API for it, or a routing group's
 	// (provider.PreferredEndpoint), which native_endpoints, in the order
 	// that magpie's provider speaks them, doesn't tell
-	Prefers string `json:"magpie_prefers"`
+	Prefers string `json:"sparrow_prefers"`
 	// whether the remote magpie safely accepts inline PDFs as Chat file
 	// parts for this model (Model.ChatPDF)
-	ChatPDF bool `json:"magpie_chat_pdf"`
+	ChatPDF bool `json:"sparrow_chat_pdf"`
 	// the protocol family PipeLLM routes the model by: openai, anthropic
 	// or gemini
 	TypeTarget string `json:"type_target"`
@@ -1751,7 +1751,7 @@ type liveModel struct {
 	Go json.RawMessage `json:"go"`
 }
 
-// localLogo is a list's magpie_local as kept: a logo's name ("ollama",
+// localLogo is a list's sparrow_local as kept: a logo's name ("ollama",
 // "mlx-serve"), or "generic" for a value that says a server of the user's
 // runs the model but names no logo this magpie can draw by; "" when the
 // list says none.

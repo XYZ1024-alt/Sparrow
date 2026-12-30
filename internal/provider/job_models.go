@@ -164,7 +164,7 @@ func jobsOn(of func(ref string) string) (map[string][]JobPick, error) {
 	}
 	at := map[string][]JobPick{}
 	for _, p := range picks {
-		id := of(strings.TrimPrefix(strings.TrimSpace(p.Ref), "magpie/"))
+		id := of(strings.TrimPrefix(strings.TrimSpace(p.Ref), "sparrow/"))
 		if id == "" || p.agent != "" && AgentHere != nil && !AgentHere(p.agent) {
 			continue
 		}
@@ -212,7 +212,7 @@ func providerInUse(id string) error {
 		return nil
 	}
 	at, err := jobsOn(func(ref string) string {
-		// a Remote magpie that is this magpie goes with the picks written
+		// a Remote sparrow that is this magpie goes with the picks written
 		// through it, and so does the provider they reach
 		for _, r := range []string{ref, ThroughSelf(ref)} {
 			pid, _, ok := strings.Cut(r, "/")

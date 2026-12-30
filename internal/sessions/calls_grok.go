@@ -162,7 +162,7 @@ func grokGateway(model string) bool {
 	return grokGatewayModels()[model]
 }
 
-const grokGatewayPrefix = "magpie/"
+const grokGatewayPrefix = "sparrow/"
 
 // grokGatewayModels are the models of magpie's tables in Grok Build's
 // config.toml, read again only when it changes. What it gives is shared

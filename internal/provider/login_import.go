@@ -116,7 +116,7 @@ func parseLoginImport(agent, data string) ([]loginImport, error) {
 				return nil, errors.New("an encrypted claude-swap export: decrypt it first (gpg -d), then import what that gives")
 			}
 			if n, ok := x["version"].(float64); !ok || n != 1 {
-				return nil, fmt.Errorf("a claude-swap export of format %v: magpie reads format 1 (claude-swap 0.29)", x["version"])
+				return nil, fmt.Errorf("a claude-swap export of format %v: sparrow reads format 1 (claude-swap 0.29)", x["version"])
 			}
 		}
 		var walk func(v any)
@@ -674,7 +674,7 @@ func importSetupToken(token string) ImportedAccount {
 }
 
 // claudeImportOlder is why a Claude sign-in in a file wasn't taken.
-const claudeImportOlder = "magpie has a newer sign-in for this account (Claude Code's own, when it is signed in to it): kept, not replaced by this file's"
+const claudeImportOlder = "sparrow has a newer sign-in for this account (Claude Code's own, when it is signed in to it): kept, not replaced by this file's"
 
 // claudeNewerKept is the account in kept that l, a Claude sign-in read
 // from a file, is the same account as, when what magpie has for it is no
@@ -798,7 +798,7 @@ func importLogin(ctx context.Context, agent string, e loginImport, name string, 
 		c := claudeCredentials{raw: map[string]any{}, OAuth: claudeAuth{AccessToken: e.accessToken, RefreshToken: e.refreshToken,
 			ExpiresAt: 1, Scopes: scopes}}
 		if e.email == "" {
-			return fail("the file doesn't say which Claude account this is; sign in to it from magpie instead")
+			return fail("the file doesn't say which Claude account this is; sign in to it from sparrow instead")
 		}
 		acct := map[string]any{"emailAddress": e.email}
 		if e.claudeAccount != "" {
@@ -866,5 +866,5 @@ func offTarget(agent string, e loginImport, t ImportTarget, kept []savedLogin) s
 			return ""
 		}
 	}
-	return fmt.Sprintf("magpie has no %s account %s in workspace %s to update", map[string]string{"codex": "ChatGPT", "claude": "Claude"}[agent], t.Email, t.Workspace)
+	return fmt.Sprintf("sparrow has no %s account %s in workspace %s to update", map[string]string{"codex": "ChatGPT", "claude": "Claude"}[agent], t.Email, t.Workspace)
 }

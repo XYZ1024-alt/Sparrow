@@ -151,7 +151,7 @@ func TestCodexMemoryOnACollidingBareNameFollowsTheSession(t *testing.T) {
 
 // #5413 (MariaMatrix; mahiro233 on Discord): Codex's config, on another
 // computer, named sub2api/gpt-6.1-terra for its memories while the
-// conversation ran on sub2api/gpt-6.1-sol, and the Remote magpie the call
+// conversation ran on sub2api/gpt-6.1-sol, and the Remote sparrow the call
 // reached, with no Codex config of its own to read, put the memory on the
 // conversation's model. A "provider/model" id is never one of Codex's bare
 // defaults: it is the user's pick, and goes as it came, with no move.

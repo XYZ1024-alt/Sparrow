@@ -131,8 +131,8 @@ func TestCLIProxyManagementNeedsAKey(t *testing.T) {
 		{"a foreign page, no key", mgmtLoop, mgmtGW, "https://evil.example", ""},
 		{"a foreign page with the key", mgmtLoop, mgmtGW, "https://evil.example", secrets[0]},
 		{"another machine, no key", mgmtLAN, mgmtGW, "", ""},
-		{"another machine, a wrong key", mgmtLAN, mgmtGW, "", "sk-magpie-wrong"},
-		{"this computer, a wrong key", mgmtLoop, mgmtGW, "", "sk-magpie-wrong"},
+		{"another machine, a wrong key", mgmtLAN, mgmtGW, "", "sk-sparrow-wrong"},
+		{"this computer, a wrong key", mgmtLoop, mgmtGW, "", "sk-sparrow-wrong"},
 	}
 	for _, r := range refused {
 		for _, q := range []struct{ method, path, body string }{

@@ -233,7 +233,7 @@ func loginID(l savedLogin) string {
 	if l.ID != "" {
 		return l.ID
 	}
-	sum := sha256.Sum256([]byte("magpie login\n" + l.Agent + "\n" + accountKey(l.User)))
+	sum := sha256.Sum256([]byte("sparrow login\n" + l.Agent + "\n" + accountKey(l.User)))
 	return hex.EncodeToString(sum[:8])
 }
 
@@ -978,9 +978,9 @@ func savedButSignedOut() []Exclusion {
 		// in sentences the GUI has words for (Exclusion.Say), with the
 		// count and the paths in slots: built whole here, a Chinese window
 		// showed it in English (saddestasianman on X)
-		lead := Words{Text: "1 account is saved in magpie, and it is only offered beside the account Codex is signed in to."}
+		lead := Words{Text: "1 account is saved in sparrow, and it is only offered beside the account Codex is signed in to."}
 		if saved[a] > 1 {
-			lead = Words{"{n} accounts are saved in magpie, and they are only offered beside the account Codex is signed in to.", map[string]string{"n": strconv.Itoa(saved[a])}}
+			lead = Words{"{n} accounts are saved in sparrow, and they are only offered beside the account Codex is signed in to.", map[string]string{"n": strconv.Itoa(saved[a])}}
 		}
 		_, _, err := readCodexLogin(codexHome(), false)
 		say := []Words{lead, codexSignedOutWhy()}
@@ -1014,7 +1014,7 @@ func codexSignedOutWhy() Words {
 	case se.Setting.Mode == "ephemeral":
 		w.Text += ". Set cli_auth_credentials_store = \"file\" there and sign in again (codex login)."
 	case se.Cause != nil:
-		w.Text += ". Allow magpie when macOS asks for the keychain (\"Always Allow\" lets /usr/bin/security read that item from then on, so macOS stops asking each time Codex changes it), or set cli_auth_credentials_store = \"file\" there and sign in again (codex login)."
+		w.Text += ". Allow sparrow when macOS asks for the keychain (\"Always Allow\" lets /usr/bin/security read that item from then on, so macOS stops asking each time Codex changes it), or set cli_auth_credentials_store = \"file\" there and sign in again (codex login)."
 	default:
 		w.Text += ": here it reads only {file}. Set cli_auth_credentials_store = \"file\" there and sign in again (codex login)."
 		w.Vars["file"] = codexAuthPath()
@@ -1770,7 +1770,7 @@ func switchSavedLogin(agent, user string) (from string, _ error) {
 		// Codex there keeps it signed in and refreshes it: a copy in
 		// ~/.codex would be a second holder of one refresh token, and
 		// whichever refreshed first would sign the other out
-		return "", fmt.Errorf("%s is signed in to Codex in %s: run Codex there (CODEX_HOME=%s codex) to use it, or turn it on for magpie's requests", target.User, home, home)
+		return "", fmt.Errorf("%s is signed in to Codex in %s: run Codex there (CODEX_HOME=%s codex) to use it, or turn it on for sparrow's requests", target.User, home, home)
 	}
 	// the setup-token account Claude Code itself uses now, if magpie has
 	// it use one (claude_token_env.go): its stored sign-in is then not
@@ -2160,7 +2160,7 @@ type SignedInError struct {
 func (e *SignedInError) Error() string {
 	who := AccountShownOf(e.Agent, e.User) // as the user named it
 	if e.Only {
-		return fmt.Sprintf("%s is signed in to %s, the only account in magpie it can be signed in to, and magpie doesn't sign it out: add another account first, or sign out in %s itself, then remove this one", loginAgentName(e.Agent), who, loginAgentName(e.Agent))
+		return fmt.Sprintf("%s is signed in to %s, the only account in sparrow it can be signed in to, and sparrow doesn't sign it out: add another account first, or sign out in %s itself, then remove this one", loginAgentName(e.Agent), who, loginAgentName(e.Agent))
 	}
 	return fmt.Sprintf("%s is signed in to %s now: sign it in to another of its accounts first (Use on that account), then remove this one", loginAgentName(e.Agent), who)
 }

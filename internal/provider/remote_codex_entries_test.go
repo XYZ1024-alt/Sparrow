@@ -24,7 +24,7 @@ func TestRemoteMagpieHandsOnItsCodexEntries(t *testing.T) {
 			w.Write([]byte(`{"data":[{"id":"codex/gpt-6-astra"},{"id":"deepseek/deepseek-v4"}]}`))
 		case "/v1/codex/models":
 			asked.Add(1)
-			if r.URL.Query().Get("client_version") == "" || r.Header.Get("Authorization") != "Bearer sk-magpie-x" {
+			if r.URL.Query().Get("client_version") == "" || r.Header.Get("Authorization") != "Bearer sk-sparrow-x" {
 				t.Errorf("asked %s with %q", r.URL, r.Header.Get("Authorization"))
 			}
 			w.Write([]byte(`{"models":[{"slug":"codex/gpt-6-astra","display_name":"GPT-6-Astra","description":"Latest frontier agentic coding model.","base_instructions":"You are Codex, an agent based on GPT-6.","model_messages":{"instructions_template":"You are Codex {{ personality }}"},"shell_type":"shell_command","supported_reasoning_levels":[{"effort":"low","description":"Fast"},{"effort":"high","description":"Deep"}],"default_reasoning_level":"low","context_window":272000,"service_tiers":[{"id":"priority","name":"Fast"}]}]}`))
@@ -33,7 +33,7 @@ func TestRemoteMagpieHandsOnItsCodexEntries(t *testing.T) {
 		}
 	}))
 	defer srv.Close()
-	if err := Save(Provider{ID: "office", Preset: RemoteMagpiePreset, Key: "sk-magpie-x", Chat: srv.URL}); err != nil {
+	if err := Save(Provider{ID: "office", Preset: RemoteMagpiePreset, Key: "sk-sparrow-x", Chat: srv.URL}); err != nil {
 		t.Fatal(err)
 	}
 	p, err := Find("office")

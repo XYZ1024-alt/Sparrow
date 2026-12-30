@@ -35,7 +35,7 @@ var tapJS []byte
 // by dropLeft.
 const (
 	tapPrefix       = "claude-tap-"
-	legacyTapPrefix = "magpie-claude-tap-"
+	legacyTapPrefix = "sparrow-claude-tap-"
 )
 
 // tapEnv names the file tap.js writes to.

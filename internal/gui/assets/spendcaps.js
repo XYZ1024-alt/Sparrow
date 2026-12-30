@@ -92,7 +92,7 @@ window.panelSpend = function (box, caps) {
       grid.append(card);
     }
     g.append(grid);
-    // this computer's, before a Remote magpie's sections (panelFrom)
+    // this computer's, before a Remote sparrow's sections (panelFrom)
     box.insertBefore(g, box.querySelector(":scope > .pq-remote"));
   }
 };

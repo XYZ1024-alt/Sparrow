@@ -11,7 +11,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
-// Remote magpie has its own HTTP-version capability, without the ability
+// Remote sparrow has its own HTTP-version capability, without the ability
 // to disable certificate verification; Save preserves either HTTP choice.
 func TestProviderSaveRemoteHTTP1(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
@@ -38,7 +38,7 @@ func TestProviderSaveRemoteHTTP1(t *testing.T) {
 	post := func(extra string, want int) {
 		t.Helper()
 		w := httptest.NewRecorder()
-		body := `{"id":"remote","from":"remote","name":"Remote","preset":"remote-magpie","chat":"` + up.URL + `"` + extra + `}`
+		body := `{"id":"remote","from":"remote","name":"Remote","preset":"remote-sparrow","chat":"` + up.URL + `"` + extra + `}`
 		mux.ServeHTTP(w, httptest.NewRequest("POST", "/api/provider/save", strings.NewReader(body)))
 		if w.Code != want {
 			t.Fatalf("save %s: %d %s, want %d", extra, w.Code, w.Body.String(), want)

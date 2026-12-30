@@ -65,7 +65,7 @@ func TestCodexACPIsCodex(t *testing.T) {
 	}
 }
 
-// The reporter's chain: codex-acp → this magpie → a Remote Magpie. Codex's
+// The reporter's chain: codex-acp → this magpie → a Remote Sparrow. Codex's
 // own headers go on to the other magpie, as they do from Codex CLI, and the
 // agent is named Codex there; the key never goes.
 func TestCodexACPHeadersReachRemoteMagpie(t *testing.T) {

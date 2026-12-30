@@ -47,7 +47,7 @@ func TestRemoteMagpieQuotaIsAskedNotReplayed(t *testing.T) {
 		io.WriteString(w, `{"id":"x","choices":[{"index":0,"message":{"role":"assistant","content":"from `+req.Model+` on its new member"},"finish_reason":"stop"}]}`)
 	}))
 	t.Cleanup(remote.Close)
-	if err := provider.Save(provider.Provider{ID: "office", Name: "Remote magpie", Preset: provider.RemoteMagpiePreset, Key: "k",
+	if err := provider.Save(provider.Provider{ID: "office", Name: "Remote sparrow", Preset: provider.RemoteMagpiePreset, Key: "k",
 		Chat: remote.URL + "/v1", Models: []string{"group/never-stuck"}}); err != nil {
 		t.Fatal(err)
 	}

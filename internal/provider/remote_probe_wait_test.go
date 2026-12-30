@@ -30,7 +30,7 @@ func TestRemoteMagpieProbeWait(t *testing.T) {
 		fmt.Fprint(w, "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"hi\"}}]}\n\ndata: [DONE]\n\n")
 	}))
 	defer srv.Close()
-	p := Provider{ID: "office", Preset: RemoteMagpiePreset, Key: "sk-magpie-k", Chat: srv.URL + "/v1"}
+	p := Provider{ID: "office", Preset: RemoteMagpiePreset, Key: "sk-sparrow-k", Chat: srv.URL + "/v1"}
 	r := probe(context.Background(), p, Chat, srv.URL+"/v1/chat/completions", []byte(`{"model":"m","stream":true}`), "m", testWait)
 	if !r.OK {
 		t.Errorf("remote magpie's test given testWait only: %+v", r)

@@ -113,7 +113,7 @@ func TestRestartBySelfComesBackQuietly(t *testing.T) {
 // StringKe on X (macOS): after magpie updated itself, its main window was
 // gone and only the menu bar icon left. A restart nobody clicked
 // (restartBySelf: Settings' AutoRestart, a terminal's magpie update, a
-// Remote magpie's ask, another copy's install) asks the new version for
+// Remote sparrow's ask, another copy's install) asks the new version for
 // the window when it was open, minimised on Windows when it was there
 // (#3495), and for the tray alone when it was closed. It comes back
 // behind the app in front, not over what the user was doing (eating_dream

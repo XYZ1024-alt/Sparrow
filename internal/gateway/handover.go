@@ -320,7 +320,7 @@ func (u *unreadConns) wait(ctx context.Context) {
 // It returns once ln is closed.
 func (s *Server) ServeCallbacks(ln net.Listener) error {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /_magpie/claude-ready", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /_sparrow/claude-ready", func(w http.ResponseWriter, r *http.Request) {
 		select {
 		case <-s.sessionsSaved:
 			w.WriteHeader(http.StatusNoContent)
@@ -382,7 +382,7 @@ func forwardCallback(w http.ResponseWriter, r *http.Request) bool {
 		FlushInterval: -1,
 		ErrorHandler: func(w http.ResponseWriter, _ *http.Request, err error) {
 			if !errors.Is(err, io.EOF) {
-				log.Printf("claude: a tool call for the magpie before this one didn't reach it: %v", err)
+				log.Printf("claude: a tool call for the sparrow before this one didn't reach it: %v", err)
 			}
 			http.Error(w, "unknown or expired Claude run", http.StatusNotFound)
 		},
@@ -440,7 +440,7 @@ func awaitPredecessorSessions(ctx context.Context) error {
 		return d.DialContext(ctx, "unix", sock)
 	}}
 	defer transport.CloseIdleConnections()
-	req, err := http.NewRequestWithContext(ctx, "GET", "http://predecessor/_magpie/claude-ready", nil)
+	req, err := http.NewRequestWithContext(ctx, "GET", "http://predecessor/_sparrow/claude-ready", nil)
 	if err != nil {
 		return err
 	}

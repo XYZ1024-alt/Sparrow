@@ -176,10 +176,10 @@ func nudgeDaemon(o gateway.Served, sk *gatewaySkew) {
 	go func() {
 		r, err := askRestart(gateway.Version)
 		if err != nil {
-			log.Printf("gateway: the background service (magpie %s, pid %d) wasn't asked to restart: %v", sk.Version, o.Pid, err)
+			log.Printf("gateway: the background service (sparrow %s, pid %d) wasn't asked to restart: %v", sk.Version, o.Pid, err)
 			return
 		}
-		log.Printf("gateway: asked the background service (magpie %s, pid %d) to restart into %s: %s", sk.Version, o.Pid, sk.Mine, r.State)
+		log.Printf("gateway: asked the background service (sparrow %s, pid %d) to restart into %s: %s", sk.Version, o.Pid, sk.Mine, r.State)
 	}()
 }
 
@@ -204,14 +204,14 @@ func otherServes(o gateway.Served) bool {
 		}
 		sk.Busy = n
 		if n == 0 {
-			log.Printf("gateway: magpie %s (pid %d), an older copy of this app, serves %s with nothing in flight; quitting it for this one (%s) to serve", sk.Version, sk.Pid, gateway.URL(), sk.Mine)
+			log.Printf("gateway: sparrow %s (pid %d), an older copy of this app, serves %s with nothing in flight; quitting it for this one (%s) to serve", sk.Version, sk.Pid, gateway.URL(), sk.Mine)
 			out := quitMagpieOnPort(o.Version)
 			if out.OK {
 				replacedOlder.Add(1)
 				gatewayOther.Store(nil)
 				return true
 			}
-			log.Printf("gateway: magpie %s wasn't quit (%s %s); it keeps the gateway", sk.Version, out.Reason, out.Error)
+			log.Printf("gateway: sparrow %s wasn't quit (%s %s); it keeps the gateway", sk.Version, out.Reason, out.Error)
 			sk.Replacing, sk.Busy, sk.Stuck = false, 0, out.Reason
 		}
 	}
@@ -228,7 +228,7 @@ func otherServes(o gateway.Served) bool {
 		if sk.Replacing {
 			next = "until this one takes it over, once it has no request in flight"
 		}
-		log.Printf("gateway: magpie %s (%s, pid %d) serves %s, %s (%s); agents' requests go through it %s", sk.Version, sk.Serves, sk.Pid, gateway.URL(), how, sk.Mine, next)
+		log.Printf("gateway: sparrow %s (%s, pid %d) serves %s, %s (%s); agents' requests go through it %s", sk.Version, sk.Serves, sk.Pid, gateway.URL(), how, sk.Mine, next)
 	}
 	gatewayOther.Store(sk)
 	return false

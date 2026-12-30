@@ -476,7 +476,7 @@ func (s *Server) codexTitle(w http.ResponseWriter, r *http.Request, body []byte,
 	}
 	id := res.ID
 	if id == "" {
-		id = fmt.Sprintf("resp_magpie_%d", time.Now().UnixNano())
+		id = fmt.Sprintf("resp_sparrow_%d", time.Now().UnixNano())
 	}
 	var out []any
 	if calls := titleCallItems(res.Output); len(calls) > 0 {
@@ -507,7 +507,7 @@ func (s *Server) codexDescription(w http.ResponseWriter, r *http.Request, body [
 		// a finished reply with no message: the app's thread_description
 		// helper reads no {"description"} in it as none (an "empty" result,
 		// not an error) and leaves the thread's description as it was
-		s.sentNowhere(w, r, body, "Descriptions off", "Codex descriptions are off in Codex's settings on magpie's Agents page: answered with no description, sent nowhere", nil)
+		s.sentNowhere(w, r, body, "Descriptions off", "Codex descriptions are off in Codex's settings on sparrow's Agents page: answered with no description, sent nowhere", nil)
 		return
 	}
 	s.codexShaped(w, r, body, to, "description", true, descriptionJSON, noDescription)
@@ -556,7 +556,7 @@ func (s *Server) codexShaped(w http.ResponseWriter, r *http.Request, body []byte
 	}
 	id := res.ID
 	if id == "" {
-		id = fmt.Sprintf("resp_magpie_%d", time.Now().UnixNano())
+		id = fmt.Sprintf("resp_sparrow_%d", time.Now().UnixNano())
 	}
 	var out []any
 	if d := shaped(messageText(res)); d != "" {
@@ -581,10 +581,10 @@ func (s *Server) codexPrediction(w http.ResponseWriter, r *http.Request, body []
 	if to == "off" {
 		var out []any
 		if object {
-			out = []any{predictionItem(fmt.Sprintf("resp_magpie_%d", time.Now().UnixNano()), noSuggestion)}
+			out = []any{predictionItem(fmt.Sprintf("resp_sparrow_%d", time.Now().UnixNano()), noSuggestion)}
 		}
 		s.sentNowhere(w, r, body, "Predictions off",
-			"Codex composer predictions are off in Codex's settings on magpie's Agents page: answered with no prediction, sent nowhere", out)
+			"Codex composer predictions are off in Codex's settings on sparrow's Agents page: answered with no prediction, sent nowhere", out)
 		return
 	}
 	body, _ = codexInput(body, true)
@@ -639,7 +639,7 @@ func (s *Server) codexPrediction(w http.ResponseWriter, r *http.Request, body []
 				_, again = compactFailure(reqBody, rec)
 			}
 			log.Printf("codex prediction: %s refused the input (%d: %s); answering with no prediction", who, rec.status, again)
-			id := fmt.Sprintf("resp_magpie_%d", time.Now().UnixNano())
+			id := fmt.Sprintf("resp_sparrow_%d", time.Now().UnixNano())
 			var out []any
 			if object {
 				out = []any{predictionItem(id, noSuggestion)}
@@ -662,7 +662,7 @@ func (s *Server) codexPrediction(w http.ResponseWriter, r *http.Request, body []
 	}
 	id := res.ID
 	if id == "" {
-		id = fmt.Sprintf("resp_magpie_%d", time.Now().UnixNano())
+		id = fmt.Sprintf("resp_sparrow_%d", time.Now().UnixNano())
 	}
 	if !object {
 		var out []any
@@ -1118,7 +1118,7 @@ func noTitle(said string) string {
 // no {"title": …} in it, sets none). The Routing and Usage views have it
 // as the title request it was, answered by magpie and sent to no one.
 func (s *Server) codexTitleOff(w http.ResponseWriter, r *http.Request, body []byte) {
-	s.sentNowhere(w, r, body, "Titles off", "Codex titles are off in Codex's settings on magpie's Agents page: answered with no title, sent nowhere", nil)
+	s.sentNowhere(w, r, body, "Titles off", "Codex titles are off in Codex's settings on sparrow's Agents page: answered with no title, sent nowhere", nil)
 }
 
 // sentNowhere answers a hidden turn of Codex's that a setting turned off
@@ -1127,7 +1127,7 @@ func (s *Server) codexTitleOff(w http.ResponseWriter, r *http.Request, body []by
 // was, answered by magpie.
 func (s *Server) sentNowhere(w http.ResponseWriter, r *http.Request, body []byte, who, why string, out []any) {
 	s.answeredHere(r, provider.Responses, body, who, why, func() {
-		writeTitleReply(w, fmt.Sprintf("resp_magpie_%d", time.Now().UnixNano()), out, nil)
+		writeTitleReply(w, fmt.Sprintf("resp_sparrow_%d", time.Now().UnixNano()), out, nil)
 	})
 }
 
@@ -1142,19 +1142,19 @@ func (s *Server) answeredHere(r *http.Request, from provider.Protocol, body []by
 	metadata := requestSessionMetadata(r.Header, body)
 	kind := requestCallKind(r.Header, metadata)
 	model := modelOf(body)
-	seat := Weighed{ID: "magpie", Provider: "magpie", Name: "magpie", Who: who, Kind: "provider", Model: model}
+	seat := Weighed{ID: "sparrow", Provider: "sparrow", Name: "sparrow", Who: who, Kind: "provider", Model: model}
 	by := callerOf(r) // as it is recorded: another magpie's agent by its own name
 	tr := s.trace.beginFor(r, Route{Time: start, Agent: by.agent, Session: sessionOf(r.Header), ParentSession: titleParentSession(r.Header, metadata, kind),
-		Kind: kind, Model: model, Provider: "magpie", Order: []Weighed{seat}, Tries: []Try{{ID: seat.ID, Model: model, Start: start}}})
+		Kind: kind, Model: model, Provider: "sparrow", Order: []Weighed{seat}, Tries: []Try{{ID: seat.ID, Model: model, Start: start}}})
 	write()
 	ms := time.Since(start).Milliseconds()
 	s.trace.update(tr, func(t *Route) {
 		t.Tries[0].Done, t.Tries[0].Status, t.Tries[0].Millis, t.Tries[0].Error = true, 200, ms, why
 		t.Done, t.Status, t.Error, t.Millis = true, 200, why, ms
 	})
-	s.record(Call{Route: tr.ID, Time: start, From: from, To: from, Model: model, Provider: "magpie",
+	s.record(Call{Route: tr.ID, Time: start, From: from, To: from, Model: model, Provider: "sparrow",
 		Agent: by.agent, Via: by.via, Kind: kind, Status: 200, Millis: ms, Error: why})
-	appendUsage(r, usage.Record{RouteID: tr.ID, Time: start, Agent: by.agent, Via: by.via, Provider: "magpie", Model: model, Requested: model,
+	appendUsage(r, usage.Record{RouteID: tr.ID, Time: start, Agent: by.agent, Via: by.via, Provider: "sparrow", Model: model, Requested: model,
 		Millis: ms, Status: 200, Rejected: true, Error: why, Session: sessionOf(r.Header), NativeSession: nativeSessionOf(r.Header),
 		Kind: kind, Endpoint: r.URL.Path})
 }

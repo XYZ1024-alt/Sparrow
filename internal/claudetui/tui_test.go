@@ -1233,8 +1233,8 @@ func TestShimPaddedImageTakenWithoutMarks(t *testing.T) {
 func TestImagePasteWindowsLength(t *testing.T) {
 	for _, path := range []string{
 		`C:\x\image-1.png`,
-		`C:\Users\administrator\AppData\Local\Temp\magpie-claude-images-123456-987654321\image-12.png`,
-		`C:\Users\张三丰\AppData\Local\Temp\magpie-claude-images-123456-987654321\image-1.png`,
+		`C:\Users\administrator\AppData\Local\Temp\sparrow-claude-images-123456-987654321\image-12.png`,
+		`C:\Users\张三丰\AppData\Local\Temp\sparrow-claude-images-123456-987654321\image-1.png`,
 	} {
 		w := imagePaste(path, 900)
 		if n := utf8.RuneCountInString(w); n <= 800 || len(w) >= 1024 || strings.TrimRight(w, " ") != path || strings.Contains(w, "\x1b") {

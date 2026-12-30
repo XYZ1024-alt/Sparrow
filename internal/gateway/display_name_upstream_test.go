@@ -183,7 +183,7 @@ func TestDisplayNameToldAnotherMagpieApart(t *testing.T) {
 		t.Helper()
 		r := httptest.NewRequest("GET", "/v1/models", nil)
 		if magpie {
-			r.Header.Set("User-Agent", "magpie")
+			r.Header.Set("User-Agent", "sparrow")
 			r.Header.Set(provider.DrawersHeader, "1")
 		}
 		rec := httptest.NewRecorder()
@@ -203,19 +203,19 @@ func TestDisplayNameToldAnotherMagpieApart(t *testing.T) {
 		return nil
 	}
 	before := list(true)
-	if before["magpie_label_shown"] != nil || before["magpie_by_shown"] != nil {
+	if before["sparrow_label_shown"] != nil || before["sparrow_by_shown"] != nil {
 		t.Fatalf("unnamed: %v", before)
 	}
 	p := nameCopilot(t)
 	m := list(true)
-	if m["magpie_label"] != before["magpie_label"] || m["magpie_by"] != p.Name {
-		t.Fatalf("the names it had: %v, %v; were %v, %v", m["magpie_label"], m["magpie_by"], before["magpie_label"], before["magpie_by"])
+	if m["sparrow_label"] != before["sparrow_label"] || m["sparrow_by"] != p.Name {
+		t.Fatalf("the names it had: %v, %v; were %v, %v", m["sparrow_label"], m["sparrow_by"], before["sparrow_label"], before["sparrow_by"])
 	}
-	if l, _ := m["magpie_label_shown"].(string); !strings.Contains(l, shortName) || m["magpie_by_shown"] != shortName {
-		t.Fatalf("the ones to show: %v, %v", m["magpie_label_shown"], m["magpie_by_shown"])
+	if l, _ := m["sparrow_label_shown"].(string); !strings.Contains(l, shortName) || m["sparrow_by_shown"] != shortName {
+		t.Fatalf("the ones to show: %v, %v", m["sparrow_label_shown"], m["sparrow_by_shown"])
 	}
 	// an agent that names its models by magpie's label shows the name
-	if l, _ := list(false)["magpie_label"].(string); !strings.Contains(l, shortName) {
+	if l, _ := list(false)["sparrow_label"].(string); !strings.Contains(l, shortName) {
 		t.Fatalf("an agent's label: %q", l)
 	}
 
@@ -229,7 +229,7 @@ func TestDisplayNameToldAnotherMagpieApart(t *testing.T) {
 	if err != nil || len(got) != 1 {
 		t.Fatalf("%v %v", got, err)
 	}
-	if g := got[0]; g.Name != m["magpie_label"] || g.Shown != m["magpie_label_shown"] || g.By != p.Name || g.ByShown != shortName {
+	if g := got[0]; g.Name != m["sparrow_label"] || g.Shown != m["sparrow_label_shown"] || g.By != p.Name || g.ByShown != shortName {
 		t.Fatalf("read as %q, shown %q, by %q, shown %q", g.Name, g.Shown, g.By, g.ByShown)
 	}
 }

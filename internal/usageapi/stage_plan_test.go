@@ -8,7 +8,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
-// A member of a Remote magpie's group with no name of its own is a custom
+// A member of a Remote sparrow's group with no name of its own is a custom
 // provider on the Routing page, or has its preset's name; the others, and
 // all else that magpie said, are as it said it.
 func TestStagePlanNamesNoAddress(t *testing.T) {

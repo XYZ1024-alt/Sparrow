@@ -346,7 +346,7 @@ func codexContentOf(c Call, keep func([]byte) bool, at lineAt, add func(input bo
 			case "assistant":
 				return add(false, textPart("assistant", p.Content))
 			}
-		case "reasoning", "magpie_reasoning": // magpie_reasoning: PortCodexRolloutsLeft
+		case "reasoning", "sparrow_reasoning": // sparrow_reasoning: PortCodexRolloutsLeft
 			return add(false, Part{Role: "assistant", Kind: "thinking", Text: p.Summary})
 		case "function_call":
 			return add(false, Part{Role: "assistant", Kind: "tool_use", Name: p.Name, Text: pretty(json.RawMessage(p.Arguments))})

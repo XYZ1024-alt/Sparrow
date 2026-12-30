@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// #8352: a Remote magpie that tells Routing but not outlasts used to be
+// #8352: a Remote sparrow that tells Routing but not outlasts used to be
 // weighed as if every credit left were lost at the reset. The card below
 // is the reported shape: the plan's 500 spent, 4,274.4 extra credits left,
 // the soonest 1,274.4 ending a day after the reset — but no outlasts field.

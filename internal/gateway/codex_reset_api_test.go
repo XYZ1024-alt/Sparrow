@@ -15,7 +15,7 @@ import (
 
 // #3850 (prgrmrwy): magpie runs on a home server, and the office's remote
 // magpie card (or DSH's, reading the cards) said "1 reset" with no way to
-// use it but walking to the server. POST /v1/magpie/quotas/codex-reset
+// use it but walking to the server. POST /v1/sparrow/quotas/codex-reset
 // spends it there, through the Usage page's own code. A reset can't be
 // undone, so only a gateway key with full access spends one: never a
 // request with no key, from this computer or a page or app the gateway
@@ -64,7 +64,7 @@ func TestCodexResetNeedsAFullKey(t *testing.T) {
 		{"a foreign page, no key", loop, gw, "https://evil.example", ""},
 		{"a foreign page with the full key", loop, gw, "https://evil.example", secrets[0]},
 		{"another machine, no key", lan, gw, "", ""},
-		{"another machine, a wrong key", lan, gw, "", "sk-magpie-wrong"},
+		{"another machine, a wrong key", lan, gw, "", "sk-sparrow-wrong"},
 		{"a read-only key", lan, gw, "", secrets[1]},
 		{"a read-only key, this computer", loop, gw, "", secrets[1]},
 		{"a held key", lan, gw, "", secrets[2]},

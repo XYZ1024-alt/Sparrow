@@ -554,7 +554,7 @@ func dshConvs(content json.RawMessage) []string {
 		`{"role":"user","content":[{"type":"text","text":` + t + `,"cache_control":{"type":"ephemeral"}}]}`,
 	} {
 		sum := sha256.Sum256([]byte(m))
-		out = append(out, "magpie-"+hex.EncodeToString(sum[:12]))
+		out = append(out, "sparrow-"+hex.EncodeToString(sum[:12]))
 	}
 	return out
 }

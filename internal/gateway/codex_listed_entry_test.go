@@ -152,8 +152,8 @@ func TestCodexListedEntry(t *testing.T) {
 	t.Run("the relay's entry", func(t *testing.T) {
 		e := codexEntry(t, "relay/gpt-6.1-terra")
 		verbatim(t, e)
-		if d, _ := e["description"].(string); d != "Frontier agentic coding model. via magpie" {
-			t.Errorf("description %q, want the relay's with via magpie", d)
+		if d, _ := e["description"].(string); d != "Frontier agentic coding model. via sparrow" {
+			t.Errorf("description %q, want the relay's with via sparrow", d)
 		}
 		// the one it doesn't list in Codex's shape is made as before
 		g := codexEntry(t, "relay/glm-5")
@@ -306,7 +306,7 @@ func TestLiteLLMMaxInputTokensInModelsAndCodexCatalog(t *testing.T) {
 // must not wipe known levels from models.dev (or Ultra / unknown-model defaults)
 // across /v1/models, /v1/models?format=antigravity, and /v1/codex/models, while
 // keeping known non-reasoning models empty, respecting user Reasonless, and
-// still letting a non-empty relay list or a Remote magpie's empty list win.
+// still letting a non-empty relay list or a Remote sparrow's empty list win.
 func TestRelayEmptyCodexLevelsKeepsKnownEfforts(t *testing.T) {
 	fresh(t)
 	if err := os.MkdirAll(filepath.Dir(catalog.CachePath()), 0o755); err != nil {
@@ -449,7 +449,7 @@ func TestRelayEmptyCodexLevelsKeepsKnownEfforts(t *testing.T) {
 		t.Errorf("reasonless deepseek levels = %v default = %v, want empty / nil", got, off["default_reasoning_level"])
 	}
 
-	// 5. A Remote magpie's empty supported_reasoning_levels: [] is still respected.
+	// 5. A Remote sparrow's empty supported_reasoning_levels: [] is still respected.
 	remoteSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		switch r.URL.Path {

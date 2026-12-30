@@ -11,7 +11,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
-// The Routing page draws a Remote magpie's group through StagePlan: a
+// The Routing page draws a Remote sparrow's group through StagePlan: a
 // member with no name of its own is a custom provider there.
 func TestRemotePlanForThePageNamesNoAddress(t *testing.T) {
 	sandboxHome(t)
@@ -25,7 +25,7 @@ func TestRemotePlanForThePageNamesNoAddress(t *testing.T) {
 			`{"provider":"10-0-0-5","name":"10.0.0.5","model":"m3","kind":"provider","n":1,"ready":1},{"provider":"relay","name":"Relay","model":"m1","kind":"provider","n":1,"ready":1}]}`)
 	}))
 	defer studio.Close()
-	id, err := provider.Add(provider.Provider{ID: "studio", Name: "Studio", Preset: provider.RemoteMagpiePreset, Key: "sk-magpie-x", Chat: strings.TrimPrefix(studio.URL, "http://")})
+	id, err := provider.Add(provider.Provider{ID: "studio", Name: "Studio", Preset: provider.RemoteMagpiePreset, Key: "sk-sparrow-x", Chat: strings.TrimPrefix(studio.URL, "http://")})
 	if err != nil {
 		t.Fatal(err)
 	}

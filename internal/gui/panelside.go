@@ -42,7 +42,7 @@ func panelOpenAtJS(side string) string {
 	if side != "foot" {
 		side = "head"
 	}
-	return `window.magpiePanelOpenAt && window.magpiePanelOpenAt("` + side + `")`
+	return `window.sparrowPanelOpenAt && window.sparrowPanelOpenAt("` + side + `")`
 }
 
 // panelRefit is where an open panel of w by h goes when its page asks for

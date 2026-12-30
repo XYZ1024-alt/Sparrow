@@ -80,7 +80,7 @@ func Portable() string {
 		portable = Resolve(exe)
 		if portable == "" {
 			if data := Passed(exe); data != "" {
-				log.Printf("appdir: %s is beside magpie but not taken for its portable data: it is in a shared folder and %s has magpie's files too; a .portable file beside magpie makes it portable", data, installed())
+				log.Printf("appdir: %s is beside sparrow but not taken for its portable data: it is in a shared folder and %s has sparrow's files too; a .portable file beside sparrow makes it portable", data, installed())
 			}
 		}
 	})
@@ -118,7 +118,7 @@ func Resolve(exe string) string {
 	// on Windows another account may have put it there: a data folder of
 	// theirs is settings of theirs, which name programs to start
 	if !TrustBeside(exe, data) {
-		log.Printf("appdir: %s is another account's of this computer: not taken for magpie's data", data)
+		log.Printf("appdir: %s is another account's of this computer: not taken for sparrow's data", data)
 		return ""
 	}
 	return absolute(data)

@@ -14,7 +14,7 @@ import (
 
 // A plugin's auth.usage can declare kind "balance", "plan" or "subscription"
 // so prepaid-wallet accounts report kind: "balance" in magpie quota --json,
-// GET /v1/magpie/quotas and shared remote cards (#10794). Omitted or unknown
+// GET /v1/sparrow/quotas and shared remote cards (#10794). Omitted or unknown
 // values keep the default "subscription".
 func TestPluginUsageKind(t *testing.T) {
 	now := time.Now()

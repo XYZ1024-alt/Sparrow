@@ -275,7 +275,7 @@ func TestSaveGroupClassifier(t *testing.T) {
 			t.Errorf("%q: %v, want …%s", tc.classifier, err, tc.err)
 		}
 	}
-	if err := SaveGroup(Group{Name: "R", Members: []string{"a/m", "b/big"}, Rules: intent, Classifier: " magpie/a/m "}); err != nil {
+	if err := SaveGroup(Group{Name: "R", Members: []string{"a/m", "b/big"}, Rules: intent, Classifier: " sparrow/a/m "}); err != nil {
 		t.Fatal(err)
 	}
 	g, _, _ := FindGroup(GroupPrefix + "r")

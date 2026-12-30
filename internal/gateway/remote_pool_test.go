@@ -53,7 +53,7 @@ func newRemoteClaude(t *testing.T, week float64, renews time.Duration) *remoteCl
 			rc.asked++
 			out := rc.out
 			rc.mu.Unlock()
-			w.Header().Set("X-Magpie-Provider", "claude")
+			w.Header().Set("X-Sparrow-Provider", "claude")
 			if out {
 				w.WriteHeader(http.StatusTooManyRequests)
 				io.WriteString(w, `{"type":"error","error":{"type":"rate_limit_error","message":"You've hit your limit"}}`)
@@ -160,7 +160,7 @@ func poolAsk(t *testing.T, s *Server, session string) string {
 	return fmt.Sprintf("%d %s", rec.Code, rec.Body.String())
 }
 
-// A group of this computer's Claude Code and a Remote magpie's weighs the
+// A group of this computer's Claude Code and a Remote sparrow's weighs the
 // remote as one more account: by what its card says the account on the
 // remote has left and when it renews, beside each account here, under
 // Smart, Pace and Least used alike.

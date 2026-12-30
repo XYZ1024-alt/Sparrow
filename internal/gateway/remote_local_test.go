@@ -13,8 +13,8 @@ import (
 )
 
 // Another magpie's list names, of each model a server on its user's
-// computer runs, that server's logo (magpie_local): this magpie's own
-// Ollama's, and a Remote magpie's Ollama's, which its list said, through
+// computer runs, that server's logo (sparrow_local): this magpie's own
+// Ollama's, and a Remote sparrow's Ollama's, which its list said, through
 // the chain. A vendor's, a relay's or a routing group's says none, and an
 // agent's list is told none (maohy915 on X: 远程magpie中Ollama的还没有单独列出).
 func TestListTellsLocalServer(t *testing.T) {
@@ -22,9 +22,9 @@ func TestListTellsLocalServer(t *testing.T) {
 	remote := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, `{"object":"list","data":[`+
-			`{"id":"ollama/qwen3:8b","object":"model","magpie_by":"Ollama","magpie_local":"ollama","native_endpoints":["/v1/chat/completions"]},`+
-			`{"id":"relaya/deepseek-chat","object":"model","magpie_by":"Relay A","native_endpoints":["/v1/chat/completions"]},`+
-			`{"id":"group/fast","object":"model","magpie_by":"routing group","magpie_local":"ollama"}]}`)
+			`{"id":"ollama/qwen3:8b","object":"model","sparrow_by":"Ollama","sparrow_local":"ollama","native_endpoints":["/v1/chat/completions"]},`+
+			`{"id":"relaya/deepseek-chat","object":"model","sparrow_by":"Relay A","native_endpoints":["/v1/chat/completions"]},`+
+			`{"id":"group/fast","object":"model","sparrow_by":"routing group","sparrow_local":"ollama"}]}`)
 	}))
 	t.Cleanup(remote.Close)
 	id, err := provider.Add(provider.Provider{ID: "office", Name: "Office", Key: "magpie", Preset: provider.RemoteMagpiePreset, Chat: remote.URL})
@@ -53,7 +53,7 @@ func TestListTellsLocalServer(t *testing.T) {
 		var out struct {
 			Data []struct {
 				ID    string  `json:"id"`
-				Local *string `json:"magpie_local"`
+				Local *string `json:"sparrow_local"`
 			}
 		}
 		if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil {
@@ -77,12 +77,12 @@ func TestListTellsLocalServer(t *testing.T) {
 		"office/group/fast":           "-",
 	} {
 		if got[id] != want {
-			t.Errorf("%s: magpie_local %q, want %q (list %v)", id, got[id], want, got)
+			t.Errorf("%s: sparrow_local %q, want %q (list %v)", id, got[id], want, got)
 		}
 	}
 	for id, v := range list(false) {
 		if v != "-" {
-			t.Errorf("an agent's list has magpie_local %q on %s", v, id)
+			t.Errorf("an agent's list has sparrow_local %q on %s", v, id)
 		}
 	}
 }

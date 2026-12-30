@@ -18,7 +18,7 @@ var (
 // Word is path as one argument of an Exec line: as it is when nothing in
 // it needs quoting, so an entry written before stays the same. Unquoted,
 // a path with a space in it is a program and its arguments, and the menu
-// entry and magpie:// links open nothing (#11656).
+// entry and sparrow:// links open nothing (#11656).
 func Word(path string) string {
 	if !strings.ContainsAny(path, reserved+"\r") {
 		return percent.Replace(path)

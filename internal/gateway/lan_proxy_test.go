@@ -46,11 +46,11 @@ func TestProxiedLoopbackNeedsTheKey(t *testing.T) {
 		"Tailscale serve": {"Tailscale-User-Login", "someone@example.com"},
 	}
 
-	if c, _ := call("/v1/messages", "Authorization", "Bearer magpie"); c != 200 || reached != "|Bearer magpie" {
+	if c, _ := call("/v1/messages", "Authorization", "Bearer sparrow"); c != 200 || reached != "|Bearer sparrow" {
 		t.Fatal("an agent on loopback:", c, reached)
 	}
 	for name, hdr := range tunnels {
-		c, body := call("/v1/messages", append([]string{"Authorization", "Bearer magpie"}, hdr...)...)
+		c, body := call("/v1/messages", append([]string{"Authorization", "Bearer sparrow"}, hdr...)...)
 		if c != http.StatusForbidden || reached != "" || !strings.Contains(body, "proxy or tunnel") || !strings.Contains(body, "Share on local network") {
 			t.Fatalf("%s, magpie not shared: %d %q reached=%q", name, c, body, reached)
 		}
@@ -58,12 +58,12 @@ func TestProxiedLoopbackNeedsTheKey(t *testing.T) {
 
 	keys, secrets := newCaller(t, "Tunnel client") // shares magpie
 	for name, hdr := range tunnels {
-		for _, bad := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"x-api-key", "sk-magpie-wrong"}} {
+		for _, bad := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"x-api-key", "sk-sparrow-wrong"}} {
 			if c, _ := call("/v1/messages", append(append([]string{}, bad...), hdr...)...); c != http.StatusUnauthorized || reached != "" {
 				t.Fatalf("%s with %v: %d reached=%q", name, bad, c, reached)
 			}
 		}
-		if c, _ := call("/v1/messages", append([]string{"Authorization", "Bearer " + secrets[0]}, hdr...)...); c != 200 || reached != keys[0].ID+"|Bearer magpie" {
+		if c, _ := call("/v1/messages", append([]string{"Authorization", "Bearer " + secrets[0]}, hdr...)...); c != 200 || reached != keys[0].ID+"|Bearer sparrow" {
 			t.Fatalf("%s with the key: %d reached=%q", name, c, reached)
 		}
 	}
@@ -80,7 +80,7 @@ func TestProxiedLoopbackNeedsTheKey(t *testing.T) {
 	s := settings.Load()
 	s.LAN = false
 	settings.Save(s)
-	if c, _ := call("/v1/messages", "Authorization", "Bearer magpie", "X-Forwarded-For", "10.0.0.2"); c != 200 {
+	if c, _ := call("/v1/messages", "Authorization", "Bearer sparrow", "X-Forwarded-For", "10.0.0.2"); c != 200 {
 		t.Fatal("SPARROW_TRUST_PROXY:", c)
 	}
 	t.Setenv("SPARROW_TRUST_PROXY", "")
@@ -92,7 +92,7 @@ func TestProxiedLoopbackNeedsTheKey(t *testing.T) {
 		t.Fatal("SPARROW_ADDR on loopback, through a tunnel:", c)
 	}
 	t.Setenv("SPARROW_ADDR", "0.0.0.0:4555")
-	if c, _ := call("/v1/messages", "Authorization", "Bearer magpie", "Cf-Connecting-IP", "203.0.113.9"); c != http.StatusUnauthorized {
+	if c, _ := call("/v1/messages", "Authorization", "Bearer sparrow", "Cf-Connecting-IP", "203.0.113.9"); c != http.StatusUnauthorized {
 		t.Fatal("SPARROW_ADDR on the network, through a tunnel, no key:", c)
 	}
 }
@@ -126,7 +126,7 @@ func TestProxiedRefusalNamesTheHeader(t *testing.T) {
 		{"a long chain", []string{"X-Forwarded-For", long}, []string{"X-Forwarded-For: " + long[:64] + "…"}},
 	}
 	for _, c := range cases {
-		for _, auth := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"x-api-key", "sk-magpie-wrong"}} {
+		for _, auth := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"x-api-key", "sk-sparrow-wrong"}} {
 			reached = false
 			r := httptest.NewRequest("POST", "/v1/chat/completions", nil)
 			r.RemoteAddr = "127.0.0.1:51234"
@@ -145,7 +145,7 @@ func TestProxiedRefusalNamesTheHeader(t *testing.T) {
 					t.Fatalf("%s: the refusal doesn't name %q: %q", c.name, want, body)
 				}
 			}
-			if strings.Contains(body, "Cf-Ipcountry") || strings.Contains(body, "sk-magpie-wrong") || strings.Contains(body, long) {
+			if strings.Contains(body, "Cf-Ipcountry") || strings.Contains(body, "sk-sparrow-wrong") || strings.Contains(body, long) {
 				t.Fatalf("%s: the refusal names more than the forwarding headers: %q", c.name, body)
 			}
 		}
@@ -170,10 +170,10 @@ func TestProxiedLoopbackRoutes(t *testing.T) {
 		return w.Code
 	}
 	cf := []string{"Cf-Connecting-IP", "203.0.113.9", "Host", "magpie.example.com"}
-	if c := call("GET", "/v1/magpie/quotas"); c != 200 {
+	if c := call("GET", "/v1/sparrow/quotas"); c != 200 {
 		t.Fatal("quotas on loopback:", c)
 	}
-	for _, p := range []string{"/v1/magpie/quotas", "/v1/magpie/quotas/history", "/v1/models", "/v1/magpie/omarchy"} {
+	for _, p := range []string{"/v1/sparrow/quotas", "/v1/sparrow/quotas/history", "/v1/models", "/v1/sparrow/omarchy"} {
 		if c := call("GET", p, cf...); c != http.StatusForbidden {
 			t.Fatal(p, "through a tunnel, not shared:", c)
 		}
@@ -182,13 +182,13 @@ func TestProxiedLoopbackRoutes(t *testing.T) {
 		t.Fatal("MCP through a tunnel, not shared:", c)
 	}
 	_, secrets := newCaller(t, "Tunnel client")
-	if c := call("GET", "/v1/magpie/quotas", cf...); c != http.StatusUnauthorized {
+	if c := call("GET", "/v1/sparrow/quotas", cf...); c != http.StatusUnauthorized {
 		t.Fatal("quotas through a tunnel without the key:", c)
 	}
-	if c := call("GET", "/v1/magpie/quotas", append([]string{"x-api-key", secrets[0]}, cf...)...); c != 200 {
+	if c := call("GET", "/v1/sparrow/quotas", append([]string{"x-api-key", secrets[0]}, cf...)...); c != 200 {
 		t.Fatal("quotas through a tunnel with the key:", c)
 	}
-	if c := call("GET", "/v1/magpie/omarchy", append([]string{"x-api-key", secrets[0]}, cf...)...); c != http.StatusForbidden {
+	if c := call("GET", "/v1/sparrow/omarchy", append([]string{"x-api-key", secrets[0]}, cf...)...); c != http.StatusForbidden {
 		t.Fatal("the Omarchy theme is this machine's only:", c)
 	}
 	if c := call("POST", "/mcp/docs", cf...); c != http.StatusUnauthorized {
@@ -227,7 +227,7 @@ func TestSharedKeepsPinnedAddr(t *testing.T) {
 	if u := LANURLs(); len(u) != 0 {
 		t.Fatal("shared on loopback offers", u)
 	}
-	for _, bad := range [][]string{nil, {"Authorization", "Bearer magpie"}, {"x-api-key", "sk-magpie-wrong"}} {
+	for _, bad := range [][]string{nil, {"Authorization", "Bearer sparrow"}, {"x-api-key", "sk-sparrow-wrong"}} {
 		if c := call(append(append([]string{}, bad...), serve...)...); c != http.StatusUnauthorized || reached {
 			t.Fatalf("through Serve with %v: %d reached=%v", bad, c, reached)
 		}
@@ -288,7 +288,7 @@ func TestEveryTunnelMarkIsProxied(t *testing.T) {
 		{"Via", "1.1 Caddy"},
 	}
 	for _, m := range marks {
-		c, body := call("Authorization", "Bearer magpie", m[0], m[1])
+		c, body := call("Authorization", "Bearer sparrow", m[0], m[1])
 		if c != http.StatusForbidden || !strings.Contains(body, "proxy or tunnel") || !strings.Contains(body, m[0]+": "+m[1]) {
 			t.Fatalf("%s alone, nothing answers tunnels: %d %q", m[0], c, body)
 		}
@@ -296,14 +296,14 @@ func TestEveryTunnelMarkIsProxied(t *testing.T) {
 	key, secret := tunnelKey(t, "Tunnel client")
 	setTunnels(t, true)
 	for _, m := range marks {
-		if c, _ := call("Authorization", "Bearer magpie", m[0], m[1]); c != http.StatusUnauthorized {
+		if c, _ := call("Authorization", "Bearer sparrow", m[0], m[1]); c != http.StatusUnauthorized {
 			t.Fatalf("%s alone, tunnels on, no key: %d", m[0], c)
 		}
 		if c, _ := call("Authorization", "Bearer "+secret, m[0], m[1]); c != 200 {
 			t.Fatalf("%s alone, tunnels on, key %s: %d", m[0], key, c)
 		}
 	}
-	if c, _ := call("Authorization", "Bearer magpie"); c != 200 {
+	if c, _ := call("Authorization", "Bearer sparrow"); c != 200 {
 		t.Fatal("an agent on loopback:", c)
 	}
 }

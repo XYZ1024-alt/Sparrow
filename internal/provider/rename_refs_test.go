@@ -36,7 +36,7 @@ func pickedOnRelay4(s *settings.Settings) {
 	} {
 		*p = "relay4/m1"
 	}
-	s.CodexTitles = "magpie/relay4/m1"
+	s.CodexTitles = "sparrow/relay4/m1"
 	s.Searcher = "relay4"
 	s.SearcherThen = []string{"relay4/m2", "other/m1"}
 	s.DisabledModels = []string{"relay4/m1", "Relay4/*", "*relay4*", "other/m1"}
@@ -82,7 +82,7 @@ func wantOnRelay5(t *testing.T, s settings.Settings) {
 			t.Errorf("%s = %v, want %v", name, got, want)
 		}
 	}
-	check("CodexTitles", s.CodexTitles, "magpie/relay5/m1")
+	check("CodexTitles", s.CodexTitles, "sparrow/relay5/m1")
 	check("Searcher", s.Searcher, "relay5")
 	check("SearcherThen", s.SearcherThen, []string{"relay5/m2", "other/m1"})
 	// a glob is the user's own; a provider's prefix is the provider's

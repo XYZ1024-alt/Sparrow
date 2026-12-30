@@ -84,7 +84,7 @@ func dashScopePage(ctx context.Context, root, key string, headers map[string]str
 		return nil, 0, err
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "magpie")
+	req.Header.Set("User-Agent", "sparrow")
 	if key != "" {
 		req.Header.Set("Authorization", "Bearer "+key)
 	}

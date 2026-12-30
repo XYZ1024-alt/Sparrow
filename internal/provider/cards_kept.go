@@ -167,7 +167,7 @@ func withAccountReadings(cards []SubscriptionQuota) []SubscriptionQuota {
 // when it told it after q was read: the windows a request's answer gave
 // are kept apart from the readings (claudeUsage), and telling them drops
 // the account's reading (StaleAllowance), so a magpie only requests reach
-// (`magpie serve` for a Remote magpie) had a card for nobody (#2206,
+// (`magpie serve` for a Remote sparrow) had a card for nobody (#2206,
 // SuInk). A reading started after it stands, as it is newer, unless it
 // failed: a card that stands in for a failed read (AsOf, Error) is the
 // snapshot from before, and what was heard since it was made, while it
@@ -414,7 +414,7 @@ type keyReading struct {
 }
 
 // PeerCards are the cards another magpie is told to weigh
-// (/v1/magpie/quotas/cards): CachedCards without the accounts here the
+// (/v1/sparrow/quotas/cards): CachedCards without the accounts here the
 // user left off (cardsToldPeers).
 func PeerCards(now time.Time) []SubscriptionQuota { return cardsToldPeers(CachedCards(now)) }
 

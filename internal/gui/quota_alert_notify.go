@@ -13,11 +13,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/wailsapp/wails/v3/pkg/application"
-	"github.com/wailsapp/wails/v3/pkg/services/notifications"
 	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/wailsapp/wails/v3/pkg/services/notifications"
 )
 
 // notifier is the system's notifications, started the first time an alert
@@ -93,14 +93,14 @@ func (n *notifier) problem() string {
 }
 
 // turnNotice is the id a turn's end is notified under, an alert's
-// "magpie-alert-"; maskNotice a value masked for the first time, followed
+// "sparrow-alert-"; maskNotice a value masked for the first time, followed
 // by its record's key and "-"
 const (
-	turnNotice = "magpie-turn-"
-	maskNotice = "magpie-mask-"
+	turnNotice = "sparrow-turn-"
+	maskNotice = "sparrow-mask-"
 )
 
-func (n *notifier) send(title, body string) { n.sendAs("magpie-alert-", title, body) }
+func (n *notifier) send(title, body string) { n.sendAs("sparrow-alert-", title, body) }
 
 func (n *notifier) sendAs(kind, title, body string) {
 	if !n.allowed() {
@@ -125,7 +125,7 @@ func (n *notifier) sendAs(kind, title, body string) {
 const linuxClick = "default"
 
 var clickCategory = notifications.NotificationCategory{
-	ID:      "magpie-click",
+	ID:      "sparrow-click",
 	Actions: []notifications.NotificationAction{{ID: linuxClick, Title: "Open"}},
 }
 

@@ -126,7 +126,7 @@ func TestUnservedModelHeldAfterConfirmation(t *testing.T) {
 	}
 }
 
-// A Remote magpie's unserved rest (Rest.there) is never held locally: the
+// A Remote sparrow's unserved rest (Rest.there) is never held locally: the
 // remote magpie holds its own rests and what it serves under a name can change
 // at any moment.
 func TestUnservedHeldSkipsRemoteMagpie(t *testing.T) {

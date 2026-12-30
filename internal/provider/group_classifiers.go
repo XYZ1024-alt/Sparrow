@@ -57,7 +57,7 @@ func (g Group) ClassifiesWith(ref string) bool {
 // cleanClassifier is a classifier ref as SaveGroup keeps it: trimmed,
 // without a leading "magpie/".
 func cleanClassifier(c string) string {
-	return strings.TrimPrefix(strings.TrimSpace(c), "magpie/")
+	return strings.TrimPrefix(strings.TrimSpace(c), "sparrow/")
 }
 
 // wasClassifiers are the cleaned classifiers the stored group id already
@@ -81,12 +81,12 @@ func wasClassifiers(gs []Group, id string) []string {
 func classifierWhy(cl string) error {
 	if gid, ok := strings.CutPrefix(cl, GroupPrefix); ok {
 		if c, ok := groupOf(groupsIn(providerEntries()), gid); !ok {
-			return fmt.Errorf("magpie has no group %q to classify with", gid)
+			return fmt.Errorf("sparrow has no group %q to classify with", gid)
 		} else if c.Disabled {
 			return fmt.Errorf("%s is switched off: switch it on to classify with it", c.Name)
 		}
 	} else if _, _, ok := Resolve(cl); !ok {
-		return fmt.Errorf("magpie knows no model %q to classify with", cl)
+		return fmt.Errorf("sparrow knows no model %q to classify with", cl)
 	}
 	return nil
 }

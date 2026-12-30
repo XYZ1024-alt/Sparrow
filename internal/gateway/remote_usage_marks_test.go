@@ -17,7 +17,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
-// Two magpies: this one's Remote magpie provider "office" is the other,
+// Two magpies: this one's Remote sparrow provider "office" is the other,
 // which serves the Cursor plugin through a routing group (Anotiaww on X:
 // every turn 0% cached here, the whole input at the full price). What the
 // plugin says of its own counts has to reach the first magpie's ledger as
@@ -44,13 +44,13 @@ func cursorTurns() []cursorTurn {
 	const (
 		zero  = `"prompt_tokens":0,"completion_tokens":0,"total_tokens":0,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0}`
 		real3 = `"prompt_tokens":1400,"completion_tokens":70,"total_tokens":1470,"prompt_tokens_details":{"cached_tokens":1200,"cache_write_tokens":0}`
-		def1  = `"magpie_deferred":{"prompt_tokens":1000,"completion_tokens":50,"cached_tokens":800,"cache_write_tokens":0}`
-		def2  = `"magpie_deferred":{"prompt_tokens":1200,"completion_tokens":60,"cached_tokens":1000,"cache_write_tokens":0}`
-		def12 = `"magpie_deferred":{"prompt_tokens":2200,"completion_tokens":110,"cached_tokens":1800,"cache_write_tokens":0}`
+		def1  = `"sparrow_deferred":{"prompt_tokens":1000,"completion_tokens":50,"cached_tokens":800,"cache_write_tokens":0}`
+		def2  = `"sparrow_deferred":{"prompt_tokens":1200,"completion_tokens":60,"cached_tokens":1000,"cache_write_tokens":0}`
+		def12 = `"sparrow_deferred":{"prompt_tokens":2200,"completion_tokens":110,"cached_tokens":1800,"cache_write_tokens":0}`
 		pend  = `"magpie_native":{"accounting":"pending"}`
 	)
 	est := func(n string) string {
-		return `"prompt_tokens":` + n + `,"completion_tokens":0,"total_tokens":` + n + `,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"magpie_estimated":{"prompt_tokens":` + n + `,"completion_tokens":0}`
+		return `"prompt_tokens":` + n + `,"completion_tokens":0,"total_tokens":` + n + `,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"sparrow_estimated":{"prompt_tokens":` + n + `,"completion_tokens":0}`
 	}
 	whole := booked{in: 600, read: 3000, out: 180}
 	return []cursorTurn{
@@ -58,7 +58,7 @@ func cursorTurns() []cursorTurn {
 		{"native, estimates on", []string{est("1100") + "," + pend, est("1300") + "," + pend, real3 + "," + def12}, whole, 0},
 		{"stateless, estimates off", []string{zero, zero + "," + def1, real3 + "," + def2}, whole, 0},
 		{"stateless, estimates on", []string{est("1100"), est("1300") + "," + def1, real3 + "," + def2}, whole, 0},
-		{"no cache counted", []string{`"prompt_tokens":1717,"completion_tokens":2,"total_tokens":1719,"magpie_cache_unknown":true`}, booked{in: 1717, out: 2}, 1},
+		{"no cache counted", []string{`"prompt_tokens":1717,"completion_tokens":2,"total_tokens":1719,"sparrow_cache_unknown":true`}, booked{in: 1717, out: 2}, 1},
 	}
 }
 
@@ -286,8 +286,8 @@ func TestMarksToldToMagpiesOnly(t *testing.T) {
 	m := chainMagpies(t)
 	turns := cursorTurns()
 	for _, c := range []struct{ mark, usage string }{
-		{"magpie_estimated", turns[1].steps[0]},
-		{"magpie_cache_unknown", turns[4].steps[0]},
+		{"sparrow_estimated", turns[1].steps[0]},
+		{"sparrow_cache_unknown", turns[4].steps[0]},
 	} {
 		m.step.Store(cursorStep{c.usage, true})
 		for _, ask := range marksAsks[1:] {
@@ -308,9 +308,9 @@ func TestMarksToldToMagpiesOnly(t *testing.T) {
 // its marks are not believed, and what it counts is booked whole.
 func TestOrdinaryRelaysMarksNotBelieved(t *testing.T) {
 	const (
-		chatUsage = `"usage":{"prompt_tokens":1100,"completion_tokens":20,"total_tokens":1120,"magpie_estimated":{"prompt_tokens":1100,"completion_tokens":20},"magpie_cache_unknown":true}`
-		respUsage = `"usage":{"input_tokens":1100,"output_tokens":20,"total_tokens":1120,"magpie_estimated":{"input_tokens":1100,"output_tokens":20},"magpie_cache_unknown":true}`
-		msgUsage  = `"usage":{"input_tokens":1100,"output_tokens":20,"magpie_estimated":{"input_tokens":1100,"output_tokens":20},"magpie_cache_unknown":true}`
+		chatUsage = `"usage":{"prompt_tokens":1100,"completion_tokens":20,"total_tokens":1120,"sparrow_estimated":{"prompt_tokens":1100,"completion_tokens":20},"sparrow_cache_unknown":true}`
+		respUsage = `"usage":{"input_tokens":1100,"output_tokens":20,"total_tokens":1120,"sparrow_estimated":{"input_tokens":1100,"output_tokens":20},"sparrow_cache_unknown":true}`
+		msgUsage  = `"usage":{"input_tokens":1100,"output_tokens":20,"sparrow_estimated":{"input_tokens":1100,"output_tokens":20},"sparrow_cache_unknown":true}`
 		respBody  = `{"id":"resp_1","object":"response","status":"completed","model":"m1","output":[{"type":"message","id":"msg_1","role":"assistant","status":"completed","content":[{"type":"output_text","text":"ok","annotations":[]}]}],` + respUsage + `}`
 	)
 	replies := map[provider.Protocol]map[bool]string{
@@ -359,7 +359,7 @@ func TestChatGPTBackendsMarksNotBelieved(t *testing.T) {
 		w.Header().Set("Content-Type", "text/event-stream")
 		io.WriteString(w, sse(
 			`data: {"type":"response.created","response":{"id":"r1"}}`,
-			`data: {"type":"response.completed","response":{"id":"r1","usage":{"input_tokens":1100,"output_tokens":20,"magpie_estimated":{"input_tokens":1100,"output_tokens":20},"magpie_cache_unknown":true}}}`))
+			`data: {"type":"response.completed","response":{"id":"r1","usage":{"input_tokens":1100,"output_tokens":20,"sparrow_estimated":{"input_tokens":1100,"output_tokens":20},"sparrow_cache_unknown":true}}}`))
 	})
 	s := New()
 	if rec := codexPostTo(s, `{"model":"gpt-5.5","stream":true,"input":"hi"}`); rec.Code != 200 {
@@ -400,7 +400,7 @@ func TestMarksReadBackAsTold(t *testing.T) {
 	}
 	// and told to nobody else
 	for _, c := range []any{want.chat(), want.responses(), want.anthropic()} {
-		if b, _ := json.Marshal(c); strings.Contains(string(b), "magpie_estimated") || strings.Contains(string(b), "magpie_cache_unknown") {
+		if b, _ := json.Marshal(c); strings.Contains(string(b), "sparrow_estimated") || strings.Contains(string(b), "sparrow_cache_unknown") {
 			t.Errorf("told %s", b)
 		}
 	}

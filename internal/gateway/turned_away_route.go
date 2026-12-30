@@ -27,7 +27,7 @@ func (s *Server) turnedAwayRoute(r *http.Request, call *Call, start time.Time) {
 			return
 		}
 	}
-	rt := s.trace.beginFor(r, Route{Time: start, Agent: call.Agent, Session: sessionOf(r.Header), Kind: call.Kind, For: call.For, Model: call.Model, Provider: "magpie"})
+	rt := s.trace.beginFor(r, Route{Time: start, Agent: call.Agent, Session: sessionOf(r.Header), Kind: call.Kind, For: call.For, Model: call.Model, Provider: "sparrow"})
 	ms := time.Since(start).Milliseconds()
 	s.trace.update(rt, func(t *Route) {
 		t.Done, t.Status, t.Error, t.Millis, t.CapHeld = true, call.Status, call.Error, ms, call.CapHeld

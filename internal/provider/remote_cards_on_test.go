@@ -6,9 +6,9 @@ import (
 	"time"
 )
 
-// A Remote magpie's routing cards are only for accounts the user left on.
+// A Remote sparrow's routing cards are only for accounts the user left on.
 // Its Usage page may still keep the unchecked account's reading, but
-// /v1/magpie/quotas/cards must not offer that account to another magpie.
+// /v1/sparrow/quotas/cards must not offer that account to another magpie.
 func TestPeerCardsOnlyOnAccounts(t *testing.T) {
 	azureHome(t)
 	auth := json.RawMessage(`{"tokens":{"access_token":"a","refresh_token":"r"}}`)

@@ -6,7 +6,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
-
 )
 
 // Busy is what a restart of the magpie serving the gateway would cut
@@ -172,7 +171,7 @@ func (s *Server) bridgeTurn() (done func()) {
 // counted is h with its requests counted for Busy.
 func (s *Server) counted(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == http.MethodGet || r.Method == http.MethodHead || r.Method == http.MethodOptions || strings.HasPrefix(r.URL.Path, "/_magpie/") || strings.HasPrefix(r.URL.Path, "/mcp/") {
+		if r.Method == http.MethodGet || r.Method == http.MethodHead || r.Method == http.MethodOptions || strings.HasPrefix(r.URL.Path, "/_sparrow/") || strings.HasPrefix(r.URL.Path, "/mcp/") {
 			h.ServeHTTP(w, r)
 			return
 		}
@@ -241,7 +240,7 @@ func busyEdged() {
 type busyCounters struct {
 	inFlight atomic.Int64
 	lastDone atomic.Int64 // unix ns
-	active   inflights    // what each is, for /v1/magpie/concurrency
+	active   inflights    // what each is, for /v1/sparrow/concurrency
 	// the subscription bridge's turns among them, and when the last ended
 	bridgeInFlight atomic.Int64
 	bridgeDone     atomic.Int64 // unix ns

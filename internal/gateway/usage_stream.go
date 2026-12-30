@@ -12,7 +12,7 @@ import (
 )
 
 // The usage stream (#6060, LoneFireBlossom's dashboard): GET
-// /v1/magpie/usage/requests?cursor= with Accept: text/event-stream (or
+// /v1/sparrow/usage/requests?cursor= with Accept: text/event-stream (or
 // stream=1) is the request feed (usageFeed) as server-sent events, so a
 // reader is told each row once it is in the ledger rather than polling for
 // it. A row the route events never tell, a request magpie turned away

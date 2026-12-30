@@ -122,7 +122,7 @@ func (rs *realtimeSessions) end() {
 	}
 	rs.mu.Unlock()
 	for _, c := range all {
-		go c.Close(websocket.StatusGoingAway, "magpie is restarting")
+		go c.Close(websocket.StatusGoingAway, "sparrow is restarting")
 	}
 }
 
@@ -172,11 +172,11 @@ func (s *Server) realtime(w http.ResponseWriter, r *http.Request) {
 	// is dialled): corsGuard let a page on this computer by, which a
 	// browser's WebSocket isn't held from by CORS
 	if !sameOriginSocket(r) {
-		turnAway(http.StatusForbidden, "magpie opens a realtime session only for a client that isn't a web page, or a page at magpie's own address")
+		turnAway(http.StatusForbidden, "sparrow opens a realtime session only for a client that isn't a web page, or a page at sparrow's own address")
 		return
 	}
 	if s.realtimes.ending() {
-		turnAway(http.StatusServiceUnavailable, "magpie is restarting")
+		turnAway(http.StatusServiceUnavailable, "sparrow is restarting")
 		return
 	}
 	if asked == "" {
@@ -306,7 +306,7 @@ func (s *Server) relayRealtime(ctx context.Context, w http.ResponseWriter, r *ht
 	defer client.CloseNow()
 	client.SetReadLimit(realtimeReadLimit)
 	if !s.realtimes.add(client) {
-		client.Close(websocket.StatusGoingAway, "magpie is restarting")
+		client.Close(websocket.StatusGoingAway, "sparrow is restarting")
 		up.Close(websocket.StatusGoingAway, "")
 		return 0, ""
 	}
@@ -480,7 +480,7 @@ func (s *Server) dialRealtime(ctx context.Context, r *http.Request, p provider.P
 	}
 	stampUA(dctx, p, req.Header)
 	if p.IsRemoteMagpie() {
-		req.Header.Set("User-Agent", "magpie/"+Version)
+		req.Header.Set("User-Agent", "sparrow/"+Version)
 		passOnCaller(dctx, req)
 		if err := passOnHold(dctx, req, p); err != nil {
 			cancel()
@@ -736,7 +736,7 @@ func (rh *realtimeHold) out(typ websocket.MessageType, b []byte) ([]byte, error)
 		if !rh.told {
 			rh.told = true
 			if rh.names.offOnly {
-				log.Printf("realtime: %.200q is disabled in magpie, so it is left out of a session to %s", model, rh.to)
+				log.Printf("realtime: %.200q is disabled in sparrow, so it is left out of a session to %s", model, rh.to)
 			} else {
 				log.Printf("realtime: the gateway key %s may not use %.200q, so it is left out of its session to %s", rh.key, model, rh.to)
 			}

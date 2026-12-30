@@ -109,7 +109,7 @@ func TestLANSettingSharesCallerKeyStore(t *testing.T) {
 
 func TestSettingsMigratesOldLANCredentialToManagedKey(t *testing.T) {
 	sandboxHome(t)
-	old := "sk-magpie-0123456789abcdef0123456789abcdef01234567"
+	old := "sk-sparrow-0123456789abcdef0123456789abcdef01234567"
 	s := settings.Load()
 	s.LAN, s.LANKey = true, old
 	if err := settings.Save(s); err != nil {

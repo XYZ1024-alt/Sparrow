@@ -154,7 +154,7 @@ func TestDesktopInferenceModels(t *testing.T) {
 }
 
 // chengming0v0 on Discord (v0.1.2806, Claude Desktop): once a tier was
-// picked, the models of an API-key provider read "mythos-magpie-0167851852"
+// picked, the models of an API-key provider read "mythos-sparrow-0167851852"
 // and the like in Desktop's menu. A profile's inferenceModels whose names
 // aren't bare tier words makes Desktop skip /v1/models
 // (adminListObviatesDiscovery, 4.4212), so an entry with no labelOverride
@@ -303,8 +303,8 @@ func TestDesktopInferenceModelsCatalogNamesClash(t *testing.T) {
 func TestUsageKnowsEveryAliasForm(t *testing.T) {
 	for _, id := range []string{
 		"anthropic/magpie-" + aliasNumber("sub/m"),
-		"mythos-magpie-" + aliasNumber("sub/m"),
-		"claude-magpie-" + aliasNumber("sub/m"),
+		"mythos-sparrow-" + aliasNumber("sub/m"),
+		"claude-sparrow-" + aliasNumber("sub/m"),
 		"magpie-" + aliasNumber("sub/claude-opus-5-5") + desktopClaudeInfix + "claude-opus-5-5",
 		"magpie-" + aliasNumber("sub/claude-opus-5-5") + desktopClaudeInfix + "claude-opus-5-5[1m]",
 		"claude-opus-5-5", "gpt-6", "magpie",

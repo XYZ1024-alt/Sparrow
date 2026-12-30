@@ -232,7 +232,7 @@ func historyIDListed(body []byte) string {
 				return "" // a history cut by its client: no opening to name
 			}
 			w.Flush()
-			return "magpie-history-" + hex.EncodeToString(h.Sum(nil)[:12])
+			return "sparrow-history-" + hex.EncodeToString(h.Sum(nil)[:12])
 		}
 	}
 	return ""

@@ -342,7 +342,7 @@ func NextPiInOrder(ctx context.Context) (to string, over bool, err error) {
 		order = append(order, l)
 	}
 	if len(order) == 0 {
-		return "", false, errors.New("no other eligible ChatGPT account in magpie for Pi to switch to")
+		return "", false, errors.New("no other eligible ChatGPT account in sparrow for Pi to switch to")
 	}
 	users := make([]string, 0, len(order))
 	for _, l := range order {

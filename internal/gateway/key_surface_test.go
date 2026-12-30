@@ -22,8 +22,8 @@ import (
 var keySurfaceNeither = []string{
 	"GET /{$}", "GET /v1", "GET /v1/{$}", "/",
 	// usage, a key's own limits and slots, the Library's skills
-	"GET /v1/magpie/usage", "GET " + provider.RemoteUsagePath, "GET /v1/magpie/usage/requests", "POST /v1/magpie/usage/requests",
-	"GET /v1/magpie/limit", "GET /v1/magpie/concurrency",
+	"GET /v1/sparrow/usage", "GET " + provider.RemoteUsagePath, "GET /v1/sparrow/usage/requests", "POST /v1/sparrow/usage/requests",
+	"GET /v1/sparrow/limit", "GET /v1/sparrow/concurrency",
 	// a release's file for another magpie's update (update_files.go)
 	"GET " + update.UpstreamPath + "{sum}",
 	// pages and files answered without a key, joins and proofs
@@ -196,5 +196,3 @@ func sortedKeys(m map[string]bool) []string {
 	slices.Sort(out)
 	return out
 }
-
-

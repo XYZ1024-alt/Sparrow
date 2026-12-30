@@ -633,7 +633,7 @@ func traceRoutes(mux *http.ServeMux) {
 		}
 		http.Error(rw, "route history is no longer available", http.StatusNotFound)
 	})
-	// the routing behind a try a Remote magpie answered, asked of that
+	// the routing behind a try a Remote sparrow answered, asked of that
 	// magpie by the route id its reply named, with the key the try went
 	// with (provider.AskRemoteRoute; enocxzlw on X): an error says why it
 	// can't be read, never an empty route
@@ -660,7 +660,7 @@ func traceRoutes(mux *http.ServeMux) {
 		}
 		writeJSON(rw, map[string]any{"route": route})
 	})
-	// a Remote magpie's routing group, for the stage to hang under its
+	// a Remote sparrow's routing group, for the stage to hang under its
 	// leaf (provider.RemotePlan, kept a while; enocxzlw on X): an error
 	// says it is unknown, and the leaf is drawn as it was
 	mux.HandleFunc("GET /api/gateway/remote-plan", func(rw http.ResponseWriter, r *http.Request) {

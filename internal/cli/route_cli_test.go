@@ -116,7 +116,7 @@ func TestRouteCmdWithAnOlderOrNoGateway(t *testing.T) {
 	defer old.Close()
 	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(old.URL, "http://"))
 	const (
-		magpie   = `{"name":"magpie","version":"0.1.7280"}`
+		magpie   = `{"name":"sparrow","version":"0.1.7280"}`
 		older    = "the running gateway is older than this command: restart sparrow"
 		cantTell = "can't tell: what answers on "
 		today    = `{"route":{"id":7001,"time":"2026-12-24T06:00:00Z","asked":"rk/m","done":true,"status":200,"tries":[{"model":"rk/m","name":"RK","who":"bob@kelvarn.io","kind":"key","done":true,"status":429,"fail":"rate"}],"error":"slow down ops@kelvarn.io"}}`

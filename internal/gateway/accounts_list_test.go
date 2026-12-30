@@ -63,7 +63,7 @@ func keyedPost(t *testing.T, s *Server, model, account string) (int, string) {
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest("POST", "/v1/chat/completions", strings.NewReader(`{"model":"`+model+`","messages":[{"role":"user","content":"ping"}]}`))
 	req.RemoteAddr = "127.0.0.1:5000"
-	req.Header.Set("Authorization", "Bearer magpie")
+	req.Header.Set("Authorization", "Bearer sparrow")
 	if account != "" {
 		req.Header.Set(AccountHeader, account)
 	}
@@ -78,8 +78,8 @@ const (
 )
 
 // @tmr11235 on X: a plugin testing whether an account works could find
-// only the accounts /v1/magpie/quotas has a card for. GET
-// /v1/magpie/accounts lists every one, a signed-in account and an API
+// only the accounts /v1/sparrow/quotas has a card for. GET
+// /v1/sparrow/accounts lists every one, a signed-in account and an API
 // key alike, with no quota read, by identifiers alone: no key, token or
 // refresh token is in it.
 func TestAccountsListsEveryAccountAndKey(t *testing.T) {
@@ -435,7 +435,7 @@ func TestAccountsListTellsEveryModelInFull(t *testing.T) {
 	far := full.Data[1].Models[1]
 	if far["id"] != "wide/m29" || far["display_name"] != "Far Model" || far["context_window"] != float64(200029) ||
 		fmt.Sprint(far["reasoning_levels"]) != "[low high]" || far["max_output_tokens"] != float64(32000) ||
-		far["pricing"] == nil || far["magpie_label"] != "Far Model · Wide" || far["owned_by"] != "wide" {
+		far["pricing"] == nil || far["sparrow_label"] != "Far Model · Wide" || far["owned_by"] != "wide" {
 		t.Fatalf("wide/m29 is told %v", far)
 	}
 	// ?models=1 is as it shipped: ids

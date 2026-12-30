@@ -15,11 +15,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tidwall/gjson"
 	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 	"github.com/XYZ1024-alt/Sparrow/internal/probelog"
+	"github.com/tidwall/gjson"
 )
 
 // A plugin's provider (see internal/plugin) is a subscription like the
@@ -34,7 +34,7 @@ const pluginBase = "plugin://"
 
 // ConversationHeader carries the conversation a request belongs to, to a
 // plugin's chat.headers hook as its session; it goes no further.
-const ConversationHeader = "X-Magpie-Conversation"
+const ConversationHeader = "X-Sparrow-Conversation"
 
 // WorkDirHeader and WorkGitHeader tell a plugin's fetch where the agent
 // that asked works, as the agent says it in its request: the folder,
@@ -43,8 +43,8 @@ const ConversationHeader = "X-Magpie-Conversation"
 // known. The plugin host takes them off whatever the plugin sends on
 // (host.js), so they reach no vendor as headers.
 const (
-	WorkDirHeader = "X-Magpie-Work-Dir"
-	WorkGitHeader = "X-Magpie-Work-Git"
+	WorkDirHeader = "X-Sparrow-Work-Dir"
+	WorkGitHeader = "X-Sparrow-Work-Git"
 )
 
 // FallbackHeader, "1", tells a plugin's fetch that magpie needn't have the
@@ -54,21 +54,21 @@ const (
 // sends it, so a queued model's test says it is queued instead of running
 // out of time. The plugin host takes it off whatever the plugin sends on
 // (host.js), as it does the two above.
-const FallbackHeader = "X-Magpie-Fallback"
+const FallbackHeader = "X-Sparrow-Fallback"
 
 // WaitHeader tells a magpie's gateway how many seconds its client waits
 // for the answer: a model test asking a remote magpie sends its own wait,
 // and the gateway takes no retry pause or patience round that would end
 // past it, so the test is told the error rather than running out of time
-// (plugins#827). Like every X-Magpie- header it goes no further.
-const WaitHeader = "X-Magpie-Wait"
+// (plugins#827). Like every X-Sparrow- header it goes no further.
+const WaitHeader = "X-Sparrow-Wait"
 
 // SessionToPluginHeader, SubagentToPluginHeader, and
 // ParentSubagentToPluginHeader tell a plugin's fetch the session the
 // agent named (sessionOf: Claude Code's x-claude-code-session-id and the
 // rest; for an OpenCode 1 subagent that names no separate root session,
 // its x-opencode-parent-session-id unless the caller set
-// X-Magpie-Session), the subagent the request is of (Claude Code's
+// X-Sparrow-Session), the subagent the request is of (Claude Code's
 // x-claude-code-agent-id, Codex's spawn thread id for collab_spawn /
 // thread_spawn / agent_job, or OpenCode's x-opencode-session-id when
 // x-opencode-parent-session-id is set), and, for a nested subagent, the
@@ -86,15 +86,15 @@ const WaitHeader = "X-Magpie-Wait"
 // SubagentToPluginHeader is left off. The plugin host takes them off
 // whatever the plugin sends on, as it does the ones above.
 const (
-	SessionToPluginHeader        = "X-Magpie-Session"
-	SubagentToPluginHeader       = "X-Magpie-Subagent"
-	ParentSubagentToPluginHeader = "X-Magpie-Parent-Subagent"
+	SessionToPluginHeader        = "X-Sparrow-Session"
+	SubagentToPluginHeader       = "X-Sparrow-Subagent"
+	ParentSubagentToPluginHeader = "X-Sparrow-Parent-Subagent"
 )
 
 // CallerAgentHeader, CallerNameHeader and CallerViaHeader tell a plugin's
 // fetch the agent the request came from, as the gateway records it: its
 // id (claude), the name people know it by (Claude Code), and, for a
-// request another magpie passed on (a Remote magpie provider there), the
+// request another magpie passed on (a Remote sparrow provider there), the
 // computers it came through, the agent's first, comma-separated. Each
 // value, and each computer, is percent-encoded UTF-8 (decodeURIComponent
 // reads it). A request from this computer has no via. A plugin on the
@@ -103,9 +103,9 @@ const (
 // them to chat.headers as input.caller too, and takes them off whatever
 // the plugin sends on, as it does the ones above.
 const (
-	CallerAgentHeader = "X-Magpie-Caller-Agent"
-	CallerNameHeader  = "X-Magpie-Caller-Name"
-	CallerViaHeader   = "X-Magpie-Caller-Via"
+	CallerAgentHeader = "X-Sparrow-Caller-Agent"
+	CallerNameHeader  = "X-Sparrow-Caller-Name"
+	CallerViaHeader   = "X-Sparrow-Caller-Via"
 )
 
 // CallerElsewhereHeader, "1", tells a plugin's fetch that the agent the
@@ -114,7 +114,7 @@ const (
 // plugin reads here is then not the agent's. Left off for an agent here.
 // The plugin host takes it off whatever the plugin sends on, as it does
 // the ones above.
-const CallerElsewhereHeader = "X-Magpie-Caller-Elsewhere"
+const CallerElsewhereHeader = "X-Sparrow-Caller-Elsewhere"
 
 // CallerAPIHeader tells a plugin's fetch the API the agent itself speaks to
 // magpie, a Protocol ("chat", "responses", "anthropic" or "gemini"): the
@@ -125,7 +125,7 @@ const CallerElsewhereHeader = "X-Magpie-Caller-Elsewhere"
 // plugins#2685). Always sent, so a plugin that finds none is run by another
 // host or an older magpie. The plugin host takes it off whatever the plugin
 // sends on, as it does the ones above.
-const CallerAPIHeader = "X-Magpie-Caller-Api"
+const CallerAPIHeader = "X-Sparrow-Caller-Api"
 
 // warmPlugin starts p's plugin host and runs its account's loader, which
 // may renew the sign-in, under ctx and through the account's proxy: what
@@ -152,7 +152,7 @@ func PluginID(id string) string {
 	if PluginServes(id) {
 		return id
 	}
-	if slices.Contains(accountIDs, id) || Preset(id) != nil || id == "magpie" || id == autoID || id == strings.TrimSuffix(GroupPrefix, "/") || customIDs()[id] {
+	if slices.Contains(accountIDs, id) || Preset(id) != nil || id == "sparrow" || id == autoID || id == strings.TrimSuffix(GroupPrefix, "/") || customIDs()[id] {
 		return id + "-plugin"
 	}
 	return id
@@ -958,7 +958,7 @@ func (p *Provider) Origin(ctx context.Context) string {
 // EffortHeader is the header a plugin's fetch is told the request's
 // effort in: one of the efforts its model's variants named, or another the
 // client asked for (minimal, xhigh), for the plugin to pick its variant by.
-const EffortHeader = "X-Magpie-Effort"
+const EffortHeader = "X-Sparrow-Effort"
 
 type effortKey struct{}
 
@@ -1173,15 +1173,15 @@ func pluginRequestBase(pp plugin.Provider, m plugin.Model, loader string) string
 // the mark, as a built-in whose sign-in renewed took it off whatever the
 // request then met. Without it a 401 marks the account and a success
 // clears the mark.
-const SignInHeader = "X-Magpie-Sign-In"
+const SignInHeader = "X-Sparrow-Sign-In"
 
 // SentModelHeader is how a plugin says the model id it sent the vendor,
 // when it picks one magpie can't: Antigravity's plugin sends a family as
 // the variant of it the effort picks from the account's own list
 // (gemini-3.1-pro at high goes as gemini-3.1-pro-high). The gateway keeps
 // it as the try's and the ledger row's Wire, read from a plugin's answer
-// only; like every X-Magpie- header it never reaches the agent.
-const SentModelHeader = "X-Magpie-Sent-Model"
+// only; like every X-Sparrow- header it never reaches the agent.
+const SentModelHeader = "X-Sparrow-Sent-Model"
 
 // ShapeRefusedHeader, "1" on an error, is how a plugin says it turned the
 // request away over something it alone can't send on (agy-tui's link to
@@ -1191,9 +1191,9 @@ const SentModelHeader = "X-Magpie-Sent-Model"
 // that it can't read the request's shape (the gateway's shapeRefused),
 // and the plugin doesn't rest (mayne_wong on X: a group ended at agy-tui's
 // 400 while agy-cli, next in it, took the same request). Only a plugin is
-// taken at its word; like every X-Magpie- header it never reaches the
+// taken at its word; like every X-Sparrow- header it never reaches the
 // agent.
-const ShapeRefusedHeader = "X-Magpie-Shape-Refused"
+const ShapeRefusedHeader = "X-Sparrow-Shape-Refused"
 
 // ModelUnserved are how a vendor says the model isn't one it serves this
 // key, or this way — words another provider, or key, may not answer with
