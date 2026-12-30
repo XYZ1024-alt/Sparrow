@@ -2701,7 +2701,7 @@ function routingPage(part) {
   // is judged: a search API's key, or Codex's own sign-in, is in no list
   // and says no accountId.
   function asNow(w) {
-    if (day || !provsNow || w.provider === "magpie" || ownOf(w) !== w.provider) return w;
+    if (day || !provsNow || w.provider === "sparrow" || ownOf(w) !== w.provider) return w;
     const p = provsNow.get(w.provider);
     if (!p) return w.accountId || w.kind === "provider" ? null : w;
     if (w.accountId && w.kind !== "provider" && p.accounts.size && !p.accounts.has(w.accountId)) return null;
@@ -9668,10 +9668,10 @@ function routingPage(part) {
     return /\)[*+{]/.test(s) || 100 ** count(/[*+?{]/g) * 2 ** count(/\|/g) > 2e5;
   }
   // cleanPattern is a pattern as provider.CleanPattern keeps it: trimmed,
-  // a "magpie/" an agent lists the id under taken off
+  // a "sparrow/" an agent lists the id under taken off
   const cleanPattern = (p) => {
-    p = p.trim().replace(/^magpie\//, "");
-    return p.startsWith("free:") ? "free:" + p.slice(5).trim().replace(/^magpie\//, "") : p;
+    p = p.trim().replace(/^sparrow\//, "");
+    return p.startsWith("free:") ? "free:" + p.slice(5).trim().replace(/^sparrow\//, "") : p;
   };
   // what the gateway makes of a pattern (groups/patterns): its form as
   // kept, refused ("id" or "regexp"), or the models it matches now. JS's

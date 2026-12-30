@@ -57,6 +57,9 @@ func TestRelaunchRefusedPutsBack(t *testing.T) {
 	if !strings.Contains(err.Error(), "Smart App Control") {
 		t.Errorf("err doesn't say why: %v", err)
 	}
+	if !strings.Contains(err.Error(), DownloadPage()) || strings.Contains(err.Error(), "from  and") {
+		t.Errorf("err missing download URL: %v", err)
+	}
 	wantPutBack(t, exe, old)
 }
 
@@ -84,6 +87,9 @@ func TestRelaunchSilentPutsBack(t *testing.T) {
 		}
 		if !quits && !killed.Load() {
 			t.Error("the silent new version was left running")
+		}
+		if !strings.Contains(err.Error(), DownloadPage()) || strings.Contains(err.Error(), "from  and") {
+			t.Errorf("quits=%v: err missing download URL: %v", quits, err)
 		}
 		wantPutBack(t, exe, old)
 	}

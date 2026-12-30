@@ -248,8 +248,22 @@ func TestGitHubIsOnlyAFallback(t *testing.T) {
 }
 
 // A feed that names its files on the site gets their github.com address
-// too, so a network without the site downloads them from GitHub.
+// too, so a network without the site downloads them from GitHub. When Site
+// is unset, root-relative paths are left alone.
 func TestFeedFilesGetTheirGitHubAddress(t *testing.T) {
+	oldSite := Site
+	t.Cleanup(func() { Site = oldSite })
+
+	Site = ""
+	empty := &Release{Version: "0.1.4000", Assets: map[string]Asset{
+		"a": {URL: "/dl/v0.1.4000/a"},
+	}}
+	empty.githubAddresses()
+	if got := empty.Assets["a"].GitHub; got != "" {
+		t.Fatalf("empty Site rewrote root-relative URL: %q", got)
+	}
+
+	Site = "https://updates.example"
 	rel := &Release{Version: "0.1.4000", Assets: map[string]Asset{
 		"a": {URL: Site + "/dl/v0.1.4000/a"},
 		"b": {URL: "https://github.com/x/y/releases/download/v1/b"},

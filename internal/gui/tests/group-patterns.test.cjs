@@ -34,13 +34,13 @@ const words = {
 };
 // what the gateway makes of a pattern typed (groups/patterns, as Go reads
 // it): Go's syntax JS refuses ((?i) past the start) or reads otherwise
-// ([[:alpha:]]), an id after magpie/, and one JS takes but Go refuses
+// ([[:alpha:]]), an id after sparrow/, and one JS takes but Go refuses
 // (\1 with no group, an octal escape to JS). Any other gets no word,
 // and the editor's own reading stands.
 const said = {
   "re:or/(?i)B": { clean: "re:or/(?i)B", models: ["or/b"] },
   "re:or/[[:alpha:]]": { clean: "re:or/[[:alpha:]]", models: ["or/b"] },
-  "magpie/or/b*": { clean: "or/b*", models: ["or/b"] },
+  "sparrow/or/b*": { clean: "or/b*", models: ["or/b"] },
   "re:or/b\\1": { refused: "regexp", error: "reference to undefined group number 1", models: [] },
   // one that matches no whole provider/model id, with the one its writer
   // most likely meant (provider.PatternMeant: justforlxz on X)
@@ -151,7 +151,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       assert.deepEqual(await names(), ["claude-opus-5-5", "a:free", "c:free", "d-free"]);
       // the gateway's reading stands over the editor's own: Go's syntax
       // matches what the saved group will route to, kept as it keeps it
-      for (const p of ["re:or/(?i)B", "re:or/[[:alpha:]]", "magpie/or/b*"]) {
+      for (const p of ["re:or/(?i)B", "re:or/[[:alpha:]]", "sparrow/or/b*"]) {
         await pbox.locator("input").fill(p);
         await pbox.locator("button", { hasText: w.add }).click();
         const prow = pbox.locator(".fbrow", { has: page.locator("code", { hasText: exact(said[p].clean) }) });

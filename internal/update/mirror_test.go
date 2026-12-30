@@ -86,7 +86,7 @@ func TestUpdateThroughAMirror(t *testing.T) {
 	// what the mirror changed doesn't match the feed's checksum
 	os.Remove(path)
 	err = download(ctx, asset, path)
-	if err == nil || !strings.Contains(err.Error(), "does not match its checksum") || !strings.Contains(err.Error(), "mirror") {
+	if err == nil || !strings.Contains(err.Error(), "does not match its checksum") || !strings.Contains(err.Error(), "mirror") || strings.Contains(err.Error(), "from ;") {
 		t.Fatalf("a tampered file: %v", err)
 	}
 	if _, serr := os.Stat(path); !os.IsNotExist(serr) {

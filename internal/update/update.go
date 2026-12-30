@@ -44,7 +44,17 @@ import (
 )
 
 // Site is empty by default so builds do not phone home to upstream magpie's update host.
-const Site = ""
+// A var so tests may set a custom update site.
+var Site = ""
+
+// DownloadPage is where releases can be downloaded manually: Site when set,
+// otherwise this repository's GitHub Releases page.
+func DownloadPage() string {
+	if Site != "" {
+		return Site
+	}
+	return githubWeb + "/" + releaseRepo + "/releases"
+}
 
 var (
 	errUpdatesDisabled = errors.New("update feed disabled")
@@ -1798,7 +1808,11 @@ func fetch(ctx context.Context, a Asset, path string) error {
 	if !strings.EqualFold(fileHash(path), a.SHA256) {
 		err = fmt.Errorf("%s does not match its checksum", name)
 		if u != a.URL {
-			err = fmt.Errorf("%s from the mirror %s does not match its checksum from %s; not installed", name, mirror, Site)
+			if Site != "" {
+				err = fmt.Errorf("%s from the mirror %s does not match its checksum from %s; not installed", name, mirror, Site)
+			} else {
+				err = fmt.Errorf("%s from the mirror %s does not match its checksum; not installed", name, mirror)
+			}
 		}
 		return fail(err)
 	}
@@ -1869,6 +1883,9 @@ func StartBeside(exe string, window bool, view string) error {
 // github.com address, where download goes on when the site's can't be
 // reached; the hash it is checked against is the same.
 func (rel *Release) githubAddresses() {
+	if Site == "" {
+		return
+	}
 	for name, a := range rel.Assets {
 		if a.GitHub != "" || rel.Version == "" || !strings.HasPrefix(a.URL, Site+"/") {
 			continue

@@ -44,3 +44,37 @@ func TestUpdateAheadOfChannelSaysSo(t *testing.T) {
 		t.Fatalf("daily's own version: %v %q", err, out)
 	}
 }
+
+func TestUpdateFromSourceIncludesReleaseURL(t *testing.T) {
+	groupsHome(t)
+	var relURL string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		json.NewEncoder(w).Encode(update.Release{Version: "0.2.0", URL: relURL})
+	}))
+	defer srv.Close()
+	t.Setenv("SPARROW_UPDATE_FEED", srv.URL)
+	was := version
+	t.Cleanup(func() { version = was })
+	oldSite := update.Site
+	t.Cleanup(func() { update.Site = oldSite })
+	version = "0.1.0-3-g0bcb2cc"
+
+	update.Site = ""
+	relURL = "https://github.com/XYZ1024-alt/Sparrow/releases/tag/v0.2.0"
+	_, err := stdoutOf(t, func() error { return updateCmd([]string{"update"}) })
+	if err == nil || !strings.Contains(err.Error(), relURL) {
+		t.Fatalf("with release URL: %v", err)
+	}
+
+	relURL = ""
+	_, err = stdoutOf(t, func() error { return updateCmd([]string{"update"}) })
+	if err == nil || !strings.Contains(err.Error(), update.DownloadPage()) {
+		t.Fatalf("without release URL: %v", err)
+	}
+
+	update.Site = "https://updates.example"
+	_, err = stdoutOf(t, func() error { return updateCmd([]string{"update"}) })
+	if err == nil || !strings.Contains(err.Error(), update.Site) {
+		t.Fatalf("with custom Site: %v", err)
+	}
+}
