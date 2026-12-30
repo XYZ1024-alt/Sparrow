@@ -23,11 +23,19 @@ func TestUseForHidesNothingUntilPicked(t *testing.T) {
 }
 
 func TestUseForPicksShowTheirPages(t *testing.T) {
+	// direct page picks: routing and groups toggle independently
+	direct := settings.Settings{UseForChosen: true, UseFor: []string{"groups", "usage"}}
+	h, b := useForHidden(direct, nil)
+	wantDirect := []string{"routing", "gateway"}
+	if !slices.Equal(h, wantDirect) || len(b) != 0 {
+		t.Fatalf("direct hidden %v back %v, want hidden %v", h, b, wantDirect)
+	}
+	// legacy saved goal picks still map cleanly
 	s := settings.Settings{UseForChosen: true, UseFor: []string{"sub", "pool"}}
-	h, b := useForHidden(s, nil)
+	h, b = useForHidden(s, nil)
 	want := []string{"routing", "groups", "gateway"}
 	if !slices.Equal(h, want) || len(b) != 0 {
-		t.Fatalf("hidden %v back %v, want hidden %v", h, b, want)
+		t.Fatalf("legacy hidden %v back %v, want hidden %v", h, b, want)
 	}
 	// none picked: the base pages alone
 	h, _ = useForHidden(settings.Settings{UseForChosen: true}, nil)
@@ -125,17 +133,28 @@ func useForPost(t *testing.T, path, body string, code int) string {
 
 func TestUseForRoutes(t *testing.T) {
 	useForHome(t)
-	useForPost(t, "/api/usefor", `{"goals":["sub","nope"]}`, http.StatusBadRequest)
+	useForPost(t, "/api/usefor", `{"pages":["routing","nope"]}`, http.StatusBadRequest)
 	if settings.Load().UseForChosen {
 		t.Fatal("a bad pick was kept")
 	}
-	body := useForPost(t, "/api/usefor", `{"goals":["sub","route","sub"]}`, http.StatusOK)
-	if !strings.Contains(body, `"useForHidden":["gateway","usage"]`) {
+	// direct page picks: routing and groups are independent
+	body := useForPost(t, "/api/usefor", `{"pages":["routing","gateway","routing"]}`, http.StatusOK)
+	if !strings.Contains(body, `"useForHidden":["groups","usage"]`) {
 		t.Fatalf("the answer's hidden pages: %s", body)
 	}
 	s := settings.Load()
-	if !s.UseForChosen || !slices.Equal(s.UseFor, []string{"sub", "route"}) || !s.UseForHintOff {
+	if !s.UseForChosen || !slices.Equal(s.UseFor, []string{"routing", "gateway"}) || !s.UseForHintOff {
 		t.Fatalf("kept %+v", s)
+	}
+	// empty selection hides all optional pages
+	body = useForPost(t, "/api/usefor", `{"pages":[]}`, http.StatusOK)
+	if !strings.Contains(body, `"useForHidden":["routing","groups","gateway","usage"]`) {
+		t.Fatalf("empty pages: %s", body)
+	}
+	// legacy goals payload remains accepted
+	body = useForPost(t, "/api/usefor", `{"goals":["sub","route","sub"]}`, http.StatusOK)
+	if !strings.Contains(body, `"useForHidden":["gateway","usage"]`) {
+		t.Fatalf("legacy goals hidden pages: %s", body)
 	}
 	useForPost(t, "/api/usefor/show", `{"pages":["agents"]}`, http.StatusBadRequest)
 	useForPost(t, "/api/usefor/show", `{"pages":["usage","usage"]}`, http.StatusOK)
@@ -148,7 +167,7 @@ func TestUseForRoutes(t *testing.T) {
 		t.Fatalf("after a Settings save: %+v", s)
 	}
 	// a new pick starts the kept pages again
-	useForPost(t, "/api/usefor", `{"goals":["all"]}`, http.StatusOK)
+	useForPost(t, "/api/usefor", `{"pages":["all"]}`, http.StatusOK)
 	if s = settings.Load(); len(s.UseForShown) != 0 || !slices.Equal(s.UseFor, []string{"all"}) {
 		t.Fatalf("after Show everything: %+v", s)
 	}

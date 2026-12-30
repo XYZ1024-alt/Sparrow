@@ -9,20 +9,19 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
-// What the user does with magpie (the onboarding sheet, usefor.js):
-// each pick adds the pages it needs, and the pages no pick needs wait
-// under More features: at the sidebar's foot, at the end of the header's
-// tabs, in a phone's More. Agents, Providers, Plugins and Settings always
-// show. A pick changes which pages show and nothing else: the built-ins'
-// switches (plugins.yml) are never touched. A page whose built-in is in
-// use (pluginrt's InUse) when the user picks goes where the picks say:
-// leaving it out is the user's call, and it is a click away under More.
-// One that comes into use after the pick comes back by itself, and one
-// whose built-in the user turns on comes back with it (ShowBuiltinPages).
+// Sidebar page visibility (usefor.js): the user ticks which optional pages
+// stay in the sidebar; unticked pages wait under More features (at the
+// sidebar's foot, behind the dots at the end of the header's tabs, or in a
+// phone's More). Providers, Plugins and Settings always show. This changes
+// visibility only: built-in switches (plugins.yml) are never touched. A
+// page whose built-in is in use (pluginrt's InUse) when the user unticks it
+// stays hidden (UseForLeft); one that comes into use later comes back by
+// itself, and one whose built-in the user turns on comes back with it
+// (ShowBuiltinPages).
 
-// useForGoals are the picks, by id, and the pages each adds; "sub" (a
-// subscription already paid for) adds none, only a step to Get started
-var useForGoals = map[string][]string{
+// legacyUseForGoals maps older onboarding goal IDs kept in existing
+// settings.json files to the pages they kept visible.
+var legacyUseForGoals = map[string][]string{
 	"sub":   nil,
 	"pool":  {"usage"},
 	"route": {"routing", "groups"},
@@ -30,10 +29,10 @@ var useForGoals = map[string][]string{
 	"share": {"gateway"},
 }
 
-// useForAll is the pick of every page ("Show everything")
+// useForAll is the pick of every page ("Show every page")
 const useForAll = "all"
 
-// useForPages are the pages a pick can leave out, in the sidebar's order
+// useForPages are the optional pages the user can show or hide, in sidebar order
 var useForPages = []string{"routing", "groups", "gateway", "usage"}
 
 // useForKeeps are the pages a built-in in use keeps showing, by the
@@ -58,7 +57,11 @@ func useForHidden(s settings.Settings, list []builtinJSON) (hidden, back []strin
 	}
 	keep := map[string]bool{}
 	for _, g := range s.UseFor {
-		for _, p := range useForGoals[g] {
+		if slices.Contains(useForPages, g) {
+			keep[g] = true
+			continue
+		}
+		for _, p := range legacyUseForGoals[g] {
 			keep[p] = true
 		}
 	}
@@ -167,24 +170,30 @@ func ShowBuiltinPages(ids ...string) error {
 }
 
 func useForRoutes(mux *http.ServeMux) {
-	// the picks, from the sheet: what shows now, the pages brought back
-	// before started again
+	// the pages to keep visible, from the sheet: direct page IDs ("routing",
+	// "groups", "gateway", "usage"), "all", or legacy goal IDs for compatibility.
 	mux.HandleFunc("POST /api/usefor", func(rw http.ResponseWriter, r *http.Request) {
 		var in struct {
+			Pages []string `json:"pages"`
 			Goals []string `json:"goals"`
 		}
 		if err := json.NewDecoder(http.MaxBytesReader(rw, r.Body, 4<<10)).Decode(&in); err != nil {
 			http.Error(rw, err.Error(), http.StatusBadRequest)
 			return
 		}
-		goals := []string{}
-		for _, g := range in.Goals {
-			if _, ok := useForGoals[g]; !ok && g != useForAll {
-				http.Error(rw, "no such pick: "+g, http.StatusBadRequest)
+		raw := in.Pages
+		if raw == nil {
+			raw = in.Goals
+		}
+		picks := []string{}
+		for _, g := range raw {
+			_, legacy := legacyUseForGoals[g]
+			if !slices.Contains(useForPages, g) && !legacy && g != useForAll {
+				http.Error(rw, "no such page: "+g, http.StatusBadRequest)
 				return
 			}
-			if !slices.Contains(goals, g) {
-				goals = append(goals, g)
+			if !slices.Contains(picks, g) {
+				picks = append(picks, g)
 			}
 		}
 		s, err := settings.LoadChecked()
@@ -192,7 +201,7 @@ func useForRoutes(mux *http.ServeMux) {
 			fail(rw, err)
 			return
 		}
-		useForPick(&s, goals, builtinsState())
+		useForPick(&s, picks, builtinsState())
 		if err := settings.Save(s); err != nil {
 			fail(rw, err)
 			return
