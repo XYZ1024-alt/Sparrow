@@ -15,7 +15,7 @@ window.modelLimitsFill = function (at, m, p, changed) {
   const id = m.id;
   return [...[
     ["contexts", "Context window", m.listed || m.context, p.contexts, t("The window agents are told {id} takes; empty: the vendor's or models.dev's", { id }), (v) => t("Context window: {v} is not a length like 128k or 1m", { v })],
-    ["outputs", "Max output", m.listedOutput || m.output, p.outputs, t("The most a reply of {id} may hold, told to agents as their max tokens and kept to by magpie; empty: the vendor's or models.dev's", { id }), (v) => t("Max output: {v} is not a number of tokens like 32k", { v })],
+    ["outputs", "Max output", m.listedOutput || m.output, p.outputs, t("The most a reply of {id} may hold, told to agents as their max tokens and kept to by sparrow; empty: the vendor's or models.dev's", { id }), (v) => t("Max output: {v} is not a number of tokens like 32k", { v })],
   ].map(([k, label, listed, saved, tip, said]) => {
     const box = el("label", "msame mlimit");
     box.dataset.limit = k;
@@ -290,7 +290,7 @@ function modelNoteFill(at, m, changed) {
   const box = el("label", "msame mnote");
   const i = input(own() || "", t("Shown in Claude Desktop’s model menu"));
   i.maxLength = 160;
-  box.title = t("Shown under {id} in Claude Desktop’s model menu, before what magpie says of it, from Desktop’s next start; never sent to a model", { id });
+  box.title = t("Shown under {id} in Claude Desktop’s model menu, before what sparrow says of it, from Desktop’s next start; never sent to a model", { id });
   i.oninput = i.onchange = () => {
     const v = i.value.split(/\s+/).filter(Boolean).join(" "), x = prefs[id] = prefs[id] || {};
     if (v === (m.note || "")) delete x.note; else x.note = v;

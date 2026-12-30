@@ -92,12 +92,12 @@ func saveRemote(c remoteConf) error {
 func remoteAddr(raw string) (addr, key string, tailnet bool, err error) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
-		return "", "", false, errors.New("type the other magpie's address")
+		return "", "", false, errors.New("type the other sparrow's address")
 	}
 	raw = provider.WithScheme(raw, "https")
 	u, err := url.Parse(raw)
 	if err != nil || u.Host == "" || u.Hostname() == "" {
-		return "", "", false, fmt.Errorf("%q isn't an address such as https://magpie.example.com", raw)
+		return "", "", false, fmt.Errorf("%q isn't an address such as https://sparrow.example.com", raw)
 	}
 	if u.Scheme != "http" && u.Scheme != "https" {
 		return "", "", false, fmt.Errorf("the address is http:// or https://, not %s://", u.Scheme)
@@ -235,11 +235,11 @@ var remoteProbe = func(c remoteConf) error {
 	case resp.StatusCode == http.StatusSeeOther && remoteSignedIn(resp):
 		return nil
 	case resp.StatusCode == http.StatusUnauthorized:
-		return errors.New("that magpie turned the key away: use the key in the link it printed (SPARROW_WEB_KEY, or the k= in it)")
+		return errors.New("that sparrow turned the key away: use the key in the link it printed (SPARROW_WEB_KEY, or the k= in it)")
 	case resp.StatusCode == http.StatusForbidden:
-		return errors.New("that magpie doesn't let this computer in: add this computer's address to its allowed addresses")
+		return errors.New("that sparrow doesn't let this computer in: add this computer's address to its allowed addresses")
 	}
-	return fmt.Errorf("%s answered %s, not as a magpie page: check the address and port (magpie web's is 3430)", req.URL.Host, resp.Status)
+	return fmt.Errorf("%s answered %s, not as a sparrow page: check the address and port (sparrow web's is 3430)", req.URL.Host, resp.Status)
 }
 
 // remoteSignedIn: the answer sets magpie web's cookie.
@@ -303,7 +303,7 @@ func remoteRoutes(mux *http.ServeMux, w Windows) {
 			}
 		}
 		if key == "" {
-			fail(rw, errors.New("type that magpie's key: the k= in the link it printed, or its SPARROW_WEB_KEY"))
+			fail(rw, errors.New("type that sparrow's key: the k= in the link it printed, or its SPARROW_WEB_KEY"))
 			return
 		}
 		if err := CheckWebKey(key); err != nil {
@@ -312,7 +312,7 @@ func remoteRoutes(mux *http.ServeMux, w Windows) {
 		}
 		o, ok := w.(remoteOpener)
 		if !ok {
-			fail(rw, errors.New("only the app opens another magpie in a window"))
+			fail(rw, errors.New("only the app opens another sparrow in a window"))
 			return
 		}
 		c := remoteConf{URL: addr, Key: key}
@@ -325,7 +325,7 @@ func remoteRoutes(mux *http.ServeMux, w Windows) {
 			return
 		}
 		u, _ := url.Parse(addr)
-		o.OpenRemote(remoteLink(c), "magpie · "+u.Host)
+		o.OpenRemote(remoteLink(c), "sparrow · "+u.Host)
 		writeJSON(rw, remoteJSON{URL: c.URL, HasKey: true, Tailnet: tailnet})
 	})
 	mux.HandleFunc("POST /api/remote/forget", func(rw http.ResponseWriter, r *http.Request) {

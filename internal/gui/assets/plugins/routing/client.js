@@ -146,7 +146,7 @@ function routingPage(part) {
   logo.setAttribute("class", "rt-bird");
   logo.innerHTML = '<use href="#bird"/>';
   const hubSub = el("small"), chip = el("i");
-  hub.append(logo, el("b", "", "magpie"), hubSub, chip);
+    hub.append(logo, el("b", "", "sparrow"), hubSub, chip);
   const list = el("ol", "rt-accts");
   const listHold = { key: "", hs: [], t: 0, f: 0, on: false, ways: "", wayAt: 0, go: 0 }; // its room held (holdList)
   // the magpies fly over the nodes, the wires run under them
@@ -902,7 +902,7 @@ function routingPage(part) {
     "pace-drain": ["Before expiry, one by one", "Before expiry, one by one: the account with the most left per hour until it is lost is picked, as Use before expiry picks, and takes every request until it is used up or fails; then the next is picked the same way."],
     // the unit that goes round is the user's message (Wing8Aqua on X)
     rotate: ["In turn", "In turn: each message you send goes to the next account, round the list; the agent's tool calls for it stay on the same one. With Stays on Auto, a conversation on DeepSeek's API stays on one while DeepSeek still has it cached; with Stays on Session, a whole conversation stays on one instead."],
-    usage: ["Least used first", "Least used first: the account with the most of its allowance left goes first; a key by the tokens magpie sent it lately."],
+    usage: ["Least used first", "Least used first: the account with the most of its allowance left goes first; a key by the tokens sparrow sent it lately."],
     pace: ["Use before expiry", "Use before expiry: the account with the most left and the least time to use it goes first; one at 90% of its five hours goes last."],
     manual: ["Manual", "Manual: every request goes to the model picked on the group's card, over its own accounts or keys."],
     // a provider's keys or a subscription's accounts by weight (#841,
@@ -1150,7 +1150,7 @@ function routingPage(part) {
   // spendWhy is the whole of it, with when it goes on: a cap in all has no
   // renewal, so only raising it does
   const spendWhy = (x) => {
-    if (x.spendUnread) return t("{who} is left out: {why}.", { who: who(x), why: t(x.budget ? "magpie's usage can't be read right now, so the provider is held rather than spend past its budget" : "magpie's usage can't be read right now, so the key is held rather than spend past its cap") });
+    if (x.spendUnread) return t("{who} is left out: {why}.", { who: who(x), why: t(x.budget ? "sparrow's usage can't be read right now, so the provider is held rather than spend past its budget" : "sparrow's usage can't be read right now, so the key is held rather than spend past its cap") });
     const { flight } = spendSums(x), back = known0(x.capBack) ? at(x.capBack) - now() : 0;
     return [
       t(x.budget ? "{who} is left out: its provider's budget is used up ({used})." : "{who} is left out: the spend cap set on it is reached ({used}).", { who: who(x), used: spendUsed(x) }),
@@ -1269,7 +1269,7 @@ function routingPage(part) {
       // disabled till its credit renews, asked in the background
       case "suspended": return t("Its key answered before, so the vendor has most likely suspended it (an Azure subscription out of credit): checked in the background, back as soon as it answers");
       // the vendor says the account's plan doesn't have the model (planLacks)
-      case "plan": return t("Its plan doesn't include this model: it rests {d}, longer if refused again, or until magpie reads a changed plan", { d });
+      case "plan": return t("Its plan doesn't include this model: it rests {d}, longer if refused again, or until sparrow reads a changed plan", { d });
       case "backoff": return rest.why === "rate"
         ? t("It was rate limited again as soon as it was back ({n} times in a row): it rests {d}, longer each time until it answers", { n: rest.failures, d })
         : (rest.failures > 1
@@ -1336,10 +1336,10 @@ function routingPage(part) {
   // routing (masking it, or still reading it), or nothing took it
   function noneWhy(r) {
     if (!r.done) return r.phase === "redact"
-      ? t("magpie is masking this request before routing it (Settings › Privacy & Security), so who takes it isn't picked yet.")
+      ? t("sparrow is masking this request before routing it (Settings › Privacy & Security), so who takes it isn't picked yet.")
       : r.phase === "queue"
       ? t("This request waits for the turn before it on an account near its usage cap, so it goes out when that one is done.")
-      : t("magpie hasn't routed this request yet, so who takes it isn't picked yet.");
+      : t("sparrow hasn't routed this request yet, so who takes it isn't picked yet.");
     const held = capHeldSaid(r.capHeld, r.capHeld && who(r.capHeld));
     if (held) return held.long;
     if (r.error) return t("Nothing took this request: {error}", { error: r.error });
@@ -1664,7 +1664,7 @@ function routingPage(part) {
         : t("{model} is paused by rule {n} ({when}), so it is left out until that ends.", { model: p.member, n: p.rule, when }));
       // one with an amount: what the model had used of it, and when it is back
       if (p.after) out[out.length - 1] += " " + (p.after.unread
-        ? t("magpie's usage can't be read right now, so what it has used isn't known. It is looked at again within a minute.")
+        ? t("sparrow's usage can't be read right now, so what it has used isn't known. It is looked at again within a minute.")
         : t("It had used {n} tokens; {when}.", { n: countText(roughly((p.after.used || 0) + (p.after.flight || 0))), when: restWhen(p.after, at(r.time)) }));
       // a pause by folder (#1606) says the folder it read, or that none was said
       if (p.byFolder) out[out.length - 1] += " " + (p.folder ? t("The agent works in {folder}.", { folder: p.folder }) : t("The agent didn't say which folder it works in."));
@@ -1745,7 +1745,7 @@ function routingPage(part) {
       case "lead": return t("Put on {first}, where this session's {model} is: one session goes on one account.", { first: who(r.order[0]), model: a.leadModel || "" });
       case "compacted": return a.forked
         ? t("Put on {who}: the conversation this one came from was compacted into a plain-text summary there, so it goes on the same ChatGPT account.", { who: last })
-        : t("Kept on {who}: this conversation was compacted into a plain-text summary, so magpie doesn't move it to another ChatGPT account.", { who: last });
+        : t("Kept on {who}: this conversation was compacted into a plain-text summary, so sparrow doesn't move it to another ChatGPT account.", { who: last });
       case "strict": return a.main ? t("{who}, a fallback, answered this conversation last. The provider's own {first} is ready again, but Stays is Strict, which never moves a conversation, so it stays on the fallback; new conversations go to {first}.", { who: last, first: who(a.main) }) : null;
       case "new-turn": return routing === "rotate"
         ? t("Turn {n} begins: in turn, it goes to the one after {who}, which answered the last turn — {next}.", { n: a.turn, who: last, next: who(r.order[0]) })
@@ -1837,7 +1837,7 @@ function routingPage(part) {
     if (x.use && x.instead) return lead ? t("Rule {n} matches, but {use} has no account or key that can take this request, so a later matching rule puts {instead} first.", { n: x.n, use: x.use, instead: useName(r, x.instead) }) : null;
     if (lead) return null;
     if (x.use) return t("Rule {n} matches, but {use} has no account or key that can take this request, so the group's order stands.", { n: x.n, use: x.use });
-    if (x.waits) return t("This turn began before magpie saw it, so the rules wait for the next one.");
+    if (x.waits) return t("This turn began before sparrow saw it, so the rules wait for the next one.");
     if (x.held) return t("No rule matched as turn {turn} began, so the rules wait for the next one.", { turn: x.turn });
     return t("No rule matches turn {turn} (about {n} tokens{img}).", { turn: x.turn, n: tokens(x.tokens), img: x.images ? t(", with an image") : "" }) + dir;
   }
@@ -2221,7 +2221,7 @@ function routingPage(part) {
     add("magpie", "Classifier", tr.deciding || 0);
     if (!n) return out;
     add("magpie", "Waiting for a slot", tr.queued || 0);
-    add("magpie", "In magpie", n.own || 0);
+    add("magpie", "In sparrow", n.own || 0);
     add("net", "Requests before it", n.before || 0);
     // what's left of the pool's wait once a dial is out is a rounding
     if ((n.pool || 0) >= 1) add("net", "Waiting for a connection", n.pool);
@@ -2257,11 +2257,11 @@ function routingPage(part) {
     return t("Claude Code ran this request as claude -p") + (why ? ": " + t(why) : "");
   }
   const partTook = (p) => ms1(p.v) + (p.up > 0 ? " (" + speedText(p.up) + ")" : "");
-  const WHO = { magpie: "magpie {ms}", net: "network {ms}", vendor: "vendor {ms}" };
+  const WHO = { magpie: "sparrow {ms}", net: "network {ms}", vendor: "vendor {ms}" };
   // why a try that went out some other way has no split (gateway.sentBy)
   const SENT_BY = {
-    plugin: "Its plugin sent this request itself, so magpie can't split its time",
-    claude: "Claude Code sent this request itself, so magpie can't split its time",
+    plugin: "Its plugin sent this request itself, so sparrow can't split its time",
+    claude: "Claude Code sent this request itself, so sparrow can't split its time",
   };
   function timeSaid(tr) {
     const parts = timeParts(tr);
@@ -2312,17 +2312,17 @@ function routingPage(part) {
   const AG_CODEX = "Antigravity answers this 429 to Codex's own system prompt for GPT-5 models whatever quota is left, so it is not a quota and waiting won't help; a Codex chat begun on a GPT model keeps that prompt after a model switch or a fork, so start a new chat on this model";
   // what it adds to the same 429 for Hermes Agent's persona, today's or the
   // earlier one (antigravityHermesHint)
-  const AG_HERMES = "Antigravity answers this 429 to Hermes Agent's default persona (\"You are Hermes Agent, …\" in its SOUL.md), the current one and the earlier one alike, whatever quota is left, so it is not a quota and waiting won't help; magpie sends it as \"You're Hermes Agent, …\", which goes through, so start SOUL.md another way, or use another provider for these chats";
+  const AG_HERMES = "Antigravity answers this 429 to Hermes Agent's default persona (\"You are Hermes Agent, …\" in its SOUL.md), the current one and the earlier one alike, whatever quota is left, so it is not a quota and waiting won't help; sparrow sends it as \"You're Hermes Agent, …\", which goes through, so start SOUL.md another way, or use another provider for these chats";
   // ... for OpenCode's prompts (antigravityOpenCodeHint)
-  const AG_OPENCODE = "Antigravity answers this 429 to OpenCode's system prompt (\"You are OpenCode, …\") whatever quota is left, so it is not a quota and waiting won't help; magpie sends that line as \"You're OpenCode, …\", which goes through, so use another provider for these chats, or put one after Antigravity in a routing group";
+  const AG_OPENCODE = "Antigravity answers this 429 to OpenCode's system prompt (\"You are OpenCode, …\") whatever quota is left, so it is not a quota and waiting won't help; sparrow sends that line as \"You're OpenCode, …\", which goes through, so use another provider for these chats, or put one after Antigravity in a routing group";
   // ... for Codex's prompt for a model it has none of its own for
   // (antigravityCodexCLIHint)
-  const AG_CODEX_CLI = "Antigravity answers this 429 to Codex's prompt for a model it has none of its own for (\"You are a coding agent running in the Codex CLI\") whatever quota is left, so it is not a quota and waiting won't help; magpie sends that line as \"You're …\", which goes through, so use another provider for these chats, or put one after Antigravity in a routing group";
+  const AG_CODEX_CLI = "Antigravity answers this 429 to Codex's prompt for a model it has none of its own for (\"You are a coding agent running in the Codex CLI\") whatever quota is left, so it is not a quota and waiting won't help; sparrow sends that line as \"You're …\", which goes through, so use another provider for these chats, or put one after Antigravity in a routing group";
   // ... for pi's default prompt (antigravityPiHint)
-  const AG_PI = "Antigravity answers this 429 to pi's default system prompt (\"You are a coding assistant running inside pi\") whatever quota is left, so it is not a quota and waiting won't help; magpie sends that line as \"running within pi\", which goes through, so give pi a system prompt of your own (--system-prompt) or use another provider for these chats";
+  const AG_PI = "Antigravity answers this 429 to pi's default system prompt (\"You are a coding assistant running inside pi\") whatever quota is left, so it is not a quota and waiting won't help; sparrow sends that line as \"running within pi\", which goes through, so give pi a system prompt of your own (--system-prompt) or use another provider for these chats";
   // what it adds to the same 429 for oh-my-pi's RFC 2119 line
   // (antigravityRFCHint)
-  const AG_RFC = "Antigravity answers this 429 to the line \"RFC 2119 keywords: MUST, REQUIRED, SHOULD, RECOMMENDED, MAY, OPTIONAL.\" that starts oh-my-pi (omp)'s system prompt, and to any prompt that has it, whatever quota is left, so it is not a quota and waiting won't help; magpie sends that line as \"RFC 2119 key words: …\", which goes through, so this one came from a copy of it that was worded another way";
+  const AG_RFC = "Antigravity answers this 429 to the line \"RFC 2119 keywords: MUST, REQUIRED, SHOULD, RECOMMENDED, MAY, OPTIONAL.\" that starts oh-my-pi (omp)'s system prompt, and to any prompt that has it, whatever quota is left, so it is not a quota and waiting won't help; sparrow sends that line as \"RFC 2119 key words: …\", which goes through, so this one came from a copy of it that was worded another way";
   // what it adds to WorkBuddy's 403 11140 for an account it restricted
   // (provider.WBRestrictedHint, #1849)
   const WB_RESTRICTED = "WorkBuddy restricted this account for unusual activity; it stays out until WorkBuddy lifts that, which an appeal (Submit feedback in WorkBuddy) asks for";
@@ -2332,11 +2332,11 @@ function routingPage(part) {
   // what it adds to the Cline API's 401 for a ClinePass key it doesn't
   // take, whose own words tell the user to update Cline
   // (provider.ClineKeyHint)
-  const CLINE_KEY = "Cline didn't take this provider's API key: it is mistyped, deleted, or not a Cline API key. Its advice to update applies to Cline's own app, not to magpie; make a key at app.cline.bot under Settings › API Keys and paste it into this provider";
+  const CLINE_KEY = "Cline didn't take this provider's API key: it is mistyped, deleted, or not a Cline API key. Its advice to update applies to Cline's own app, not to sparrow; make a key at app.cline.bot under Settings › API Keys and paste it into this provider";
   // what it adds to a vendor's refusal of an account it suspended, its name
   // first (provider.SuspendedHint), and to xAI's of one its chat endpoint
   // isn't open to (provider.XAIDeniedHint)
-  const SUSPENDED = "{vendor} has suspended this account: it isn't asked again until you press Check again on it in magpie, and other accounts and providers are used meanwhile";
+  const SUSPENDED = "{vendor} has suspended this account: it isn't asked again until you press Check again on it in sparrow, and other accounts and providers are used meanwhile";
   const SUSPENDED_BY = new Map(["xAI", "Kiro", "AutoClaw"].map((vendor) => [SUSPENDED.replace("{vendor}", vendor), { vendor }]));
   const XAI_DENIED = "xAI turns this account away from its chat API whatever is asked, so it rests, and other accounts and providers are used meanwhile";
   const HINTS = [...SUSPENDED_BY.keys(), XAI_DENIED, WB_REFUSED, BLOCKED, ZCODE_BLOCKED, AG_TURNED_AWAY, AG_CODEX, AG_HERMES, AG_OPENCODE, AG_CODEX_CLI, AG_PI, AG_RFC, WB_RESTRICTED, COPILOT_TOS, CLINE_KEY];
@@ -2384,8 +2384,8 @@ function routingPage(part) {
       return t("{agent} canceled the request while {who} was answering: nobody failed, so nobody rests and nobody else is asked.", { who: name, agent });
     if (tr.fail === "auth")
       return next
-        ? t("{who} could not authenticate. Sign in again in magpie; this login is not retried. The request went to {next}.", { who: name, next: nw ? who(nw) : t("the next") })
-        : t("{who} could not authenticate. Sign in again in magpie; this login is not retried. No other account could answer.", { who: name });
+        ? t("{who} could not authenticate. Sign in again in sparrow; this login is not retried. The request went to {next}.", { who: name, next: nw ? who(nw) : t("the next") })
+        : t("{who} could not authenticate. Sign in again in sparrow; this login is not retried. No other account could answer.", { who: name });
     if (tr.fail === "foreign")
       return t("{who} couldn't read the reasoning another account wrote earlier in this conversation, so it is asked again without it, before any of the reply reaches {agent}.", { who: name, agent });
     if (tr.fail === "floor")
@@ -2437,20 +2437,20 @@ function routingPage(part) {
         : t("{who} got no reply: the connection to its host broke or couldn't be made, and nobody left goes another way: {agent} gets the error. Nothing is wrong with {who}'s account, so it doesn't rest. Check the network or proxy to that host.", { who: name, agent });
     if (tr.fail === "proxy")
       return r.tries[i + 1]
-        ? t("{who}: the proxy magpie goes through didn't take the connection, so the request never reached the vendor and goes on to the next. Nothing is wrong with {who}, so it doesn't rest: once the proxy is up it is asked first again.", { who: name })
-        : t("{who}: the proxy magpie goes through didn't take the connection, so the request never reached the vendor, and nobody is left to try: {agent} gets the error. Start the proxy, or change it in Settings.", { who: name, agent });
+        ? t("{who}: the proxy sparrow goes through didn't take the connection, so the request never reached the vendor and goes on to the next. Nothing is wrong with {who}, so it doesn't rest: once the proxy is up it is asked first again.", { who: name })
+        : t("{who}: the proxy sparrow goes through didn't take the connection, so the request never reached the vendor, and nobody is left to try: {agent} gets the error. Start the proxy, or change it in Settings.", { who: name, agent });
     if (tr.fail === "local_capacity")
       return r.tries[i + 1]
-        ? t("{who}: magpie's local plugin host had no free call slot, so the request never reached the vendor and moves to a non-plugin candidate. Nothing is wrong with {who}, so it doesn't rest.", { who: name })
-        : t("{who}: magpie's local plugin host had no free call slot, so the request never reached the vendor, and {agent} gets the local capacity error. Nothing is wrong with {who}, so it doesn't rest.", { who: name, agent });
+        ? t("{who}: sparrow's local plugin host had no free call slot, so the request never reached the vendor and moves to a non-plugin candidate. Nothing is wrong with {who}, so it doesn't rest.", { who: name })
+        : t("{who}: sparrow's local plugin host had no free call slot, so the request never reached the vendor, and {agent} gets the local capacity error. Nothing is wrong with {who}, so it doesn't rest.", { who: name, agent });
     if (tr.fail === "plugin_unsafe")
       return r.tries[i + 1]
-        ? t("{who}: a message sent to the installed version of its plugin can run commands on this computer, so magpie didn't send the request, and it moves to the next candidate. Nothing is wrong with {who}, so it doesn't rest.", { who: name })
-        : t("{who}: a message sent to the installed version of its plugin can run commands on this computer, so magpie didn't send the request, and {agent} gets the error. Update the plugin on the Plugins page if magpie hasn't yet. Nothing is wrong with {who}, so it doesn't rest.", { who: name, agent });
+        ? t("{who}: a message sent to the installed version of its plugin can run commands on this computer, so sparrow didn't send the request, and it moves to the next candidate. Nothing is wrong with {who}, so it doesn't rest.", { who: name })
+        : t("{who}: a message sent to the installed version of its plugin can run commands on this computer, so sparrow didn't send the request, and {agent} gets the error. Update the plugin on the Plugins page if sparrow hasn't yet. Nothing is wrong with {who}, so it doesn't rest.", { who: name, agent });
     if (tr.fail === "plugin_runtime")
       return r.tries[i + 1]
-        ? t("{who}: Bun, which magpie's plugins run on, isn't on this computer yet, so the request never reached the vendor and moves to a non-plugin candidate. Nothing is wrong with {who}, so it doesn't rest.", { who: name })
-        : t("{who}: Bun, which magpie's plugins run on, isn't on this computer yet, so the request never reached the vendor, and {agent} gets the error. magpie downloads it by itself. Nothing is wrong with {who}, so it doesn't rest.", { who: name, agent });
+        ? t("{who}: Bun, which sparrow's plugins run on, isn't on this computer yet, so the request never reached the vendor and moves to a non-plugin candidate. Nothing is wrong with {who}, so it doesn't rest.", { who: name })
+        : t("{who}: Bun, which sparrow's plugins run on, isn't on this computer yet, so the request never reached the vendor, and {agent} gets the error. sparrow downloads it by itself. Nothing is wrong with {who}, so it doesn't rest.", { who: name, agent });
     // the agent left while magpie waited to ask again (#1894): the
     // story ends there, not on a retry that never came
     if (tr.gone)
@@ -5400,9 +5400,9 @@ function routingPage(part) {
       // off (wangb on Discord). In gateway mode the requests are other
       // people's, and nothing asks to keep more of them (TuChuan9527 on X)
       bodies.replaceChildren(el("p", "rt-bodies-gone", providers?.gateway?.archive?.on
-        ? t("magpie keeps the request and response of only the last 40 requests, until it quits. Request archive is on, but this request isn't in it: it was made while the archive was off, or it couldn't be saved.")
-        : gatewayMode ? t("magpie keeps the request and response of only the last 40 requests, until it quits.")
-          : t("magpie keeps the request and response of only the last 40 requests, until it quits. To keep every request's, turn on Request archive at the top of Usage › Requests.")));
+        ? t("sparrow keeps the request and response of only the last 40 requests, until it quits. Request archive is on, but this request isn't in it: it was made while the archive was off, or it couldn't be saved.")
+        : gatewayMode ? t("sparrow keeps the request and response of only the last 40 requests, until it quits.")
+          : t("sparrow keeps the request and response of only the last 40 requests, until it quits. To keep every request's, turn on Request archive at the top of Usage › Requests.")));
       return;
     }
     // Show request content off (llxth1 on X): no bodies, the headers kept
@@ -5686,7 +5686,7 @@ function routingPage(part) {
     if (tagKind(r)) items.push([kindWhy(r), "aside kind"]);
     else if (r.subagent) items.push([subagentWhy(r), "aside"]);
     if (movedSays(r)) items.push([movedWhy(r), tagKind(r) ? "aside" : "aside stood"]);
-    if (r.subagentEffort) items.push([t("The subagent effort set in magpie is {effort}; the model's supported levels and a routing group's fixed member effort still apply.", { effort: t(r.subagentEffort) }), "aside"]);
+    if (r.subagentEffort) items.push([t("The subagent effort set in sparrow is {effort}; the model's supported levels and a routing group's fixed member effort still apply.", { effort: t(r.subagentEffort) }), "aside"]);
     if (r.sealedTask) items.push([t(r.group
       ? "This subagent task is encrypted. Only ChatGPT accounts can read it; other providers (such as Claude) are excluded regardless of quota."
       : "This subagent task is encrypted. Only ChatGPT accounts can read it."), "aside"]);
@@ -5747,7 +5747,7 @@ function routingPage(part) {
     // held it saved to a report (the app's log goes only to stderr, which
     // its user can't reach): its line copies it. Its name rides as the
     // line's model, so another held request's line is drawn anew.
-    if (r.done && r.held) items.push([t("magpie saved a report of where it held this request. If it keeps happening, send the report with yours."), "aside held", { model: r.held }]);
+    if (r.done && r.held) items.push([t("sparrow saved a report of where it held this request. If it keeps happening, send the report with yours."), "aside held", { model: r.held }]);
     // a line's long list folded; the group's line says which one answered
     const by = r.group && [...r.tries].reverse().find((tr) => tr.done && tryOk(tr)), one = by && tried(r, by);
     const folds = items.map(([s, c], i) => {
@@ -5861,11 +5861,11 @@ function routingPage(part) {
     if (!r.tries?.length) out.push(el("li", "aside", t("Nothing was tried there")));
     return out;
   }
-  const thereErr = (e) => /^the remote magpie no longer has/.test(e) ? t("That magpie no longer has this request's routing, or is too old to tell it")
+  const thereErr = (e) => /^the remote magpie no longer has/.test(e) ? t("That sparrow no longer has this request's routing, or is too old to tell it")
     : /^the gateway key this request was sent with/.test(e) ? t("The gateway key this request went with is no longer in this provider")
-    : /^remote magpie isn't shared/.test(e) ? t("That computer's magpie isn't shared — turn on Settings › Network and sharing › Share on local network there")
-    : /^remote magpie didn't take this key/.test(e) ? t("That computer's magpie didn't take this key — use one of its gateway keys in this provider")
-    : /^couldn't reach the remote magpie/.test(e) ? t("Couldn't reach that computer's magpie — check that it is running and its address")
+    : /^remote magpie isn't shared/.test(e) ? t("That computer's sparrow isn't shared — turn on Settings › Network and sharing › Share on local network there")
+    : /^remote magpie didn't take this key/.test(e) ? t("That computer's sparrow didn't take this key — use one of its gateway keys in this provider")
+    : /^couldn't reach the remote magpie/.test(e) ? t("Couldn't reach that computer's sparrow — check that it is running and its address")
     : t("Couldn't read the routing there: {error}", { error: e });
 
   // fallbackWanted is the provider a request ended on, when it ended on
@@ -6008,10 +6008,10 @@ function routingPage(part) {
     // set to follow the lead (cleverpigo on X): To is the lead's model
     if (r.subagent.lead) return r.subagent.kept
       ? t("{agent} requested a subagent on {model} and it stayed there: its subagents follow their lead, on {to}, but {why}.", said)
-      : t("{agent} requested a subagent on {model}; magpie put it on {to}, the model its lead is on.", said);
+      : t("{agent} requested a subagent on {model}; sparrow put it on {to}, the model its lead is on.", said);
     return r.subagent.kept
       ? t("{agent} requested a subagent on {model} and it stayed there: its subagents are set to {to}, but {why}.", said)
-      : t("{agent} requested a subagent on {model}; magpie put it on {to}, the model set for its subagents.", said);
+      : t("{agent} requested a subagent on {model}; sparrow put it on {to}, the model set for its subagents.", said);
   }
   // a request a stand-in of magpie's put on another model than it named
   // (Route.Moved): why, on its row's tag, its title and its story. Neo on
@@ -6024,27 +6024,27 @@ function routingPage(part) {
   function movedWhy(r) {
     const agent = agentName(r.agent), v = { agent, model: r.model, to: r.moved.to };
     switch (r.moved.why) {
-      case "desktop-title": return t("{agent} picked {model} by itself for a short request without tools, such as a chat's title; magpie served it on {to}, the model of its latest chat turn, so it stays with the provider the chat is on.", v);
-      case "desktop-title-first": return t("{agent} picked {model} by itself for a short request without tools, such as a chat's title; magpie served it on {to}, the first model it lists, as it has had no chat turn yet.", v);
-      case "desktop-gone": return t("{agent} asked for {model}, which magpie doesn't serve; magpie served it on {to}, the model of its latest chat turn.", v);
-      case "desktop-gone-first": return t("{agent} asked for {model}, which magpie doesn't serve; magpie served it on {to}, the first model it lists.", v);
-      case "desktop-tier": return t("Claude Code in {agent} asked for {model}, its own id for a Claude tier; magpie served it on {to}, the model picked for that tier.", v);
-      case "desktop-search": return t("Claude Code in {agent} asked for {model} for WebSearch; magpie served it on {to}, the model picked for haiku.", v);
-      case "desktop-beside": return t("Claude Code in {agent} asked for {model} for a call of its own; magpie served it on {to}, that tier's model on the provider the chat is on.", v);
-      case "desktop-aside": return t("Claude Code in {agent} asked for {model} for a call of its own; magpie served it on {to}, the chat's model, so it stays with the provider the chat is on.", v);
-      case "t3-thread": return t("{agent} in T3 Code made a call of its own for a thread; magpie served it on {to}, the thread's model, so it stays with the provider the thread is on.", v);
-      case "classifier": return t("{agent}'s auto mode classifier asked for {model}; magpie served it on {to}, the model /model moved its tier to.", v);
-      case "claude-tier": return t("{agent} asked for {model} by Claude's full id; magpie served it on {to}, the model set for that tier.", v);
-      case "stand-in": return t("{agent} asked for {model}, which magpie doesn't serve; magpie served it on {to}, the model its config names.", v);
-      case "codex-turn": return t("{agent} asked for {model} for a call of its own, which magpie doesn't serve; magpie served it on {to}, the model its last turn was answered on.", v);
-      case "codex-follow": return t("{agent} asked for {model}, one of its own default models, for its memories, and its config names no model for them; magpie served it on {to}, the model of its conversation.", v);
-      case "codex-small": return t("{agent} asked for {model}, which no provider of its conversation serves; magpie served it on {to}, the stand-in set for Codex’s small model.", v);
-      case "codex-suggestions": return t("{agent} asked for {model} to suggest prompts for its home page; magpie served it on {to}, the model set for Codex’s prompt suggestions.", v);
-      case "dsh-compact": case "codex-compact": return t("{agent} asked for {model} to compact its conversation; magpie served it on {to}, the model set for its compaction.", v);
-      case "dsh-compact-rested": return t("{agent} asked for {model} to compact its conversation, and its provider is out of its limit; magpie served it on {to}, the same model from another provider.", v);
-      case "dsh-compact-fits": return t("{agent} asked for {model} to compact its conversation, and its provider is out of its limit; magpie served it on {to}, a model of its list from another provider whose window holds the conversation.", v);
-      case "privacy": return t("Masking would have changed this request, so magpie sent it as written to {to}, the model set for that in Settings › Privacy & Security.", v);
-      default: return t("magpie served it on {to} in place of {model}.", v);
+      case "desktop-title": return t("{agent} picked {model} by itself for a short request without tools, such as a chat's title; sparrow served it on {to}, the model of its latest chat turn, so it stays with the provider the chat is on.", v);
+      case "desktop-title-first": return t("{agent} picked {model} by itself for a short request without tools, such as a chat's title; sparrow served it on {to}, the first model it lists, as it has had no chat turn yet.", v);
+      case "desktop-gone": return t("{agent} asked for {model}, which sparrow doesn't serve; sparrow served it on {to}, the model of its latest chat turn.", v);
+      case "desktop-gone-first": return t("{agent} asked for {model}, which sparrow doesn't serve; sparrow served it on {to}, the first model it lists.", v);
+      case "desktop-tier": return t("Claude Code in {agent} asked for {model}, its own id for a Claude tier; sparrow served it on {to}, the model picked for that tier.", v);
+      case "desktop-search": return t("Claude Code in {agent} asked for {model} for WebSearch; sparrow served it on {to}, the model picked for haiku.", v);
+      case "desktop-beside": return t("Claude Code in {agent} asked for {model} for a call of its own; sparrow served it on {to}, that tier's model on the provider the chat is on.", v);
+      case "desktop-aside": return t("Claude Code in {agent} asked for {model} for a call of its own; sparrow served it on {to}, the chat's model, so it stays with the provider the chat is on.", v);
+      case "t3-thread": return t("{agent} in T3 Code made a call of its own for a thread; sparrow served it on {to}, the thread's model, so it stays with the provider the thread is on.", v);
+      case "classifier": return t("{agent}'s auto mode classifier asked for {model}; sparrow served it on {to}, the model /model moved its tier to.", v);
+      case "claude-tier": return t("{agent} asked for {model} by Claude's full id; sparrow served it on {to}, the model set for that tier.", v);
+      case "stand-in": return t("{agent} asked for {model}, which sparrow doesn't serve; sparrow served it on {to}, the model its config names.", v);
+      case "codex-turn": return t("{agent} asked for {model} for a call of its own, which sparrow doesn't serve; sparrow served it on {to}, the model its last turn was answered on.", v);
+      case "codex-follow": return t("{agent} asked for {model}, one of its own default models, for its memories, and its config names no model for them; sparrow served it on {to}, the model of its conversation.", v);
+      case "codex-small": return t("{agent} asked for {model}, which no provider of its conversation serves; sparrow served it on {to}, the stand-in set for Codex’s small model.", v);
+      case "codex-suggestions": return t("{agent} asked for {model} to suggest prompts for its home page; sparrow served it on {to}, the model set for Codex’s prompt suggestions.", v);
+      case "dsh-compact": case "codex-compact": return t("{agent} asked for {model} to compact its conversation; sparrow served it on {to}, the model set for its compaction.", v);
+      case "dsh-compact-rested": return t("{agent} asked for {model} to compact its conversation, and its provider is out of its limit; sparrow served it on {to}, the same model from another provider.", v);
+      case "dsh-compact-fits": return t("{agent} asked for {model} to compact its conversation, and its provider is out of its limit; sparrow served it on {to}, a model of its list from another provider whose window holds the conversation.", v);
+      case "privacy": return t("Masking would have changed this request, so sparrow sent it as written to {to}, the model set for that in Settings › Privacy & Security.", v);
+      default: return t("sparrow served it on {to} in place of {model}.", v);
     }
   }
   function movedTag(r) {
@@ -6060,38 +6060,38 @@ function routingPage(part) {
     const agent = agentName(r.agent);
     if (purposeOf(tagKind(r)) === "kind:collab_spawn" && r.subagent) return subagentWhy(r);
     if (purposeOf(tagKind(r)) === "kind:collab_spawn") return r.group
-      ? t("{agent} requested a subagent; magpie selects its model within this routing group.", { agent })
+      ? t("{agent} requested a subagent; sparrow selects its model within this routing group.", { agent })
       : t("{agent} requested a subagent on {model}.", { agent, model: r.model });
     if (purposeOf(r.kind) === "kind:ambient_suggestions") return t("{agent} drafted the suggested prompts on its home page by itself, in the background, searching the project's files and connected apps, and checked them for safety. Not a turn of the conversation; Codex prompt suggestions, under Settings in Codex's row on the Agents page, picks its model, and Codex's Settings › Configuration › Homepage suggestions turns it off.", { agent });
     if (purposeOf(r.kind) === "kind:composer_predictions") return t("{agent} guessed your next message for its composer by itself, reading the whole conversation again. Not a turn of the conversation; Codex composer predictions, under Settings in Codex's row on the Agents page, picks its model, and Codex's Settings › General › Show predictions turns it off.", { agent });
     // Claude Desktop's check that magpie answers names its model itself
     // (cybercaius on Discord: "Desktop requested deepseek-flash" while
     // the chat was on another model)
-    if (r.kind === "connection_check") return t("{agent} checked that magpie answers, as it does when it starts and from its Test connection. It names this check's model itself, from the names in its model list ({model}), not the model chosen in the conversation, and only reads whether an answer comes back; magpie sends it to the model chosen in {agent}'s model menu, or to its first listed model when none is. Not a turn of the conversation.", { agent, model: r.model });
+    if (r.kind === "connection_check") return t("{agent} checked that sparrow answers, as it does when it starts and from its Test connection. It names this check's model itself, from the names in its model list ({model}), not the model chosen in the conversation, and only reads whether an answer comes back; sparrow sends it to the model chosen in {agent}'s model menu, or to its first listed model when none is. Not a turn of the conversation.", { agent, model: r.model });
     if (r.kind === "luna_reserve") return t("{agent} sent this turn on Luna Reserve, which it turns to once the plan's own allowance is used up; it picks the model itself.", { agent });
     // the searcher asked first failed or found nothing, and this one
     // searched in its place: say which and why, not just who searched
     // (Gearclickist on Discord: Grok picked, Codex's model searched)
     if (r.kind === "web_search" && r.for?.instead) {
       const f = r.for;
-      const whom = f.mcp ? t("{agent}'s call to magpie's web_search MCP tool", { agent: agentName(f.agent) })
+      const whom = f.mcp ? t("{agent}'s call to sparrow's web_search MCP tool", { agent: agentName(f.agent) })
         : f.model ? t("{agent}'s {model}", { agent: agentName(f.agent), model: f.model })
         : t("a model that can't search the web by itself");
       const why = f.notSearched ? t("it answered without searching the web, so its account or plan may not offer web search") : f.nothingFound ? t("its reply named no page it found") : f.why || t("it failed");
       return f.picked
-        ? t("{failed}, the searcher picked in Settings › Models › Web search, didn't search for {whom}: {why}. So magpie had {searcher}, the next searcher it can use, search in its place. Not a turn of the conversation.", { failed: f.instead, whom, why, searcher: r.model })
-        : t("{failed}, the searcher magpie picked, didn't search for {whom}: {why}. So magpie had {searcher}, the next searcher it can use, search in its place. Not a turn of the conversation.", { failed: f.instead, whom, why, searcher: r.model });
+        ? t("{failed}, the searcher picked in Settings › Models › Web search, didn't search for {whom}: {why}. So sparrow had {searcher}, the next searcher it can use, search in its place. Not a turn of the conversation.", { failed: f.instead, whom, why, searcher: r.model })
+        : t("{failed}, the searcher sparrow picked, didn't search for {whom}: {why}. So sparrow had {searcher}, the next searcher it can use, search in its place. Not a turn of the conversation.", { failed: f.instead, whom, why, searcher: r.model });
     }
     // the reader picked in Settings read a page for web_fetch or the chat
     // page's read_url (iwinux on Discord), in magpie's own fetch's place
     if (r.kind === "web_fetch") return r.for?.mcp
-      ? t("{agent} called magpie's web_fetch MCP tool: {reader}, picked under Read pages with in Settings › Models › Web search, read the page for it. Not a turn of the conversation.", { agent: agentName(r.for.agent), reader: r.model })
-      : t("{reader}, picked under Read pages with in Settings › Models › Web search, read a page for magpie. Not a turn of the conversation.", { reader: r.model });
+      ? t("{agent} called sparrow's web_fetch MCP tool: {reader}, picked under Read pages with in Settings › Models › Web search, read the page for it. Not a turn of the conversation.", { agent: agentName(r.for.agent), reader: r.model })
+      : t("{reader}, picked under Read pages with in Settings › Models › Web search, read a page for sparrow. Not a turn of the conversation.", { reader: r.model });
     // the agent called magpie's web search MCP server itself, for no model
-    if (r.kind === "web_search" && r.for?.mcp) return t("{agent} called magpie's web_search MCP tool: {searcher} searched for it. Not a turn of the conversation.", { agent: agentName(r.for.agent), searcher: r.model });
+    if (r.kind === "web_search" && r.for?.mcp) return t("{agent} called sparrow's web_search MCP tool: {searcher} searched for it. Not a turn of the conversation.", { agent: agentName(r.for.agent), searcher: r.model });
     if (r.kind === "web_search") return r.for
-      ? t("magpie ran this web search for {agent}'s {model}, which can't search the web by itself: {searcher} searched, and {model} goes on answering once it has what was found. Not a turn of the conversation.", { agent: agentName(r.for.agent), model: r.for.model, searcher: r.model })
-      : t("magpie ran this web search for a model that can't search the web by itself: {searcher} searched, and that model goes on answering once it has what was found. Not a turn of the conversation.", { searcher: r.model });
+      ? t("sparrow ran this web search for {agent}'s {model}, which can't search the web by itself: {searcher} searched, and {model} goes on answering once it has what was found. Not a turn of the conversation.", { agent: agentName(r.for.agent), model: r.for.model, searcher: r.model })
+      : t("sparrow ran this web search for a model that can't search the web by itself: {searcher} searched, and that model goes on answering once it has what was found. Not a turn of the conversation.", { searcher: r.model });
     // why the model was counted as unable to see, and where the user says
     // otherwise or picks the describer (#1287: a DeepSeek model's images
     // went to Codex's GPT, and nothing said why or where to change it)
@@ -6102,26 +6102,26 @@ function routingPage(part) {
     // describer failing failed every turn with an image)
     if (r.kind === "vision" && r.for?.instead) {
       const f = r.for;
-      const whom = f.mcp ? t("{agent}'s call to magpie's analyze_image MCP tool", { agent: agentName(f.agent) })
+      const whom = f.mcp ? t("{agent}'s call to sparrow's analyze_image MCP tool", { agent: agentName(f.agent) })
         : f.model ? t("{agent}'s {model}", { agent: agentName(f.agent), model: f.model })
         : t("a model that can't see images");
       const why = f.why || t("it failed");
       return f.picked
-        ? t("{failed}, the Image recognition model picked in Settings › Models, couldn't describe an image for {whom}: {why}. So magpie had {describer}, the next model it can use that sees, describe it in its place. Not a turn of the conversation.", { failed: f.instead, whom, why, describer: r.model })
-        : t("{failed}, the model magpie picked to describe images, couldn't describe an image for {whom}: {why}. So magpie had {describer}, the next model it can use that sees, describe it in its place. Not a turn of the conversation.", { failed: f.instead, whom, why, describer: r.model });
+        ? t("{failed}, the Image recognition model picked in Settings › Models, couldn't describe an image for {whom}: {why}. So sparrow had {describer}, the next model it can use that sees, describe it in its place. Not a turn of the conversation.", { failed: f.instead, whom, why, describer: r.model })
+        : t("{failed}, the model sparrow picked to describe images, couldn't describe an image for {whom}: {why}. So sparrow had {describer}, the next model it can use that sees, describe it in its place. Not a turn of the conversation.", { failed: f.instead, whom, why, describer: r.model });
     }
     // the agent called magpie's image recognition MCP server itself
-    if (r.kind === "vision" && r.for?.mcp) return t("{agent} called magpie's analyze_image MCP tool: {describer} looked at the image for it. Not a turn of the conversation.", { agent: agentName(r.for.agent), describer: r.model });
-    if (r.kind === "vision" && r.for?.missing) return t("{picked}, the Image recognition model picked in Settings, isn't set up any more, so magpie had {describer}, its automatic choice, describe an image for {agent}'s {model} in its place. Pick another in Settings › Models › Image recognition. Not a turn of the conversation.", { picked: r.for.missing, agent: agentName(r.for.agent), model: r.for.model, describer: r.model });
-    if (r.kind === "vision" && r.for?.unknown) return t("magpie had {describer} describe an image for {agent}'s {model}: nothing magpie knows says {model} can see images, so it is counted as text-only and given the description in the image's place. If it does see them, tick “Accepts images” for it in its provider's models. Settings › Models › Image recognition picks the model that describes. Not a turn of the conversation.", { agent: agentName(r.for.agent), model: r.for.model, describer: r.model });
+    if (r.kind === "vision" && r.for?.mcp) return t("{agent} called sparrow's analyze_image MCP tool: {describer} looked at the image for it. Not a turn of the conversation.", { agent: agentName(r.for.agent), describer: r.model });
+    if (r.kind === "vision" && r.for?.missing) return t("{picked}, the Image recognition model picked in Settings, isn't set up any more, so sparrow had {describer}, its automatic choice, describe an image for {agent}'s {model} in its place. Pick another in Settings › Models › Image recognition. Not a turn of the conversation.", { picked: r.for.missing, agent: agentName(r.for.agent), model: r.for.model, describer: r.model });
+    if (r.kind === "vision" && r.for?.unknown) return t("sparrow had {describer} describe an image for {agent}'s {model}: nothing sparrow knows says {model} can see images, so it is counted as text-only and given the description in the image's place. If it does see them, tick “Accepts images” for it in its provider's models. Settings › Models › Image recognition picks the model that describes. Not a turn of the conversation.", { agent: agentName(r.for.agent), model: r.for.model, describer: r.model });
     if (r.kind === "vision") return r.for
-      ? t("magpie had {describer} describe an image for {agent}'s {model}, which its provider's list or its own setting says takes text only: {model} is given the description in the image's place. Settings › Models › Image recognition picks the model that describes. Not a turn of the conversation.", { agent: agentName(r.for.agent), model: r.for.model, describer: r.model })
-      : t("magpie had {describer} describe an image for a model that can't see images, which is given the description in the image's place. Not a turn of the conversation.", { describer: r.model });
+      ? t("sparrow had {describer} describe an image for {agent}'s {model}, which its provider's list or its own setting says takes text only: {model} is given the description in the image's place. Settings › Models › Image recognition picks the model that describes. Not a turn of the conversation.", { agent: agentName(r.for.agent), model: r.for.model, describer: r.model })
+      : t("sparrow had {describer} describe an image for a model that can't see images, which is given the description in the image's place. Not a turn of the conversation.", { describer: r.model });
     // magpie's own (a translation of the listings, a group drafted, a
     // routing group's classifier): it picks the model, not the agent, and
     // the row says where (freefcw on X found no setting for a translation)
     const own = window.ownAsk?.(r);
-    if (own?.where.length) return t("magpie made this call by itself, for {feature}. Not a turn of the conversation; {where} picks its model or turns it off.", { feature: own.name, where: own.where.join(" › ") });
+    if (own?.where.length) return t("sparrow made this call by itself, for {feature}. Not a turn of the conversation; {where} picks its model or turns it off.", { feature: own.name, where: own.where.join(" › ") });
     return t("{agent} made this call itself ({kind}), not as a turn of the conversation, and picks its model itself.", { agent, kind: kindName(r.kind) });
   }
 
@@ -6468,7 +6468,7 @@ function routingPage(part) {
         setText(x.dir, ags);
         if (x.dir.hidden) x.dir.hidden = false;
         x.name.title = g.r.callerKey ? t("Gateway key") + ": " + keyName(g.r) + "\n" + ags
-          : t("These requests came with no gateway key: from this computer, or from before magpie noted the key.") + "\n" + ags;
+          : t("These requests came with no gateway key: from this computer, or from before sparrow noted the key.") + "\n" + ags;
       } else {
       setText(x.name, g.key ? [agentName(g.r.agent), name || folder || groupSession(g.r)].filter(Boolean).join(" · ") : t("No session ID"));
       setText(x.dir, name && folder ? folder : "");
@@ -6563,8 +6563,8 @@ function routingPage(part) {
     hist.classList.toggle("solo", none);
     if (none) {
       const p = el("div", "empty-state");
-      p.append(el("b", "", purpose.length ? t("No requests match these filters.") : day ? t("Nothing on {day}", { day: dayName(day) }) : t("No requests since magpie started")),
-        t("Each request an agent sends through magpie shows up here: who answered it, why, and each try."));
+      p.append(el("b", "", purpose.length ? t("No requests match these filters.") : day ? t("Nothing on {day}", { day: dayName(day) }) : t("No requests since sparrow started")),
+        t("Each request an agent sends through sparrow shows up here: who answered it, why, and each try."));
       if (!day && days.length) p.append(" " + t("Earlier ones are kept by day, in the bar above."));
       reqs.replaceChildren(p);
       reqs.classList.remove("win");
@@ -8708,7 +8708,7 @@ function routingPage(part) {
     if (!shown()) return; // resume() empties it in sight, as sync
     offline("");
     what.replaceChildren(el("b", "", t(purpose.length || day ? "No requests match these filters." : "Waiting for a request")));
-    mode.textContent = t("Send one from any agent routed through magpie and it plays here as it happens: who routing put first and why, each try, and what each answered.");
+    mode.textContent = t("Send one from any agent routed through sparrow and it plays here as it happens: who routing put first and why, each try, and what each answered.");
     for (const a of agents.values()) a.wire.remove();
     agents.clear();
     const a = agentNode("");
@@ -8781,9 +8781,9 @@ function routingPage(part) {
         if (!mine) {
           const gw = providers?.gateway;
           offMsg = !gw?.running ? "The gateway isn't running, so nothing is routed."
-            : gw.window ? "Another magpie serves the gateway; its routing plays live in that magpie's window."
+            : gw.window ? "Another sparrow serves the gateway; its routing plays live in that sparrow's window."
             // magpie serve: its routing isn't shown anywhere
-            : "The gateway is served by a magpie without a window (magpie serve), so its routing can't be watched. Stop it and let this magpie serve the gateway to see routing live.";
+            : "The gateway is served by a sparrow without a window (sparrow serve), so its routing can't be watched. Stop it and let this sparrow serve the gateway to see routing live.";
           offline(pinned ? "" : t(offMsg));
           loaded = false;
           renderPanel();
@@ -9047,7 +9047,7 @@ function routingPage(part) {
     }
   };
   const gOffBox = el("div", "list rt-goffbox");
-  gOffBox.append(el("div", "rt-goffwhy", t("Routing groups are off in Plugins › Built-in: the groups magpie finds, one model several providers serve, still route, but your own can't be made or changed here.")), gOn);
+  gOffBox.append(el("div", "rt-goffwhy", t("Routing groups are off in Plugins › Built-in: the groups sparrow finds, one model several providers serve, still route, but your own can't be made or changed here.")), gOn);
   // on Routing then (groupsHome), under its requests, named as before 11-06
   gOff.append(el("div", "row-head", el("span", "label", t("Routing groups"))), gOffBox);
   // the settings that hold for every group, under the list (11-06)
@@ -9195,7 +9195,7 @@ function routingPage(part) {
   };
   const SINK_HINT = {
     "": "One rate limited while it still has quota rests as long as the vendor asks, then takes its place in the order again.",
-    sink: "One rate limited (429) while it still has quota goes to the back of the order, behind every one not rate limited since, and comes round again once those ahead of it are rate limited in turn — so the load goes round rather than back to the first each time. Out of quota, it rests as usual. Kept until magpie restarts.",
+    sink: "One rate limited (429) while it still has quota goes to the back of the order, behind every one not rate limited since, and comes round again once those ahead of it are rate limited in turn — so the load goes round rather than back to the first each time. Out of quota, it rests as usual. Kept until sparrow restarts.",
   };
   // in turn goes round already, and a manual group sends to one member
   // how long a group's member may take to its first token, as the default
@@ -9242,7 +9242,7 @@ function routingPage(part) {
     "pace-drain": MODES["pace-drain"][1],
     rotate: "In turn: each message you send goes to the next member's account or key, round the list; the agent's tool calls for it stay on the same one. A move costs some prompt cache, so with Stays on Auto a conversation on DeepSeek's API stays on one while DeepSeek still has it cached; with Stays on Session, a whole conversation stays on one instead.",
     usage: "Least used first: the account or key with the most of its allowance left goes first.",
-    pace: "Use before expiry: the account with the most left per hour until it is lost goes first — its week at its reset, or credits in it that expire sooner — so less of each member's allowance is lost; an account with five hours and no week (Claude Enterprise) by what its five hours have left per hour until they renew, so almost always first; a key by the tokens magpie sent it lately.",
+    pace: "Use before expiry: the account with the most left per hour until it is lost goes first — its week at its reset, or credits in it that expire sooner — so less of each member's allowance is lost; an account with five hours and no week (Claude Enterprise) by what its five hours have left per hour until they renew, so almost always first; a key by the tokens sparrow sent it lately.",
     weight: GROUP_WEIGHT,
     free: "Free first: the members whose model its vendor serves at no cost to the subscription's allowance or credits go first, then the rest — each whole, over its own accounts or keys as its provider routes them. The free ones are tried before any that spends, so nothing that costs nothing is left unused.",
     fast: "Speed first: the member that answered fastest lately goes first, by its time to the first token and how fast it writes, each of its accounts or keys weighed on its own; those within a tenth keep their listed order, and one not measured lately gets one request in five, so it is measured again.",
@@ -9619,7 +9619,7 @@ function routingPage(part) {
   // skipsChat: a member that makes images or videos in a group that chats
   // too, which a chat sent to the group passes over
   const skipsChat = (members, id, g) => !!makesOf(id, g) && members.some((x) => !subOf(x) && !makesOf(x, g) && !servesOf(x, g)) && !subOf(id);
-  const skipsChatWords = () => t("It makes images or videos and answers no chat, so a chat sent to this group goes on past it. magpie's image and video tools still use it");
+  const skipsChatWords = () => t("It makes images or videos and answers no chat, so a chat sent to this group goes on past it. sparrow's image and video tools still use it");
   const modelOf = (id) => {
     const ix = groupIndexOf(), exact = ix.models.get(id);
     if (exact) return exact;
@@ -9844,10 +9844,10 @@ function routingPage(part) {
   // notHere: a model no provider of the user's has
   const notHere = (id) => !subOf(id) && !modelOf(id) && !keptOf(id) && !offOf(id);
   const offShort = (i) => i.offWhy === "kept" ? t("only switching {agent}'s sign-in", { agent: i.keptTo })
-    : i.offWhy === "unready" ? t("setup isn't finished") : i.offWhy === "self" ? t("it is this same magpie") : t("switched off");
-  const offWords = (i) => i.offWhy === "kept" ? t("{name} only switches {agent}'s sign-in, so no request goes to it through magpie and the group skips it. To use it here, untick Only switch {agent}'s sign-in under its accounts in Providers", { name: i.name, agent: i.keptTo })
+    : i.offWhy === "unready" ? t("setup isn't finished") : i.offWhy === "self" ? t("it is this same sparrow") : t("switched off");
+  const offWords = (i) => i.offWhy === "kept" ? t("{name} only switches {agent}'s sign-in, so no request goes to it through sparrow and the group skips it. To use it here, untick Only switch {agent}'s sign-in under its accounts in Providers", { name: i.name, agent: i.keptTo })
     : i.offWhy === "unready" ? t("{name} isn't set up, so the group skips it: finish setting it up in Providers", { name: i.name })
-      : i.offWhy === "self" ? t("{name} is this magpie itself, so the group skips it: tick Use it anyway on it in Providers to send to it", { name: i.name })
+      : i.offWhy === "self" ? t("{name} is this sparrow itself, so the group skips it: tick Use it anyway on it in Providers to send to it", { name: i.name })
         : t("{name} is switched off: the group skips it until it is on again", { name: i.name });
   const memberIcon = (id) => { const s = subOf(id); return s ? stackIcon(groupIcons(s)) : icon((modelOf(id) || keptOf(id) || offOf(id))?.icon || "generic"); };
   // models of one provider that would read alike (several "DeepSeek-V4.1-Flash"
@@ -9983,7 +9983,7 @@ function routingPage(part) {
   // with none on, they are the list. And the ones magpie found, under both
   const gOffFold = groupFold("rt-gofffold", "magpie.routingOffOpen", (g) => !g.auto && listedOff(g),
     () => groups.groups.some((g) => !g.hidden && !g.auto && !listedOff(g)), () => t("Switched off"));
-  const gFoundFold = groupFold("rt-gfoundfold", "magpie.routingFoundOpen", (g) => !!g.auto, foundApart, () => t("Found by magpie"));
+  const gFoundFold = groupFold("rt-gfoundfold", "magpie.routingFoundOpen", (g) => !!g.auto, foundApart, () => t("Found by sparrow"));
   // unfoldFor: the line a group is under, unfolded to show it; not kept, as
   // the reader didn't unfold it
   const unfoldFor = (g) => { for (const f of [gOffFold, gFoundFold]) if (f.of(g)) f.open = true; };
@@ -10360,7 +10360,7 @@ function routingPage(part) {
   // the two paid magpie's calls isn't known, not that the balance did
   // (chen on Discord, v0.1.5987)
   function notCounted(q, w, rate) {
-    if (q.error) return t("magpie couldn't read its usage");
+    if (q.error) return t("sparrow couldn't read its usage");
     if (!w) return t("its vendor tells no share used");
     if (w.notReadSince) return t("not read since its window started again");
     if (rate && !(rate.perM > 0) && CREDIT_UNIT.test(String(w.unit || "").trim())) return t("too few calls here said what they cost to price its tokens ({calls} of {need})", { calls: rate.calls || 0, need: 3 }); // priceCalls in group_tokens.go
@@ -10368,23 +10368,23 @@ function routingPage(part) {
       short: t("its window starts again every few hours, too soon to reckon from"),
       few: t("too few readings of its share used to reckon from"),
       still: t("its share used has moved too little to reckon from"),
-      outside: t("too much of it was used outside magpie to reckon from"),
-      unsteady: t("its share used doesn't follow magpie's spend closely enough"),
-      unpriced: t("some of magpie's calls through it have no known price"),
-      none: t("magpie sent nothing through it in this window"),
-      balance: t("it has a balance beside its plan, so which of them paid for magpie's calls isn't known"),
+      outside: t("too much of it was used outside sparrow to reckon from"),
+      unsteady: t("its share used doesn't follow sparrow's spend closely enough"),
+      unpriced: t("some of sparrow's calls through it have no known price"),
+      none: t("sparrow sent nothing through it in this window"),
+      balance: t("it has a balance beside its plan, so which of them paid for sparrow's calls isn't known"),
     }[w.spendWhy];
     const holdsWhy = {
       low: t("under 5% used, too little to reckon from"),
       clock: t("its vendor tells no reset time"),
       span: t("its vendor doesn't tell how long its window runs"),
-      log: t("its window began before magpie's log"),
-      none: t("magpie sent nothing through it in this window"),
+      log: t("its window began before sparrow's log"),
+      none: t("sparrow sent nothing through it in this window"),
       credits: t("its calls may have been paid from credits"),
-      balance: t("it has a balance beside its plan, so which of them paid for magpie's calls isn't known"),
+      balance: t("it has a balance beside its plan, so which of them paid for sparrow's calls isn't known"),
     }[w.holdsWhy];
     if (spendWhy) return spendWhy;
-    return holdsWhy || (q.from ? t("its calls go through another magpie, whose log this one doesn't have")
+    return holdsWhy || (q.from ? t("its calls go through another sparrow, whose log this one doesn't have")
       : w.family ? t("its window counts only some models' calls")
       : w.pool ? t("the models sharing its window aren't known")
       : w.aside ? t("using its window up doesn't stop the account")
@@ -10522,9 +10522,9 @@ function routingPage(part) {
           // fall, and what a million of the group's tokens cost there
           const sp = p.ws.filter((w) => w.spend?.cost > 0).map((w) => w.spend);
           const whole = sp.reduce((a, x) => a + x.cost, 0);
-          lines.push("   " + t(sp.every((x) => x.sure === "measured") ? "≈ {cost} a window at API prices: what magpie spent through it until it ran out"
-            : sp.some((x) => x.sure === "medium") ? "≈ {cost} a window at API prices, a rough fit of magpie's spend through it against its share used"
-              : "≈ {cost} a window at API prices, from magpie's spend through it against its share used", { cost: usd(whole) }));
+          lines.push("   " + t(sp.every((x) => x.sure === "measured") ? "≈ {cost} a window at API prices: what sparrow spent through it until it ran out"
+            : sp.some((x) => x.sure === "medium") ? "≈ {cost} a window at API prices, a rough fit of sparrow's spend through it against its share used"
+              : "≈ {cost} a window at API prices, from sparrow's spend through it against its share used", { cost: usd(whole) }));
           // groupRate.average: none of the group's models priced on this
           // provider, so the price is every call's here together (chen)
           lines.push("   " + (p.cost?.perM > 0 ? t(p.cost.average ? "at ≈ {n} per 1M tokens, what every call here cost together at API prices, as no call of {models} was priced here ({calls} calls)"
@@ -10539,13 +10539,13 @@ function routingPage(part) {
           const counted = p.ws.filter((w) => w.spend?.cost > 0 && w.limit > 0);
           if (counted.length) {
             const limit = counted.reduce((a, w) => a + w.limit, 0), left = counted.reduce((a, w) => a + Math.max(0, w.limit - Math.max(0, w.amount || 0)), 0);
-            lines.push("   " + t("{count} left by its vendor's own count. The dollars are magpie's calls at API prices, not a price of its credits.",
+            lines.push("   " + t("{count} left by its vendor's own count. The dollars are sparrow's calls at API prices, not a price of its credits.",
               { count: (countFormat.format(left) + " / " + countFormat.format(limit) + (counted[0].unit ? " " + t(counted[0].unit) : "")).trim() }));
           }
         }
         if (p.lapse) lines.push("   " + t("at least {n} of the tokens left run out before it starts again, the first {when}", { n: fmtN(p.lapse), when: resetClock(new Date(p.lapseAt)) }));
         if (p.how.has("holds")) {
-          lines.push("   " + t("from the tokens magpie sent through it over the share used: use outside magpie makes it low"));
+          lines.push("   " + t("from the tokens sparrow sent through it over the share used: use outside sparrow makes it low"));
           const hs = p.ws.filter((w) => !(w.spend?.cost > 0) && w.holds?.tokens > 0).map((w) => w.holds), calls = hs.reduce((a, x) => a + (x.routed?.calls || 0), 0);
           if (calls > 0 && sinceText(hs)) lines.push("   " + t(calls === 1 ? "from 1 call since {when}" : "from {n} calls since {when}", { n: calls, when: sinceText(hs) }));
         }
@@ -10867,7 +10867,7 @@ function routingPage(part) {
         acts.push(gal);
         const imp = el("button", "text rt-gimportbtn", t("Import"));
         imp.type = "button";
-        imp.title = t("Add a routing group someone shared from their magpie");
+        imp.title = t("Add a routing group someone shared from their sparrow");
         imp.setAttribute("aria-expanded", gImport ? "true" : "false");
         imp.onclick = (e) => gImport ? closeImport() : openImport().then(() => gImport && gReveal(e));
         acts.push(imp);
@@ -10876,7 +10876,7 @@ function routingPage(part) {
         smart.type = "button";
         smart.dataset.feature = "groups";
         smart.append(svg(SPARK, 13, 1.4), el("span", "", t("Smart create")));
-        smart.title = t("Say what you want and magpie drafts the group from your models");
+        smart.title = t("Say what you want and sparrow drafts the group from your models");
         smart.setAttribute("aria-label", t("Smart create"));
         smart.setAttribute("aria-expanded", gSmart && !gSmart.of ? "true" : "false");
         smart.onclick = (e) => gSmart && !gSmart.of ? closeSmart() : openSmart().then(() => gSmart && gReveal(e));
@@ -10942,7 +10942,7 @@ function routingPage(part) {
       b.type = "button";
       b.setAttribute("aria-haspopup", "menu");
       b.append(el("span", "", t(hidden.length === 1 ? "1 found group removed" : "{n} found groups removed", { n: hidden.length })), svg(CHEV, 11, 1.6));
-      b.title = t("magpie doesn't make them again. Click to bring one back.");
+      b.title = t("sparrow doesn't make them again. Click to bring one back.");
       b.onclick = (e) => {
         e.stopPropagation();
         const again = agentMenu?.anchor === b;
@@ -11150,7 +11150,7 @@ function routingPage(part) {
   async function copyAsText(g, btn) {
     try {
       const st = await api("groups/share", { id: g.id });
-      await copy(st.shared, g.name, btn, t("{name} copied: paste it into Import on another magpie's Routing page", { name: g.name }));
+      await copy(st.shared, g.name, btn, t("{name} copied: paste it into Import on another sparrow's Routing page", { name: g.name }));
     } catch (e) { status(e.message, "err"); }
   }
   // shareSheet: Share… on a group's menu (earayu on X): the group at a
@@ -11183,7 +11183,7 @@ function routingPage(part) {
     by.maxLength = 40;
     by.value = from.author || "";
     by.placeholder = t("Anonymous");
-    const [ptk, pcb] = window.tick(t("List it on usemagpie.ai/groups"), !!from.public);
+    const [ptk, pcb] = window.tick(t("List it in the shared groups gallery"), !!from.public);
     // the note goes out for the first time: said before it does
     const says = field(t("Description"), about, g.note && mine?.description !== g.note && t("This is the group’s note. Once shared, anyone can read it."));
     const noted = says[1].querySelector(".hint");
@@ -11199,7 +11199,7 @@ function routingPage(part) {
     const out = el("pre", "rt-gshare-json");
     const asText = el("button", "text", t("Copy as text"));
     asText.type = "button";
-    asText.title = t("{name} as text to paste into another magpie: its models, routing and rules, no key", { name: g.name });
+    asText.title = t("{name} as text to paste into another sparrow: its models, routing and rules, no key", { name: g.name });
     asText.onclick = (e) => { e.stopPropagation(); copyAsText(g, null); };
     if (mine) {
       // off, a newer version from another computer is reviewed first
@@ -11219,7 +11219,7 @@ function routingPage(part) {
       };
       inner.append(atk);
     }
-    const goes = el("div", "hint expl", t("What goes to usemagpie.ai: no key or account, and a provider you added yourself is named custom."));
+    const goes = el("div", "hint expl", t("What is shared: no key or account, and a provider you added yourself is named custom."));
     inner.append(goes, out);
     const copies = el("div", "rt-gshare-copies");
     copies.append(asText);
@@ -11353,7 +11353,7 @@ function routingPage(part) {
   // macOS's share: an arrow up out of a tray, as a plugin's Share draws it
   // (pluginlink.js); OUT is for what opens somewhere else
   const SHARE_ICON = "M8 3v7M5.5 5.5 8 3l2.5 2.5M3.5 9v4h9V9";
-  const HIST_KIND = { before: "Before the first change", created: "Created", changed: "Changed", renamed: "Renamed", restored: "Restored v{n}", removed: "Removed", found: "Restored magpie's auto-discovered group" };
+  const HIST_KIND = { before: "Before the first change", created: "Created", changed: "Changed", renamed: "Renamed", restored: "Restored v{n}", removed: "Removed", found: "Restored sparrow's auto-discovered group" };
   // each field as the editor labels it; a list is told apart item by item
   const HIST_FIELDS = [["name", "Name"], ["note", "Note"], ["listedAs", "Listed as"], ["members", "Models", "list"], ["match", "Patterns", "list"], ["rules", "Rules", "list"],
     ["routing", "Routing"], ["affinity", "Stays"], ["noReroute", "Account gone"], ["unlists", "Model lists"], ["sink", "Rate limited"], ["waitFull", "Member at its limit"], ["firstToken", "Slow to start"], ["patience", "Every member busy"],
@@ -11712,7 +11712,7 @@ function routingPage(part) {
     const p = gSmartBox?.prog;
     if (!p?.isConnected) return;
     const st = gSmartStep, m = st?.model ? memberLabel({}, st.model) : "";
-    const say = !m ? t("Drafting…") : st.try > 1 ? t("{m}'s answer didn't pass magpie's checks; asking it again…", { m }) : t("{m} is drafting…", { m });
+    const say = !m ? t("Drafting…") : st.try > 1 ? t("{m}'s answer didn't pass sparrow's checks; asking it again…", { m }) : t("{m} is drafting…", { m });
     if (p.say.textContent !== say) {
       p.say.textContent = say;
       if (!still()) p.say.animate([{ opacity: 0, transform: "translateY(3px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.23, 1, .32, 1)" });
@@ -12090,7 +12090,7 @@ function routingPage(part) {
           res.fallbackTo ? t("No rule: {m}", { m: memberLabel(g, res.fallbackTo) }) : t("No rule: {routing}, as requests come", { routing: route ? t(route[1]) : res.routing }), res.fallback, "fb");
       }
       if (res.decided) line(null, t("{m} decides as each request comes", { m: memberLabel(g, res.classifier) }), res.decided, "un");
-      if (res.unsure) line(null, t("Depends on words or folders magpie doesn't keep"), res.unsure, "un");
+      if (res.unsure) line(null, t("Depends on words or folders sparrow doesn't keep"), res.unsure, "un");
       if (res.paused) line(null, t("Every member paused"), res.paused, "un");
       kids.push(list);
       const foot = el("div", "rt-gtry-foot");
@@ -12475,7 +12475,7 @@ function routingPage(part) {
     };
     if (res) {
       parts.push(el("div", "rt-gimport-done", t(res.replaced ? "Replaced {name}" : "Added {name}", { name: res.name })));
-      if (res.missing?.length) parts.push(el("div", "rt-gimport-missing", t("Not in your magpie, left out: {models}", { models: res.missing.join(", ") })));
+      if (res.missing?.length) parts.push(el("div", "rt-gimport-missing", t("Not in your sparrow, left out: {models}", { models: res.missing.join(", ") })));
       if (res.instead?.length) parts.push(el("div", "rt-gimport-note", t("The same model from your own provider: {models}", { models: res.instead.join(", ") })));
       if (res.other?.length) parts.push(el("div", "rt-gimport-note", t("Sent to another of your models: {models}", { models: res.other.join(", ") })));
       if (res.noMatch?.length) parts.push(el("div", "rt-gimport-note rt-gimport-idle", t("Matches nothing here yet: {patterns}", { patterns: res.noMatch.join(", ") })));
@@ -12487,8 +12487,8 @@ function routingPage(part) {
     } else if (pv) {
       parts.push(...previewParts(pv, gImport.at));
     } else {
-      gImportText.placeholder = t("Paste a usemagpie.ai/g/… link, or a group copied as text");
-      gImportText.setAttribute("aria-label", t("A routing group shared from magpie"));
+      gImportText.placeholder = t("Paste a shared group link, or a group copied as text");
+      gImportText.setAttribute("aria-label", t("A routing group shared from sparrow"));
       const go = button("Preview", "primary rt-gimport-go", () => {
         const text = gImportText.value.trim();
         if (!text) { gImportText.focus({ preventScroll: true }); return; }
@@ -12525,8 +12525,8 @@ function routingPage(part) {
     const lost = plan.members.filter((m) => !m.here).length;
     if (plan.dropped) out.push(el("div", "rt-gimport-note", t(plan.dropped === 1 ? "1 rule left out with them" : "{n} rules left out with them", { n: plan.dropped })));
     if (over && !at.into) out.push(el("div", "rt-gimport-note rt-gimport-over", t("{name} has the same id: its models, routing and rules are replaced by this group's; its accounts and folder rules stay", { name: over.name })));
-    if (plan.empty) out.push(el("div", "rt-gimport-empty", t("None of its models is in your magpie: add a provider that serves one first")));
-    else if (lost) out.push(el("div", "rt-gimport-note", t(lost === 1 ? "1 model left out: not in your magpie" : "{n} models left out: not in your magpie", { n: lost })));
+    if (plan.empty) out.push(el("div", "rt-gimport-empty", t("None of its models is in your sparrow: add a provider that serves one first")));
+    else if (lost) out.push(el("div", "rt-gimport-note", t(lost === 1 ? "1 model left out: not in your sparrow" : "{n} models left out: not in your sparrow", { n: lost })));
     if (pv.manage) return [...out, importActs(t("Manage here"), plan.empty, () => manageShare(at))];
     out.push(importActs(over ? t("Replace {name}", { name: over.name }) : t("Import"), plan.empty, async () => {
       const body = { use: at.use || {} };
@@ -12583,7 +12583,7 @@ function routingPage(part) {
   function planCount(plan) {
     const fold = el("button", "rt-gal-sub rt-gimp-count");
     fold.type = "button";
-    fold.append(t("{here} of {n} models in your magpie", { here: plan.serves, n: plan.of }), svg("m6.8 5.5 2.5 2.5-2.5 2.5", 12, 1.8));
+    fold.append(t("{here} of {n} models in your sparrow", { here: plan.serves, n: plan.of }), svg("m6.8 5.5 2.5 2.5-2.5 2.5", 12, 1.8));
     const rows = el("div", "rt-gimp-list rt-gal-models");
     rows.append(...modelRows(plan));
     rows.hidden = true;
@@ -12684,7 +12684,7 @@ function routingPage(part) {
       options: [{ value: "", label: t("Leave out"), reset: true }, ...classifierOptions(plan.replaces || "")],
       onPick }, b, ev);
     row.append(b);
-    if (plan.classifierPicked) row.append(el("span", "note", t("picked by magpie")));
+    if (plan.classifierPicked) row.append(el("span", "note", t("picked by sparrow")));
     return row;
   }
   // planMember: one member of the shared group, and what it is here: a
@@ -12702,7 +12702,7 @@ function routingPage(part) {
     row.append(el("i", "dot"), from, el("span", "to-arrow", "→"));
     const picks = [...new Set([m.here, ...(m.same || [])].filter(Boolean))];
     const wanted = at.use && m.shared in at.use;
-    const said = m.here ? memberLabel(planGroup, m.here) : t(wanted ? "Left out" : "Not in your magpie");
+    const said = m.here ? memberLabel(planGroup, m.here) : t(wanted ? "Left out" : "Not in your sparrow");
     const set = (to) => previewImport({ ...at, use: { ...(at.use || {}), [m.shared]: to } });
     const b = el("button", "text rt-gimp-pick", "");
     b.type = "button";
@@ -12712,7 +12712,7 @@ function routingPage(part) {
       // none of its model here: any of the user's
       b.onclick = (ev) => openPicker({ id: "", name: "", fields: [] }, { key: "member", label: "model", value: m.here || "", options: planOptions(m, self), onPick: set }, b, ev);
       row.append(b);
-      if (m.near && m.here === m.near && !wanted) row.append(el("span", "note", t("picked by magpie")));
+      if (m.near && m.here === m.near && !wanted) row.append(el("span", "note", t("picked by sparrow")));
       return row;
     }
     if (!picks.length && !wanted) { row.append(el("span", "to none", said)); return row; }
@@ -12749,7 +12749,7 @@ function routingPage(part) {
     b.setAttribute("aria-haspopup", "listbox");
     b.append(el("span", "", own ? p.here + " · " + patternWords(p.models) : patternWords(p.models)), svg(CHEV, 11, 1.6));
     row.append(el("i", "dot"), from, el("span", "to-arrow", "→"), b);
-    if (own && !over && !(at.use && p.shared in at.use)) row.append(el("span", "note", t("picked by magpie")));
+    if (own && !over && !(at.use && p.shared in at.use)) row.append(el("span", "note", t("picked by sparrow")));
     b.onclick = (ev) => openPicker({ id: "", name: "", fields: [] }, { key: "pattern", label: "", placeholder: t("Filter…"), menu: true, value: p.here,
       options: [...(p.picks || []).map((x) => ({ value: x.pattern, label: x.name || x.provider, note: x.pattern + " · " + patternWords(x.models), icon: x.icon })),
         { value: p.shared, label: p.shared, note: patternWords(0) }],
@@ -12974,7 +12974,7 @@ function routingPage(part) {
     galShareShow();
     const parts = [];
     const none = (s) => el("div", "note rt-gal-none", s);
-    if (gComm.err && !gComm.list) parts.push(none(t("Couldn't reach usemagpie.ai: {error}", { error: gComm.err })));
+    if (gComm.err && !gComm.list) parts.push(none(t("Couldn't reach the share service: {error}", { error: gComm.err })));
     else if (!gComm.list) parts.push(galSkeleton());
     else if (!gComm.list.length) parts.push(none(t(gComm.q ? "No shared group matches" : "No group is shared yet")));
     else {
@@ -12988,7 +12988,7 @@ function routingPage(part) {
     }
     const later = !!gComm.busy?.page;
     if (gComm.list?.length && gComm.more) {
-      if (gComm.err && !later) parts.push(none(t("Couldn't reach usemagpie.ai: {error}", { error: gComm.err })));
+      if (gComm.err && !later) parts.push(none(t("Couldn't reach the share service: {error}", { error: gComm.err })));
       galMore.textContent = later ? t("Loading…") : t("Load more");
       galMore.classList.toggle("busy", later);
       galMore.setAttribute("aria-disabled", String(!!gComm.busy));
@@ -13068,7 +13068,7 @@ function routingPage(part) {
     // what they matched was said
     if (of) {
       const here = el("span", "here" + (has ? has === of ? " all" : " some" : ""));
-      here.append(el("i", "dot"), t("{here} of {n} models in your magpie", { here: has, n: of }));
+      here.append(el("i", "dot"), t("{here} of {n} models in your sparrow", { here: has, n: of }));
       line.append(here);
     }
     if (c.uses) line.append(el("span", "", t(c.uses === 1 ? "used by 1" : "used by {n}", { n: c.uses })));
@@ -13266,7 +13266,7 @@ function routingPage(part) {
     // shared by, dashed, when this magpie has none
     const chipOf = (s, eff) => {
       const h = hereOf(s), mc = el("span", "rt-gf-mc" + (isHere(s) ? "" : " none"));
-      mc.title = isHere(s) ? labelOf(s) : `${sharedModel(s)} · ${t("Not in your magpie")}`;
+      mc.title = isHere(s) ? labelOf(s) : `${sharedModel(s)} · ${t("Not in your sparrow")}`;
       mc.append(h ? memberIcon(h) : icon("generic"), el("span", "mn", h ? memberParts(planGroup, h).mn : sharedModel(s)));
       if (eff) mc.append(el("span", "rt-gf-ef", eff));
       return mc;
@@ -13283,7 +13283,7 @@ function routingPage(part) {
     const src = el("div", "rt-node rt-src rt-gf-src"), who = el("small", "", match.length ? match[0] + (match.length > 1 ? " …" : "") : "");
     src.append(ag, el("b", "", t("Your agent")), who);
     const hub = el("div", "rt-node rt-hub"), pill = el("i", "", sim ? how : t("Rules"));
-    hub.append(logo, el("b", "", "magpie"), pill);
+    hub.append(logo, el("b", "", "sparrow"), pill);
     const list = el("ol", "rt-gf-rows");
     const row = (no, lead, end) => {
       const li = el("li");
@@ -13340,16 +13340,16 @@ function routingPage(part) {
 
     // what it says as it plays
     const say = {
-      intro: sim ? t("Your agent sends each request to magpie.") : t("Your agent sends each turn to magpie. magpie checks the rules from the top, and the first that matches picks the model."),
+      intro: sim ? t("Your agent sends each request to sparrow.") : t("Your agent sends each turn to sparrow. sparrow checks the rules from the top, and the first that matches picks the model."),
       rest: t("No rule matches, so “{mode}” picks from all {count} models.", { mode: how, count }),
       newTurn: (s) => t("A new turn: {s}", { s }),
       rule: (n) => t("Rule {n}", { n }),
       matched: (n, m) => t("Rule {n} matches, so {m} answers. The rest of the group waits behind it in case it fails.", { n, m }),
-      missing: (n, m) => t("Rule {n} matches, but {m} isn't in your magpie yet.", { n, m }),
+      missing: (n, m) => t("Rule {n} matches, but {m} isn't in your sparrow yet.", { n, m }),
       stay: (m) => t("The turn's tool round stays on {m}; the rules aren't checked again.", { m }),
       req: (k) => t("Request {k}", { k }),
       goes: (k, m) => t("Request {k} goes to {m}.", { k, m }),
-      limitedCap: (m) => t("{m} is rate limited. magpie passes the request on; your agent never sees the error.", { m }),
+      limitedCap: (m) => t("{m} is rate limited. sparrow passes the request on; your agent never sees the error.", { m }),
       usedUpCap: (m) => t("{m} is used up, so the next request goes to the next model.", { m }),
     };
     const said = sim ? [say.intro, ...rows.flatMap((r) => [say.goes(999, r.m), say.limitedCap(r.m), say.usedUpCap(r.m)])]
@@ -13616,8 +13616,8 @@ function routingPage(part) {
     const rows = [...plan.members, ...(plan.models || [])].map((m) => {
       const row = el("div", "rt-gimp-m" + (m.wait ? " wait" : galHas(m) ? "" : " out"));
       row.append(el("i", "dot"), el("code", "from", m.shared));
-      if (!m.wait && !(m.served && !m.here)) row.append(el("span", "to-arrow", "→"), el("span", "to" + (m.here ? "" : " none"), m.here ? memberLabel(planGroup, m.here) : t("Not in your magpie")));
-      if (!m.wait && m.near && m.here === m.near) row.append(el("span", "note", t("picked by magpie")));
+      if (!m.wait && !(m.served && !m.here)) row.append(el("span", "to-arrow", "→"), el("span", "to" + (m.here ? "" : " none"), m.here ? memberLabel(planGroup, m.here) : t("Not in your sparrow")));
+      if (!m.wait && m.near && m.here === m.near) row.append(el("span", "note", t("picked by sparrow")));
       else if (!m.wait && m.here && !galHas(m)) row.append(el("span", "note", t("Unavailable")));
       return row;
     });
@@ -13688,7 +13688,7 @@ function routingPage(part) {
       const row = el("div", "rt-gimp-m" + (p.wait ? " wait" : galHas(p) ? "" : " out"));
       row.append(el("i", "dot"), el("code", "from", p.shared));
       if (!p.wait) row.append(el("span", "to-arrow", "→"), el("span", "to" + (p.models ? "" : " none"), (own ? p.here + " · " : "") + patternWords(p.models)));
-      if (own) row.append(el("span", "note", t("picked by magpie")));
+      if (own) row.append(el("span", "note", t("picked by sparrow")));
       list.append(row);
     }
     if (flow || waitingFlow) {
@@ -13717,7 +13717,7 @@ function routingPage(part) {
       acts.append(page);
     }
     card.append(acts);
-    if (plan?.empty) card.append(el("div", "rt-gimport-missing", t("None of its models is in your magpie: add a provider that serves one first")));
+    if (plan?.empty) card.append(el("div", "rt-gimport-missing", t("None of its models is in your sparrow: add a provider that serves one first")));
     return [top, card];
   }
   // Escape on an open group goes back to the list, and on the list to
@@ -13930,7 +13930,7 @@ function routingPage(part) {
     ics.append(stackIcon(groupIcons(g)));
     const main = el("div", "main"), nm = el("div", "nm");
     nm.append(el("b", "", g.name), el("code", "mdl", g.ref || "group/" + g.id));
-    if (g.auto) { if (!foundApart()) nm.append(el("small", "auto", t("found by magpie"))); }
+    if (g.auto) { if (!foundApart()) nm.append(el("small", "auto", t("found by sparrow"))); }
     else if (g.template) nm.append(pickedTag());
     main.append(nm, memberLine(g, shownMembers(g)));
     row.append(cb, ics, main);
@@ -14117,8 +14117,8 @@ function routingPage(part) {
   // (provider.Group.Template; AlanWang1027713 on X), until the user picks
   // one themselves
   function pickedTag() {
-    const k = el("small", "auto", t("picked by magpie"));
-    k.title = t("picked by magpie from your models as they change — changing a pick makes it yours");
+    const k = el("small", "auto", t("picked by sparrow"));
+    k.title = t("picked by sparrow from your models as they change — changing a pick makes it yours");
     return k;
   }
   // groupLook: how a group's row says it is switched off or has no member
@@ -14141,7 +14141,7 @@ function routingPage(part) {
     if (g.pinned && !g.auto) nm.append(pinMark());
     nm.append(el("code", "mdl", g.ref || "group/" + g.id));
     // under the Found by magpie line, the line says it
-    if (g.auto) { if (!foundApart()) nm.append(el("small", "auto", t("found by magpie"))); }
+    if (g.auto) { if (!foundApart()) nm.append(el("small", "auto", t("found by sparrow"))); }
     else if (g.template) nm.append(pickedTag());
     main.append(nm);
     // the user's own word on it (ConatusMoon2222 on X), one quiet line,
@@ -14180,7 +14180,7 @@ function routingPage(part) {
     for (const p of g.patterns || []) {
       const line = el("div", "mem pat" + (p.models ? "" : " none"));
       line.append(el("code", "", p.pattern), document.createTextNode(" · " + patternWords(p.models)));
-      line.title = p.models ? t("Every model this pattern matches is in the group, as providers list them") : t("No model magpie serves matches this pattern now");
+      line.title = p.models ? t("Every model this pattern matches is in the group, as providers list them") : t("No model sparrow serves matches this pattern now");
       main.append(line);
     }
     // its classifier couldn't say the last time it was asked (#1929,
@@ -14348,21 +14348,21 @@ function routingPage(part) {
     if (again) return;
     const up = nextTo(g.id, -1), down = nextTo(g.id, 1);
     openRowMenu(anchor, [
-      { name: "Smart edit", icon: SPARK, tip: t("Say what to change and magpie drafts it from your models"), run: () => openSmart(g) },
+      { name: "Smart edit", icon: SPARK, tip: t("Say what to change and sparrow drafts it from your models"), run: () => openSmart(g) },
       // each version kept, to compare and go back to
       { name: "History…", icon: HIST_ICON, tip: t("Each version of {name} saved, to compare and go back to", { name: g.name }), run: () => openHistory(g) },
       // a found group the user changed, magpie's again; their version
       // stays in its history (chen on Discord)
-      ...g.refind ? [{ name: "Restore magpie's auto-discovered group", icon: "M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5",
+      ...g.refind ? [{ name: "Restore sparrow's auto-discovered group", icon: "M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5",
         run: async () => {
-          if (!await confirmAction(t("Restore {name} to magpie's auto-discovered group?", { name: g.name }),
-            t("Your changes are replaced by the group magpie finds now, which follows what it finds again. History keeps your version to go back to."), t("Restore"))) return;
-          groupAction("refind", { id: g.id }, t("{name} is magpie's auto-discovered group again", { name: g.name }), { keepEdit: true });
+          if (!await confirmAction(t("Restore {name} to sparrow's auto-discovered group?", { name: g.name }),
+            t("Your changes are replaced by the group sparrow finds now, which follows what it finds again. History keeps your version to go back to."), t("Restore"))) return;
+          groupAction("refind", { id: g.id }, t("{name} is sparrow's auto-discovered group again", { name: g.name }), { keepEdit: true });
         } }] : [],
       // held at the top of this list (an X user: the ones they change
       // were lost among the ones magpie found); a found one is magpie's
       // until changed, as Share says
-      { name: g.pinned ? "Unpin" : "Pin to top", icon: PIN_ICON, sep: true, off: !!g.auto, why: g.auto ? t("Found by magpie: change it first to make it yours") : "",
+      { name: g.pinned ? "Unpin" : "Pin to top", icon: PIN_ICON, sep: true, off: !!g.auto, why: g.auto ? t("Found by sparrow: change it first to make it yours") : "",
         run: () => pinGroup(g, !g.pinned) },
       { name: "Move up", icon: MOVE_UP, key: ALT + "↑", off: up < 0, run: () => moveGroup(g.id, up, true) },
       { name: "Move down", icon: MOVE_DOWN, key: ALT + "↓", off: down < 0, run: () => moveGroup(g.id, down, true) },
@@ -14372,7 +14372,7 @@ function routingPage(part) {
         run: async () => { if (!groupDirty() || await confirmDiscard()) groupAction("copy", { id: g.id, name: t("{name} copy", { name: g.name }) }, t("Duplicated {name}", { name: g.name })); } },
       // the group at a link on usemagpie.ai (earayu on X); as text, under
       // the sheet's Advanced (laincatx on X)
-      { name: groups.links?.[g.id] ? "Shared…" : "Share…", icon: SHARE_ICON, off: !!g.auto, why: g.auto ? t("Found by magpie: change it first to make it yours") : "",
+      { name: groups.links?.[g.id] ? "Shared…" : "Share…", icon: SHARE_ICON, off: !!g.auto, why: g.auto ? t("Found by sparrow: change it first to make it yours") : "",
         tip: t("A link anyone can import {name} from: its models, routing and rules, never a key", { name: g.name }),
         run: () => shareSheet(g) },
       // the card's own Remove, with its own question first (jimlee0824v2 on X)
@@ -14560,8 +14560,8 @@ function routingPage(part) {
     ed.dataset.gslot = g ? g.id : "";
     const h = el("div", "ehead");
     h.append(el("b", "", g ? g.name : t("New group")));
-    if (g?.auto) h.append(el("span", "note", t("found by magpie — saving a change makes it yours")));
-    else if (g?.template) h.append(el("span", "note", t("picked by magpie from your models as they change — changing a pick makes it yours")));
+    if (g?.auto) h.append(el("span", "note", t("found by sparrow — saving a change makes it yours")));
+    else if (g?.template) h.append(el("span", "note", t("picked by sparrow from your models as they change — changing a pick makes it yours")));
     ed.append(h);
     const keys = (i) => { i.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Escape") { cancelGroup(); } else if (e.key === "Enter" && (i === name || i === noteIn)) saveBtn.onclick(); }; return i; };
     const name = keys(input(d.name, t("e.g. Opus anywhere")));
@@ -14603,7 +14603,7 @@ function routingPage(part) {
       smart.type = "button";
       smart.dataset.scrollEndsClear = "";
       smart.append(svg(SPARK, 13, 1.4), el("span", "", t("Smart edit")));
-      smart.title = t("Say what to change and magpie drafts it from your models");
+      smart.title = t("Say what to change and sparrow drafts it from your models");
       smart.setAttribute("aria-label", t("Smart edit"));
       smart.onclick = (e) => { e.stopPropagation(); openSmart(g); };
       smart.onkeydown = (e) => e.stopPropagation();
@@ -14950,7 +14950,7 @@ function routingPage(part) {
       if (!provider || !model) return { why: t("No provider serves {id} now; it is skipped", { id }) };
       const why = info ? info.modelTest : m?.modelTest;
       // the test is a short chat, or a text to embed or rank
-      if ((!m || mediaOf(id)) && /^(image|video|speech|transcription)$/.test(makesOf(id, g) || servesOf(id, g))) return { why: t("{kind}: magpie has no test request for it", { kind: kindWord(id, g) }) };
+      if ((!m || mediaOf(id)) && /^(image|video|speech|transcription)$/.test(makesOf(id, g) || servesOf(id, g))) return { why: t("{kind}: sparrow has no test request for it", { kind: kindWord(id, g) }) };
       if (why) return { why: modelTestWhy({ modelTest: why, name: info?.name || m?.providerName || provider }) };
       return { provider, model, account: splitMember(id)[2] || "" };
     };
@@ -15541,7 +15541,7 @@ function routingPage(part) {
       }));
     };
     const meantWords = (typed, kept) => t("Patterns match the whole provider/model id, so {typed} matched nothing; added as {kept}", { typed, kept });
-    const refusal = (p, why) => why === "id" ? t("A pattern has a * in it, or starts with re:") : t("{pattern} is not a regular expression magpie can read", { pattern: p });
+    const refusal = (p, why) => why === "id" ? t("A pattern has a * in it, or starts with re:") : t("{pattern} is not a regular expression sparrow can read", { pattern: p });
     const redrawPats = () => { rematch(); drawPats(); draw(); drawRules(); };
     // what was typed, as a pattern the group keeps; "" when it was taken
     // or there was none, an error said where it is seen otherwise. The
@@ -16468,8 +16468,8 @@ function routingPage(part) {
             post.hidden = !post.textContent;
             am.classList.toggle("on", a.tokens > 0);
             am.classList.toggle("bad", !a.tokens && (!!ai.value.trim() || refused.has(r)) && document.activeElement !== ai);
-            am.title = t(a.cacheReads ? "Counted from magpie's usage: every call to this model, from any agent, key or group, its uncached input, output, cache writes and cache reads"
-              : "Counted from magpie's usage: every call to this model, from any agent, key or group, its uncached input, output and cache writes");
+            am.title = t(a.cacheReads ? "Counted from sparrow's usage: every call to this model, from any agent, key or group, its uncached input, output, cache writes and cache reads"
+              : "Counted from sparrow's usage: every call to this model, from any agent, key or group, its uncached input, output and cache writes");
             setText(readsBtn, t(a.cacheReads ? "cache reads included" : "cache reads left out"));
             readsBtn.classList.toggle("on", a.cacheReads);
             // whose day it is, when that is another's than the server's
@@ -16571,7 +16571,7 @@ function routingPage(part) {
             // (NG_shiyu on X: a shared group's, of a provider that isn't
             // here, read as any other)
             b.classList.toggle("none", none);
-            if (none) b.title = t("Not in your magpie: click to pick another");
+            if (none) b.title = t("Not in your sparrow: click to pick another");
             b.append(...(none ? [] : [memberIcon(u)]), el("span", "", note ? `${memberName(u)} · ${note}` : u));
             // another of the group's in its place, none the rule names
             // twice; a drag let go is not a pick
@@ -16793,11 +16793,11 @@ function routingPage(part) {
     cpIn.maxLength = 4000;
     cpIn.spellcheck = false;
     cpIn.value = d.classifyPrompt || "";
-    cpIn.placeholder = t("Empty: magpie's own. The message goes to the intent that fits it best.");
+    cpIn.placeholder = t("Empty: sparrow's own. The message goes to the intent that fits it best.");
     cpIn.oninput = () => { d.classifyPrompt = cpIn.value; };
     cpIn.onkeydown = (e) => e.stopPropagation();
     const cpW = el("div", "rt-pickrow rt-cls-promptrow");
-    cpW.append(cpIn, infoTip(t("Told to the classifier in place of magpie's instructions as each turn begins. The intents are still listed by number, and it still answers with the number alone.")));
+    cpW.append(cpIn, infoTip(t("Told to the classifier in place of sparrow's instructions as each turn begins. The intents are still listed by number, and it still answers with the number alone.")));
     // whether the classifier is shown the message's image, made small, or
     // told how many there are (the default): under Advanced, shown while
     // a classifier is asked, as few change it
@@ -16929,14 +16929,14 @@ function routingPage(part) {
         ...(list.length > 1 ? [t("If one fails or doesn't answer in time, the next is asked; one that answers but can't say isn't passed over.")] : []),
         // the first one asked: on System One, or in a chat request
         t(asksSO(d.classifier) && !intents
-          ? "{name} is asked on System One once as each turn begins, with the message and what it said of the turn before. Its calls show in the usage as magpie’s own."
+          ? "{name} is asked on System One once as each turn begins, with the message and what it said of the turn before. Its calls show in the usage as sparrow’s own."
           : asksSO(d.classifier)
-          ? "As a turn begins, {name} is asked on System One once which of the intents the message is, and how hard the turn is when it picks the effort. An intent it is less sure of than Intent confidence, under Advanced, matches no rule. Its calls show in the usage as magpie’s own."
+          ? "As a turn begins, {name} is asked on System One once which of the intents the message is, and how hard the turn is when it picks the effort. An intent it is less sure of than Intent confidence, under Advanced, matches no rule. Its calls show in the usage as sparrow’s own."
           : auto && !intents
-          ? "As a turn begins, this model is asked how hard the turn is — once; a small, fast one without reasoning is best. If it fails or can't say, the turn reasons as the agent asked. Its calls show in the usage as magpie’s own."
+          ? "As a turn begins, this model is asked how hard the turn is — once; a small, fast one without reasoning is best. If it fails or can't say, the turn reasons as the agent asked. Its calls show in the usage as sparrow’s own."
           : auto
-          ? "As a turn begins, this model is asked in a chat request which of the intents the message is and how hard the turn is, each once; a small, fast one without reasoning is best. If it can't rate the turn, the turn reasons as the agent asked. Its calls show in the usage as magpie’s own."
-          : "As a turn begins, this model is asked in a chat request which of the intents the message is — once; a small, fast one without reasoning is best. Its calls show in the usage as magpie’s own.", { name: clsName(d.classifier) }),
+          ? "As a turn begins, this model is asked in a chat request which of the intents the message is and how hard the turn is, each once; a small, fast one without reasoning is best. If it can't rate the turn, the turn reasons as the agent asked. Its calls show in the usage as sparrow’s own."
+          : "As a turn begins, this model is asked in a chat request which of the intents the message is — once; a small, fast one without reasoning is best. Its calls show in the usage as sparrow’s own.", { name: clsName(d.classifier) }),
         // what the turn does when none of them can say, as the gateway
         // does it (ruleFor, #1826): one policy, said where it is picked
         ...(intents ? [t("When no classifier can say, the turn keeps the intent the turn before had, if this turn has it too; otherwise no rule with an intent matches it.")] : [])];
@@ -17720,7 +17720,7 @@ function routingPage(part) {
     else if (!loaded) out.push(...pGhost());
     else if (!rs.length) {
       const p = el("div", "pr-none");
-      p.append(el("b", "", t("No request yet")), t("Every request an agent sends to magpie shows up here, routed for real."));
+      p.append(el("b", "", t("No request yet")), t("Every request an agent sends to sparrow shows up here, routed for real."));
       out.push(p);
     } else {
       // a row's handler opens its request, the same in every draw

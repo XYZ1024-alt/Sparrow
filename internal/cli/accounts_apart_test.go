@@ -16,7 +16,7 @@ func TestAccountsApartTakesOnlyOnOrOff(t *testing.T) {
 	agyCLIHome(t, false)
 	for _, args := range [][]string{{"--help"}, {"claude", "--help"}, {"claude", "yes"}, {"codex", "on"}, {"claude", "on", "now"}} {
 		_, err := said(t, func() error { return accountsCmd(append([]string{"accounts", "apart"}, args...)) })
-		if err == nil || !strings.Contains(err.Error(), "usage: magpie accounts apart claude [on|off]") {
+		if err == nil || !strings.Contains(err.Error(), "usage: sparrow accounts apart claude [on|off]") {
 			t.Fatalf("accounts apart %v: %v", args, err)
 		}
 	}

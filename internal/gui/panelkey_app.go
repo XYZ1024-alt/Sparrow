@@ -7,13 +7,13 @@ import (
 	"log"
 	"strings"
 
-	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
 // errPanelKeyFailed is a refusal that isn't another app's hold: a key
 // this keyboard has no code for, or no display to bind on.
-var errPanelKeyFailed = errors.New("magpie couldn't take this shortcut")
+var errPanelKeyFailed = errors.New("sparrow couldn't take this shortcut")
 
 // startPanelKey binds the saved shortcut once the app has started, and
 // has Settings bind each one recorded after. A magpie this one took over

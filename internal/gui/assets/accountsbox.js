@@ -193,7 +193,7 @@ async function removePicked(p, pick, rows, list, sync) {
   for (const r of rows) names.append(el("li", "", r.name === r.user ? r.name : `${r.name} (${r.user})`));
   const title = rows.length === 1 ? t("Remove {name}?", { name: rows[0].name }) : t("Remove {n} accounts?", { n: rows.length });
   const message = document.createDocumentFragment();
-  message.append(t("These accounts will be removed from magpie."));
+  message.append(t("These accounts will be removed from sparrow."));
   const agent = p.account.agent;
   if ((agent === "claude" || agent === "codex") && rows.some((r) => r.active)) {
     message.append(" ", t("Removing the current account may switch the app to another account or sign it out."));

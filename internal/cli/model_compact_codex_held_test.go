@@ -56,7 +56,7 @@ func TestModelCompactNamesCodexConfigHold(t *testing.T) {
 		{"compact", "300k"}, // every agent's, which Codex follows now
 	} {
 		out := compactOut(t, args...)
-		if !strings.Contains(out, hold) || !strings.Contains(out, cfg) || !strings.Contains(out, "magpie model compact codex take-out") {
+		if !strings.Contains(out, hold) || !strings.Contains(out, cfg) || !strings.Contains(out, "sparrow model compact codex take-out") {
 			t.Errorf("model %v doesn't name the limit Codex reads first:\n%s", args, out)
 		}
 		if b, _ := os.ReadFile(cfg); !strings.Contains(string(b), "model_auto_compact_token_limit = 900000") {

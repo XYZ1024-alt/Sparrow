@@ -227,7 +227,7 @@ func TestRefusedBesideAutostart(t *testing.T) {
 		t.Run(os_, func(t *testing.T) {
 			log, _ := fakes(t, os_)
 			autostartEnabled = func() bool { return true }
-			if err := Install(Options{}); err == nil || !strings.Contains(err.Error(), "magpie autostart off") {
+			if err := Install(Options{}); err == nil || !strings.Contains(err.Error(), "sparrow autostart off") {
 				t.Errorf("got %v", err)
 			}
 			if c := calls(t, log); c[0] != "" {
@@ -339,7 +339,7 @@ func TestLaunchdPlistProcessType(t *testing.T) {
 func TestUnsupported(t *testing.T) {
 	prev := goos
 	t.Cleanup(func() { goos = prev })
-	for os_, want := range map[string]string{"windows": "magpie autostart on", "android": "Termux:Boot"} {
+	for os_, want := range map[string]string{"windows": "sparrow autostart on", "android": "Termux:Boot"} {
 		goos = os_
 		if err := Install(Options{}); !errors.Is(err, ErrUnsupported) || !strings.Contains(err.Error(), want) {
 			t.Errorf("%s: %v", os_, err)

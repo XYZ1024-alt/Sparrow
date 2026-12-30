@@ -132,20 +132,20 @@ func (m model) updateProviders(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		}
 		if p.IsVertex() {
 			// its token is minted from the user's Google credentials
-			m.flash, m.flashOK = trf("%s takes no key · magpie provider set %s credentials=… impersonate=… changes its Google credentials", p.Name, p.ID), false
+			m.flash, m.flashOK = trf("%s takes no key · sparrow provider set %s credentials=… impersonate=… changes its Google credentials", p.Name, p.ID), false
 			return m, nil
 		}
 		in := newInput(tr("the API key"))
 		in.EchoMode = textinput.EchoPassword
 		in.EchoCharacter = '•'
 		m.openAsk(ask{crumbs: []string{tr("providers"), p.Name, tr("key")}, input: in,
-			hint: trf("now %s · the key is kept in magpie's providers file", dash(provider.Mask(p.Key))),
+			hint: trf("now %s · the key is kept in sparrow's providers file", dash(provider.Mask(p.Key))),
 			onEnter: func(v string) tea.Cmd {
 				return saveProvider(p.ID, func(p *provider.Provider) { p.Key = v; provider.ForgetBalances() }, trf("%s key %s", p.Name, provider.Mask(v)))
 			}})
 	case "w":
 		if p.IsVertex() {
-			m.flash, m.flashOK = trf("%s is asked at your Google Cloud project · magpie provider set %s project=… location=… changes it", p.Name, p.ID), false
+			m.flash, m.flashOK = trf("%s is asked at your Google Cloud project · sparrow provider set %s project=… location=… changes it", p.Name, p.ID), false
 			return m, nil
 		}
 		pr := provider.Preset(p.Preset)
@@ -175,7 +175,7 @@ func (m model) updateProviders(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			return m, nil
 		}
 		if pr == nil || pr.Endpoint == "" {
-			m.flash, m.flashOK = trf("%s is asked at its vendor's address · magpie provider set %s url=… changes a custom one's", p.Name, p.ID), false
+			m.flash, m.flashOK = trf("%s is asked at its vendor's address · sparrow provider set %s url=… changes a custom one's", p.Name, p.ID), false
 			return m, nil
 		}
 		now := p.Chat
@@ -199,7 +199,7 @@ func (m model) updateProviders(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		in := newInput(tr("a tag, e.g. relay"))
 		in.SetValue(p.Family)
 		m.openAsk(ask{crumbs: []string{tr("providers"), p.Name, tr("family")}, input: in, empty: true,
-			hint: tr("agents can be shown only some families: magpie visible <agent> <family>"),
+			hint: tr("agents can be shown only some families: sparrow visible <agent> <family>"),
 			onEnter: func(v string) tea.Cmd {
 				return saveProvider(p.ID, func(p *provider.Provider) { p.Family = v }, trf("%s family %s", p.Name, dash(v)))
 			}})
@@ -798,7 +798,7 @@ func (m *model) openProviderModels(id string) {
 // on Discord didn't find it there).
 func kindNote(k provider.Kind) string {
 	if k == provider.KindRemote {
-		return tr("another computer's magpie, shared on its network")
+		return tr("another computer's sparrow, shared on its network")
 	}
 	switch k {
 	case provider.KindVendor:
@@ -834,7 +834,7 @@ func (m *model) openPresets() {
 	}
 	m.pk = picker{
 		crumbs: []string{tr("providers"), tr("add")},
-		input:  newInput(tr("a vendor magpie knows, or custom for your own API")),
+		input:  newInput(tr("a vendor sparrow knows, or custom for your own API")),
 		items:  items,
 		onPick: func(id string) tea.Cmd {
 			if i := slices.IndexFunc(customAPIs, func(c customAPI) bool { return c.id == id }); i >= 0 {
@@ -908,7 +908,7 @@ func customURLAsk(api customAPI) ask {
 				}
 				in := newInput(u.Hostname())
 				return askMsg{ask{crumbs: []string{tr("providers"), tr("add"), tr("custom"), tr("name")}, input: in,
-					hint: trf("its name in magpie · enter for %s", u.Hostname()), empty: true,
+					hint: trf("its name in sparrow · enter for %s", u.Hostname()), empty: true,
 					onEnter: func(name string) tea.Cmd {
 						return func() tea.Msg {
 							if name == "" {
@@ -995,7 +995,7 @@ func addKeyAsk(p provider.Provider) ask {
 	in := newInput(tr("the API key"))
 	in.EchoMode = textinput.EchoPassword
 	in.EchoCharacter = '•'
-	hint := tr("the key is kept in magpie's providers file")
+	hint := tr("the key is kept in sparrow's providers file")
 	if p.KeysURL != "" {
 		hint = trf("keys: %s", p.KeysURL)
 	}
@@ -1014,7 +1014,7 @@ func addKeyAsk(p provider.Provider) ask {
 func vertexProjectAsk(p provider.Provider) ask {
 	return ask{crumbs: []string{tr("providers"), tr("add"), p.Name, tr("project")}, input: newInput(tr("your Google Cloud project's id")), empty: true,
 		hint: tr("no key: signed with gcloud's Application Default Credentials (gcloud auth application-default login)") + "\n" +
-			trf("magpie provider set %s location=… credentials=… impersonate=… changes the rest", provider.FreeID(p.ID)),
+			trf("sparrow provider set %s location=… credentials=… impersonate=… changes the rest", provider.FreeID(p.ID)),
 		onEnter: func(project string) tea.Cmd {
 			p.Vertex = &provider.Vertex{Project: project}
 			return addCmd(p)
@@ -1499,11 +1499,11 @@ func checkinWhy(r provider.WorkBuddyCheckin) string {
 func againWords(r provider.WorkBuddyCheckin) string {
 	switch r.Outcome {
 	case provider.CheckinDone:
-		return tr("says already checked in · its day may not have turned, magpie asks again later")
+		return tr("says already checked in · its day may not have turned, sparrow asks again later")
 	case provider.CheckinIneligible:
-		return tr("not eligible now · magpie asks again later")
+		return tr("not eligible now · sparrow asks again later")
 	}
-	return tr("no check-in event now · magpie asks again later")
+	return tr("no check-in event now · sparrow asks again later")
 }
 
 // ownAppName is the vendor whose own app alone gets r's check-in credits.
@@ -1822,7 +1822,7 @@ func (m model) viewUsage() string {
 		return strings.TrimRight(b.String(), "\n")
 	}
 	if s.Calls == 0 && d.Calls == 0 {
-		b.WriteString(pad + "  " + sMuted.Render(tr("no calls in this time · route an agent through magpie and its usage shows up here")))
+		b.WriteString(pad + "  " + sMuted.Render(tr("no calls in this time · route an agent through sparrow and its usage shows up here")))
 		return b.String()
 	}
 	room := max(2, (m.h-16-len(ql))/2)
@@ -1832,12 +1832,12 @@ func (m model) viewUsage() string {
 	if s.Calls > 0 {
 		m.usageBlock(&b, s, room)
 	} else if m.unread == nil {
-		b.WriteString(pad + "  " + sMuted.Render(tr("no calls through magpie in this time")) + "\n\n")
+		b.WriteString(pad + "  " + sMuted.Render(tr("no calls through sparrow in this time")) + "\n\n")
 	}
 	// the calls the agents made on their own, as the app's Requests tab
 	// counts them beside the gateway's (Kumo31 on Discord)
 	if d.Calls > 0 {
-		b.WriteString(pad + "  " + sFaint.Render(tr("not through magpie · the agents' own requests, read from their session files")) + "\n")
+		b.WriteString(pad + "  " + sFaint.Render(tr("not through sparrow · the agents' own requests, read from their session files")) + "\n")
 		m.usageBlock(&b, d, room)
 	}
 	return strings.TrimRight(b.String(), "\n")
@@ -1892,7 +1892,7 @@ func (m model) usageBlock(b *strings.Builder, s usage.Summary, room int) {
 		}
 		for i, g := range gs {
 			if i == room {
-				b.WriteString(pad + "  " + sFaint.Render(trf("and %d more · magpie usage", len(gs)-room)) + "\n")
+				b.WriteString(pad + "  " + sFaint.Render(trf("and %d more · sparrow usage", len(gs)-room)) + "\n")
 				break
 			}
 			share := fmt.Sprintf("%3.0f%%", 100*float64(g.Tokens())/float64(max(1, s.Tokens())))

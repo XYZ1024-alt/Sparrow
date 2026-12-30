@@ -9,8 +9,8 @@
 window.apartField = function (p) {
   const [l, c] = tick(t("Keep accounts apart from Claude Code"), !!p.isolated);
   c.onchange = () => accountAction("provider/isolated", { id: p.id, isolated: c.checked },
-    t(c.checked ? "magpie no longer reads or switches Claude Code's own sign-in" : "magpie reads and switches Claude Code's sign-in again"));
-  return field(t("Claude Code's sign-in"), l, t("magpie never reads or switches Claude Code's own sign-in: each account is signed in in magpie, and the order only says which the gateway uses first."));
+    t(c.checked ? "sparrow no longer reads or switches Claude Code's own sign-in" : "sparrow reads and switches Claude Code's sign-in again"));
+  return field(t("Claude Code's sign-in"), l, t("sparrow never reads or switches Claude Code's own sign-in: each account is signed in in sparrow, and the order only says which the gateway uses first."));
 };
 
 // Download Claude Code automatically (Alex on Discord): on by default, so a
@@ -25,11 +25,11 @@ window.claudeDlField = function (bare) {
   const draw = () => {
     const [l, c] = tick(t("Download Claude Code automatically"), !prefs.claudeCodeNoDownload);
     c.onchange = () => save("settings/claude-code-download", { on: c.checked },
-      c.checked ? "magpie downloads Claude Code when this computer has none" : "magpie no longer downloads Claude Code");
+      c.checked ? "sparrow downloads Claude Code when this computer has none" : "sparrow no longer downloads Claude Code");
     box.replaceChildren(l);
     if (prefs.claudeCodeNoDownload && prefs.claudeCodeKept) {
       const del = el("button", "text danger", t("Delete downloaded Claude Code"));
-      del.onclick = () => save("claude-code/remove", {}, "Deleted the Claude Code magpie downloaded");
+      del.onclick = () => save("claude-code/remove", {}, "Deleted the Claude Code sparrow downloaded");
       box.append(del);
     }
   };

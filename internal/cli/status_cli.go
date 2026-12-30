@@ -26,14 +26,14 @@ type status struct {
 }
 
 // statusUsage is magpie status --help.
-const statusUsage = `usage: magpie status [--json] [--addr host:port]
-  says which magpie serves the gateway on this computer: its role (app, tray, web,
-  serve or tui), process id, version and listen address. magpie.exe tray and
-  magpie.exe mcp image are one image name; the pid here is the one that serves.
+const statusUsage = `usage: sparrow status [--json] [--addr host:port]
+  says which sparrow serves the gateway on this computer: its role (app, tray, web,
+  serve or tui), process id, version and listen address. sparrow.exe tray and
+  sparrow.exe mcp image are one image name; the pid here is the one that serves.
   --json prints one JSON object (running false when none answers), for a watchdog.
-  The running magpie also keeps the same in gateway.json in magpie's config folder
+  The running sparrow also keeps the same in gateway.json in sparrow's config folder
   while it serves. It looks where --addr says, else at SPARROW_ADDR, else where the
-  running magpie wrote down that it listens, else at the port in Settings' Gateway
+  running sparrow wrote down that it listens, else at the port in Settings' Gateway
   address.`
 
 func statusCmd(args []string) error {
@@ -67,10 +67,10 @@ func statusCmd(args []string) error {
 		return nil
 	}
 	if !st.Running {
-		fmt.Println(amber.Render("○"), "no magpie answers on", st.URL)
+		fmt.Println(amber.Render("○"), "no sparrow answers on", st.URL)
 		return nil
 	}
-	line := "magpie " + st.Version + " serves the gateway on " + bold.Render(st.Addr)
+	line := "sparrow " + st.Version + " serves the gateway on " + bold.Render(st.Addr)
 	if st.Role != "" {
 		line += " · " + st.Role
 	}

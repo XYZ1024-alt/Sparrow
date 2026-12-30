@@ -13,10 +13,10 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const settingsUsage = `  magpie settings [list] [--json]          every setting the window's Settings saves: its value now and its default
-  magpie settings get <key> [--json]       one setting's value
-  magpie settings set <key> <value>        set one, checked and saved as the window saves it
-  magpie settings reset <key>              one back to its default
+const settingsUsage = `  sparrow settings [list] [--json]          every setting the window's Settings saves: its value now and its default
+  sparrow settings get <key> [--json]       one setting's value
+  sparrow settings set <key> <value>        set one, checked and saved as the window saves it
+  sparrow settings reset <key>              one back to its default
 
   a value is on|off (or true|false) for a switch, a number, words, a list as a,b,c
   (or a JSON array), and JSON for an object; a key with a closed set lists its choices.
@@ -47,17 +47,17 @@ func settingsCmd(args []string) error {
 	switch rest[0] {
 	case "list", "ls":
 		if len(rest) != 1 {
-			return fmt.Errorf("usage: magpie settings list [--json]")
+			return fmt.Errorf("usage: sparrow settings list [--json]")
 		}
 		return settingsList(asJSON)
 	case "get":
 		if len(rest) != 2 {
-			return fmt.Errorf("usage: magpie settings get <key> [--json]")
+			return fmt.Errorf("usage: sparrow settings get <key> [--json]")
 		}
 		return settingsGet(rest[1], asJSON)
 	case "set":
 		if len(rest) != 3 {
-			return fmt.Errorf("usage: magpie settings set <key> <value>: nothing was changed")
+			return fmt.Errorf("usage: sparrow settings set <key> <value>: nothing was changed")
 		}
 		if err := notFlag(rest[2], "a value"); err != nil {
 			return err
@@ -65,7 +65,7 @@ func settingsCmd(args []string) error {
 		return settingsSet(rest[1], rest[2], false)
 	case "reset":
 		if len(rest) != 2 {
-			return fmt.Errorf("usage: magpie settings reset <key>: nothing was changed")
+			return fmt.Errorf("usage: sparrow settings reset <key>: nothing was changed")
 		}
 		return settingsSet(rest[1], "", true)
 	}
@@ -205,7 +205,7 @@ func knownSetting(key string) error {
 	if len(near) > 0 {
 		msg += ": did you mean " + strings.Join(near, ", ") + "?"
 	}
-	return fmt.Errorf("%s (magpie settings list names them all): nothing was changed", msg)
+	return fmt.Errorf("%s (sparrow settings list names them all): nothing was changed", msg)
 }
 
 // settingValue is text as the JSON a setting of type t is saved as.

@@ -6,9 +6,9 @@ window.cliBehindAsk = function (path) {
   if (!$("#modal").hidden) return; // a dialog opened while this loaded: it waits for the next load
   const ed = el("div", "editor");
   const head = el("div", "ehead");
-  head.append(el("b", "", t("The `magpie` command is a copy")));
+  head.append(el("b", "", t("The `sparrow` command is a copy")));
   ed.append(head);
-  ed.append(el("p", "lib-confirm", t("The `magpie` command at {path} is a copied file, not the installer's link to the app: it won't follow the app's updates, and an old copy can break what a new one fixed. Re-run the installer, or link it by hand.", { path })));
+  ed.append(el("p", "lib-confirm", t("The `sparrow` command at {path} is a copied file, not the installer's link to the app: it won't follow the app's updates, and an old copy can break what a new one fixed. Re-run the installer, or link it by hand.", { path })));
   const bar = el("div", "bar");
   const quiet = el("button", "text", t("Hide until the next version"));
   quiet.onclick = async (e) => {

@@ -105,7 +105,7 @@ func setPort(p int) (portJSON, error) {
 	}
 	gw := served.Load()
 	if gw == nil && gateway.Running() && magpieOnPort(gateway.Port()) {
-		return portJSON{}, fmt.Errorf("another magpie serves the gateway at %s: set its port there, or quit it first", gateway.URL())
+		return portJSON{}, fmt.Errorf("another sparrow serves the gateway at %s: set its port there, or quit it first", gateway.URL())
 	}
 	host := "127.0.0.1"
 	if cur.LAN {

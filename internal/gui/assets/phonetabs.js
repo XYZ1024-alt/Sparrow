@@ -80,7 +80,7 @@ function rows() {
       const b = nav.querySelector(`:scope > button[data-view="${v}"]`);
       out.push({ v, off: true, name: b.querySelector(":scope > span").textContent.trim(), ic: b.querySelector(".nav-ic") });
     }
-    if (!gatewayMode) out.push({ v: "adjust", name: t("Change how I use magpie…") });
+    if (!gatewayMode) out.push({ v: "adjust", name: t("Change how I use sparrow…") });
   }
   const prefs = $("#prefs");
   if (prefs && !prefs.hidden) {

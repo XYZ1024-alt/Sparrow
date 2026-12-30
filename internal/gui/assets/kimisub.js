@@ -25,7 +25,7 @@ const SUB_GONE = "{model} isn't available now; the subagents use this until it i
 // subagents and swarm workers ask for agy's own Gemini models, which run
 // only where magpie serves one by that name (songlairui on X)
 const AGY_OWN = "agy's own Gemini";
-const AGY_SUB_UNSET = "Antigravity CLI's subagents and swarm workers ask for its own Gemini models, which run only where magpie serves them";
+const AGY_SUB_UNSET = "Antigravity CLI's subagents and swarm workers ask for its own Gemini models, which run only where sparrow serves them";
 // the line's effort title, as drawn and as the picker moves (app.js)
 window.subEffSaid = (a, f, opt) => kindOf(a) == "pi"
   ? t("{label}: {value}", { label: t(SUB_EFFORT), value: effortName(opt) }) + "\n" + t(opt.value ? PI_SUB_SET : PI_SUB_UNSET)

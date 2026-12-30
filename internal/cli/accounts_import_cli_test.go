@@ -96,7 +96,7 @@ func TestAccountsImport(t *testing.T) {
 	if err != nil {
 		t.Fatalf("%v\n%s", err, out)
 	}
-	for _, want := range []string{"added a@example.com", "added b@example.com", bad + ":", "see them: magpie accounts codex"} {
+	for _, want := range []string{"added a@example.com", "added b@example.com", bad + ":", "see them: sparrow accounts codex"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("no %q in:\n%s", want, out)
 		}

@@ -147,7 +147,7 @@ var appPageServer = &appPage{wake: make(chan struct{}, 1)}
 
 // appPageWhere is where a browser turned away from the app's page finds
 // the key: no magpie web printed one (jenryai on X).
-const appPageWhere = "the k= in the link in the magpie app's Settings › Network and sharing › Browser access"
+const appPageWhere = "the k= in the link in the sparrow app's Settings › Network and sharing › Browser access"
 
 // appPageRetry is how often a busy port is tried again.
 var appPageRetry = 4 * time.Second
@@ -245,7 +245,7 @@ func (p *appPage) apply() {
 	}
 	p.addr, p.err = want, ""
 	go p.srv.Serve(ln)
-	log.Printf("magpie: the page is served to browsers on %s", ln.Addr())
+	log.Printf("sparrow: the page is served to browsers on %s", ln.Addr())
 }
 
 // busySays is why the page couldn't listen on port: most often another
@@ -256,7 +256,7 @@ func busySays(port int, err error) string {
 	if proc.PortReserved(err) {
 		return errPortBlocked(port, err).Error()
 	}
-	return fmt.Sprintf("port %d can't be taken (%v): magpie tries again every few seconds", port, err)
+	return fmt.Sprintf("port %d can't be taken (%v): sparrow tries again every few seconds", port, err)
 }
 
 // appPageJSON is GET /api/web-page: the choice, and what came of it.

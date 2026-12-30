@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/charmbracelet/lipgloss"
 	"github.com/XYZ1024-alt/Sparrow/internal/fx"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 	"github.com/XYZ1024-alt/Sparrow/internal/usage"
+	"github.com/charmbracelet/lipgloss"
 )
 
 // The Usage page lists the accounts' windows and balances as the app's
@@ -233,7 +233,7 @@ func TestUsagePageShowsCallsNotThroughMagpie(t *testing.T) {
 	t.Cleanup(func() { usage.LogCalls = old })
 	m := press(t, model{w: 160, h: 60, page: pageUsage}, "t")
 	v := m.viewUsage()
-	gw, own, ok := strings.Cut(v, "not through magpie")
+	gw, own, ok := strings.Cut(v, "not through sparrow")
 	if !ok || !strings.Contains(gw, "relay/m") || strings.Contains(gw, "gpt-6-luna") || !strings.Contains(own, "gpt-6-luna") {
 		t.Fatal(v)
 	}
@@ -269,7 +269,7 @@ func TestUsagePageAtMidnight(t *testing.T) {
 	both := func(how string, m model) {
 		t.Helper()
 		v := m.viewUsage()
-		gw, own, ok := strings.Cut(v, "not through magpie")
+		gw, own, ok := strings.Cut(v, "not through sparrow")
 		if !ok || !strings.Contains(gw, "relay/m") || !strings.Contains(own, "gpt-6-luna") {
 			t.Errorf("%s:\n%s", how, v)
 		}
@@ -375,7 +375,7 @@ func TestUsagePageShowsTokensASecond(t *testing.T) {
 	t.Cleanup(func() { usage.LogCalls = old })
 	m := press(t, model{w: 200, h: 60, page: pageUsage}, "t")
 	v := m.viewUsage()
-	gw, own, ok := strings.Cut(v, "not through magpie")
+	gw, own, ok := strings.Cut(v, "not through sparrow")
 	if !ok {
 		t.Fatal(v)
 	}

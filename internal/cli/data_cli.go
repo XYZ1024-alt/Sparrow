@@ -30,14 +30,14 @@ func dataCmd(args []string) error {
 			fmt.Println("       →", p.CacheAt)
 		}
 		if p.Portable {
-			fmt.Println("portable: they move with magpie's data folder")
+			fmt.Println("portable: they move with sparrow's data folder")
 		}
 		switch p.Pending {
 		case "":
 		case "home":
-			fmt.Println("moving back to the default folders when magpie next starts")
+			fmt.Println("moving back to the default folders when sparrow next starts")
 		default:
-			fmt.Println("moving to", p.Pending, "when magpie next starts")
+			fmt.Println("moving to", p.Pending, "when sparrow next starts")
 		}
 		if p.Error != "" {
 			fmt.Println("the last move wasn't made:", p.Error)
@@ -47,7 +47,7 @@ func dataCmd(args []string) error {
 	switch args[0] {
 	case "move":
 		if len(args) != 2 || strings.HasPrefix(args[1], "-") && args[1] != "--home" {
-			return errors.New("usage: magpie data move <folder> | --home")
+			return errors.New("usage: sparrow data move <folder> | --home")
 		}
 		dir := args[1]
 		if dir == "--home" {
@@ -60,7 +60,7 @@ func dataCmd(args []string) error {
 			if err != nil {
 				return err
 			}
-			fmt.Printf("magpie is running: its files move to %s when it next starts (quit it and open it again)\n", homeOr(root))
+			fmt.Printf("sparrow is running: its files move to %s when it next starts (quit it and open it again)\n", homeOr(root))
 			return nil
 		}
 		root, err := appdir.Target(dir)
@@ -71,7 +71,7 @@ func dataCmd(args []string) error {
 		if err := appdir.Move(root); err != nil {
 			return err
 		}
-		fmt.Println(green.Render("●"), "magpie's files are in", homeOr(root), "now")
+		fmt.Println(green.Render("●"), "sparrow's files are in", homeOr(root), "now")
 		return nil
 	case "cancel":
 		return appdir.CancelMove()
@@ -82,10 +82,10 @@ func dataCmd(args []string) error {
 	return fmt.Errorf("unknown data command %q\n%s", args[0], dataUsage)
 }
 
-const dataUsage = `magpie data                     where magpie keeps its files and its cache
-magpie data move <folder>       move them into <folder>/magpie (another disk), leaving a link where they were
-magpie data move --home         move them back
-magpie data cancel              forget a move asked for while magpie was running
+const dataUsage = `sparrow data                     where sparrow keeps its files and its cache
+sparrow data move <folder>       move them into <folder>/sparrow (another disk), leaving a link where they were
+sparrow data move --home         move them back
+sparrow data cancel              forget a move asked for while sparrow was running
 `
 
 func homeOr(root string) string {
@@ -112,11 +112,11 @@ func movePending() {
 	}
 	update.AwaitPredecessor()
 	if gatewayUp() {
-		fmt.Fprintln(os.Stderr, "magpie: its folders move when no other magpie is running")
+		fmt.Fprintln(os.Stderr, "sparrow: its folders move when no other sparrow is running")
 		return
 	}
 	if _, err := appdir.MovePending(); err != nil {
-		fmt.Fprintln(os.Stderr, "magpie: its folders weren't moved:", err)
+		fmt.Fprintln(os.Stderr, "sparrow: its folders weren't moved:", err)
 	}
 }
 
@@ -128,9 +128,9 @@ func unreachableStop(args []string) {
 	if err == nil || len(args) > 0 && args[0] == "data" {
 		return
 	}
-	fmt.Fprintln(os.Stderr, "magpie:", err)
+	fmt.Fprintln(os.Stderr, "sparrow:", err)
 	if hasGUI && (len(args) == 0 || servesPages(args) && args[0] != "serve" && args[0] != "tui" && args[0] != "web") {
-		alert("magpie", err.Error())
+		alert("sparrow", err.Error())
 	}
 	os.Exit(1)
 }

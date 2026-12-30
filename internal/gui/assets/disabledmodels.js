@@ -13,7 +13,7 @@ window.renderDisabledModels = function renderDisabledModels(s) {
   add.id = "disabledAddRow";
   const who = el("div", "who");
   who.append(el("div", "name", t("Disable a model")),
-    el("div", "sub wraps", t("A disabled model is refused on every route through magpie (a request, a session, a routing group, a fallback, a sub-agent, a decision model) and left out of magpie's lists and agents' pickers. Only requests through magpie are covered. Type a pattern such as *fable* to disable every model it matches")));
+    el("div", "sub wraps", t("A disabled model is refused on every route through sparrow (a request, a session, a routing group, a fallback, a sub-agent, a decision model) and left out of sparrow's lists and agents' pickers. Only requests through sparrow are covered. Type a pattern such as *fable* to disable every model it matches")));
   const val = el("div", "val");
   const b = pick?.anchor?.id === "disabledAdd" ? pick.anchor : el("button", "text action", t("Disable…"));
   b.type = "button";

@@ -80,7 +80,7 @@ window.trayUsageOpts = async function trayUsageOpts(ids) {
   for (const c of spendCaps || []) opts.push({ v: c.id, name: spendCapName(c), literalName: true, note: spendCapNote(c) });
   // magpie's own count of every agent's requests, as the Usage page's
   // Overview has it: tokens over cost (#1984)
-  for (const [v, name] of TRAY_TOTALS) opts.push({ v, name, note: "Calls through magpie or not, as Usage › Requests counts them" });
+  for (const [v, name] of TRAY_TOTALS) opts.push({ v, name, note: "Calls through sparrow or not, as Usage › Requests counts them" });
   for (const id of ids) if (!opts.some((o) => o.v === id)) {
     const q = (quotas || []).find((q) => trayCardID(q) === id || q.provider + IN_USE === id);
     opts.push({ v: id, name: q?.name || id.replace(/^spend:/, "").split("|")[0], note: id.endsWith(IN_USE) ? "Account in use" : id.startsWith("spend:") ? "" : id.split("|")[1] || "" });
@@ -126,7 +126,7 @@ const TRAY_WORDS = {
   "Menu bar pace": "Tray pace",
   "Menu bar cost": "Tray cost",
   "Menu bar currency": "Tray currency",
-  "What magpie's requests cost, beside their tokens in the menu bar and its tooltip; off, the tokens alone": "What magpie's requests cost, beside their tokens in the tray and its tooltip; off, the tokens alone",
+  "What sparrow's requests cost, beside their tokens in the menu bar and its tooltip; off, the tokens alone": "What sparrow's requests cost, beside their tokens in the tray and its tooltip; off, the tokens alone",
   "How much of each window is used, or how much is left, on the Usage page, the panel and the menu bar": "How much of each window is used, or how much is left, on the Usage page, the panel and the tray",
-  "When I ask: opening or refreshing the Usage page or the menu bar panel's allowances, a card's refresh, and magpie quota or accounts read them; routing, the menu bar and alerts go by the last reading till then. An account a vendor turns away for its quota is still read.": "When I ask: opening or refreshing the Usage page or the tray panel's allowances, a card's refresh, and magpie quota or accounts read them; routing, the tray and alerts go by the last reading till then. An account a vendor turns away for its quota is still read.",
+  "When I ask: opening or refreshing the Usage page or the menu bar panel's allowances, a card's refresh, and sparrow quota or accounts read them; routing, the menu bar and alerts go by the last reading till then. An account a vendor turns away for its quota is still read.": "When I ask: opening or refreshing the Usage page or the tray panel's allowances, a card's refresh, and sparrow quota or accounts read them; routing, the tray and alerts go by the last reading till then. An account a vendor turns away for its quota is still read.",
 };

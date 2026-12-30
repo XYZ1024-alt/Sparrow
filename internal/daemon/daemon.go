@@ -68,11 +68,11 @@ func current() (manager, error) {
 	case "darwin":
 		return launchd{}, nil
 	case "windows":
-		return nil, fmt.Errorf("%w on Windows: `magpie autostart on` opens magpie, with its gateway, when you log in; or run `magpie daemon install` inside WSL", ErrUnsupported)
+		return nil, fmt.Errorf("%w on Windows: `sparrow autostart on` opens sparrow, with its gateway, when you log in; or run `sparrow daemon install` inside WSL", ErrUnsupported)
 	case "android":
-		return nil, fmt.Errorf("%w on Android: `magpie autostart on` starts the gateway at boot through Termux:Boot", ErrUnsupported)
+		return nil, fmt.Errorf("%w on Android: `sparrow autostart on` starts the gateway at boot through Termux:Boot", ErrUnsupported)
 	}
-	return nil, fmt.Errorf("%w on %s: run `magpie serve` under the system's own service manager", ErrUnsupported, goos)
+	return nil, fmt.Errorf("%w on %s: run `sparrow serve` under the system's own service manager", ErrUnsupported, goos)
 }
 
 // Options are what the service serves besides the gateway.
@@ -96,7 +96,7 @@ func Install(o Options) error {
 	// the app opened at login serves the gateway too: the two would take
 	// turns failing on the port
 	if autostartEnabled() {
-		return errors.New("magpie already opens at login and serves the gateway: run `magpie autostart off` first, or keep that instead")
+		return errors.New("sparrow already opens at login and serves the gateway: run `sparrow autostart off` first, or keep that instead")
 	}
 	if o.Web != "" && o.Key == "" {
 		return errors.New("the page needs a key")
@@ -123,7 +123,7 @@ func Mend() {
 		return
 	}
 	if (launchd{}).mended() {
-		log.Print("daemon: the launch agent runs the gateway as Standard, not Background, from the next login or `magpie daemon restart` (#2961)")
+		log.Print("daemon: the launch agent runs the gateway as Standard, not Background, from the next login or `sparrow daemon restart` (#2961)")
 	}
 }
 
@@ -347,7 +347,7 @@ func Get() (Status, error) {
 }
 
 // ErrNotInstalled is Start, Stop or Restart before Install.
-var ErrNotInstalled = errors.New("the magpie service isn't installed: `magpie daemon install`")
+var ErrNotInstalled = errors.New("the sparrow service isn't installed: `sparrow daemon install`")
 
 func with(f func(manager) error) error {
 	m, err := current()
@@ -403,10 +403,10 @@ var self = func() (string, error) {
 // name it was started by.
 func pick(real, exe string) (string, error) {
 	if strings.Contains(real, "/AppTranslocation/") {
-		return "", errors.New("move magpie to Applications first, then install the service")
+		return "", errors.New("move sparrow to Applications first, then install the service")
 	}
 	if strings.Contains(real, string(filepath.Separator)+"go-build") {
-		return "", errors.New("this magpie is a build `go run` deletes when it ends: install magpie, then run `magpie daemon install` from it")
+		return "", errors.New("this sparrow is a build `go run` deletes when it ends: install sparrow, then run `sparrow daemon install` from it")
 	}
 	if p, err := exec.LookPath(Name); err == nil {
 		if abs, err := filepath.Abs(p); err == nil {

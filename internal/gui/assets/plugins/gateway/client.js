@@ -190,8 +190,8 @@ function gatewayFixButton(g, older) {
   // bordered: a plain text button read as words on the card in dark mode
   const b = el("button", "text action gw-fix");
   b.textContent = gatewayFix.busy
-    ? (older ? t("Quitting magpie {v}…", { v: g.version }) : t(g.running ? "Restarting the gateway…" : "Starting the gateway…"))
-    : (older ? t("Quit magpie {v} and take over", { v: g.version }) : t(g.running ? "Restart gateway" : "Start gateway"));
+    ? (older ? t("Quitting sparrow {v}…", { v: g.version }) : t(g.running ? "Restarting the gateway…" : "Starting the gateway…"))
+    : (older ? t("Quit sparrow {v} and take over", { v: g.version }) : t(g.running ? "Restart gateway" : "Start gateway"));
   b.disabled = gatewayFix.busy;
   b.onclick = async () => {
     const when = gatewayFixWhen(g);
@@ -210,14 +210,14 @@ function gatewayFixButton(g, older) {
 function gatewayFixSays(o) {
   const p = { port: o.port || "", pid: o.pid || "", path: o.path || "", v: o.version || "", error: o.error || "", name: o.name || "", alt: o.alt || "8443" };
   switch (o.reason) {
-    case "not-magpie": return t("Port {port} is held by {path} (pid {pid}), which isn't magpie, so magpie leaves it alone. Quit it yourself, or move the gateway to another port in Settings.", p);
+    case "not-magpie": return t("Port {port} is held by {path} (pid {pid}), which isn't sparrow, so sparrow leaves it alone. Quit it yourself, or move the gateway to another port in Settings.", p);
     // leslie_luo on Discord: an old magpie in OrbStack, its helper named
     // as the program to quit
-    case "container": return t("Port {port} is forwarded by {path} (pid {pid}) to a container or a VM: the magpie {v} answering there runs inside it, out of this magpie's reach. Stop that container (docker ps lists it, docker stop <name> stops it, or stop it in OrbStack or Docker Desktop), or move this magpie's gateway to another port in Settings.", p);
-    case "unseen": return t("magpie can't see which process holds port {port}: it runs as another user or as administrator. Quit it there.", p);
-    case "denied": return t("magpie {v} (pid {pid}, {path}) runs as another user or as administrator, so this magpie can't quit it. Quit it there.", p);
-    case "stuck": return t("magpie {v} (pid {pid}) didn't quit. End it in your system's process list (Activity Monitor, Task Manager).", p);
-    case "respawned": return t("Something started magpie on port {port} again at once ({path}, pid {pid}): a login item or a service keeps it running (a LaunchAgent, a systemd unit, a scheduled task). Remove that, then try again.", p);
+    case "container": return t("Port {port} is forwarded by {path} (pid {pid}) to a container or a VM: the sparrow {v} answering there runs inside it, out of this sparrow's reach. Stop that container (docker ps lists it, docker stop <name> stops it, or stop it in OrbStack or Docker Desktop), or move this sparrow's gateway to another port in Settings.", p);
+    case "unseen": return t("sparrow can't see which process holds port {port}: it runs as another user or as administrator. Quit it there.", p);
+    case "denied": return t("sparrow {v} (pid {pid}, {path}) runs as another user or as administrator, so this sparrow can't quit it. Quit it there.", p);
+    case "stuck": return t("sparrow {v} (pid {pid}) didn't quit. End it in your system's process list (Activity Monitor, Task Manager).", p);
+    case "respawned": return t("Something started sparrow on port {port} again at once ({path}, pid {pid}): a login item or a service keeps it running (a LaunchAgent, a systemd unit, a scheduled task). Remove that, then try again.", p);
     // Shen Bao on Discord: Windows keeps the port for Hyper-V, WSL or
     // Docker, and no program has it for netstat to show
     case "reserved": return t("Windows reserves port {port} for Hyper-V, WSL or Docker. Move the gateway to another port in Settings, or as administrator run net stop winnat, then net start winnat. To check: netsh interface ipv4 show excludedportrange protocol=tcp", p);
@@ -226,13 +226,13 @@ function gatewayFixSays(o) {
     case "taken": return o.reserved
       ? gatewayFixSays({ ...o, reason: "reserved" })
       : o.tailscale
-      ? t("Tailscale's serve or funnel has port {port}. Point it at magpie from another port: tailscale serve --https={alt} http://127.0.0.1:{port} (or move the gateway to another port in Settings).", p)
+      ? t("Tailscale's serve or funnel has port {port}. Point it at sparrow from another port: tailscale serve --https={alt} http://127.0.0.1:{port} (or move the gateway to another port in Settings).", p)
       : p.name && !p.path
       ? t("Port {port} is in use by {name} (pid {pid}): quit it, or move the gateway to another port in Settings.", p)
       : p.pid
       ? t("Port {port} is in use by {path} (pid {pid}): quit it, or move the gateway to another port in Settings.", p)
       : t("Port {port} is in use by another program: quit it, or move the gateway to another port in Settings.", p);
-    case "other": return t("magpie {v} serves the gateway, and it isn't older than this one: quit it there to serve the gateway here.", p);
+    case "other": return t("sparrow {v} serves the gateway, and it isn't older than this one: quit it there to serve the gateway here.", p);
   }
   return t("The gateway couldn't be served here: {error}", p);
 }
@@ -262,23 +262,23 @@ function gatewaySkewLine(list) {
   const p = { v: o.version, mine: o.mine, n: o.busy || 0 };
   let head, why, quit = false;
   if (o.replacing) {
-    head = t("magpie {v}, an older copy of this app, still serves the gateway", p);
+    head = t("sparrow {v}, an older copy of this app, still serves the gateway", p);
     why = o.busy > 0
-      ? t(o.busy === 1 ? "This magpie ({mine}) takes it over once its {n} request in flight finishes; until then agents' requests go through magpie {v}." : "This magpie ({mine}) takes it over once its {n} requests in flight finish; until then agents' requests go through magpie {v}.", p)
+      ? t(o.busy === 1 ? "This sparrow ({mine}) takes it over once its {n} request in flight finishes; until then agents' requests go through sparrow {v}." : "This sparrow ({mine}) takes it over once its {n} requests in flight finish; until then agents' requests go through sparrow {v}.", p)
       : o.busy < 0
-        ? t("This magpie ({mine}) takes it over once it has no request in flight; until then agents' requests go through magpie {v}.", p)
-        : t("This magpie ({mine}) takes it over in a moment.", p);
+        ? t("This sparrow ({mine}) takes it over once it has no request in flight; until then agents' requests go through sparrow {v}.", p)
+        : t("This sparrow ({mine}) takes it over in a moment.", p);
   } else if (o.older) {
-    head = t("The gateway is served by magpie {v}, older than this app ({mine})", p);
+    head = t("The gateway is served by sparrow {v}, older than this app ({mine})", p);
     why = o.serves === "serve"
-      ? t("It runs as magpie serve, in a terminal or as the service. Agents' requests go through it without this version's fixes, and models set up here may not reach them. Update that magpie and start it again (magpie daemon restart, for the service), or quit it here and this app serves the gateway.", p)
+      ? t("It runs as sparrow serve, in a terminal or as the service. Agents' requests go through it without this version's fixes, and models set up here may not reach them. Update that sparrow and start it again (sparrow daemon restart, for the service), or quit it here and this app serves the gateway.", p)
       : t("Agents' requests go through it without this version's fixes, and models set up here may not reach them. Quit it here and this app serves the gateway at once.", p);
     quit = true;
   } else if (o.newer) {
-    head = t("The gateway is served by magpie {v}, newer than this app ({mine})", p);
-    why = t("Agents' requests go through it, and what this app writes for them may not match it. Update this magpie, or quit the newer one there.", p);
+    head = t("The gateway is served by sparrow {v}, newer than this app ({mine})", p);
+    why = t("Agents' requests go through it, and what this app writes for them may not match it. Update this sparrow, or quit the newer one there.", p);
   } else {
-    head = t("The gateway is served by magpie {v}, a different build from this app ({mine})", p);
+    head = t("The gateway is served by sparrow {v}, a different build from this app ({mine})", p);
     why = t("Agents' requests go through it, and what this app writes for them may not match it. Quit it there for this app to serve the gateway.", p);
   }
   const card = el("div", "deprecation");
@@ -289,7 +289,7 @@ function gatewaySkewLine(list) {
   card.append(el("span", "dep-dot"), body);
   if (quit) {
     const acts = el("div", "dep-acts");
-    const b = el("button", "text action", gwSkewFix.busy ? t("Quitting magpie {v}…", p) : t("Quit magpie {v} and take over", p));
+    const b = el("button", "text action", gwSkewFix.busy ? t("Quitting sparrow {v}…", p) : t("Quit sparrow {v} and take over", p));
     b.disabled = b.classList.toggle("busy", gwSkewFix.busy);
     b.onclick = async () => {
       gwSkewFix = { busy: true, err: "", pid: o.pid || 0 };
@@ -315,7 +315,7 @@ function gatewaySkewLine(list) {
 // Not shared, no address of magpie's answers that computer's browser, so
 // nothing opens and the line says to share it, on the switch below.
 function openChatPage(g) {
-  if (remotePage && !g.lan) return status(t("Another computer opens the chat page only while magpie is shared: choose Local network below"), "err");
+  if (remotePage && !g.lan) return status(t("Another computer opens the chat page only while sparrow is shared: choose Local network below"), "err");
   return api("open", { url: gwShown(g) + "/deepseek-chat/" }).catch(statusErr);
 }
 
@@ -335,14 +335,14 @@ function renderGateway() {
   const who = el("div", "who");
   const name = el("div", "name", t("Gateway"));
   name.append(el("span", "state", older
-    ? t("running · served by magpie {v}, older than this one", { v: g.version })
+    ? t("running · served by sparrow {v}, older than this one", { v: g.version })
     : g.paused ? t("paused")
-    : t(g.running ? (g.mine ? "running" : "running · served by another magpie") : "not running")));
+    : t(g.running ? (g.mine ? "running" : "running · served by another sparrow") : "not running")));
   const routed = new Set();
   for (const p of providers.providers) for (const a of p.agents) if (a.current) routed.add(a.id);
   const n = routed.size;
   if (older) {
-    who.append(name, el("div", "sub old", t("Agents' requests go through magpie {v} and are sent as it sends them, without this version's fixes. Quit it here and this one serves the gateway at once.", { v: g.version })));
+    who.append(name, el("div", "sub old", t("Agents' requests go through sparrow {v} and are sent as it sends them, without this version's fixes. Quit it here and this one serves the gateway at once.", { v: g.version })));
   } else if (g.paused) {
     who.append(name, el("div", "sub", t("Paused, agents are disconnected and use their own settings")));
   } else if (!g.running && state.gatewayHeld?.own) {
@@ -354,7 +354,7 @@ function renderGateway() {
     who.append(name, el("div", "sub old err", gatewayFixSays({ reason: "taken", ...state.gatewayHeld })));
   } else who.append(name, el("div", "sub", g.running
     ? [t(g.models === 1 ? "{n} model" : "{n} models", { n: g.models }), n ? t(n === 1 ? "{n} agent routed through it" : "{n} agents routed through it", { n }) : t("no agent routed through it yet"), t("five APIs, one URL")].join(" · ")
-    : t("start it with magpie serve, or open magpie at login")));
+    : t("start it with sparrow serve, or open sparrow at login")));
   if (gatewayFix.err && gatewayFix.when === gatewayFixWhen(g)) who.append(el("div", "sub old err", gatewayFix.err));
   box.append(mark, who);
   // DeepSeek's chat page, served by the gateway with its models, search
@@ -799,7 +799,7 @@ function renderConnect() {
     ? "Choose a gateway key to send as Authorization: Bearer; usage is tracked by key."
     : "Sent as Authorization: Bearer. The gateway trusts everything on loopback, so any value works.") : t(g.lan && (remote || gatewayKeys?.length)
     ? "Choose a gateway key to use as {env}; usage is tracked by key."
-    : "{env}=magpie. The gateway trusts everything on loopback, so any value works.", { env: f.keyEnv })));
+    : "{env}=sparrow. The gateway trusts everything on loopback, so any value works.", { env: f.keyEnv })));
 
   // the snippets' model is picked right here, in the one model picker
   // (aiandcloud on X): the list below can be folded or far down, and a
@@ -849,7 +849,7 @@ function renderConnect() {
   wrap.append(pre);
   if (secret) wrap.append(copyBtn(code, t("Snippet")));
   ex.append(wrap);
-  box.append(...field(t("Example"), ex, snipLang === "shell" ? t("Put these in the shell (or the tool's settings) and the tool talks to magpie instead of the vendor.") : ""));
+  box.append(...field(t("Example"), ex, snipLang === "shell" ? t("Put these in the shell (or the tool's settings) and the tool talks to sparrow instead of the vendor.") : ""));
 }
 
 // exampleRef is a Gateway model as the model picker takes one (modelRef):
@@ -1141,7 +1141,7 @@ function renderActivity() {
   const kept = new Map();
   for (const item of box.querySelectorAll(".call-item[data-id]")) kept.set(item.dataset.id, [...item.querySelectorAll("pre")].map((p) => p.scrollTop));
   box.replaceChildren();
-  $("#callsNote").textContent = g.running && !g.mine ? t("shown by the magpie that serves the gateway") : "";
+  $("#callsNote").textContent = g.running && !g.mine ? t("shown by the sparrow that serves the gateway") : "";
   const calls = g.calls.slice(0, callsShown);
   if (!calls.length) { box.append(el("div", "none", t("No requests yet. Point an agent at a model, or run the example above; every call shows up here as it happens."))); return; }
   for (const c of calls) {
@@ -1686,8 +1686,8 @@ function sseBodyPanel(label, raw, truncated, id) {
 // (llxth1 on X), which the gateway didn't keep; the way to the switch,
 // but in gateway mode, where they are other people's (TuChuan9527 on X)
 function hiddenContentNote() {
-  if (gatewayMode) return el("div", "none call-hidden", t("magpie keeps none of what requests said"));
-  const p = el("div", "none call-hidden", t("Show request content is off in Settings › Privacy & Security: magpie keeps none of what requests said"));
+  if (gatewayMode) return el("div", "none call-hidden", t("sparrow keeps none of what requests said"));
+  const p = el("div", "none call-hidden", t("Show request content is off in Settings › Privacy & Security: sparrow keeps none of what requests said"));
   const go = el("button", "text", t("Settings › Privacy & Security"));
   go.type = "button";
   go.onclick = (e) => { e.stopPropagation(); openSettingsAt(e, "privacy", "#hideRequestTextRow"); };

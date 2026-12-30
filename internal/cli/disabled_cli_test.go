@@ -19,7 +19,7 @@ func TestModelDisableCmd(t *testing.T) {
 		t.Fatal("no model named")
 	}
 	out := saidArgs(t, "disable", "*opus*", "b/gpt-5.5")
-	if !strings.Contains(out, "*opus*") || !strings.Contains(out, "a/claude-opus-5-5") || !strings.Contains(out, "b/gpt-5.5") || !strings.Contains(out, "only requests through magpie") {
+	if !strings.Contains(out, "*opus*") || !strings.Contains(out, "a/claude-opus-5-5") || !strings.Contains(out, "b/gpt-5.5") || !strings.Contains(out, "only requests through sparrow") {
 		t.Fatal(out)
 	}
 	if got := provider.DisabledModels(); !slices.Equal(got, []string{"*opus*", "b/gpt-5.5"}) {

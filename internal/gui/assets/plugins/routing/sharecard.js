@@ -103,7 +103,7 @@
       ctx.restore();
     }
     font(26, 600);
-    text("magpie", L + (d ? 48 : 0), 90, c.fg);
+    text("sparrow", L + (d ? 48 : 0), 90, c.fg);
     font(20);
     text(when, R, 89, c.muted, "right");
 
@@ -216,7 +216,7 @@
     ctx.lineTo(R, 546.5);
     ctx.stroke();
     font(19, 500);
-    text("usemagpie.ai", L, 584, c.muted);
+    text("sparrow", L, 584, c.muted);
     canvas.said = said;
     return canvas;
   }

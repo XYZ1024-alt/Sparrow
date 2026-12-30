@@ -69,7 +69,7 @@ func Set(on bool) error {
 
 // ErrNoApp: `magpie autostart on` from a copy with no GUI, with no magpie
 // app found to open at login in its place.
-var ErrNoApp = errors.New("this magpie has no GUI, so it can't open in the tray at login, and no magpie app was found to open instead: install the magpie app, then turn on Open at login in its Settings")
+var ErrNoApp = errors.New("this sparrow has no GUI, so it can't open in the tray at login, and no sparrow app was found to open instead: install the sparrow app, then turn on Open at login in its Settings")
 
 // atLogin is what opens at login: this program when it has a GUI. A build
 // without one (magpie-cli, #5308) exits at once when started with Arg,

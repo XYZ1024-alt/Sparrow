@@ -206,7 +206,7 @@ async function gatewayOwnKeyAction(action, body) {
   let upstream = false;
   const out = await gatewayKeyAction(action, body, (e) => (upstream = e.message === UPSTREAM_KEY_REFUSAL));
   if (out || !upstream) return out;
-  if (!(await confirmAction(t("Use a provider's API key?"), t("This is one of your providers' API keys. Anyone you give this gateway key to can also use that provider's account directly, without magpie."), t("Use it")))) return null;
+  if (!(await confirmAction(t("Use a provider's API key?"), t("This is one of your providers' API keys. Anyone you give this gateway key to can also use that provider's account directly, without sparrow."), t("Use it")))) return null;
   return gatewayKeyAction(action, { ...body, upstream: true });
 }
 
@@ -249,7 +249,7 @@ function gatewayKeyForm() {
   name.oninput = () => { gatewayKeyDraft = name.value; };
   const own = input(gatewayOwnDraft, t("Your own key (optional)"), "password");
   own.setAttribute("aria-label", t("Gateway key value"));
-  own.title = t("Leave empty and magpie makes a key. Or enter one your clients already send, from another gateway, so they keep working.");
+  own.title = t("Leave empty and sparrow makes a key. Or enter one your clients already send, from another gateway, so they keep working.");
   own.autocomplete = "off";
   own.oninput = () => { gatewayOwnDraft = own.value; };
   const add = el("button", "text primary", t("Create"));
@@ -271,7 +271,7 @@ function gatewayKeyForm() {
     }
     gatewayOwnDraft = "";
     gatewayGroupDraft = "";
-    status(t(mine ? "Gateway key created. Clients that send this key reach magpie now." : "Gateway key created. Use Copy on its row to connect a client."), "ok");
+    status(t(mine ? "Gateway key created. Clients that send this key reach sparrow now." : "Gateway key created. Use Copy on its row to connect a client."), "ok");
     // asked first whether a provider's key is meant, the press is long past
     if (performance.now() >= until) return;
     const made = [...$("#gatewayKeys").querySelectorAll(".acc[data-key]")].find((r) => !had.has(r.dataset.key));
@@ -590,7 +590,7 @@ function gatewayAdvanced(k, anchor) {
     ...(gatewayKeyCanAdmin(k) ? [{ name: "Management API", icon: ADVANCED_GLYPH, run: () => gatewayAdminPick(k, anchor) }] : []),
     ...(gatewayKeyCanAdmin(k) ? [{ name: "Library API", icon: LIBRARY_GLYPH, run: () => gatewayLibraryPick(k, anchor) }] : []),
     ...(gatewayKeyCanAdmin(k) ? [{ name: "This computer's usage", icon: USAGE_GLYPH, run: () => gatewayUsagePick(k, anchor) }] : []),
-    { name: "Magpie Memory", icon: MEMORY_GLYPH, run: () => gatewayMemoryPick(k, anchor), off: !gatewayKeyCanAdmin(k), why: gatewayMemoryWhyNot(k) },
+    { name: "Sparrow Memory", icon: MEMORY_GLYPH, run: () => gatewayMemoryPick(k, anchor), off: !gatewayKeyCanAdmin(k), why: gatewayMemoryWhyNot(k) },
   ]);
 }
 // gatewayMemoryWhyNot is why k can't use Magpie Memory from other
@@ -705,14 +705,14 @@ function gatewayMemoryPick(k, anchor) {
   openProtoMenu(anchor, opts, k.memory ? "any" : "", async (v) => {
     if (v === (k.memory ? "any" : "")) return;
     const out = await gatewayKeyAction("memory-key", { key: k.id, memory: v === "any" });
-    if (out) status(t(v ? "{name} can read and save Magpie Memory from any computer" : "{name} uses Magpie Memory from this computer only", { name: k.name }), "ok");
-  }, "Magpie Memory", "sess-menu");
+    if (out) status(t(v ? "{name} can read and save Sparrow Memory from any computer" : "{name} uses Sparrow Memory from this computer only", { name: k.name }), "ok");
+  }, "Sparrow Memory", "sess-menu");
 }
 // a key whose agents elsewhere read and save Magpie Memory says so in its
 // row, always: what it saves goes into every agent's instructions here
 function gatewayMemoryTag() {
   const tag = el("span", "amodels key-readonly key-memory set", t("Memory from any computer"));
-  tag.title = t("This key's agents on other computers can read and save Magpie Memory, and are given the Library's skills, while magpie is shared");
+  tag.title = t("This key's agents on other computers can read and save Sparrow Memory, and are given the Library's skills, while sparrow is shared");
   return tag;
 }
 // gatewayAdminPick sets how the key may use the management API
@@ -726,7 +726,7 @@ async function gatewayAdminPick(k, anchor) {
   openProtoMenu(anchor, opts, k.admin || "", async (v) => {
     if (v === (k.admin || "")) return;
     const out = await gatewayKeyAction("admin-key", { key: k.id, admin: v });
-    if (out) status(t(v === "any" ? "{name} can manage magpie from any computer" : v ? "{name} can manage magpie from this computer" : "{name} can't manage magpie", { name: k.name }), "ok");
+    if (out) status(t(v === "any" ? "{name} can manage sparrow from any computer" : v ? "{name} can manage sparrow from this computer" : "{name} can't manage sparrow", { name: k.name }), "ok");
   }, "Management API", "sess-menu");
 }
 const LIBRARY_GLYPH = "M3 3h3v10H3zM7 3h3v10H7zM11 4.2l2-.5 2 8.3-2 .5z";
@@ -775,8 +775,8 @@ function gatewayLibraryTag(k) {
 }
 // a key that can manage magpie says so in its row, always
 function gatewayAdminTag(k) {
-  const tag = el("span", "amodels key-readonly key-admin set", t("Manages magpie"));
-  tag.title = t(k.admin === "any" ? "This key can change magpie's providers, keys and routing groups, from any computer" : "This key can change magpie's providers, keys and routing groups, from this computer");
+  const tag = el("span", "amodels key-readonly key-admin set", t("Manages sparrow"));
+  tag.title = t(k.admin === "any" ? "This key can change sparrow's providers, keys and routing groups, from any computer" : "This key can change sparrow's providers, keys and routing groups, from this computer");
   return tag;
 }
 
@@ -797,7 +797,7 @@ function gatewayReadOnlyTag() {
 // its row: it connects the extension and nothing else
 function gatewayBrowserTag() {
   const tag = el("span", "amodels key-readonly key-browser set", t("Browser only"));
-  tag.title = t("This key connects the Magpie Browser extension and nothing else. It can't use models, MCP servers or stats.");
+  tag.title = t("This key connects the Sparrow Browser extension and nothing else. It can't use models, MCP servers or stats.");
   return tag;
 }
 
@@ -909,7 +909,7 @@ function askGatewayKey(k, rotate) {
   if (rotate) {
     own = input("", t("Your own key (optional)"), "password");
     own.setAttribute("aria-label", t("Gateway key value"));
-    own.title = t("Leave empty and magpie makes a key. Or enter one your clients already send, from another gateway, so they keep working.");
+    own.title = t("Leave empty and sparrow makes a key. Or enter one your clients already send, from another gateway, so they keep working.");
     own.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter") go.click(); else if (e.key === "Escape") closeConfirmAsk(); };
     ed.append(el("label", "", t("Gateway key")), own);
   }
@@ -925,7 +925,7 @@ function askGatewayKey(k, rotate) {
     const out = await (mine ? gatewayOwnKeyAction("rotate-key", { key: k.id, secret: own.value }) : gatewayKeyAction(rotate ? "rotate-key" : "remove-key", { key: k.id }));
     if (!out) { go.disabled = false; return; }
     closeConfirmAsk();
-    if (rotate) status(t(mine ? "Gateway key changed. Clients that send this key reach magpie now." : "Gateway key rotated. Update clients on other computers."), "ok");
+    if (rotate) status(t(mine ? "Gateway key changed. Clients that send this key reach sparrow now." : "Gateway key rotated. Update clients on other computers."), "ok");
   };
   bar.append(el("span", "grow"), cancel, go);
   ed.append(bar);
@@ -1944,7 +1944,7 @@ function gatewayLimitLine(k, u) {
   const at = new Date(u.reset);
   // an account's window whose reset can't be read now: the key is held
   // to what it spent since the earliest the window can have begun
-  if (u.unread && !u.spent) parts.push(t("refused until magpie's usage can be read"));
+  if (u.unread && !u.spent) parts.push(t("refused until sparrow's usage can be read"));
   else if (u.stopped && u.accountUsedUnknown) parts.push(t("refused until the account's use can be read"));
   else if (u.resetUnknown) parts.push(t(u.spent ? "refused until the account's window resets" : "resets with the account's window"));
   else if (u.period !== "total") parts.push(t(u.spent ? "refused until {when}" : "resets {when}", { when: resetClock(at) }));
@@ -1957,7 +1957,7 @@ function gatewayLimitLine(k, u) {
       : u.period === "total"
       ? t("Counted from {start}", { start: new Date(u.start).toLocaleString(intlLang()) })
       : t("Counted from {start}; resets {when}", { start: new Date(u.start).toLocaleString(intlLang()), when: at.toLocaleString(intlLang()) }))
-    + (u.monthly ? "\n" + t("Renews on day {day} at {time} ({zone}). Next reset: {next}", { day: u.monthly.day, time: limitClock(u.monthly), zone: u.monthly.zone || t("the magpie time zone"), next: limitZoned(at, u.monthly.zone) }) : "")
+    + (u.monthly ? "\n" + t("Renews on day {day} at {time} ({zone}). Next reset: {next}", { day: u.monthly.day, time: limitClock(u.monthly), zone: u.monthly.zone || t("the sparrow time zone"), next: limitZoned(at, u.monthly.zone) }) : "")
     + (u.unpriced ? "\n" + t("{n} calls without a known price aren't in the cost", { n: u.unpriced }) : "");
   if (u.unreadFile) import(new URL("logunread.js", document.baseURI).href).then(() => { line.title += "\n" + logUnreadTip(u.unreadFile); }, () => {});
   return line;
@@ -2065,7 +2065,7 @@ function gatewayLimitEditor(k) {
   rZone.setAttribute("aria-label", t("Time zone"));
   const rField = (name, i) => { const f = el("label", "klf-field"); f.append(el("span", "klf-name", t(name)), i); return f; };
   const rl = el("div", "klf-renew");
-  rl.title = t("Days 29–31 use the month's last day. An empty time zone follows magpie's time zone");
+  rl.title = t("Days 29–31 use the month's last day. An empty time zone follows sparrow's time zone");
   rl.append(rField("Day", rDay), rField("Time", rAt), rField("Time zone", rZone));
   paintPeriod();
   const tokens = input(d.tokens, t("No token cap"));

@@ -17,17 +17,17 @@ async function read(what, q) {
   return res.json();
 }
 const GONE = {
-  off: "This request's text is no longer kept: magpie keeps the text of the last {n} requests, in memory only, while it runs.",
-  missing: "Not in the request archive: it is saved just after the call, the oldest are removed past the archive's size, or the save failed (magpie's log says why)",
+  off: "This request's text is no longer kept: sparrow keeps the text of the last {n} requests, in memory only, while it runs.",
+  missing: "Not in the request archive: it is saved just after the call, the oldest are removed past the archive's size, or the save failed (sparrow's log says why)",
   cut: "The request archive kept only the start of this request, so it can't be read",
   unread: "The request archive's copy couldn't be read or masked, so none of it is shown",
-  hidden: "Show request content is off in Settings › Privacy & Security: magpie keeps none of what requests said",
+  hidden: "Show request content is off in Settings › Privacy & Security: sparrow keeps none of what requests said",
 };
 // gone: why the text isn't here; off by the switch, the way to it
 // (llxth1 on X). In gateway mode it is other people's text, kept by
 // default for no one: said, with no way to it (TuChuan9527 on X)
 const gone = (why, n) => {
-  if (why === "hidden" && gatewayMode) return el("p", "ctx-view-gone", t("magpie keeps none of what requests said"));
+  if (why === "hidden" && gatewayMode) return el("p", "ctx-view-gone", t("sparrow keeps none of what requests said"));
   const p = el("p", "ctx-view-gone", t(GONE[why] || GONE.off, { n }));
   if (why !== "hidden") return p;
   const go = el("button", "text", t("Settings › Privacy & Security"));
@@ -65,7 +65,7 @@ function picture(src) {
   img.alt = t("Image");
   img.decoding = "async";
   img.onload = () => fig.classList.add("in");
-  img.onerror = () => fig.replaceWith(el("div", "ctx-piece-note", t("An image: magpie doesn't show it here")));
+  img.onerror = () => fig.replaceWith(el("div", "ctx-piece-note", t("An image: sparrow doesn't show it here")));
   img.src = src;
   fig.append(img);
   fig.onclick = (e) => {
@@ -90,7 +90,7 @@ function pieceView(pc) {
   if (pc.text) head.append(copyBtn(pc.text, pc.name || t(ROLE_NAMES[pc.role] || "Text")));
   box.append(head);
   if (pc.role === "image" && pc.src) box.append(picture(pc.src));
-  else if (pc.role === "image") box.append(el("div", "ctx-piece-note", t("An image: magpie doesn't show it here")));
+  else if (pc.role === "image") box.append(el("div", "ctx-piece-note", t("An image: sparrow doesn't show it here")));
   else if (pc.role === "sealed") box.append(el("div", "ctx-piece-note", t("Sealed by the vendor, {n} bytes: only the vendor can read it", { n: (pc.size || 0).toLocaleString(intlLang()) })));
   else {
     if (pc.size) box.append(el("div", "ctx-piece-note", t("Sealed by the vendor, {n} bytes: only the vendor can read it", { n: pc.size.toLocaleString(intlLang()) })));
@@ -158,8 +158,8 @@ export async function open(kit, route, kind, pick) {
   const items = list.items || [];
   const sum = () => fmtK(items.reduce((s, it) => s + it.tokens, 0)) + " " + t("tokens");
   const note = el("p", "ctx-view-note", list.from === "archive"
-    ? t("The request as the agent sent it, read from the request archive and masked where masking is on; changes magpie or a plugin makes for the provider aren't shown.")
-    : t("The request as the agent sent it, masked where masking is on; changes magpie or a plugin makes for the provider aren't shown. Kept in memory for the last {n} requests only.", { n: list.kept }));
+    ? t("The request as the agent sent it, read from the request archive and masked where masking is on; changes sparrow or a plugin makes for the provider aren't shown.")
+    : t("The request as the agent sent it, masked where masking is on; changes sparrow or a plugin makes for the provider aren't shown. Kept in memory for the last {n} requests only.", { n: list.kept }));
   // an item: its text alone; "N more" or the earlier turns: the part's list
   const at = pick && pick.tag !== "more" && pick.tag !== "turns"
     ? items.findIndex((it) => it.name === pick.name && (it.tag || "") === (pick.tag || "")) : -1;

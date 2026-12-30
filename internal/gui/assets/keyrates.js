@@ -267,7 +267,7 @@ window.copyAllKeysRow = function (p) {
   const all = addRow(t("Copy all {n} keys", { n: p.keyList.length }), async () => {
     try {
       const r = await api("provider/key", { id: p.id, allKeys: true });
-      copy(r.key, "", null, t("{n} keys copied, one a line — paste them into Paste several in another magpie", { n: r.count }));
+      copy(r.key, "", null, t("{n} keys copied, one a line — paste them into Paste several in another sparrow", { n: r.count }));
     } catch (err) { statusErr(err); }
   }, COPY_ICON);
   all.classList.replace("add", "keys-copy-all");

@@ -25,5 +25,5 @@ window.renderLoginAllow = function renderLoginAllow(s) {
   open.className = "login-allow-open";
   open.textContent = t("Open Login Items");
   open.onclick = () => api("open", { url: loginItemsURL }).catch(statusTErr);
-  sub.replaceChildren(t("Switched off in System Settings’ Login Items, so magpie won’t open at login"), " ", open);
+  sub.replaceChildren(t("Switched off in System Settings’ Login Items, so sparrow won’t open at login"), " ", open);
 };

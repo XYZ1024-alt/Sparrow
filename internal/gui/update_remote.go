@@ -157,13 +157,13 @@ func remoteUpdateNote(id string, now time.Time) *remoteUpdateJSON {
 	j := &remoteUpdateJSON{Say: "can't update itself", V: u.Version, Manager: u.Manager, Cmd: u.Command}
 	switch u.State {
 	case "updating":
-		j.Say, j.Tip = "updating to {v}", "This magpie updated, so that one was asked to update to {v} too. It restarts into it once nothing is in flight."
+		j.Say, j.Tip = "updating to {v}", "This sparrow updated, so that one was asked to update to {v} too. It restarts into it once nothing is in flight."
 	case "pushed":
 		j.Say, j.Tip = "updating to {v}", "An update to {v} was pushed from here. It restarts into it once nothing is in flight."
 	case "off":
 		j.Say, j.Tip = "automatic updates off", "Automatic updates are turned off on that computer, so it stays on its version."
 	case "old":
-		j.Say, j.Tip = "update it there", "That magpie is too old to be updated from here: update it on that computer once."
+		j.Say, j.Tip = "update it there", "That sparrow is too old to be updated from here: update it on that computer once."
 	case "refused":
 		j.Say, j.Tip = "update it there", "Updating it from here takes a gateway key with full access there; this provider's key is read-only or held."
 	default:
@@ -179,7 +179,7 @@ func remoteUpdateNote(id string, now time.Time) *remoteUpdateJSON {
 		case "source":
 			j.Tip = "It was built from source: update it the way it was built."
 		default:
-			j.Tip = "magpie can't replace itself where it runs on that computer: update it there."
+			j.Tip = "sparrow can't replace itself where it runs on that computer: update it there."
 		}
 	}
 	return j

@@ -80,7 +80,7 @@ func TestClaudeCodeInstallDownloadsTheRelease(t *testing.T) {
 	t.Cleanup(func() { claudecode.Base, claudeCode.own = oldBase, oldOwn; _ = claudecode.Remove() })
 
 	out, err := claudeCodeOut(t)
-	if err != nil || !strings.Contains(out, "magpie claude-code install") {
+	if err != nil || !strings.Contains(out, "sparrow claude-code install") {
 		t.Fatalf("status before: %q, %v", out, err)
 	}
 	out, err = claudeCodeOut(t, "install", "--yes")
@@ -98,7 +98,7 @@ func TestClaudeCodeInstallDownloadsTheRelease(t *testing.T) {
 	if out, _ := claudeCodeOut(t, "install", "--yes"); !strings.Contains(out, "downloaded already") {
 		t.Errorf("a second install: %q", out)
 	}
-	if out, _ := claudeCodeOut(t); !strings.Contains(out, "downloaded by magpie") || !strings.Contains(out, "newest release") {
+	if out, _ := claudeCodeOut(t); !strings.Contains(out, "downloaded by sparrow") || !strings.Contains(out, "newest release") {
 		t.Errorf("status after: %q", out)
 	}
 	// a newer release found not to load the tap (#9445): the status says
@@ -265,7 +265,7 @@ func TestClaudeCodeScreenPrintsEachRunsScreen(t *testing.T) {
 	if err != nil || strings.Contains(out, "4512") || !strings.Contains(out, "pid 4520") {
 		t.Fatalf("screen 4520 (%v):\n%s", err, out)
 	}
-	if _, err := claudeCodeOut(t, "screen", "99"); err == nil || !strings.Contains(err.Error(), "no Claude Code of magpie's has pid 99") {
+	if _, err := claudeCodeOut(t, "screen", "99"); err == nil || !strings.Contains(err.Error(), "no Claude Code of sparrow's has pid 99") {
 		t.Fatalf("an unknown pid: %v", err)
 	}
 	if _, err := claudeCodeOut(t, "screen", "--yes"); err == nil {

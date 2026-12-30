@@ -19,7 +19,7 @@ import (
 
 // suspendedSaid is what magpie adds, after the vendor's name, to its
 // refusal of an account it suspended (SuspendedHint).
-const suspendedSaid = " has suspended this account: it isn't asked again until you press Check again on it in magpie, and other accounts and providers are used meanwhile"
+const suspendedSaid = " has suspended this account: it isn't asked again until you press Check again on it in sparrow, and other accounts and providers are used meanwhile"
 
 // SuspendedHint is the hint for an account vendor suspended.
 func SuspendedHint(vendor string) string { return vendor + suspendedSaid }

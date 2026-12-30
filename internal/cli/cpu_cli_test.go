@@ -29,7 +29,7 @@ func TestCPUHelpAndBadArgsWriteNothing(t *testing.T) {
 	before := tree(t, root)
 	for _, args := range [][]string{{"cpu", "--help"}, {"cpu", "-h"}, {"cpu", "help"}, {"cpu", "out.pb.gz", "--help"}, {"cpu", "--seconds", "10", "-h"}} {
 		out, err := runOut(t, args...)
-		if err != nil || !strings.Contains(out, "usage: magpie cpu [<file>] [--seconds N]") {
+		if err != nil || !strings.Contains(out, "usage: sparrow cpu [<file>] [--seconds N]") {
 			t.Errorf("magpie %s: %v %q", strings.Join(args, " "), err, out)
 		}
 	}
@@ -108,7 +108,7 @@ func TestCPUWritesTheRunningGatewaysProfile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	m, _ := filepath.Glob(filepath.Join(dir, "magpie-cpu-*.pb.gz"))
+	m, _ := filepath.Glob(filepath.Join(dir, "sparrow-cpu-*.pb.gz"))
 	if len(m) != 1 {
 		t.Fatalf("no default file: %v", m)
 	}
@@ -155,7 +155,7 @@ func TestCPUWithNoGateway(t *testing.T) {
 	}()
 	t.Setenv("SPARROW_ADDR", ln.Addr().String())
 	out, err := runOut(t, "cpu", "x.pb.gz")
-	if err == nil || !strings.Contains(err.Error(), "is magpie running") {
+	if err == nil || !strings.Contains(err.Error(), "is sparrow running") {
 		t.Fatalf("%v", err)
 	}
 	if strings.Contains(out, "Recording") {

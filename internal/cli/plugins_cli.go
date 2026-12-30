@@ -23,22 +23,22 @@ import (
 	"golang.org/x/term"
 )
 
-const pluginUsage = `usage: magpie plugin [list] [--json]
-       magpie plugin add <name | npm | git | path> install a community plugin by its name (workbuddy, think-tags, Qoder), an OpenCode provider plugin, a pi package or a gateway hook/middleware (opencode-gemini-auth, pi-antigravity, github:owner/repo, ./my-plugin.js, ./alias.middleware.js, ./recall.hooks.ts); npm:<name> is npm's package of a name a community plugin goes by
-       magpie plugin add --yes <name | npm | git | path> install one the plugin check warns of without asking; its warnings are still said
-       magpie plugin rm <name>                     remove one
-       magpie plugin update                        install the newest version of each one that is on
-       magpie plugin on|off <name>                 turn one on or off
-       magpie plugin autoupdate <name> [on|off|default] show or set whether magpie updates it by itself (default: the magpie community's do, anyone else's wait for you)
-       magpie plugin options <name> [<json> | off] show or set what a plugin is handed: the switches it declares for its provider (as its editor's Plugin options), else a middleware's ctx.options
-       magpie plugin use <name> <provider>         have this plugin serve a provider another plugin signs in to as well
-       magpie plugin login <provider> [<method>] [--account <user>] [--no-open] sign in to a provider a plugin adds; --account signs in to that account again, --no-open prints the link to open in the browser you sign in with (BROWSER names the browser it opens in)
-       magpie plugin logout <provider>             forget the sign-in
-       magpie plugin move|migrate <subscription>   run a built-in subscription's accounts on its community plugin
-       magpie plugin builtin [on|off <id>]         list magpie's built-in plugins (Sessions, Library, routing groups…), or turn one on or off
-       magpie plugin preset essentials|all         start the built-in plugins from the Essentials preset, or from all of them
-       magpie plugin registry [<url> | default]   show the npm registry plugins are installed from and npm is asked of, and where it comes from; or set one (an http:// or https:// address) before your .npmrc's, .bunfig.toml's and the 国内镜像 switch's, default to drop it
-       magpie plugin dump [--json]                 what plugins.yml comes to: each built-in plugin, its config, and the layer each value is from`
+const pluginUsage = `usage: sparrow plugin [list] [--json]
+       sparrow plugin add <name | npm | git | path> install a community plugin by its name (workbuddy, think-tags, Qoder), an OpenCode provider plugin, a pi package or a gateway hook/middleware (opencode-gemini-auth, pi-antigravity, github:owner/repo, ./my-plugin.js, ./alias.middleware.js, ./recall.hooks.ts); npm:<name> is npm's package of a name a community plugin goes by
+       sparrow plugin add --yes <name | npm | git | path> install one the plugin check warns of without asking; its warnings are still said
+       sparrow plugin rm <name>                     remove one
+       sparrow plugin update                        install the newest version of each one that is on
+       sparrow plugin on|off <name>                 turn one on or off
+       sparrow plugin autoupdate <name> [on|off|default] show or set whether sparrow updates it by itself (default: the sparrow community's do, anyone else's wait for you)
+       sparrow plugin options <name> [<json> | off] show or set what a plugin is handed: the switches it declares for its provider (as its editor's Plugin options), else a middleware's ctx.options
+       sparrow plugin use <name> <provider>         have this plugin serve a provider another plugin signs in to as well
+       sparrow plugin login <provider> [<method>] [--account <user>] [--no-open] sign in to a provider a plugin adds; --account signs in to that account again, --no-open prints the link to open in the browser you sign in with (BROWSER names the browser it opens in)
+       sparrow plugin logout <provider>             forget the sign-in
+       sparrow plugin move|migrate <subscription>   run a built-in subscription's accounts on its community plugin
+       sparrow plugin builtin [on|off <id>]         list sparrow's built-in plugins (Sessions, Library, routing groups…), or turn one on or off
+       sparrow plugin preset essentials|all         start the built-in plugins from the Essentials preset, or from all of them
+       sparrow plugin registry [<url> | default]   show the npm registry plugins are installed from and npm is asked of, and where it comes from; or set one (an http:// or https:// address) before your .npmrc's, .bunfig.toml's and the 国内镜像 switch's, default to drop it
+       sparrow plugin dump [--json]                 what plugins.yml comes to: each built-in plugin, its config, and the layer each value is from`
 
 // addedRisk is what `magpie plugin add` says the vendor of the plugin just
 // added may do to an account, before one is signed in (qtwaiter on X), ""
@@ -140,7 +140,7 @@ func pluginCmd(args []string) error {
 		fmt.Println(green.Render("✓"), "added", e.Spec)
 		// a community plugin's name (workbuddy, WorkBuddy) stood for it
 		if typed := strings.TrimSpace(rest[0]); !plugin.IsPath(typed) && !plugin.IsGit(typed) && !strings.HasPrefix(typed, "npm:") && plugin.Name(typed) != plugin.Name(e.Spec) {
-			fmt.Println(faint.Render("  " + strconv.Quote(plugin.Name(typed)) + " is magpie's community plugin " + plugin.Name(e.Spec)))
+			fmt.Println(faint.Render("  " + strconv.Quote(plugin.Name(typed)) + " is sparrow's community plugin " + plugin.Name(e.Spec)))
 		}
 		if risk := addedRisk(e.Spec); risk != "" {
 			fmt.Println(bold.Render("!"), risk)
@@ -271,7 +271,7 @@ func pluginCmd(args []string) error {
 		return nil
 	case "move-back", "moveback", "unmigrate":
 		// the built-ins are retired: there is no going back to one
-		return errors.New("magpie's built-in subscriptions are retired: their community plugins run them")
+		return errors.New("sparrow's built-in subscriptions are retired: their community plugins run them")
 	case "builtin", "builtins", "built-in":
 		return builtinCmd(rest)
 	case "preset":
@@ -313,7 +313,7 @@ func listPlugins(ctx context.Context, asJSON bool) error {
 			fmt.Println("[]")
 			return nil
 		}
-		fmt.Println("No plugins. Add one: magpie plugin add <npm package | git repo | path>")
+		fmt.Println("No plugins. Add one: sparrow plugin add <npm package | git repo | path>")
 		return nil
 	}
 	// what a host last loaded and the plugins last listed, read as they
@@ -412,9 +412,9 @@ func listPlugins(ctx context.Context, asJSON bool) error {
 			if p.Spec != e.Spec {
 				continue
 			}
-			who := muted.Render("not signed in · magpie plugin login " + p.ID)
+			who := muted.Render("not signed in · sparrow plugin login " + p.ID)
 			if c, ok := onBuiltin[p.ID]; ok && !p.SignedIn {
-				who = muted.Render(fmt.Sprintf("runs on magpie's built-in (%d accounts) · magpie plugin move %s", c.Accounts, p.ID))
+				who = muted.Render(fmt.Sprintf("runs on sparrow's built-in (%d accounts) · sparrow plugin move %s", c.Accounts, p.ID))
 			}
 			if p.SignedIn {
 				who = green.Render("signed in")
@@ -434,7 +434,7 @@ func listPlugins(ctx context.Context, asJSON bool) error {
 				fmt.Printf("  %s  %s\n", provider.PluginID(c.ID), muted.Render("also signed in to by "+strings.Join(c.With, ", ")+"; this one serves it"))
 				continue
 			}
-			fmt.Printf("  %s  %s\n", provider.PluginID(c.ID), amber.Render("served by "+c.By+", which signs in to it too · magpie plugin use "+e.Spec+" "+c.ID))
+			fmt.Printf("  %s  %s\n", provider.PluginID(c.ID), amber.Render("served by "+c.By+", which signs in to it too · sparrow plugin use "+e.Spec+" "+c.ID))
 		}
 	}
 	return lerr
@@ -685,7 +685,7 @@ func pluginProvider(ctx context.Context, name string) (plugin.Provider, error) {
 		ids = append(ids, p.ID)
 	}
 	if len(ids) == 0 {
-		return plugin.Provider{}, fmt.Errorf("no plugin signs in to %q — add one: magpie plugin add <npm package>", name)
+		return plugin.Provider{}, fmt.Errorf("no plugin signs in to %q — add one: sparrow plugin add <npm package>", name)
 	}
 	return plugin.Provider{}, fmt.Errorf("no plugin signs in to %q; they sign in to %s", name, strings.Join(ids, ", "))
 }
@@ -910,7 +910,7 @@ func pluginLoginAs(ctx context.Context, name, method string, o loginOpts) error 
 		if a.Method != "code" && provider.PluginPastesCallback(pp.ID, a.URL) {
 			// a browser on another computer (magpie on a server or in
 			// Docker) ends on a page that won't load: its address finishes it
-			fmt.Println("If the page the browser ends on won't load (magpie on a server or in Docker), paste its whole address here and press Enter:")
+			fmt.Println("If the page the browser ends on won't load (sparrow on a server or in Docker), paste its whole address here and press Enter:")
 			go func() {
 				for wait.Err() == nil {
 					line, err := stdin().ReadString('\n')
@@ -941,7 +941,7 @@ func pluginLoginAs(ctx context.Context, name, method string, o loginOpts) error 
 		if got == "" {
 			got = "another account"
 		}
-		return fmt.Errorf("the sign-in went to %s, not %s, so %s's sign-in is as it was. Sign in to %s in a private window: magpie plugin login %s --account %q --no-open, and open the link there", got, target, target, target, pp.ID, target)
+		return fmt.Errorf("the sign-in went to %s, not %s, so %s's sign-in is as it was. Sign in to %s in a private window: sparrow plugin login %s --account %q --no-open, and open the link there", got, target, target, target, pp.ID, target)
 	}
 	fmt.Println(green.Render("✓"), "signed in to", pp.Name, muted.Render("· its models are "+id+"/<model>"))
 	sayStillOff(id)
@@ -955,7 +955,7 @@ func pluginLoginAs(ctx context.Context, name, method string, o loginOpts) error 
 // that can't be found says nothing: not known to be off.
 func sayStillOff(id string) {
 	if p, err := provider.Find(id); err == nil && p.Off {
-		fmt.Println(amber.Render("!"), p.Name, "is switched off in magpie, so agents aren't given its models · turn it on: magpie provider on "+p.ID)
+		fmt.Println(amber.Render("!"), p.Name, "is switched off in sparrow, so agents aren't given its models · turn it on: sparrow provider on "+p.ID)
 	}
 }
 
@@ -1098,7 +1098,6 @@ func readsText(reads []string) string {
 	return "reads " + strings.Join(reads, ", ")
 }
 
-
 // sayUpdated says what magpie plugin update went through: the plugins that
 // are on. The ones turned off stay at their versions (plugin.Update).
 func sayUpdated(es []plugin.Entry) {
@@ -1126,7 +1125,7 @@ func sayUpdated(es []plugin.Entry) {
 func registryFrom(r plugin.RegistryInUse) string {
 	switch r.From {
 	case plugin.FromMagpie:
-		return "set in magpie; magpie plugin registry default drops it"
+		return "set in sparrow; sparrow plugin registry default drops it"
 	case plugin.FromEnv:
 		return "from " + r.Var
 	case plugin.FromShell:
@@ -1162,13 +1161,13 @@ func pluginAutoUpdate(name string, set []string) error {
 	// off one said off whatever was set (jjiabdhhdhjiann on X)
 	state, how := "off", "you update it"
 	if plugin.AutoUpdateWanted(e) {
-		state, how = "on", "magpie updates it by itself within the hour"
+		state, how = "on", "sparrow updates it by itself within the hour"
 		if e.Off {
-			how = "magpie updates it by itself within the hour once it is turned on; it is off now"
+			how = "sparrow updates it by itself within the hour once it is turned on; it is off now"
 		}
 	}
 	if e.AutoUpdate == "" {
-		how += ", magpie's default"
+		how += ", sparrow's default"
 	}
 	if len(set) == 1 {
 		fmt.Print(green.Render("✓"), " ")

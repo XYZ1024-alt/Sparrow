@@ -8,8 +8,8 @@ async function discoveryOffWarning() {
   const list = providers || await api("providers").catch(() => null);
   const subs = (list?.providers || []).filter((p) => p.account && !p.off).map((p) => p.name);
   return subs.length
-    ? t("{names} stop working in magpie until this is on again: magpie reads none of the sign-ins they come from. API-key providers work as before.", { names: subs.join(", ") })
-    : t("Every subscription stops working in magpie until this is on again: magpie reads none of the sign-ins they come from. API-key providers work as before.");
+    ? t("{names} stop working in sparrow until this is on again: sparrow reads none of the sign-ins they come from. API-key providers work as before.", { names: subs.join(", ") })
+    : t("Every subscription stops working in sparrow until this is on again: sparrow reads none of the sign-ins they come from. API-key providers work as before.");
 }
 
 window.renderDiscovery = function (s, keep) {
@@ -19,7 +19,7 @@ window.renderDiscovery = function (s, keep) {
   who.append(el("div", "name", t("Subscription accounts")),
     el("div", "sub", s.noAccountsEnv
       ? t("Off for this run: SPARROW_NO_ACCOUNTS is set")
-      : t("Read the accounts your agents are signed in to (Claude Code, Codex, Copilot, Cursor and others: their files and the Keychain) and serve them. Off, magpie reads none of them; API-key providers work as before")));
+      : t("Read the accounts your agents are signed in to (Claude Code, Codex, Copilot, Cursor and others: their files and the Keychain) and serve them. Off, sparrow reads none of them; API-key providers work as before")));
   const val = el("div", "val");
   const on = !s.noAccountDiscovery && !s.noAccountsEnv;
   val.append(segs([["off", t("Off")], ["on", t("On")]], on ? "on" : "off", async (v) => {
@@ -41,7 +41,7 @@ window.renderDiscovery = function (s, keep) {
   o.id = "signInOpenRow";
   const ow = el("div", "who");
   ow.append(el("div", "name", t("Open sign-in pages in the browser")),
-    el("div", "sub", t("Adding an account opens its sign-in page in your default browser. Off, magpie only shows the link, to copy into the browser you sign in with")));
+    el("div", "sub", t("Adding an account opens its sign-in page in your default browser. Off, sparrow only shows the link, to copy into the browser you sign in with")));
   const ov = el("div", "val");
   ov.append(segsOO(!s.signInLinkOnly, (v) => savePrefs({ ...keep, signInLinkOnly: !v })));
   o.append(ow, ov);

@@ -26,12 +26,12 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const doctorUsage = `usage: magpie doctor [--json] [--accounts] [--addr host:port]
-  checks this computer's magpie, changing no file and asking no model: whether the
+const doctorUsage = `usage: sparrow doctor [--json] [--accounts] [--addr host:port]
+  checks this computer's sparrow, changing no file and asking no model: whether the
   gateway runs, each provider's address takes a connection, its accounts and keys can
   serve and until when those that can't rest, every listed model and group has someone to
-  serve it, agents are still on what magpie set, reasoning levels are sent as listed, and
-  the usage log can be written. Accounts and models are judged by what magpie last read;
+  serve it, agents are still on what sparrow set, reasoning levels are sent as listed, and
+  the usage log can be written. Accounts and models are judged by what sparrow last read;
   no usage or list is read again.
   At the end is a fingerprint of the setup, the same until the setup changes.
   --accounts  name each account and key. Without it they are told by their id, and emails,
@@ -83,11 +83,11 @@ func doctorTo(out io.Writer, args []string, now time.Time) error {
 	}
 	asked := false
 	if gw.State == gateway.DoctorProblem {
-		r.Findings = append(r.Findings, unasked("no magpie is running")...)
+		r.Findings = append(r.Findings, unasked("no sparrow is running")...)
 	} else if fs, err := askDoctor(base, named); err != nil {
 		if served.Version == "" {
 			// ServedAt takes any page that names magpie for one
-			r.Findings[0].State, r.Findings[0].Why = gateway.DoctorUnknown, "what answers there says no version of magpie's: an old one, or another program"
+			r.Findings[0].State, r.Findings[0].Why = gateway.DoctorUnknown, "what answers there says no version of sparrow's: an old one, or another program"
 		}
 		r.Findings = append(r.Findings, unasked(err.Error())...)
 	} else {
@@ -145,7 +145,7 @@ func doctorGateway(base string) (gateway.Finding, gateway.Served) {
 	f := gateway.Finding{Check: "gateway", About: strings.TrimPrefix(base, "http://"), State: gateway.DoctorOK}
 	s := gateway.ServedAt(base)
 	if s.Running {
-		words := []string{"magpie"}
+		words := []string{"sparrow"}
 		if s.Version != "" {
 			words[0] += " " + s.Version
 		}
@@ -161,7 +161,7 @@ func doctorGateway(base string) (gateway.Finding, gateway.Served) {
 		f.Why = strings.Join(words, ", ")
 		return f, s
 	}
-	f.State, f.Why = gateway.DoctorProblem, "no magpie answers there: open magpie, or run magpie serve"
+	f.State, f.Why = gateway.DoctorProblem, "no sparrow answers there: open sparrow, or run sparrow serve"
 	u, err := url.Parse(base)
 	if err != nil {
 		return f, s
@@ -177,7 +177,7 @@ func doctorGateway(base string) (gateway.Finding, gateway.Served) {
 		if h.Name != "" {
 			who = h.Name + " (" + who + ")"
 		}
-		f.Why = who + " holds the port, and doesn't answer as magpie: quit it, then open magpie, or run magpie serve"
+		f.Why = who + " holds the port, and doesn't answer as sparrow: quit it, then open sparrow, or run sparrow serve"
 	}
 	return f, s
 }
@@ -195,12 +195,12 @@ func askDoctor(base string, named bool) ([]gateway.Finding, error) {
 	}
 	res, err := gateway.SelfClient(doctorWait).Get(u)
 	if err != nil {
-		return nil, errors.New("the running magpie didn't answer")
+		return nil, errors.New("the running sparrow didn't answer")
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(res.Body)
 	if err != nil {
-		return nil, errors.New("the running magpie's answer was cut off")
+		return nil, errors.New("the running sparrow's answer was cut off")
 	}
 	if !gateway.DoctorAnswered(res) {
 		// an older magpie's, or of another program there: no finding, and
@@ -208,17 +208,17 @@ func askDoctor(base string, named bool) ([]gateway.Finding, error) {
 		if res.StatusCode == http.StatusOK || res.StatusCode == http.StatusNotFound {
 			return nil, errors.New(olderGateway)
 		}
-		return nil, fmt.Errorf("the running gateway answered %s, and not with its checks: restart magpie, or update it if it still says so", strings.TrimSpace(strconv.Itoa(res.StatusCode)+" "+http.StatusText(res.StatusCode)))
+		return nil, fmt.Errorf("the running gateway answered %s, and not with its checks: restart sparrow, or update it if it still says so", strings.TrimSpace(strconv.Itoa(res.StatusCode)+" "+http.StatusText(res.StatusCode)))
 	}
 	if res.StatusCode != http.StatusOK {
-		return nil, errors.New("the running magpie wouldn't say: " + pr.APIError(body, res.Status))
+		return nil, errors.New("the running sparrow wouldn't say: " + pr.APIError(body, res.Status))
 	}
 	var got struct {
 		Object string            `json:"object"`
 		Data   []gateway.Finding `json:"data"`
 	}
 	if err := json.Unmarshal(body, &got); err != nil || got.Object != "list" || len(got.Data) == 0 {
-		return nil, errors.New("the running magpie's answer can't be read")
+		return nil, errors.New("the running sparrow's answer can't be read")
 	}
 	return got.Data, nil
 }
@@ -274,7 +274,7 @@ func doctorText(r doctorReport, now time.Time) string {
 			said = append(said, strconv.Itoa(len(of))+" checked")
 		}
 		if c.check == "accounts" && head == "" {
-			said = append(said, "by what magpie last read")
+			said = append(said, "by what sparrow last read")
 		}
 		switch c.check {
 		case "gateway":

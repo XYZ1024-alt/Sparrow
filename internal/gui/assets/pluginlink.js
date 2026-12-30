@@ -40,7 +40,7 @@ export function shareSpec(pkg) {
 export function shareURL(pkg) {
   const s = shareSpec(pkg);
   if (!s) return "";
-  return "https://usemagpie.ai/p/" + (s.startsWith("github:") ? "github/" + s.slice(7) : s);
+  return s.startsWith("github:") ? "https://github.com/" + s.slice(7) : "https://www.npmjs.com/package/" + s;
 }
 
 const SHARE = "M8 3v7 M5.5 5.5 8 3 10.5 5.5 M3.5 9v4h9v-4";
@@ -52,7 +52,7 @@ export function shareButton(pkg) {
   b.dataset.url = url;
   const reset = () => {
     b.classList.remove("done");
-    b.title = t("Copy a link that opens this plugin in magpie");
+    b.title = t("Copy a link that opens this plugin in sparrow");
     b.replaceChildren(svg(SHARE, 12, 1.5), el("span", "", t("Share")));
   };
   reset();
@@ -79,7 +79,7 @@ export function shareButton(pkg) {
 const SHIELD = "M8 2.3 13 4v3.8c0 3-2.1 5.1-5 5.9-2.9-.8-5-2.9-5-5.9V4z M5.8 8l1.6 1.6 2.9-3";
 function unlisted(pkg) {
   const w = el("p", "pm-note warn");
-  w.append(svg(SHIELD, 12, 1.5), el("span", "", t("Opened from a link: magpie doesn't list {name}, and magpie doesn't review it. Read what it does before you install it.", { name: pkg })));
+  w.append(svg(SHIELD, 12, 1.5), el("span", "", t("Opened from a link: sparrow doesn't list {name}, and sparrow doesn't review it. Read what it does before you install it.", { name: pkg })));
   return w;
 }
 
@@ -88,8 +88,8 @@ function unlisted(pkg) {
 export function unofficial(l, git, topic) {
   const w = el("p", "pm-note warn");
   const from = git
-    ? "Unofficial: {owner} tagged it {topic} on GitHub, and magpie doesn't review it. It is installed from the repository as it stands, and runs with your sign-in or your requests."
-    : "Unofficial: {owner} tagged it {topic} on GitHub, and magpie doesn't review it. It is installed from npm, as its author published it from the repository, and runs with your sign-in or your requests.";
+    ? "Unofficial: {owner} tagged it {topic} on GitHub, and sparrow doesn't review it. It is installed from the repository as it stands, and runs with your sign-in or your requests."
+    : "Unofficial: {owner} tagged it {topic} on GitHub, and sparrow doesn't review it. It is installed from npm, as its author published it from the repository, and runs with your sign-in or your requests.";
   w.append(svg(SHIELD, 12, 1.5), el("span", "", t(from, { owner: l.github.owner, topic })));
   return w;
 }

@@ -37,10 +37,10 @@ function retryRuleRows(s, keep) {
   const items = [["", t("Default")], ...[0, 1, 3, 5].map((n) => [String(n), String(n)])];
   if (cur && !items.some(([id]) => id === cur)) items.push([cur, cur]); // set by hand
   const count = segRow("retryCountRow", t("Retries"),
-    t("How many times a failed request is asked again before its agent is told. A refusal of what the request says, or of the account, is never asked again, and a 429 waits no less than magpie's own pause"),
+    t("How many times a failed request is asked again before its agent is told. A refusal of what the request says, or of the account, is never asked again, and a 429 waits no less than sparrow's own pause"),
     items, cur, (v) => savePrefs({ ...keep, retryCount: v === "" ? null : Number(v) }));
   return [count,
-    codesRow("retryCodesRow", t("Retry on"), t("Status codes asked again, such as 429, 500-599. Empty: magpie's own"), s.retryCodes, (v) => savePrefs({ ...keep, retryCodes: v })),
+    codesRow("retryCodesRow", t("Retry on"), t("Status codes asked again, such as 429, 500-599. Empty: sparrow's own"), s.retryCodes, (v) => savePrefs({ ...keep, retryCodes: v })),
     codesRow("passCodesRow", t("Pass to the agent"), t("Status codes the agent gets at once, never asked again or sent on"), s.passCodes, (v) => savePrefs({ ...keep, passCodes: v }))];
 }
 

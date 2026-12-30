@@ -38,8 +38,8 @@ function onSight(e, fn) {
 }
 // kept: magpie.<k> in localStorage as JSON; d when none, not d's kind or
 // unreadable. keep writes one, for this time only if it can't be kept
-function kept(k, d) { try { const v = JSON.parse(localStorage.getItem("magpie." + k)); return v && typeof v == typeof d && Array.isArray(v) == Array.isArray(d) ? v : d; } catch { return d; } }
-function keep(k, v) { try { localStorage.setItem("magpie." + k, JSON.stringify(v)); } catch {} }
+function kept(k, d) { try { const v = JSON.parse(localStorage.getItem("sparrow." + k)); return v && typeof v == typeof d && Array.isArray(v) == Array.isArray(d) ? v : d; } catch { return d; } }
+function keep(k, v) { try { localStorage.setItem("sparrow." + k, JSON.stringify(v)); } catch {} }
 // The panel stays attached to the tray; on Linux it is dragged by its
 // header, as KWin places a Wayland window with no title bar (#1283, #1430).
 if (mode === "panel" && !document.body.classList.contains("linux")) $("header.top").style.setProperty("--wails-draggable", "no-drag");
@@ -232,15 +232,15 @@ async function api(path, body, heads, signal) {
     if (data?.code === "proxy_why") err.proxy = data;
     // magpie has no models to connect an agent to yet: said in the
     // reader's language
-    if (data?.code === "no_models") err.message = t("Add a provider or subscription in magpie first, then connect {agent}", { agent: data.agent });
+    if (data?.code === "no_models") err.message = t("Add a provider or subscription in sparrow first, then connect {agent}", { agent: data.agent });
     // magpie has models, and none is left in the agent's model list (#1989)
     if (data?.code === "all_hidden") {
       err.code = data.code;
-      err.message = t("None of magpie's models is left in {agent}'s model list: pick one under Model list › Pick, then connect {agent}", { agent: data.agent });
+      err.message = t("None of sparrow's models is left in {agent}'s model list: pick one under Model list › Pick, then connect {agent}", { agent: data.agent });
     }
     if (data?.code === "config_blocked") { // a folder magpie can't write: Repair offered
       err.code = data.code;
-      err.message = t("magpie can't save into {path}: it belongs to another user", { path: data.blocked });
+      err.message = t("sparrow can't save into {path}: it belongs to another user", { path: data.blocked });
       setTimeout(() => configBlockedAsk(data.blocked), 0);
     }
     if (data?.output) err.output = data.output, err.command = data.command; // what an agent's uninstall or update ran and printed
@@ -256,18 +256,18 @@ async function api(path, body, heads, signal) {
       err.code = data.code;
       const v = { agent: { codex: "Codex", claude: "Claude Code" }[data.agent] || data.agent, user: agentShown(data.agent, data.user) };
       err.message = data.code === "signed_in_only"
-        ? t("{agent} is signed in to {user}, the only account in magpie it can be signed in to, and magpie doesn't sign it out: add another account first, or sign out in {agent} itself, then remove this one", v)
+        ? t("{agent} is signed in to {user}, the only account in sparrow it can be signed in to, and sparrow doesn't sign it out: add another account first, or sign out in {agent} itself, then remove this one", v)
         : t("{agent} is signed in to {user} now: sign it in to another of its accounts first (Use on that account), then remove this one", v);
     }
     // a text Import can't add as a routing group (laincatx on X)
     if (data?.code === "share") {
       err.code = data.code;
       err.message = {
-        newer: t("This group was shared from a newer magpie (format {n}): update magpie to import it", { n: data.format }),
+        newer: t("This group was shared from a newer sparrow (format {n}): update sparrow to import it", { n: data.format }),
         no_format: t("This shared group says no format it is in: copy it again with Copy as text"),
         unreadable: t("This shared group can't be read: copy it again with Copy as text"),
-        none_here: t("None of the group's models is in your magpie: {models}", { models: data.models }),
-      }[data.share] || t("This is not a routing group shared from magpie: paste its link, or the text from Copy as text");
+        none_here: t("None of the group's models is in your sparrow: {models}", { models: data.models }),
+      }[data.share] || t("This is not a routing group shared from sparrow: paste its link, or the text from Copy as text");
     }
     // an agent's npm update whose global folder (Program Files) needs an
     // administrator, or RTK's winget for every user, the prompt declined or
@@ -278,10 +278,10 @@ async function api(path, body, heads, signal) {
       const where = data.prefix
         ? (data.canceled
           ? t("{agent} is installed in {prefix}, which only an administrator can change, and the administrator prompt was declined.", v)
-          : t("{agent} is installed in {prefix}, which only an administrator can change, and magpie couldn't ask Windows for one ({why}).", v))
+          : t("{agent} is installed in {prefix}, which only an administrator can change, and sparrow couldn't ask Windows for one ({why}).", v))
         : (data.canceled
           ? t("{agent} needs an administrator here, and the administrator prompt was declined.", v)
-          : t("{agent} needs an administrator here, and magpie couldn't ask Windows for one ({why}).", v));
+          : t("{agent} needs an administrator here, and sparrow couldn't ask Windows for one ({why}).", v));
       err.message = where + " " + (data.via !== "npm"
         ? t("Try again and allow it, or run {cmd} in a terminal opened as administrator.", v)
         : t("Update again and allow it, run {cmd} in a terminal opened as administrator, or move npm's global folder to one of your own (npm config set prefix \"%APPDATA%\\npm\") and install {agent} again.", v));
@@ -317,8 +317,8 @@ function notJSON(res, text) {
   try { title = new DOMParser().parseFromString(body, "text/html").title.replace(/\s+/g, " ").trim(); } catch {}
   const what = title || `${res.status} ${res.statusText}`.trim();
   // 504 and Cloudflare's 524: it stopped waiting, magpie didn't stop
-  if (res.status === 504 || res.status === 524) return t("A proxy in front of magpie stopped waiting; magpie may still be finishing, check again in a minute ({what})", { what });
-  return t("A proxy in front of magpie answered, not magpie ({what})", { what });
+  if (res.status === 504 || res.status === 524) return t("A proxy in front of sparrow stopped waiting; sparrow may still be finishing, check again in a minute ({what})", { what });
+  return t("A proxy in front of sparrow answered, not sparrow ({what})", { what });
 }
 
 // blurOnEnter has Enter in a field commit it (by blur), its keys kept from the page
@@ -498,7 +498,7 @@ function icon(name, lazy) {
 // agent.Connection, what it was connected on.
 const agentNotes = new Map();
 function saidOk(msg, ms, a, c, notice = state.notice) {
-  if (a && (notice || msg == null)) return import("./agentnote.js").then(() => agentSaid(a, msg, ms, notice, c), () => saidOk(msg ?? t("{agent} is connected to magpie", { agent: a.name }), ms, null, null, notice));
+  if (a && (notice || msg == null)) return import("./agentnote.js").then(() => agentSaid(a, msg, ms, notice, c), () => saidOk(msg ?? t("{agent} is connected to sparrow", { agent: a.name }), ms, null, null, notice));
   if (a && agentNotes.delete(a.id)) renderAgents(); // what an earlier change said is past
   status(notice ? withNotice(msg, notice) : msg, notice ? "warn" : "ok", notice ? 9000 : ms);
 }
@@ -544,7 +544,7 @@ const optNamed = (o, v) => o ? (o.label || o.value) + (o.group && o.group !== RO
 function directSaid(a, opt) {
   if (!opt?.direct) return "";
   const v = { agent: a.name, vendor: opt.direct, path: a.path };
-  return a.joined ? t("Not through magpie: {agent} asks {vendor} for this model directly, with its own sign-in or key, so its requests don't show on the Routing page. Pick one of magpie's to route it.", v) : t("Not through magpie: {agent} asks {vendor} for it directly, with its own sign-in or key, so {path} has no magpie endpoint — that is expected.", v);
+  return a.joined ? t("Not through sparrow: {agent} asks {vendor} for this model directly, with its own sign-in or key, so its requests don't show on the Routing page. Pick one of sparrow's to route it.", v) : t("Not through sparrow: {agent} asks {vendor} for it directly, with its own sign-in or key, so {path} has no sparrow endpoint — that is expected.", v);
 }
 
 // Rows in the shape of the list while magpie first reads the agents; a
@@ -593,7 +593,7 @@ function renderAgents() {
   self.gatewaySkewLine?.(list);
   if (!state.agents.length) {
     const e = el("div", "empty-state");
-    e.append(el("b", "", t("No agents found")), el("span", "", t("Install Claude Code, Codex, Gemini CLI, OpenCode… and magpie will list them here.")));
+    e.append(el("b", "", t("No agents found")), el("span", "", t("Install Claude Code, Codex, Gemini CLI, OpenCode… and sparrow will list them here.")));
     list.append(e);
   }
   const { shown: used, folded } = arrangeAgents();
@@ -676,7 +676,7 @@ function renderAgents() {
       // in words like the rest, the row itself the link (or the command)
       const act = a.import ? importButton(a) : launchSolo(a);
       sum = el("span", "ag-sum");
-      sum.append(a.import ? el("span", "v" + (a.added ? "" : " empty"), a.added ? "magpie" : t("Add magpie")) : el("span", "v empty", t("Copy launch command")), el("span"));
+      sum.append(a.import ? el("span", "v" + (a.added ? "" : " empty"), a.added ? "sparrow" : t("Add sparrow")) : el("span", "v empty", t("Copy launch command")), el("span"));
       const c = el("span", "chev");
       c.append(a.import ? svg(OUT, 10, 1.6) : svg(LAUNCH_GLYPH, 10, 1.5));
       sum.append(c);
@@ -843,7 +843,7 @@ function renderAgents() {
     if (acct) openBox.querySelector(".ag-body").prepend(acct.button);
     if (sw && openBox) {
       const line = el("div", "ag-conn-row");
-      line.append(el("span", "k", t("magpie")), el("span", "ag-conn-said", connectSaid(a)), sw);
+      line.append(el("span", "k", t("sparrow")), el("span", "ag-conn-said", connectSaid(a)), sw);
       openBox.querySelector(".ag-body").prepend(line);
     }
     row.append(agentHandle(a, row, inFold), who);
@@ -1276,7 +1276,7 @@ function explainDrift(a) {
   ok.onclick = cancelAsk;
   bar.append(el("span", "grow"));
   if (a.wired) {
-    const off = el("button", "text drift-off", t("Disconnect from magpie"));
+    const off = el("button", "text drift-off", t("Disconnect from sparrow"));
     off.title = t(DISCONNECT_TIP, { agent: a.name });
     off.onclick = (e) => { e.stopPropagation(); closeConfirmAsk(); askDisconnect(a); };
     bar.append(off);
@@ -1290,12 +1290,12 @@ function explainDrift(a) {
 }
 
 const DRIFT_WHY = {
-  unwired: "{agent} no longer goes through magpie — its config was changed",
-  replaced: "{agent} was switched off {model} outside magpie",
-  bypassed: "{agent} was used without going through magpie — Reconnect, then restart it",
-  unreachable: "{agent} is set up, but nothing answers at the address it reaches magpie by",
-  proxied: "{agent} reaches magpie through a proxy that doesn't pass its requests on",
-  outside: "{agent} is set up, but a setting outside its config takes it past magpie",
+  unwired: "{agent} no longer goes through sparrow — its config was changed",
+  replaced: "{agent} was switched off {model} outside sparrow",
+  bypassed: "{agent} was used without going through sparrow — Reconnect, then restart it",
+  unreachable: "{agent} is set up, but nothing answers at the address it reaches sparrow by",
+  proxied: "{agent} reaches sparrow through a proxy that doesn't pass its requests on",
+  outside: "{agent} is set up, but a setting outside its config takes it past sparrow",
 };
 
 // driftWhy: what is off, in one line. A model magpie can't serve any more
@@ -1309,7 +1309,7 @@ const REAPPLY = "M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3.25h-3.25";
 
 // An unplugged plug: the agent taken off magpie.
 const UNPLUG = "M6 2v3M10 2v3M4.5 5h7v2.5a3.5 3.5 0 0 1-7 0zM8 11v3M2 2l12 12";
-const DISCONNECT_TIP = "Take magpie's endpoint, key and models out of {agent}'s config, restoring its own";
+const DISCONNECT_TIP = "Take sparrow's endpoint, key and models out of {agent}'s config, restoring its own";
 
 // an agent is connected with a switch (agent.Connect), off takes out what magpie wrote
 // the field magpie is picked in: the first, or Gemini CLI's model, its
@@ -1326,7 +1326,7 @@ const kindOf = (a) => a.id.split("@wsl:")[0];
 // arranged: the agents' order and who is hidden, as the server answered
 const arranged = (s) => { state.settings = { ...state.settings, agentOrder: s.agentOrder || [], agentsHidden: s.agentsHidden || [], agentsShown: s.agentsShown || [] }; };
 // noneLeft: every model taken out of a's list, said as its list opens
-const noneLeft = (a) => status(t("None of magpie's models is left in {agent}'s model list: pick one, then connect {agent}", { agent: a.name }), "err");
+const noneLeft = (a) => status(t("None of sparrow's models is left in {agent}'s model list: pick one, then connect {agent}", { agent: a.name }), "err");
 // reopenNote: running copies take it once reopened
 const reopenNote = (a) => STARTS_WITH.has(kindOf(a)) ? el("span", "ag-bar-note", t("Running {agent} copies take it once reopened", { agent: a.name })) : el("span");
 
@@ -1348,8 +1348,8 @@ const menuCount = (a) => Math.min(a.models.shown, a.models.menu || 1 / 0);
 // for them until it is on magpie too (menuConnect; BoYanZh on Discord).
 function menuInSaid(a) {
   const v = { n: menuCount(a), agent: a.name, menu: a.menuIn };
-  const s = [t(a.menuOff ? "{menu} is off in {agent} · turn it on there to use magpie's {n} models" : a.menuConnect ? "Connect {menu} to magpie first · until then the models in {agent}'s {menu} menu answer /login" : "{n} models in {agent}'s {menu} model menu", v)];
-  if (a.menuOff && a.menuConnect) s.push(t("connect {menu} to magpie too", v));
+  const s = [t(a.menuOff ? "{menu} is off in {agent} · turn it on there to use sparrow's {n} models" : a.menuConnect ? "Connect {menu} to sparrow first · until then the models in {agent}'s {menu} menu answer /login" : "{n} models in {agent}'s {menu} model menu", v)];
+  if (a.menuOff && a.menuConnect) s.push(t("connect {menu} to sparrow too", v));
   // a WSL distro's Paseo runs that distro's Codex
   const w = a.id.slice(kindOf(a).length);
   for (const id of RUNS_ON_OWN[kindOf(a)] || []) {
@@ -1364,7 +1364,7 @@ function connectSaid(a) {
   // no more than its menu takes (Antigravity's 32, 0xBCD18E on X)
   if (menuFromList(a)) return a.menuIn ? menuInSaid(a) : t("{n} models in {agent}'s model menu", { n: menuCount(a), agent: a.name });
   const at = PICKS_IN[kindOf(a)];
-  return at ? t("Pick magpie's models with {cmd} in {agent}", { cmd: at, agent: a.name }) : t("magpie's models are in {agent}'s model list", { agent: a.name });
+  return at ? t("Pick sparrow's models with {cmd} in {agent}", { cmd: at, agent: a.name }) : t("sparrow's models are in {agent}'s model list", { agent: a.name });
 }
 
 // menuOf: b opens a menu, closed now
@@ -1380,8 +1380,8 @@ function libSwitch(cls, on, label) {
   return b;
 }
 function connectSwitch(a) {
-  const s = libSwitch("ag-conn", a.wired, t("Connect {agent} to magpie", { agent: a.name }));
-  s.title = a.wired ? t("Switch off to put back what {agent} had before magpie", { agent: a.name }) : t("Switch on and {agent}'s model list gets magpie's models", { agent: a.name });
+  const s = libSwitch("ag-conn", a.wired, t("Connect {agent} to sparrow", { agent: a.name }));
+  s.title = a.wired ? t("Switch off to put back what {agent} had before sparrow", { agent: a.name }) : t("Switch on and {agent}'s model list gets sparrow's models", { agent: a.name });
   // the list opened from a failed connect, drawn again while it is open
   if (!a.wired) holdAgentModels(a, s);
   s.onclick = async (e) => {
@@ -1425,10 +1425,10 @@ async function connectNow(a, at, e, undo) {
 // it is why (@G_Z_Y on X read "Only Cursor's own models" beside "Can't
 // connect" as two things, and looked for Cursor CLI elsewhere)
 const NATIVE_ONLY = {
-  cursor: "Uses only Cursor's own models, so magpie can't connect it",
-  copilot: "Uses only GitHub Copilot's own models, so magpie can't connect it",
-  goose: "Uses only Goose's own providers, so magpie can't connect it",
-  devin: "Uses only Devin's own models, so magpie can't connect it",
+  cursor: "Uses only Cursor's own models, so sparrow can't connect it",
+  copilot: "Uses only GitHub Copilot's own models, so sparrow can't connect it",
+  goose: "Uses only Goose's own providers, so sparrow can't connect it",
+  devin: "Uses only Devin's own models, so sparrow can't connect it",
 };
 // agents that pick no model once started: the one they start on stays in
 // the row
@@ -1477,13 +1477,13 @@ function fillMenuButton(b, a) {
 
 // what turning one on costs, said in its opened row
 const CONNECT_COST = {
-  gemini: "Gemini CLI's requests all go through magpie; its Google sign-in is turned off first and comes back when you disconnect",
+  gemini: "Gemini CLI's requests all go through sparrow; its Google sign-in is turned off first and comes back when you disconnect",
   // xgddm88, Jacky_yyyyyyyy on X
-  "claude-desktop": ["Chats and projects from your Anthropic sign-in stay in Desktop's own profile, not shown on magpie; nothing is deleted, and turning this off brings them back.", "To go on with them on magpie, open Settings → Import in Desktop: it can copy in your Claude.ai chats and projects and this computer's earlier sessions, and leaves the originals as they are."],
+  "claude-desktop": ["Chats and projects from your Anthropic sign-in stay in Desktop's own profile, not shown on sparrow; nothing is deleted, and turning this off brings them back.", "To go on with them on sparrow, open Settings → Import in Desktop: it can copy in your Claude.ai chats and projects and this computer's earlier sessions, and leaves the originals as they are."],
 };
 // what turning it on changes in it, said before
 const CONNECT_BEFORE = {
-  "claude-desktop": "On magpie, Claude Desktop opens a separate profile: chats and projects from your Anthropic sign-in stay, and are back when you turn it off",
+  "claude-desktop": "On sparrow, Claude Desktop opens a separate profile: chats and projects from your Anthropic sign-in stay, and are back when you turn it off",
 };
 // read the list only at start (agent.Stale)
 const STARTS_WITH = new Set(["codex", "claude"]);
@@ -1560,9 +1560,9 @@ function connectLine(a, kind) {
   // the reason wraps, never cut short: it is the row's only words
   if (kind === "no") { say(t(NATIVE_ONLY[kindOf(a)]), NATIVE_ONLY[kindOf(a)] ? "why" : ""); return line; }
   if (kind === "link") {
-    if (a.added == null) say(t("Opens {name} to add magpie as a provider — confirm it there", { name: a.name }));
-    else if (a.added) say(t("Added · magpie is a provider in {agent}", { agent: a.name }), "on");
-    else say(t("Not added · {agent} asks to add magpie when its link opens", { agent: a.name }));
+    if (a.added == null) say(t("Opens {name} to add sparrow as a provider — confirm it there", { name: a.name }));
+    else if (a.added) say(t("Added · sparrow is a provider in {agent}", { agent: a.name }), "on");
+    else say(t("Not added · {agent} asks to add sparrow when its link opens", { agent: a.name }));
     return line;
   }
   if (kind === "empty" && !switchable(a) && !a.signIns) { say(t("Add a key or a subscription first; then there are models to connect")); return line; }
@@ -1579,18 +1579,18 @@ function connectLine(a, kind) {
     const sw = switchEntry(a);
     // on magpie through another app's gateway, which it reads and can't
     // stay off alone (agent.ThroughApp: agy and the Antigravity app, KorwinTeo on X)
-    if (a.through) say(t("On magpie through the {app} app · goes off only with it", { app: a.through }), "on");
+    if (a.through) say(t("On sparrow through the {app} app · goes off only with it", { app: a.through }), "on");
     // through magpie only for failover (#1385): the line says so
     else if (a.failover) {
-      say(t("Goes through magpie only to fail over to your other ChatGPT accounts"));
-      words.title = t("magpie set openai_base_url in {agent}'s config.toml, so a request the ChatGPT account {agent} is signed in to has no allowance for goes on to your other ChatGPT accounts on in magpie. {agent} keeps to its own models. To stop it, tick Only switch {agent}'s sign-in under Providers › ChatGPT, or switch those accounts off; connecting {agent} adds magpie's models.", { agent: a.name });
+      say(t("Goes through sparrow only to fail over to your other ChatGPT accounts"));
+      words.title = t("sparrow set openai_base_url in {agent}'s config.toml, so a request the ChatGPT account {agent} is signed in to has no allowance for goes on to your other ChatGPT accounts on in sparrow. {agent} keeps to its own models. To stop it, tick Only switch {agent}'s sign-in under Providers › ChatGPT, or switch those accounts off; connecting {agent} adds sparrow's models.", { agent: a.name });
     }
     else if (sw?.p.switchOnly) say(t("Switching accounts only"));
-    else if (kindOf(a) === "agy") say(t("Once connected, start it with magpie's command"));
+    else if (kindOf(a) === "agy") say(t("Once connected, start it with sparrow's command"));
     // with Claude Magpie made, connecting wires it, not the user's own Desktop (desktopSets; xMopf7RF on X)
-    else if (a.isolated?.on) say(t("Connecting puts Claude Magpie on magpie; your own Claude Desktop stays signed in with Anthropic"));
+    else if (a.isolated?.on) say(t("Connecting puts Claude Sparrow on sparrow; your own Claude Desktop stays signed in with Anthropic"));
     // Claude Magpie's Code tab folder, the tab on magpie through Claude Magpie (agent.DesktopTwinCode; xMopf7RF on X)
-    else if (a.twinCode) say(t("On magpie through Claude Magpie"), "on");
+    else if (a.twinCode) say(t("On sparrow through Claude Sparrow"), "on");
     else if (CONNECT_BEFORE[kindOf(a)]) say(t(CONNECT_BEFORE[kindOf(a)]));
     else if (src === "sub") say(t("Now on its Claude subscription"));
     else if (src === "chatgpt") say(t("Now signed in with ChatGPT · OpenAI's models stay available once connected"));
@@ -1635,9 +1635,9 @@ function connectLine(a, kind) {
   // its ChatGPT account used up: until when, and what is off till then
   if (a.appOut) {
     const o = a.appOut;
-    if (o.stuck) say(t("On magpie · quit and reopen the {agent} app to send", { agent: a.name }), "wait");
-    else if (o.until) say(t("On magpie until {when} · ChatGPT allowance used up", { when: resetClock(new Date(o.until)) }));
-    else say(t("On magpie until the reset · ChatGPT allowance used up"));
+    if (o.stuck) say(t("On sparrow · quit and reopen the {agent} app to send", { agent: a.name }), "wait");
+    else if (o.until) say(t("On sparrow until {when} · ChatGPT allowance used up", { when: resetClock(new Date(o.until)) }));
+    else say(t("On sparrow until the reset · ChatGPT allowance used up"));
     words.title = appOutSaid(a);
     return line;
   }
@@ -1661,7 +1661,7 @@ function connectLine(a, kind) {
     const o = a.usedUp;
     say(o.until ? t("ChatGPT allowance used up until {when}", { when: resetClock(new Date(o.until)) }) : t("ChatGPT allowance used up until the reset"), "wait");
     // in the words, so they wrap with them in a narrow window (ag-stale-copy)
-    if (!a.fields.find((f) => f.key === "login")?.value) line.classList.add("why"), words.classList.add("ag-stale-copy"), words.append(loginButton(a, t("ChatGPT, magpie at the limit"), "switch"));
+    if (!a.fields.find((f) => f.key === "login")?.value) line.classList.add("why"), words.classList.add("ag-stale-copy"), words.append(loginButton(a, t("ChatGPT, sparrow at the limit"), "switch"));
     return line;
   }
   if (staleNow(a)) {
@@ -1781,10 +1781,10 @@ function startButton(a, f, fieldBtn) {
   if (!a.wired && !a.native && f.key !== "model" && !f.options.some((o) => o.direct)) {
     b.replaceChildren(el("span", "v empty", t("Pick a model")));
     b.append(el("span", "chev", svg(CHEV, 11, 1.7)));
-    b.title = t("Pick one of magpie's models: {agent} is connected and starts on it", { agent: a.name });
+    b.title = t("Pick one of sparrow's models: {agent} is connected and starts on it", { agent: a.name });
     b.onclick = (ev) => openPicker(a, f, b, ev, (o) => !!o.ref);
   } else if (!a.wired) {
-    b.title += "\n" + t("Pick one of magpie's models: {agent} is connected and starts on it", { agent: a.name });
+    b.title += "\n" + t("Pick one of sparrow's models: {agent} is connected and starts on it", { agent: a.name });
   } else if (!f.value && kindOf(a) !== "claude") {
     b.querySelector(".v").textContent = t("Its last pick");
     b.title = t("Unset, {agent} starts on its own last pick", { agent: a.name });
@@ -1832,7 +1832,7 @@ function connectRow(a, row, who, { fields, extras, fieldBtn, sw, kind }) {
     const add = el("button", "ag-add", t("Add a provider"));
     add.type = "button";
     add.onclick = (e) => { e.stopPropagation(); addProviderFromAgents(); };
-    const off = libSwitch("ag-conn", false, t("Connect {agent} to magpie", { agent: a.name }));
+    const off = libSwitch("ag-conn", false, t("Connect {agent} to sparrow", { agent: a.name }));
     off.disabled = true;
     off.title = t("Add a key or a subscription first; then there are models to connect");
     row.append(add, off);
@@ -1885,7 +1885,7 @@ function switchEntry(a) {
   const ls = loginsInOrder(p.account, p), cur = held ? "" : ls.find((l) => l.active)?.user || (agyShares(a) && p.account.agyOn) || "", ag = { agent: a.name };
   const pn = mode === "panel", cx = a.id === "codex";
   const opts = ls.filter((l) => !l.token && !l.accessOnly && !l.pi).map((l) => ({ v: "u:" + l.user, name: shownText(p, l.user), literalName: true, note: l.lapsed ? "Sign-in required" : accountPlan({ ...l, agent: a.id }) }));
-  const on = cx ? t("magpie only switches {agent}'s sign-in; its requests go straight to OpenAI", ag) : t("magpie serves no requests on these accounts");
+  const on = cx ? t("sparrow only switches {agent}'s sign-in; its requests go straight to OpenAI", ag) : t("sparrow serves no requests on these accounts");
   // agy's sign-in is agy's own, whichever row (agy, or the Antigravity app) it is picked from
   if (agyShares(a)) ag.agent = "agy";
   // the Only switch setting, where the accounts page offers it
@@ -1901,7 +1901,7 @@ function switchEntry(a) {
     openProtoMenu(b, opts, "u:" + cur, (v) => {
       const l = ls.find((x) => "u:" + x.user === v);
       if (v === "only") accountAction("provider/switchonly", { id: p.id, switchOnly: !p.switchOnly }, !p.switchOnly ? on
-        : cx ? t("A connected {agent} fails over to your other accounts through magpie again", ag) : t("magpie serves requests on these accounts again"));
+        : cx ? t("A connected {agent} fails over to your other accounts through sparrow again", ag) : t("sparrow serves requests on these accounts again"));
       else if (v === "manage" || l?.lapsed) pn ? api("window/main?view=providers", {}).catch(statusErr) : openProvider(a.id);
       // agy's alone, in switchticks.js
       else if (l && held) import("./switchticks.js").then(() => switchTurningOn(a, p, l.user, ag), statusErr);
@@ -1921,7 +1921,7 @@ function whoButton(a, cur, open, none, p) {
   const pn = mode === "panel", b = el("button", pn ? "field ag-who" : "ag-acc ag-who");
   b.type = "button";
   menuOpener(b);
-  if (cur) b.title = t("Switch accounts only: {agent} is signed in as {user}. Pick another of its accounts to sign {agent} in to it, without connecting it to magpie.", { agent: a.name, user: s.text });
+  if (cur) b.title = t("Switch accounts only: {agent} is signed in as {user}. Pick another of its accounts to sign {agent} in to it, without connecting it to sparrow.", { agent: a.name, user: s.text });
   b.append(pn ? el("span", "k", t("account")) : svg(EXTRA_GLYPH["sign-in"], 12, 1.5), cur ? shownEl("span", "v", s) : el("span", "v", t(none || "Not signed in")));
   const ago = performance.now() - (accountSwitched?.at || -1e9);
   if (accountSwitched?.agent === a.id && accountSwitched.user === cur && ago < 5000) {
@@ -1994,8 +1994,8 @@ function agentsLead(list) {
   lead.hidden = !kinds.some((k) => k === "ok" || k === "empty") || state.agents.some((a) => a.wired);
   if (lead.hidden) return;
   lead.classList.add("welcome");
-  lead.append(el("b", "ag-lead-h", t("Let your agents use the models you set up in magpie")));
-  lead.append(el("p", "", t("Switch an agent on and your models show up as the magpie provider in its own model list, to change in the agent. Or pick a model right here: the agent is connected and starts on it. Switch it off and it goes back to how it was.")));
+  lead.append(el("b", "ag-lead-h", t("Let your agents use the models you set up in sparrow")));
+  lead.append(el("p", "", t("Switch an agent on and your models show up as the sparrow provider in its own model list, to change in the agent. Or pick a model right here: the agent is connected and starts on it. Switch it off and it goes back to how it was.")));
   if (!anyMagpieModels()) {
     const add = el("button", "text primary", t("Add a provider"));
     add.type = "button";
@@ -2075,7 +2075,7 @@ function guideCard(g) {
   // 2: an agent, those found here named, each connected in a click
   const found = state.agents.filter((a) => connectKind(a) === "ok" || connectKind(a) === "empty");
   const two = guideStep(2, g.agent, t("Connect an agent"),
-    g.agent ? "" : found.length ? t("magpie found these on this computer. Click one to connect it:") : t("Install Claude Code, Codex, Gemini CLI, OpenCode… and magpie will list them here."));
+    g.agent ? "" : found.length ? t("sparrow found these on this computer. Click one to connect it:") : t("Install Claude Code, Codex, Gemini CLI, OpenCode… and sparrow will list them here."));
   two.li.dataset.step = "agent";
   if (!g.agent && found.length) {
     const chips = el("div", "guide-agents");
@@ -2087,7 +2087,7 @@ function guideCard(g) {
       const ready = connectKind(a) === "ok";
       b.disabled = !ready || !!guideBusy;
       b.classList.toggle("busy", guideBusy === a.id);
-      b.title = ready ? t("Switch on and {agent}'s model list gets magpie's models", { agent: a.name }) : t("Add a key or a subscription first; then there are models to connect");
+      b.title = ready ? t("Switch on and {agent}'s model list gets sparrow's models", { agent: a.name }) : t("Add a key or a subscription first; then there are models to connect");
       b.onclick = (e) => { e.stopPropagation(); guideDo("guideConnect", a, e); };
       chips.append(b);
     }
@@ -2183,9 +2183,9 @@ function agSwitchLine(cls, on, say, hint, go) {
   return l;
 }
 
-const desktopIsolatedLine = (iso) => agSwitchLine("ag-isolated", !!iso.on, "Claude Magpie", t("Your own Claude Desktop stays signed in with Anthropic. macOS only."), async (on) => {
+const desktopIsolatedLine = (iso) => agSwitchLine("ag-isolated", !!iso.on, "Claude Sparrow", t("Your own Claude Desktop stays signed in with Anthropic. macOS only."), async (on) => {
   state = await api("settings/desktop-isolated", { on });
-  status(on ? t("Open Claude Magpie from Applications") : t("Claude Magpie removed"), "ok");
+  status(on ? t("Open Claude Sparrow from Applications") : t("Claude Sparrow removed"), "ok");
 });
 
 // isoLazy: Claude Magpie's twin button and its Advanced fold
@@ -2221,7 +2221,7 @@ function daemonRestart() {
   return go;
 }
 
-const confirmRestart = (name, why) => confirmAction(t("Restart {agent}?", { agent: name }), why || t("magpie quits {agent} and opens it again, so it reads the new settings. Anything running in it stops.", { agent: name }), t("Restart"));
+const confirmRestart = (name, why) => confirmAction(t("Restart {agent}?", { agent: name }), why || t("sparrow quits {agent} and opens it again, so it reads the new settings. Anything running in it stops.", { agent: name }), t("Restart"));
 
 // appReopen: ends the Codex app's app-server, not its window
 function appReopen(bundle) {
@@ -2250,18 +2250,18 @@ function appReopen(bundle) {
 function appOutSaid(a) {
   const o = a.appOut || {};
   let s = o.user
-    ? t("{user}'s ChatGPT allowance is used up, so magpie serves {agent}'s turns until it resets.", { user: agentShown(a.id, o.user), agent: a.name })
-    : t("{agent}'s ChatGPT allowance is used up, so magpie serves its turns until it resets.", { agent: a.name });
+    ? t("{user}'s ChatGPT allowance is used up, so sparrow serves {agent}'s turns until it resets.", { user: agentShown(a.id, o.user), agent: a.name })
+    : t("{agent}'s ChatGPT allowance is used up, so sparrow serves its turns until it resets.", { agent: a.name });
   s += " " + t("Till then the {agent} app's ChatGPT side is off: its ChatGPT chats and projects, browser use (its Chrome control), cloud tasks, its phone connection, its account, its usage meter and Log out. They come back after the reset, once the app's app-server restarts: this row offers the restart then.", { agent: a.name });
-  if (o.stuck) s += " " + t("magpie couldn't restart the {agent} app's app-server: quit the app and open it again to send.", { agent: a.name });
-  s += " " + t("Keep on ChatGPT (its sign-in's ChatGPT) leaves {agent} on its ChatGPT account instead: it shows its own limit message till the reset, and magpie no longer takes it over.", { agent: a.name });
-  return s + " " + t("Always magpie keeps {agent} on magpie for good (its sign-in's Always magpie): nothing switches at the limit or the reset, and its ChatGPT accounts in magpie still serve it through magpie's models and routing groups.", { agent: a.name });
+  if (o.stuck) s += " " + t("sparrow couldn't restart the {agent} app's app-server: quit the app and open it again to send.", { agent: a.name });
+  s += " " + t("Keep on ChatGPT (its sign-in's ChatGPT) leaves {agent} on its ChatGPT account instead: it shows its own limit message till the reset, and sparrow no longer takes it over.", { agent: a.name });
+  return s + " " + t("Always sparrow keeps {agent} on sparrow for good (its sign-in's Always sparrow): nothing switches at the limit or the reset, and its ChatGPT accounts in sparrow still serve it through sparrow's models and routing groups.", { agent: a.name });
 }
 
 // appBackSaid: Codex back on its ChatGPT account after the reset, its app
 // on the app-server that read no account as it started (mail, 11-04)
 function appBackSaid(a) {
-  return t("magpie gave {agent} back its ChatGPT account after the reset. The {agent} app still runs on the app-server it started while magpie served it, so it shows no account, no usage, no phone connection and none of its ChatGPT projects or chats until that restarts. Restart does it now; its window stays.", { agent: a.name });
+  return t("sparrow gave {agent} back its ChatGPT account after the reset. The {agent} app still runs on the app-server it started while sparrow served it, so it shows no account, no usage, no phone connection and none of its ChatGPT projects or chats until that restarts. Restart does it now; its window stays.", { agent: a.name });
 }
 
 // appBackRestart: the Codex app's app-server restarted, so it reads its
@@ -2289,7 +2289,7 @@ function keepChatGPT(a) {
 }
 
 function alwaysMagpie(a) {
-  return loginButton(a, t("Always magpie"), "gateway");
+  return loginButton(a, t("Always sparrow"), "gateway");
 }
 
 function loginButton(a, label, value) {
@@ -2313,7 +2313,7 @@ function loginButton(a, label, value) {
 function appRestart(a) {
   const go = el("button", "ag-fix ag-restart");
   go.type = "button";
-  go.title = t("{agent} started {when}, before magpie's last change, and reads it only as it starts", { agent: a.name, when: ago(a.appRestart.since) });
+  go.title = t("{agent} started {when}, before sparrow's last change, and reads it only as it starts", { agent: a.name, when: ago(a.appRestart.since) });
   go.setAttribute("aria-label", t("Restart {agent}", { agent: a.name }));
   go.append(svg(REAPPLY, 11, 1.8), el("span", "", t("Restart")));
   go.onclick = async (e) => {
@@ -2336,12 +2336,12 @@ function appRestart(a) {
 const AIR_KINDS = new Set(["air", "air-ide"]);
 function airSaid(a, line) {
   const warn = (s) => { const w = line(el("span", "ag-dot"), el("span", "", s)); w.classList.add("ag-warn", "ag-air-own"); return w; };
-  const out = [line(t("In Air's agent menu, pick Magpie: the model here is Magpie's, and magpie's models are in its model menu."))];
-  if (kindOf(a) === "air") return [...out, warn(t("Air's own agents (Codex, Claude Agent…) run on Air's own sign-in and settings, not through magpie: only Magpie in its agent menu takes magpie's models."))];
+  const out = [line(t("In Air's agent menu, pick Sparrow: the model here is Sparrow's, and sparrow's models are in its model menu."))];
+  if (kindOf(a) === "air") return [...out, warn(t("Air's own agents (Codex, Claude Agent…) run on Air's own sign-in and settings, not through sparrow: only Sparrow in its agent menu takes sparrow's models."))];
   out.push(line(t("Air's own Codex and Claude Agent don't take the model here: they run the Codex and Claude Code on this computer, with those agents' own settings.")));
   const on = (id) => state.agents.find((x) => x.id === id + a.id.slice(7))?.wired;
-  out.push(on("codex") ? line(t("Codex is connected here, so Air's Codex lists magpie's models too: pick one in its model menu, in a new Codex task.")) : warn(t("Codex isn't connected here, so Air's Codex doesn't go through magpie: connect Codex here to put magpie's models in its model menu.")));
-  out.push(on("claude") ? line(t("Claude Code is connected here, so Air's Claude Agent goes through magpie, on the models picked for Claude Code.")) : warn(t("Claude Code isn't connected here, so Air's Claude Agent doesn't go through magpie.")));
+  out.push(on("codex") ? line(t("Codex is connected here, so Air's Codex lists sparrow's models too: pick one in its model menu, in a new Codex task.")) : warn(t("Codex isn't connected here, so Air's Codex doesn't go through sparrow: connect Codex here to put sparrow's models in its model menu.")));
+  out.push(on("claude") ? line(t("Claude Code is connected here, so Air's Claude Agent goes through sparrow, on the models picked for Claude Code.")) : warn(t("Claude Code isn't connected here, so Air's Claude Agent doesn't go through sparrow.")));
   return out;
 }
 
@@ -2377,7 +2377,7 @@ function connectPanel(a, { fields, fieldBtn }) {
     if (kindOf(a) === "claude") parts.push(said("New sessions take it; switch the tiers in {cmd}.", "/model"));
     // its own models still there beside magpie's (Codex on ChatGPT)
     else if (a.joined) {
-      parts.push(said("Reopen {agent}: its own models stay in {cmd}, and magpie's join them.", at));
+      parts.push(said("Reopen {agent}: its own models stay in {cmd}, and sparrow's join them.", at));
       // the ChatGPT app reads that list in Codex; Chat and Work can show the
       // server's own, which magpie can't add to (mymissbook on X; #6142, #8667)
       if (a.id === "codex") parts.push(line(t("In the ChatGPT app, switch to Codex with the sidebar's menu; Chat and Work may list only ChatGPT's own models.")));
@@ -2462,12 +2462,12 @@ function connectPanel(a, { fields, fieldBtn }) {
     if (rows.length) kv(t("Tiers"), ...rows);
     const main = a.fields.find((f) => f.key === "model");
     const hasSub = main?.options.some((o) => (o.ref || "").startsWith("claude/"));
-    if (hasSub) kv(t("Claude models"), line(t("Your Claude subscription is in magpie; picking a claude-* model goes through it as before")));
+    if (hasSub) kv(t("Claude models"), line(t("Your Claude subscription is in sparrow; picking a claude-* model goes through it as before")));
     else {
       const add = el("button", "ag-quiet accent", t("Add a Claude subscription"));
       add.type = "button";
       add.onclick = () => addProviderFromAgents();
-      kv(t("Claude models"), line(t("claude-* models need a Claude subscription in magpie"), add));
+      kv(t("Claude models"), line(t("claude-* models need a Claude subscription in sparrow"), add));
     }
   }
   // Kimi Code's subagents ([secondary_model]; XiaoLing_Arisa on X): their
@@ -2551,7 +2551,7 @@ function connectPanel(a, { fields, fieldBtn }) {
   if (a.launch) {
     const cp = el("button", "ag-quiet", t("Copy"));
     cp.type = "button";
-    cp.onclick = () => copy(a.launch, t("Launch command"), null, t("Copied — run it to start {name} on magpie", { name: a.name }));
+    cp.onclick = () => copy(a.launch, t("Launch command"), null, t("Copied — run it to start {name} on sparrow", { name: a.name }));
     // a function magpie gave the user's shells starts it (agy): typed in a
     // new terminal; the command is for one open before
     if (a.typed) {
@@ -2656,7 +2656,7 @@ async function reapplyAgent(a, btn) {
     // it does (jimlee0824v2 on X)
     const left = state.agents?.find((x) => x.id === a.id)?.drift;
     if (left) return status(tNotice(left.detail) || driftWhy(a, left), "err");
-    const msg = t("{agent} goes through magpie again", { agent: a.name });
+    const msg = t("{agent} goes through sparrow again", { agent: a.name });
     saidOk(msg, undefined, a);
   } catch (e) {
     glyphBusy(btn, false);
@@ -2708,9 +2708,9 @@ function cliTag(a) {
     // current, except past releases that don't load its tap (#9445), so
     // an older version than Claude Code's newest says why (wallance)
     v.title = c.managed ? (c.heldBack
-        ? t("{agent} {v}, which magpie downloaded for its own runs. It stays at {v}: with newer releases, up to {held}, the Claude subscription's replies would arrive only once finished, not as they are written", { agent: a.name, v: c.version, held: c.heldBack })
-        : t("{agent} {v}, which magpie downloaded for its own runs and keeps current", { agent: a.name, v: c.version }))
-      : !c.via ? t("{agent} {v} · magpie can't tell how it was installed — update it the way you installed it", { agent: a.name, v: c.version })
+        ? t("{agent} {v}, which sparrow downloaded for its own runs. It stays at {v}: with newer releases, up to {held}, the Claude subscription's replies would arrive only once finished, not as they are written", { agent: a.name, v: c.version, held: c.heldBack })
+        : t("{agent} {v}, which sparrow downloaded for its own runs and keeps current", { agent: a.name, v: c.version }))
+      : !c.via ? t("{agent} {v} · sparrow can't tell how it was installed — update it the way you installed it", { agent: a.name, v: c.version })
       : c.update ? t("{agent} {v} is installed · {latest} is out", { agent: a.name, v: c.version, latest: c.latest })
       : t("{agent} {v} · up to date", { agent: a.name, v: c.version });
     box.append(v);
@@ -2721,7 +2721,7 @@ function cliTag(a) {
     // row is too tight for the note, the version's tip says it
     if (c.offPath && c.path) {
       const o = el("span", "ag-missing ag-offpath", t("Not on your terminal's PATH"));
-      o.title = v.title = t("magpie found {agent} {v} at {path}. That folder is one magpie looks in, but your terminal's PATH doesn't have it, so a terminal won't find {agent} there. If it was left behind by an uninstall, delete it.", { agent: a.name, v: c.version, path: c.path });
+      o.title = v.title = t("sparrow found {agent} {v} at {path}. That folder is one sparrow looks in, but your terminal's PATH doesn't have it, so a terminal won't find {agent} there. If it was left behind by an uninstall, delete it.", { agent: a.name, v: c.version, path: c.path });
       box.append(o);
     }
   }
@@ -2926,14 +2926,14 @@ function importButton(a) {
   const b = el("button", "field solo import");
   b.type = "button";
   b.title = a.added
-    ? t("{name} has magpie as a provider · click to add it again", { name: a.name })
-    : t("Opens {name} to add magpie as a provider — confirm it there", { name: a.name });
-  b.append(icon("magpie"), el("span", "v" + (a.added ? "" : " empty"), a.added ? "magpie" : t("Add magpie")));
+    ? t("{name} has sparrow as a provider · click to add it again", { name: a.name })
+    : t("Opens {name} to add sparrow as a provider — confirm it there", { name: a.name });
+      b.append(icon("magpie"), el("span", "v" + (a.added ? "" : " empty"), a.added ? "sparrow" : t("Add sparrow")));
   b.append(el("span", "chev", svg(OUT, 11, 1.6)));
   b.onclick = (ev) => {
     ev.stopPropagation();
     // the host's own app, even from a browser on another machine
-    api("open", { url: a.import }).then(() => status(t("Sent to {name}: confirm adding magpie there", a), "ok"), statusErr);
+    api("open", { url: a.import }).then(() => status(t("Sent to {name}: confirm adding sparrow there", a), "ok"), statusErr);
   };
   return b;
 }
@@ -3066,7 +3066,7 @@ function agentHandle(a, row, inFold) {
   b.type = "button";
   b.setAttribute("aria-label", t("Arrange {agent}", { agent: a.name }));
   b.setAttribute("aria-haspopup", "menu");
-  b.title = inFold ? t(isHidden(a) ? "Show {agent}" : "Hide {agent}", { agent: a.name }) : t(a.wired ? "Drag to reorder · click to move, hide or disconnect from magpie" : "Drag to reorder · click to move or hide");
+  b.title = inFold ? t(isHidden(a) ? "Show {agent}" : "Hide {agent}", { agent: a.name }) : t(a.wired ? "Drag to reorder · click to move, hide or disconnect from sparrow" : "Drag to reorder · click to move or hide");
   b.append(icon(a.icon));
   b.onkeydown = (e) => {
     if (inFold || agQuery || !e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
@@ -3483,7 +3483,7 @@ async function openAgentModels(a, anchor, ev) {
   const ownBox = el("label", "am-own");
   const ownSay = el("span", "", t("Show {agent}'s own models", { agent: a.name }));
   const ownSw = libSwitch("use-credits", !ownHidden, ownSay.textContent);
-  ownBox.title = t("The models {agent} reaches itself, not through magpie. Off: its model picker offers magpie's alone; the one it is set to stays", { agent: a.name });
+  ownBox.title = t("The models {agent} reaches itself, not through sparrow. Off: its model picker offers sparrow's alone; the one it is set to stays", { agent: a.name });
   ownBox.append(ownSw, ownSay);
   if (own) head.append(ownBox);
   if (tierRows && window.amTiers) head.append(window.amTiers(a, tierRowsHidden, () => me, () => disarm()));
@@ -3853,7 +3853,7 @@ async function openAgentModels(a, anchor, ev) {
     // them again
     footNote.textContent = !order ? ""
       : kindOf(a) === "codex" ? t("Drag to put them in the order {agent} lists them; new models join their provider", { agent: a.name })
-      : t("Drag to put them in the order magpie hands them to {agent}; new models join their provider", { agent: a.name });
+      : t("Drag to put them in the order sparrow hands them to {agent}; new models join their provider", { agent: a.name });
     if (order) foot.replaceChildren(footNote, el("span", "sp"), unorder);
     else foot.replaceChildren(onlyBox, el("span", "sp"), hideAll, el("span", "am-dot", "·"), reset, joinBox);
     list.scrollTop = 0;
@@ -4014,7 +4014,7 @@ function openAgentMenu(anchor, a, inFold, at) {
         ...(reapply ? [{ name: "Apply again", icon: REAPPLY, sep: true, run: () => reapplyAgent(a) }] : []),
         ...(a.drift?.kind === "replaced" ? [{ name: "Keep current settings", icon: CHECK, run: () => keepAgent(a) }] : []),
         // everything magpie wrote comes out, what the user had goes back (Fate on Discord)
-        ...(a.wired ? [{ name: "Disconnect from magpie", icon: UNPLUG, sep: !reapply, tip: t(DISCONNECT_TIP, { agent: a.name }), run: () => askDisconnect(a) }] : []),
+        ...(a.wired ? [{ name: "Disconnect from sparrow", icon: UNPLUG, sep: !reapply, tip: t(DISCONNECT_TIP, { agent: a.name }), run: () => askDisconnect(a) }] : []),
         { name: "Hide", icon: EYE_OFF, sep: true, run: () => setAgentHidden(a, true) },
         // its CLI, by the package manager that installed it (haha1897 on X)
         ...cliInfo[a.id]?.uninstall && mode != "panel" && !web ? [{ name: "Uninstall…", icon: "M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.5 9h6l.5-9", sep: true, run: () => askUninstall(a) }] : [],
@@ -4219,7 +4219,7 @@ const EXTRA_GLYPH = {
 // what Codex writes its memories with when none is set (codex-rs
 // model-provider: memory_consolidation_preferred_model, _extraction_), or
 // the session's when it is on magpie's (gateway codexFollowTo)
-const MEMORIES_DEFAULT = "Codex's own memory models, or the session's magpie model";
+const MEMORIES_DEFAULT = "Codex's own memory models, or the session's sparrow model";
 const SAME_SESSION = "Same as the session";
 function extraField(a, f) {
   if (toggled(f)) return fieldToggle(a, f);
@@ -4283,12 +4283,12 @@ function launchButton(a) {
   b.type = "button";
   b.append(svg(LAUNCH_GLYPH, 13, 1.5));
   b.title = (a.typed
-    ? t("Type {command} in a new terminal to start {name} on magpie · click to copy the command for a terminal open now:", { command: a.typed, name: a.name })
-    : t("{name} takes magpie only from its environment · click to copy the command that starts it:", { name: a.name })) + "\n" + a.launch;
+    ? t("Type {command} in a new terminal to start {name} on sparrow · click to copy the command for a terminal open now:", { command: a.typed, name: a.name })
+    : t("{name} takes sparrow only from its environment · click to copy the command that starts it:", { name: a.name })) + "\n" + a.launch;
   b.setAttribute("aria-label", b.title);
   b.onclick = (ev) => {
     ev.stopPropagation();
-    copy(a.launch, t("Launch command"), null, t("Copied — run it to start {name} on magpie", { name: a.name }));
+    copy(a.launch, t("Launch command"), null, t("Copied — run it to start {name} on sparrow", { name: a.name }));
   };
   return b;
 }
@@ -4297,14 +4297,14 @@ function launchButton(a) {
 function launchSolo(a) {
   const b = el("button", "field solo import launch-solo");
   b.type = "button";
-  b.title = t("{name} takes magpie only from its environment · click to copy the command that starts it:", { name: a.name }) + "\n" + a.launch;
+  b.title = t("{name} takes sparrow only from its environment · click to copy the command that starts it:", { name: a.name }) + "\n" + a.launch;
   b.append(icon("magpie"), el("span", "v empty", t("Copy launch command")));
   const c = el("span", "chev");
   c.append(svg(LAUNCH_GLYPH, 11, 1.5));
   b.append(c);
   b.onclick = (ev) => {
     ev.stopPropagation();
-    copy(a.launch, t("Launch command"), null, t("Copied — run it to start {name} on magpie", { name: a.name }));
+    copy(a.launch, t("Launch command"), null, t("Copied — run it to start {name} on sparrow", { name: a.name }));
   };
   return b;
 }
@@ -4623,8 +4623,8 @@ function recoveredOnce() {
   const files = fresh.map((n) => n.file).join(", ");
   const bak = fresh.length === 1 && fresh[0].bak && !fresh[0].bak.startsWith("0001-") ? new Date(fresh[0].bak) : null;
   status(bak
-    ? t("{file} was damaged (the computer likely stopped mid-write), so magpie restored it from its backup of {time}. A change made after that may be missing; the damaged file is kept beside it.", { file: files, time: bak.toLocaleString(intlLang()) })
-    : t("{file} was damaged (the computer likely stopped mid-write), so magpie restored it from its backup. A change made after that may be missing; the damaged file is kept beside it.", { file: files }), "warn", 20000);
+    ? t("{file} was damaged (the computer likely stopped mid-write), so sparrow restored it from its backup of {time}. A change made after that may be missing; the damaged file is kept beside it.", { file: files, time: bak.toLocaleString(intlLang()) })
+    : t("{file} was damaged (the computer likely stopped mid-write), so sparrow restored it from its backup. A change made after that may be missing; the damaged file is kept beside it.", { file: files }), "warn", 20000);
 }
 
 // netfsOnce tells, once a page, that magpie's folder is on NFS, SMB or another
@@ -4635,7 +4635,7 @@ function netfsOnce() {
   const ms = state?.netfs || [];
   if (netfsShown || !ms.length) return;
   netfsShown = true;
-  status(t("magpie's folder {dir} is on {fs}, a network filesystem, so the databases magpie keeps there can be corrupted. Keep it on a local disk or block storage (a cloud disk, a ReadWriteOnce volume).", { dir: ms.map((m) => m.dir).join(", "), fs: ms[0].fs }), "warn", 20000);
+  status(t("sparrow's folder {dir} is on {fs}, a network filesystem, so the databases sparrow keeps there can be corrupted. Keep it on a local disk or block storage (a cloud disk, a ReadWriteOnce volume).", { dir: ms.map((m) => m.dir).join(", "), fs: ms[0].fs }), "warn", 20000);
 }
 
 // installFrom: the window's tab, for the new version to open on (Windows, Linux)
@@ -4654,7 +4654,7 @@ const updateWaitWhy = (u) => u.busy?.requests || u.busy?.tools ? 1 + !u.handover
 
 // updateBusy: what a restart would cut short (#577), and the window in use
 function updateBusyText(b, using) {
-  const parts = using ? [t("waiting while you use magpie")] : [];
+  const parts = using ? [t("waiting while you use sparrow")] : [];
   if (b?.requests) parts.push(t("{n} in flight", { n: b.requests }));
   if (b?.tools) parts.push(t("{n} awaiting tool results", { n: b.tools }));
   return parts.join(" · ");
@@ -4759,7 +4759,7 @@ async function renderUpdateBadge() {
     label.textContent = t("Waiting to update");
     const a = { v: u.latest, busy: updateBusyText(u.busy, u.using) || "…" }, w = updateWaitWhy(u);
     // with nothing in flight: the click restarts, and the window in use, if it is, is what holds it
-    b.title = !w ? t("Restart to update to {v}", a) + (u.using ? " · " + a.busy : "") : t(w < 2 ? "magpie restarts to update to {v} once the replies through a Claude subscription have finished: {busy}. Other requests carry on across the restart. Click to restart now." : "magpie restarts to update to {v} once the agents' requests through the gateway have finished: {busy}. Click to restart now.", a);
+    b.title = !w ? t("Restart to update to {v}", a) + (u.using ? " · " + a.busy : "") : t(w < 2 ? "sparrow restarts to update to {v} once the replies through a Claude subscription have finished: {busy}. Other requests carry on across the restart. Click to restart now." : "sparrow restarts to update to {v} once the agents' requests through the gateway have finished: {busy}. Click to restart now.", a);
     b.onclick = () => {
       if (Date.now() - (+b.dataset.armed || 0) < 1500) return;
       b.classList.add("busy");
@@ -4856,19 +4856,19 @@ function servedAnew(u) {
 // to off the Mac (C:\, #1277), or a container, whose image gets updated
 function updateStuck(u) {
   const p = u.packaged;
-  if (p) return p.command ? t("{manager} installed magpie ({pkg}), so {manager} updates it, not magpie: {cmd}", { manager: p.manager, pkg: p.package, cmd: p.command }) : t("{manager} installed magpie, so {manager} updates it, not magpie.", { manager: p.manager });
+  if (p) return p.command ? t("{manager} installed sparrow ({pkg}), so {manager} updates it, not sparrow: {cmd}", { manager: p.manager, pkg: p.package, cmd: p.command }) : t("{manager} installed sparrow, so {manager} updates it, not sparrow.", { manager: p.manager });
   // the version's own image: latest, daily and stable may hold another (fishmagic80 on X)
-  if (u.stuck === "container") return t("magpie runs in a container, so it can't update itself; pull the image of {v} (docker pull {image}) and recreate the container from it.", { v: u.latest, image: u.image });
-  if (u.stuck === "not-writable") return t("magpie can't write to the folder it runs from ({dir}), so it can't update itself; move it to a folder you can write to and open it from there.", { dir: u.stuckDir || "" });
+  if (u.stuck === "container") return t("sparrow runs in a container, so it can't update itself; pull the image of {v} (docker pull {image}) and recreate the container from it.", { v: u.latest, image: u.image });
+  if (u.stuck === "not-writable") return t("sparrow can't write to the folder it runs from ({dir}), so it can't update itself; move it to a folder you can write to and open it from there.", { dir: u.stuckDir || "" });
   return u.stuck === "translocated"
-    ? t("macOS is running magpie from a temporary copy, so it can't update itself; move magpie to Applications and open it from there.")
-    : t("magpie is running from its disk image, so it can't update itself; drag it to Applications and open it from there.");
+    ? t("macOS is running sparrow from a temporary copy, so it can't update itself; move sparrow to Applications and open it from there.")
+    : t("sparrow is running from its disk image, so it can't update itself; drag it to Applications and open it from there.");
 }
 
 // ---------- what's new ----------
 // After an update the window (or magpie web) shows each release's changes
 // since the one last run, once; Settings' version row opens it again.
-const ISSUES = "https://github.com/yetone/magpie/issues/";
+const ISSUES = "https://github.com/XYZ1024-alt/Sparrow/issues/";
 let whatsNewAsked = false;
 // cliBehindOnce: the terminal's magpie is a copy, not the installer's
 // link, so it can't follow updates (#531); advice once per load, window only
@@ -5159,7 +5159,7 @@ function pickerOptions(agent, field, only) {
       : field.label === COMPACT_MODEL ? "each compaction on the session's model"
       : ompAgent(agent) && OMP_OWN_PICK.includes(field.label) ? OMP_UNSET[field.label]
       : asideAccount(agent, field) ? "the account active in {agent}"
-      : hermesBot(field) ? "put back what {agent} had before magpie"
+      : hermesBot(field) ? "put back what {agent} had before sparrow"
       : "what {agent} ships with";
     options.unshift({ value: "", label: t(field.label === ADVISOR ? "Off" : "Default"), note: t(note, { agent: agent.name, field: t(field.label) }), icon: agent.icon, reset: true });
   }
@@ -5167,7 +5167,7 @@ function pickerOptions(agent, field, only) {
   // magpie, beside it so the two aren't taken for each other
   if (agent.wired && field.key === "model" && !only && !field.menu && !field.onPick) {
     const at = options.findIndex((o) => !o.reset);
-    options.splice(at < 0 ? options.length : at, 0, { value: "\0disconnect", label: t("Disconnect from magpie"), note: t("put back what {agent} had before magpie", { agent: agent.name }), svg: UNPLUG, reset: true, run: () => askDisconnect(agent) });
+    options.splice(at < 0 ? options.length : at, 0, { value: "\0disconnect", label: t("Disconnect from sparrow"), note: t("put back what {agent} had before sparrow", { agent: agent.name }), svg: UNPLUG, reset: true, run: () => askDisconnect(agent) });
   }
   // its model list leaves out every one of magpie's models ("Only models I
   // pick" with none of them ticked): the picker had only Default and the
@@ -5175,7 +5175,7 @@ function pickerOptions(agent, field, only) {
   // (linrongbin16 on Discord). The row says so and opens that list.
   if (!only && !field.menu && !field.onPick && noneOfMagpies(agent, field)) {
     const at = options.findIndex((o) => !o.reset);
-    options.splice(at < 0 ? options.length : at, 0, { value: "\0modellist", label: t("Pick magpie's models…"), note: t("{agent}'s model list has none of them", { agent: agent.name }), svg: "M2 3.5h2M6 3.5h8M2 8h2M6 8h8M2 12.5h2M6 12.5h8", reset: true, run: (anchor) => openAgentModels(agent, anchor, { stopPropagation() {} }) });
+    options.splice(at < 0 ? options.length : at, 0, { value: "\0modellist", label: t("Pick sparrow's models…"), note: t("{agent}'s model list has none of them", { agent: agent.name }), svg: "M2 3.5h2M6 3.5h8M2 8h2M6 8h8M2 12.5h2M6 12.5h8", reset: true, run: (anchor) => openAgentModels(agent, anchor, { stopPropagation() {} }) });
   }
   const modelPicker = (["model", "small", "large", MEMORIES, SUB_MODEL, AUTO_MODE, ADVISOR, COMPACT_MODEL, "executor", "planner", ...ROLE_MODELS].includes(field.label) || hermesBot(field)) && !only;
   return { options, groups, modelPicker, effortPicker };
@@ -5692,14 +5692,14 @@ function pathTag(o) {
   if (!pick?.agent || o.custom || o.run) return null;
   let tag = null;
   if (o.ref || o.via) {
-    tag = el("span", "badge path via", t("via magpie"));
-    if (pick.agent.name) tag.title = t("{agent} asks magpie for it", { agent: pick.agent.name });
+    tag = el("span", "badge path via", t("via sparrow"));
+    if (pick.agent.name) tag.title = t("{agent} asks sparrow for it", { agent: pick.agent.name });
   } else if (o.direct) {
-    tag = el("span", "badge path direct", t("direct, not via magpie"));
-    tag.title = t("straight to {vendor}, not through magpie", { vendor: o.direct });
+    tag = el("span", "badge path direct", t("direct, not via sparrow"));
+    tag.title = t("straight to {vendor}, not through sparrow", { vendor: o.direct });
   } else if (o.reset && o.value === "" && leavesMagpie(pick.agent, pick.field, "", o)) {
-    tag = el("span", "badge path direct", t("off magpie"));
-    tag.title = t("{agent} as installed: magpie's endpoint and models come out", { agent: pick.agent.name });
+    tag = el("span", "badge path direct", t("off sparrow"));
+    tag.title = t("{agent} as installed: sparrow's endpoint and models come out", { agent: pick.agent.name });
   }
   return tag;
 }
@@ -5942,13 +5942,13 @@ function foldRow(o, idx, hasIcons) {
   li.setAttribute("aria-expanded", String(o.open));
   if (hasIcons) li.append(optionIcon(o));
   const words = el("span", "option-words");
-  words.append(el("span", "v", t(o.n === 1 ? "{n} model via magpie" : "{n} models via magpie", { n: o.n })));
+  words.append(el("span", "v", t(o.n === 1 ? "{n} model via sparrow" : "{n} models via sparrow", { n: o.n })));
   words.append(el("span", "n", o.account ? t("{account} · the account {agent} is signed in to", { account: o.account, agent: pick.agent.name }) : t("the account {agent} is signed in to", { agent: pick.agent.name })));
   li.append(words);
   const chev = el("span", "chev");
   chev.append(svg("m6 4 4 4-4 4", 12, 1.6));
   li.append(chev);
-  li.title = t(o.open ? "Fold them away again" : "The same models as {agent}'s own, through magpie: click to show them", { agent: pick.agent.name });
+  li.title = t(o.open ? "Fold them away again" : "The same models as {agent}'s own, through sparrow: click to show them", { agent: pick.agent.name });
   li.onmousemove = () => { if (pick.cursor !== idx) { pick.cursor = idx; renderList(); } };
   // the filter keeps the keys: the picker stays open, and the arrows,
   // Enter and Esc go on working
@@ -6098,8 +6098,8 @@ async function setPick(agent, field, value, opt) {
     flash();
     const shown = ownOpt(field, opt)?.label || value;
     if (state.notice) saidOk(`${agent.name} → ${shown}`, undefined, agent);
-    else if (leaving && value === "") status(t(agent.id === "reasonix" ? "{agent} no longer goes through magpie; its own settings are back" : "{agent} no longer goes through magpie · on its own default", { agent: agent.name }), "ok", 6000);
-    else if (opt?.direct) status(`${agent.name} ${t(field.label)} → ${shown} · ${t("straight to {vendor}, not through magpie", { vendor: opt.direct })}`, "ok", 6000);
+    else if (leaving && value === "") status(t(agent.id === "reasonix" ? "{agent} no longer goes through sparrow; its own settings are back" : "{agent} no longer goes through sparrow · on its own default", { agent: agent.name }), "ok", 6000);
+    else if (opt?.direct) status(`${agent.name} ${t(field.label)} → ${shown} · ${t("straight to {vendor}, not through sparrow", { vendor: opt.direct })}`, "ok", 6000);
     else status(`${agent.name} ${t(field.label)} → ${shown}`, "ok");
     if (providers) loadProviders();
   } catch (e) {
@@ -6538,7 +6538,7 @@ function renderProviders(quiet) {
     if (p.sponsored) name.append(el("span", "badge", t("sponsored")));
     // off for a while: when it is on again by itself (offfor.js)
     if (p.off) name.append(el("span", "badge off", p.offUntil ? t("Back at {time}", { time: restBack(p.offUntil) }) : t("Switched off")));
-    if (p.self) name.append(Object.assign(el("span", "badge" + (p.keepSelf ? "" : " off"), t("This magpie")), { title: selfNote(p) }));
+    if (p.self) name.append(Object.assign(el("span", "badge" + (p.keepSelf ? "" : " off"), t("This sparrow")), { title: selfNote(p) }));
     if (p.move && p.move.state !== "plugin") name.append(deprecatedBadge());
     // its vendor may suspend the account (riskmark.js, MichaelRyanWX on X)
     window.riskMark?.(name, !p.keptTo && p.account?.agent);
@@ -6582,7 +6582,7 @@ function renderProviders(quiet) {
       // the row names the vendor: a plan too long for the pill goes without it
       const plan = accountPlan(p.account), bare = plan.startsWith(p.name + " ") ? plan.slice(p.name.length + 1) : "";
       key = el("span", "key acct acct-plan", bare && plan.length > 15 ? bare : plan);
-      key.title = p.keptTo ? t("magpie only switches {agent}'s own sign-in between these accounts; no requests go through magpie.", { agent: p.keptTo }) : t("{agent} is signed in; its models are here for every other agent", { agent: p.account.agentName });
+      key.title = p.keptTo ? t("sparrow only switches {agent}'s own sign-in between these accounts; no requests go through sparrow.", { agent: p.keptTo }) : t("{agent} is signed in; its models are here for every other agent", { agent: p.account.agentName });
     } else if (p.vertex && !p.key.set) {
       // Vertex AI signs with the user's Google credentials, never a key;
       // the pill says which: the service account it acts as, else the
@@ -6854,7 +6854,7 @@ function renderFileError() {
   r.append(el("span", "mark", "!"));
   const tt = el("span", "tt");
   tt.append(el("span", "n", t("Your providers file can't be read")),
-    el("span", "s", t("magpie left it unchanged and lists no providers from it. Fix the file or move it aside, then reopen this page; until then, changes to providers are refused.")),
+    el("span", "s", t("sparrow left it unchanged and lists no providers from it. Fix the file or move it aside, then reopen this page; until then, changes to providers are refused.")),
     el("span", "s", providers.fileError));
   r.append(tt);
   box.append(r);
@@ -6862,7 +6862,7 @@ function renderFileError() {
 
 // DEPRECATED_WHY: why a built-in subscription a community plugin can run
 // is deprecated, said wherever it is marked so.
-const DEPRECATED_WHY = "Some subscriptions are reached in ways their vendors' terms may not allow. So that magpie itself isn't banned over them, subscription providers are being decoupled from magpie and run by community plugins instead.";
+const DEPRECATED_WHY = "Some subscriptions are reached in ways their vendors' terms may not allow. So that sparrow itself isn't banned over them, subscription providers are being decoupled from sparrow and run by community plugins instead.";
 // deprecatedSub: a built-in subscription with a plugin, not moved onto it
 const deprecatedSub = (agent) => providers?.movable?.includes(agent) && !movedSub(agent);
 // unusedSub: a deprecated built-in, or one whose plugin magpie gives
@@ -6929,7 +6929,7 @@ function renderMovable() {
 function discoveryOffLine() {
   const go = el("button", "text action", t("Settings › Privacy & Security"));
   go.onclick = (e) => openSettingsAt(e, "privacy", "#discoveryList .row");
-  return depLine("discovery-off", t("Subscription accounts are off"), prefs?.noAccountsEnv ? t("Off for this run: SPARROW_NO_ACCOUNTS is set") : t("magpie reads none of your agents' sign-ins, so no subscription works. API-key providers work as before."), go);
+  return depLine("discovery-off", t("Subscription accounts are off"), prefs?.noAccountsEnv ? t("Off for this run: SPARROW_NO_ACCOUNTS is set") : t("sparrow reads none of your agents' sign-ins, so no subscription works. API-key providers work as before."), go);
 }
 
 // depLine: one quiet line over the Providers list: an amber dot, what
@@ -8389,7 +8389,7 @@ function replyHeadersOf(text, req) {
   for (const n of value) {
     if (!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(n)) return { value, error: t("\"{h}\" isn't a header name", { h: n }) };
     const k = n.toLowerCase();
-    if ((req ? REQUEST_NEVER : REPLY_NEVER).includes(k) || (req ? REQUEST_NEVER_PREFIX : REPLY_NEVER_PREFIX).some((x) => k.startsWith(x))) return { value, error: req ? t("{h} is never passed on: it carries a key, or magpie or the connection writes it", { h: n }) : t("{h} is never passed on: magpie writes it, or it would act on magpie's own address", { h: n }) };
+    if ((req ? REQUEST_NEVER : REPLY_NEVER).includes(k) || (req ? REQUEST_NEVER_PREFIX : REPLY_NEVER_PREFIX).some((x) => k.startsWith(x))) return { value, error: req ? t("{h} is never passed on: it carries a key, or sparrow or the connection writes it", { h: n }) : t("{h} is never passed on: sparrow writes it, or it would act on sparrow's own address", { h: n }) };
   }
   return { value };
 }
@@ -8404,7 +8404,7 @@ function extraBodyOf(text) {
   for (const k of Object.keys(v)) {
     const name = k.trim().replace(/^!/, "").trim();
     if (!name) return { error: t("a field needs a name") };
-    if (EXTRA_BODY_RESERVED.includes(name)) return { error: t("magpie sets {k} itself, so it can't be added", { k: name }) };
+    if (EXTRA_BODY_RESERVED.includes(name)) return { error: t("sparrow sets {k} itself, so it can't be added", { k: name }) };
     if (seen.has(name)) return { error: t("{k} is named twice", { k: name }) };
     seen.add(name);
   }
@@ -9490,7 +9490,7 @@ function drawEditor(p, presetID) {
     if (p?.off) ed.append(el("div", "hint off-note", t("Switched off: agents aren't given its models and no request goes to it. Its keys and settings are kept; switch it on to use it again.")));
     if (p?.self) {
       const [keep, cb] = tick(t("Use it anyway"), !!p.keepSelf);
-      cb.onchange = () => accountAction("provider/keepself", { id: p.id, keepSelf: cb.checked }, t(cb.checked ? "{name} is used anyway" : "{name} is left out: it is this magpie", { name: p.name }));
+      cb.onchange = () => accountAction("provider/keepself", { id: p.id, keepSelf: cb.checked }, t(cb.checked ? "{name} is used anyway" : "{name} is left out: it is this sparrow", { name: p.name }));
       const note = el("div", "hint off-note self-note", selfNote(p));
       note.append(keep);
       ed.append(note);
@@ -9678,7 +9678,7 @@ function drawEditor(p, presetID) {
     const [ptk, pcb] = tick(t("DeepSeek and GLM models only from their makers' own APIs"), !!draft.pinUpstream);
     ptk.classList.add("pin-upstream");
     pcb.onchange = () => { draft.pinUpstream = pcb.checked; };
-    return field(t("Upstream"), ptk, t("Since 2026-11-06 Cline refuses a pinned DeepSeek or GLM request with 403, so magpie sends them unpinned and Cline picks the host; only glm-5.3-flash still asks Z.ai"));
+    return field(t("Upstream"), ptk, t("Since 2026-11-06 Cline refuses a pinned DeepSeek or GLM request with 403, so sparrow sends them unpinned and Cline picks the host; only glm-5.3-flash still asks Z.ai"));
   };
 
   const of = editing;
@@ -9719,11 +9719,11 @@ function drawEditor(p, presetID) {
     if (sub) {
       if (a.agent === "claude" && !p.switchOnly) ed.append(claudeModeRow(p.models));
       // switched connected or not (Greatrobbort on X)
-      const via = a.wsl ? t("Runs through WSL · {distro}: Claude Code there signs in and answers; Windows has none of its own.", { distro: a.wsl }) + " " : "", alone = /^c(laude|odex)$/.test(a.agent) ? " " + t("Just want accounts switched? {agent} needn't be connected to magpie.", { agent: a.agentName }) : "";
+      const via = a.wsl ? t("Runs through WSL · {distro}: Claude Code there signs in and answers; Windows has none of its own.", { distro: a.wsl }) + " " : "", alone = /^c(laude|odex)$/.test(a.agent) ? " " + t("Just want accounts switched? {agent} needn't be connected to sparrow.", { agent: a.agentName }) : "";
       // a subscription whose agent keeps a sign-in of its own says so,
       // moved onto its plugin too (#4393)
       const ownSays = sub.own && (a.logins || []).some((l) => l.own) ? " " + t("{agent} itself stays signed in as it is.", { agent: a.agentName && a.agentName !== a.agent ? a.agentName : p.name }) : "";
-      ed.append(...field(t(sub.plugin?.keys ? "Keys" : "Accounts"), renderAccounts(a, p), via + (p.switchOnly && (p.routing || sub.own || sub.plugin) ? t("magpie only switches {agent}'s own sign-in between these accounts; no requests go through magpie.", { agent: a.agentName || p.name }) : p.routing ? t("Tick every account to use; Routing says how requests spread over them.") + (sub.own ? " " + t("Only requests through magpie use them; {agent} itself stays signed in as it is.", { agent: a.agentName || p.name }) : "") : sub.single ? t("{agent} keeps one account; the gateway runs it for every request. Signing in to another replaces it.", { agent: a.agentName }) : sub.plugin ? t("The gateway tries the ticked accounts that list the model first, in order, and moves on to the next when one is out of quota or fails.") + ownSays : sub.own || p.isolated ? t("The gateway uses the first. Tick more and it moves on to the next when the one before it is out of quota.") + ownSays : a.agent === "claude" ? t("{agent} signs in to the first. Tick more and magpie moves on to the next when the one before it is out of quota.", { agent: a.agentName }) : t("{agent} signs in to the first. Tick more and magpie moves on to the next when the one before it is out of quota. Sessions already running keep theirs until restarted.", { agent: a.agentName })) + (a.agent === "claude" && p.signInMoves?.byMagpie ? " " + t("A session begun on another account may ask: Copy to … goes on in a copy; switch back to resume it.") : "") + (p.switchOnly || p.isolated ? "" : alone)));
+      ed.append(...field(t(sub.plugin?.keys ? "Keys" : "Accounts"), renderAccounts(a, p), via + (p.switchOnly && (p.routing || sub.own || sub.plugin) ? t("sparrow only switches {agent}'s own sign-in between these accounts; no requests go through sparrow.", { agent: a.agentName || p.name }) : p.routing ? t("Tick every account to use; Routing says how requests spread over them.") + (sub.own ? " " + t("Only requests through sparrow use them; {agent} itself stays signed in as it is.", { agent: a.agentName || p.name }) : "") : sub.single ? t("{agent} keeps one account; the gateway runs it for every request. Signing in to another replaces it.", { agent: a.agentName }) : sub.plugin ? t("The gateway tries the ticked accounts that list the model first, in order, and moves on to the next when one is out of quota or fails.") + ownSays : sub.own || p.isolated ? t("The gateway uses the first. Tick more and it moves on to the next when the one before it is out of quota.") + ownSays : a.agent === "claude" ? t("{agent} signs in to the first. Tick more and sparrow moves on to the next when the one before it is out of quota.", { agent: a.agentName }) : t("{agent} signs in to the first. Tick more and sparrow moves on to the next when the one before it is out of quota. Sessions already running keep theirs until restarted.", { agent: a.agentName })) + (a.agent === "claude" && p.signInMoves?.byMagpie ? " " + t("A session begun on another account may ask: Copy to … goes on in a copy; switch back to resume it.") : "") + (p.switchOnly || p.isolated ? "" : alone)));
       ed.append(...pluginOptionsField(sub, true));
       if ((a.logins || []).filter((l) => l.active || l.on).length > 1) advIn.append(...routingAdvanced(p));
       if (p.move) ed.append(...renderMove(p));
@@ -9781,7 +9781,7 @@ function drawEditor(p, presetID) {
     const bar = el("div", "bar");
     // removing only hides it from magpie; the agent stays signed in
     const del = el("button", "text danger", t("Remove"));
-    del.title = t("{agent} stays signed in; magpie just stops offering it", { agent: a.agentName });
+    del.title = t("{agent} stays signed in; sparrow just stops offering it", { agent: a.agentName });
     del.onclick = () => providerAction("delete", { id: p.id }, t("{name} removed", { name: p.name }));
     bar.append(del, el("span", "grow"));
     const cancel = el("button", "text ed-cancel", t("Cancel"));
@@ -9979,7 +9979,7 @@ function drawEditor(p, presetID) {
       keyBox = el("div", "stack");
       keyBox.append(keyWrap, keyNote);
     }
-    ed.append(...field(t("API key"), keyBox, isNew ? t("Kept in ~/.config/magpie/providers.json, readable by you alone. Nothing is read from your shell.") : ""));
+    ed.append(...field(t("API key"), keyBox, isNew ? t("Kept in ~/.config/sparrow/providers.json, readable by you alone. Nothing is read from your shell.") : ""));
   }
 
   // blank, the preset's (treeman_26897)
@@ -10041,7 +10041,7 @@ function drawEditor(p, presetID) {
   if (custom) {
     const [stk, scb] = tick(t("Searches the web by itself"), !!draft.searches);
     scb.onchange = () => { draft.searches = scb.checked; };
-    const row = field(t("Web search"), stk, t("For a relay in front of Anthropic's or OpenAI's API: Claude Code's WebSearch and Codex's web_search and web.run go to it as sent, not through magpie's search. magpie doesn't automatically search with it for other models, but you can name it as the searcher."));
+    const row = field(t("Web search"), stk, t("For a relay in front of Anthropic's or OpenAI's API: Claude Code's WebSearch and Codex's web_search and web.run go to it as sent, not through sparrow's search. sparrow doesn't automatically search with it for other models, but you can name it as the searcher."));
     showSearch = shownWhile(row, searchable);
     showSearch();
     advIn.append(...row);
@@ -10060,7 +10060,7 @@ function drawEditor(p, presetID) {
   if (!p?.account && !vertex) {
     const seg = segs([["", t("Both")], ["x-api-key", "x-api-key"], ["bearer", "Authorization: Bearer"]], draft.authHeader || "", (v) => { draft.authHeader = v; });
     seg.classList.add("auth-header");
-    const row = field(t("Key header"), seg, t("Which header the API key goes in on the Anthropic API. Most services take both; pick one for a service that refuses the two together. magpie also switches to one by itself when a service says so."));
+    const row = field(t("Key header"), seg, t("Which header the API key goes in on the Anthropic API. Most services take both; pick one for a service that refuses the two together. sparrow also switches to one by itself when a service says so."));
     showAuth = shownWhile(row, twoKeyHeaders);
     showAuth();
     advIn.append(...row);
@@ -10071,7 +10071,7 @@ function drawEditor(p, presetID) {
   if (uaPassable()) {
     const [utk, ucb] = tick(t("Send the agent's own User-Agent"), draft.passUserAgent !== false);
     ucb.onchange = () => { draft.passUserAgent = ucb.checked; };
-    advIn.append(...field(t("User-Agent"), utk, t("Off, every request goes as magpie. A User-Agent set in Headers above always wins.")));
+    advIn.append(...field(t("User-Agent"), utk, t("Off, every request goes as sparrow. A User-Agent set in Headers above always wins.")));
   }
 
   const addressOf = (k) => (draft[k] ?? (isNew && pr ? pr[k] : "")) || "";
@@ -10079,7 +10079,7 @@ function drawEditor(p, presetID) {
   const addresses = () => [...["chat", "responses", "anthropic", "gemini", "decide", "decisions"].map(addressOf), draft.mediaURL ?? p?.mediaURL, ...draft.addresses || []];
   // another magpie masks by its own Settings (CrazyMouse_TT on X)
   const remote = (p?.preset || pr?.id) === "remote-magpie";
-  advIn.append(...unmaskRow(t(remote ? "The other magpie gets requests as written and masks them by its own Settings › Privacy & Security. Off, they are masked here first." : "For a model running on this computer or your local network: secrets, personal data and your masked words go to it as written. Leave it off for a local relay or proxy that passes requests on to a vendor."), () => remote ? [] : addresses()));
+  advIn.append(...unmaskRow(t(remote ? "The other sparrow gets requests as written and masks them by its own Settings › Privacy & Security. Off, they are masked here first." : "For a model running on this computer or your local network: secrets, personal data and your masked words go to it as written. Leave it off for a local relay or proxy that passes requests on to a vendor."), () => remote ? [] : addresses()));
 
   // a user's provider whose certificate nothing trusts (#2383, provider.TakesInsecureTLS)
   const tlsTakes = () => custom && (!p || !!p.takesInsecureTLS);
@@ -10092,7 +10092,7 @@ function drawEditor(p, presetID) {
     const [ctk, ccb] = tick(t("Don't check its certificate"), !!draft.insecureTLS);
     ctk.classList.add("insecure-tls");
     ccb.onchange = () => { draft.insecureTLS = ccb.checked; };
-    const row = field(t("Certificate"), ctk, t("For your own server with a self-signed certificate or one from your company's CA. magpie then can't tell it from another machine answering at its address: turn it on only on a network you trust."), t("Turn it on only on a network you trust."));
+    const row = field(t("Certificate"), ctk, t("For your own server with a self-signed certificate or one from your company's CA. sparrow then can't tell it from another machine answering at its address: turn it on only on a network you trust."), t("Turn it on only on a network you trust."));
     showTLS = shownWhile(row, onHTTPS);
     showTLS();
     ed.append(...row);
@@ -10287,7 +10287,7 @@ function drawEditor(p, presetID) {
 
   if (p) ed.append(...field(t("Models"), renderModels(p), ""));
   // Azure's models are its deployments, listed with the key (#1995)
-  else if (pr?.id === "azure") ed.append(...field(t("Models"), el("div", "hint azure-models", t("No need to type them: once added, magpie lists the deployments this key can call. Type a deployment's name as a model id only if that list can't be fetched.")), ""));
+  else if (pr?.id === "azure") ed.append(...field(t("Models"), el("div", "hint azure-models", t("No need to type them: once added, sparrow lists the deployments this key can call. Type a deployment's name as a model id only if that list can't be fetched.")), ""));
   ed.append(...self.mediaRows?.(p) || []);
   ed.append(...retrievalRows(p));
   {
@@ -10313,7 +10313,7 @@ function drawEditor(p, presetID) {
       ex.value = draft.extra.join(", ");
       pick.draw();
     };
-    ed.append(...field(t("Models"), pick.box, t("Optional: Fetch models to pick from the vendor's list, or type ids; none picked, magpie asks for the list after saving.")));
+    ed.append(...field(t("Models"), pick.box, t("Optional: Fetch models to pick from the vendor's list, or type ids; none picked, sparrow asks for the list after saving.")));
   }
 
   // Jev's endpoint may be its gateway's own (Cloudflare's …/ai/run)
@@ -10688,8 +10688,8 @@ function nativeCompactionField(show, chatgpt = false) {
   ntk.classList.add("native-compaction");
   ncb.onchange = () => { draft.nativeCompaction = ncb.checked; };
   const row = chatgpt
-    ? field(t("Compaction"), ntk, t("Codex's compaction is asked of this provider as Codex sent it, and the summary it seals goes back to Codex unchanged. Off, magpie writes the summary. A conversation compacted this way continues on the ChatGPT account that compacted it, or on another of your ChatGPT accounts when that one can't: another provider is refused with an error, never sent without the context."), t("A conversation compacted this way continues only on your ChatGPT accounts."))
-    : field(t("Compaction"), ntk, t("Codex's compaction is asked of this provider as Codex sent it, and the summary it seals goes back to Codex unchanged. Off, magpie writes the summary. A conversation compacted this way continues only on this provider and account: another is refused with an error, never sent without the context."), t("A conversation compacted this way continues only on this provider and account."));
+    ? field(t("Compaction"), ntk, t("Codex's compaction is asked of this provider as Codex sent it, and the summary it seals goes back to Codex unchanged. Off, sparrow writes the summary. A conversation compacted this way continues on the ChatGPT account that compacted it, or on another of your ChatGPT accounts when that one can't: another provider is refused with an error, never sent without the context."), t("A conversation compacted this way continues only on your ChatGPT accounts."))
+    : field(t("Compaction"), ntk, t("Codex's compaction is asked of this provider as Codex sent it, and the summary it seals goes back to Codex unchanged. Off, sparrow writes the summary. A conversation compacted this way continues only on this provider and account: another is refused with an error, never sent without the context."), t("A conversation compacted this way continues only on this provider and account."));
   const refresh = shownWhile(row, show);
   refresh();
   return [row, refresh];
@@ -10882,7 +10882,7 @@ function renderImport(im) {
   if (p.keysUrl && !p.key) side.append(keyLink(p.keysUrl));
   const keyWrap = el("div", "pair");
   keyWrap.append(key, side);
-  ed.append(...field(t("API key"), keyWrap, p.key ? t("From the link. Kept in ~/.config/magpie/providers.json, readable by you alone.") : ""));
+  ed.append(...field(t("API key"), keyWrap, p.key ? t("From the link. Kept in ~/.config/sparrow/providers.json, readable by you alone.") : ""));
 
   ed.append(...field(t("Endpoints"), renderEndpoints(null, p), ""));
   if (p.models?.length) {
@@ -11197,7 +11197,7 @@ function detectAPIs(p, base, use) {
 
 function modelTestWhy(p) {
   if (p.modelTest === "decide") return t("A classifier's models aren't sent test requests: Test under Endpoints asks Jev's endpoint for them.");
-  if (p.modelTest === "own-api") return t("{name} is reached through its own API, which magpie translates each agent request for, so a test request can't be sent to it on its own. Ask the model from an agent to try it.", { name: p.name });
+  if (p.modelTest === "own-api") return t("{name} is reached through its own API, which sparrow translates each agent request for, so a test request can't be sent to it on its own. Ask the model from an agent to try it.", { name: p.name });
   return "";
 }
 
@@ -11648,7 +11648,7 @@ function renderModels(p) {
       const imagesNow = () => prefs[id]?.ownImages ? !!m.ownImages : prefs[id]?.images ?? !!m.images;
       const row = el("div", "mname");
       const name = input(nameNow(), own);
-      name.title = t("The name agents and magpie show for {id}; empty for its own", { id: m.id });
+      name.title = t("The name agents and sparrow show for {id}; empty for its own", { id: m.id });
       name.onchange = () => {
         const v = name.value.trim();
         if (v === savedName) delete pref().name; else pref().name = v;
@@ -11663,7 +11663,7 @@ function renderModels(p) {
       const sameNow = () => prefs[id]?.same ?? m.same ?? "";
       const sameBox = el("label", "msame");
       const same = input(sameNow(), m.merge || m.id);
-      same.title = t("The model other providers serve that {id} is the same as: the routing groups magpie finds put them together, and what no list gives for {id} is that model's: its window, reply limit, reasoning levels, images and list price. Empty: by its own id", { id: m.id });
+      same.title = t("The model other providers serve that {id} is the same as: the routing groups sparrow finds put them together, and what no list gives for {id} is that model's: its window, reply limit, reasoning levels, images and list price. Empty: by its own id", { id: m.id });
       same.spellcheck = false;
       same.onchange = () => {
         const v = same.value.trim();
@@ -11681,7 +11681,7 @@ function renderModels(p) {
       if (m.ids) {
         const idBox = el("label", "msame mlocal");
         idInput = input(idNow(), m.vendor || m.id);
-        idInput.title = t("The id magpie lists {id} by at this provider: agents, routing groups, the groups magpie finds, gateway keys and Usage all use it, and the provider is still asked for {own}. Empty: its own id", { id: m.id, own: m.vendor || m.id });
+        idInput.title = t("The id sparrow lists {id} by at this provider: agents, routing groups, the groups sparrow finds, gateway keys and Usage all use it, and the provider is still asked for {own}. Empty: its own id", { id: m.id, own: m.vendor || m.id });
         idInput.spellcheck = false;
         idInput.onchange = () => {
           const v = idInput.value.trim();
@@ -11710,7 +11710,7 @@ function renderModels(p) {
       const listTier = m.list?.tiers?.[0];
       const priceBox = el("div", "mprice");
       priceBox.title = m.remoteList
-        ? t("What {id} costs, in US dollars per million tokens, as the Usage page counts it; empty: what the other magpie counts it at, shown greyed. A price set here isn't multiplied by the provider's price rate", { id: m.id })
+        ? t("What {id} costs, in US dollars per million tokens, as the Usage page counts it; empty: what the other sparrow counts it at, shown greyed. A price set here isn't multiplied by the provider's price rate", { id: m.id })
         : t("What {id} costs, in US dollars per million tokens, as the Usage page counts it; empty: its list price, shown greyed. A price set here isn't multiplied by the provider's price rate", { id: m.id });
       // when it counts double, in the user's own time (peaktag.js)
       if (m.list?.peak) import("./peaktag.js").then(() => { priceBox.title += "\n" + peakPriceWhy(m); }, () => {});
@@ -11853,7 +11853,7 @@ function renderModels(p) {
       // levels: any if unknown (m.given); none kept sends no reasoning
       const boxes = [];
       const noneSaid = el("span", "hint mnone", t("No reasoning field sent"));
-      noneSaid.title = t("None ticked: magpie sends {id} no reasoning field, whatever effort the agent asks, as for a model that doesn't reason", { id: m.id });
+      noneSaid.title = t("None ticked: sparrow sends {id} no reasoning field, whatever effort the agent asks, as for a model that doesn't reason", { id: m.id });
       const drawNone = () => { noneSaid.hidden = !noneNow(); };
       if (levels.length > 1 || levels.length && !m.given) {
         const lv = el("div", "mlevels");
@@ -12135,7 +12135,7 @@ function renderModels(p) {
   if (p.listOff) {} // the ids added are the list
   else if (p.fetched && !p.listError) foot.append(el("span", "hint", t("vendor list · {when}", { when: ago(p.fetched) })));
   // a signed-in account's list, until the vendor gives one, is magpie's own
-  else if (p.models.length) foot.append(el("span", "hint", t(p.account ? "magpie's list · Fetch models asks the vendor" : decideOnly(p) ? "Jev's names · Fetch models asks the vendor" : "from models.dev · Fetch models asks the vendor")));
+  else if (p.models.length) foot.append(el("span", "hint", t(p.account ? "sparrow's list · Fetch models asks the vendor" : decideOnly(p) ? "Jev's names · Fetch models asks the vendor" : "from models.dev · Fetch models asks the vendor")));
   let forget = null;
   if (p.fetched && !p.account && !p.listOff) {
     // the fetched list stands in for the picks when none are made
@@ -12290,7 +12290,7 @@ const STAYS = [
 // (provider.Sink, as routing/client.js SINK_OPTS)
 const SINKS = [
   [false, "Keeps its place", "One rate limited while it still has quota rests as long as the vendor asks, then takes its place in the order again."],
-  [true, "Goes to the back", "One rate limited (429) while it still has quota goes to the back of the order, behind every one not rate limited since, and comes round again once those ahead of it are rate limited in turn — so the load goes round rather than back to the first each time. Out of quota, it rests as usual. Kept until magpie restarts."],
+  [true, "Goes to the back", "One rate limited (429) while it still has quota goes to the back of the order, behind every one not rate limited since, and comes round again once those ahead of it are rate limited in turn — so the load goes round rather than back to the first each time. Out of quota, it rests as usual. Kept until sparrow restarts."],
 ];
 // routingOfDraft: what the editor's Save sends of them — only what was
 // picked and differs from what is saved
@@ -12305,7 +12305,7 @@ function routingOfDraft(p) {
 // (provider.SignInMovesOf); the rest of signInMovesLine is in
 // autoswitchtip.js, with the switch that shows it
 function gatewayMovesLine(agent) {
-  return t("{agent}'s requests go through magpie, which sends each one to an account with room; its own sign-in stays where you put it.", { agent });
+  return t("{agent}'s requests go through sparrow, which sends each one to an account with room; its own sign-in stays where you put it.", { agent });
 }
 function renderRouting(p) {
   const routingNow = () => draft.routing ?? (p.routing || "");
@@ -12321,18 +12321,18 @@ function renderRouting(p) {
     : " " + (p.signInMoves?.mode === "gateway" && !keptLogin(p) && !p.keepLogin
       ? gatewayMovesLine(a.agentName)
       : keptLogin(p)
-      ? t("Routing picks the account for each request through magpie, in the accounts' order; {agent} on its own stays signed in to {user}, whatever it has left.", { agent: a.agentName, user: shownText(p, keptLogin(p)) })
+      ? t("Routing picks the account for each request through sparrow, in the accounts' order; {agent} on its own stays signed in to {user}, whatever it has left.", { agent: a.agentName, user: shownText(p, keptLogin(p)) })
       : p.keepLogin && !p.switchOnly
-      ? t("Routing picks the account for each request through magpie; {agent} on its own stays signed in to the first account, whatever it has left.", { agent: a.agentName })
+      ? t("Routing picks the account for each request through sparrow; {agent} on its own stays signed in to the first account, whatever it has left.", { agent: a.agentName })
       : routing === "drain" || routing === "pace-drain"
         // Until used up keeps the requests on the next, and the sign-in
         // with them (provider.returnsToFirst; WalterAIBuilder on X)
-        ? t("Routing picks the account for each request through magpie; {agent} on its own uses the one it is signed in to, which magpie moves to the next ticked account with room once it is used up, and keeps it there till that one is used up too.", { agent: a.agentName })
+        ? t("Routing picks the account for each request through sparrow; {agent} on its own uses the one it is signed in to, which sparrow moves to the next ticked account with room once it is used up, and keeps it there till that one is used up too.", { agent: a.agentName })
       : routing === "order"
-        ? t("Routing picks the account for each request through magpie; {agent} on its own uses the one it is signed in to, which magpie moves to the next ticked account with room once it is used up, and back to the first once that has room again.", { agent: a.agentName })
+        ? t("Routing picks the account for each request through sparrow; {agent} on its own uses the one it is signed in to, which sparrow moves to the next ticked account with room once it is used up, and back to the first once that has room again.", { agent: a.agentName })
         : a.agent === "codex" && !p.switchOnly || p.keepLogin
-        ? t("Routing picks the account for each request through magpie; {agent} on its own uses the one it is signed in to, which magpie moves to the next ticked account with room once it is 98% used, and back to the first once that has room again.", { agent: a.agentName })
-        : t("Routing picks the account for each request through magpie; {agent} on its own uses the one it is signed in to, which magpie moves to the next ticked account with room once it is 98% used, and keeps it there till that one is 98% used too.", { agent: a.agentName }));
+        ? t("Routing picks the account for each request through sparrow; {agent} on its own uses the one it is signed in to, which sparrow moves to the next ticked account with room once it is 98% used, and back to the first once that has room again.", { agent: a.agentName })
+        : t("Routing picks the account for each request through sparrow; {agent} on its own uses the one it is signed in to, which sparrow moves to the next ticked account with room once it is 98% used, and keeps it there till that one is 98% used too.", { agent: a.agentName }));
   // what the Save will make of it differs from what it is: said beside it
   const unsaved = () => {
     const u = el("span", "hint munsaved", t("unsaved"));
@@ -12696,10 +12696,10 @@ async function signedIn(st) {
   if (p) pvMarkAdded(was);
   const who = (p && st.user && shownText(p, st.user)) || st.user || subOf(st.agent)?.name || st.agent;
   // signed in but listed nowhere (#155): say so rather than "added"
-  if (!p) status(t("{user} signed in, but magpie can't list it — please report this", { user: who }), "err");
+  if (!p) status(t("{user} signed in, but sparrow can't list it — please report this", { user: who }), "err");
   // an account listed already is said to be, not added (#413)
   else if (st.again) status(t("{user} is already listed — its sign-in was renewed", { user: who }), "ok");
-  else if (st.token) status(t("{user} added; requests through magpie use it beside your other accounts", { user: who }), "ok");
+  else if (st.token) status(t("{user} added; requests through sparrow use it beside your other accounts", { user: who }), "ok");
   else status(st.using ? t("Signed in as {user}", { user: who }) : t("{user} added — switch to it any time", { user: who }), "ok");
   state = await api("state");
   renderAgents();
@@ -12806,7 +12806,7 @@ function renderPluginAsk(sub) {
   if (sub.importable) acts.append(importLink(sub));
   if (signing.state === "method") {
     tt.append(el("span", "n", t("How do you sign in to {name}?", { name: sub.name })),
-      el("span", "s", t("The plugin {spec} signs in and sends {name}'s requests; magpie only passes them on.", { spec: sub.plugin.spec, name: sub.name })));
+      el("span", "s", t("The plugin {spec} signs in and sends {name}'s requests; sparrow only passes them on.", { spec: sub.plugin.spec, name: sub.name })));
     signProxy(sub, tt, acts);
     const ch = el("div", "choices");
     box.append(close, ch);
@@ -12943,7 +12943,7 @@ function dropSigningIn(id) {
 function codexWay(sub, device, o) {
   const b = el("button", "link codex-way", device ? t("Sign in in the browser instead") : t("Sign in with a code instead"));
   b.dataset.way = device ? "browser" : "device";
-  if (!device) b.title = t("For magpie on a server or in Docker: enter a code on ChatGPT's page, with no address to copy back");
+  if (!device) b.title = t("For sparrow on a server or in Docker: enter a code on ChatGPT's page, with no address to copy back");
   b.onclick = () => startSignIn(sub.agent, true, b.dataset.way, o);
   return b;
 }
@@ -12974,7 +12974,7 @@ function renderSigning(sub) {
   if (signing.state === "failed") {
     box.append(el("span", "mark", "!"));
     // after the vendor's page was done, whose tab may say "signed in"
-    tt.append(el("span", "n", signing.afterPage ? t("You signed in on {name}'s page, but magpie couldn't get the account", { name: sub.name }) : t("Sign-in didn't finish")), el("span", "s", tHint(signing.error || "")));
+    tt.append(el("span", "n", signing.afterPage ? t("You signed in on {name}'s page, but sparrow couldn't get the account", { name: sub.name }) : t("Sign-in didn't finish")), el("span", "s", tHint(signing.error || "")));
     box.append(tt);
     const again = el("button", "text primary", t("Try again"));
     again.onclick = () => sub.plugin ? startPluginSignIn(sub, signing.method, signing.inputs || {}, o) : startSignIn(sub.agent, true, signing.site, o);
@@ -12991,7 +12991,7 @@ function renderSigning(sub) {
   box.append(el("span", "spinner"));
   if (signing.state === "installing") {
     tt.append(el("span", "n", t("Installing {cli}…", { cli: signing.installing })),
-      el("span", "s", t("{name} is used through its own CLI, which isn't on this computer yet. magpie is installing it with the official installer; the sign-in page opens as soon as it's done.", { name: sub.name })));
+      el("span", "s", t("{name} is used through its own CLI, which isn't on this computer yet. sparrow is installing it with the official installer; the sign-in page opens as soon as it's done.", { name: sub.name })));
     // how far a plugin's download is, in signsheets.js (tmr11235 on X)
     if (signing.installDone > 0) import("./signsheets.js").then(() => tt.isConnected && cliGot(tt, signing), () => {});
     box.append(tt);
@@ -13003,16 +13003,16 @@ function renderSigning(sub) {
   tt.append(el("span", "n", t("Finish signing in to {name} in your browser", { name: sub.name })),
     el("span", "s", signing.state === "starting" ? t("Starting the sign-in…")
       : signing.linkOnly && !signing.opened && signing.linkAsked ? t("Copy the link below into a browser on the other computer.")
-      : signing.linkOnly && !signing.opened ? t("magpie didn't open the sign-in page, as set in Settings. Copy the link below into the browser you sign in with.")
+      : signing.linkOnly && !signing.opened ? t("sparrow didn't open the sign-in page, as set in Settings. Copy the link below into the browser you sign in with.")
       : signing.openError === openBlocked ? t("Your browser blocked the sign-in page from opening. Open it with Open again below, or copy the link into a browser.")
-      : signing.openError ? t("magpie couldn't open your browser: {error}. Open the sign-in link below in a browser yourself.", { error: signing.openError })
+      : signing.openError ? t("sparrow couldn't open your browser: {error}. Open the sign-in link below in a browser yourself.", { error: signing.openError })
       : sub.plugin && signing.instructions ? signing.instructions
-      : signing.pasteCode ? t("magpie opened the sign-in page. Paste the code it shows below.")
+      : signing.pasteCode ? t("sparrow opened the sign-in page. Paste the code it shows below.")
       // a plugin's device code is in its own instructions
-      : sub.plugin || !signing.code ? t("magpie opened the sign-in page. The account shows up here as soon as you're done.")
-      : sub.agent === "codex" ? t("magpie opened ChatGPT's device page. Enter this code there; the account shows up here as soon as you're done.")
-      : sub.agent === "factory" ? t("magpie opened Factory's sign-in page. Check it shows this code and confirm it; the account shows up here as soon as you're done.")
-      : t("magpie opened GitHub's device page. Enter this code there; the account shows up here as soon as you're done.")));
+      : sub.plugin || !signing.code ? t("sparrow opened the sign-in page. The account shows up here as soon as you're done.")
+      : sub.agent === "codex" ? t("sparrow opened ChatGPT's device page. Enter this code there; the account shows up here as soon as you're done.")
+      : sub.agent === "factory" ? t("sparrow opened Factory's sign-in page. Check it shows this code and confirm it; the account shows up here as soon as you're done.")
+      : t("sparrow opened GitHub's device page. Enter this code there; the account shows up here as soon as you're done.")));
   // "as set in Settings" leads there: Privacy's Sign-in pages
   if (signing.state !== "starting" && signing.linkOnly && !signing.opened && !signing.linkAsked) {
     const go = el("button", "text", t("Settings") + " ›");
@@ -13070,7 +13070,7 @@ function renderSigning(sub) {
       // Command Code's page posts its key to magpie unseen: a browser that
       // can't reach magpie (Docker) has no address to paste, so a key made
       // on the keys page finishes it, as Command Code's CLI takes one
-      const s = el("span", "s", t("If the page can't reach magpie (it runs on a server or in Docker), make an API key on {name}'s keys page and paste it here.", { name: sub.name }) + " ");
+      const s = el("span", "s", t("If the page can't reach sparrow (it runs on a server or in Docker), make an API key on {name}'s keys page and paste it here.", { name: sub.name }) + " ");
       if (flow.keysURL) s.append(keyLink(flow.keysURL, null, t("Open the keys page")));
       tt.append(s);
     } else if (flow.callbackBlocked) {
@@ -13079,7 +13079,7 @@ function renderSigning(sub) {
       tt.append(el("span", "s port-blocked", flow.callbackBlocked === "reserved"
         ? t("Windows keeps port {port}, where the sign-in comes back, for Hyper-V, WSL or Docker, so the page the browser ends on won't load. Copy its whole address and paste it here.", { port: flow.callbackPort })
         : t("Another program has port {port}, where the sign-in comes back, so the page the browser ends on won't finish the sign-in. Copy its whole address and paste it here.", { port: flow.callbackPort })));
-    } else if (!flow.pasteCode) tt.append(el("span", "s", t("If the page the browser ends on won't load (magpie runs on a server or in Docker), copy its whole address and paste it here.")));
+    } else if (!flow.pasteCode) tt.append(el("span", "s", t("If the page the browser ends on won't load (sparrow runs on a server or in Docker), copy its whole address and paste it here.")));
     const form = el("form", "callback-form");
     const url = input(flow.callbackURL || "", what, flow.pasteKey ? "password" : "text");
     url.setAttribute("aria-label", what);
@@ -13131,7 +13131,7 @@ function renderSigning(sub) {
     ? (sub.plugin.methods || []).findIndex((m) => m.type === "api") : -1;
   if (keyWay >= 0 && keyWay !== signing.method && !(sub.moved && sub.importable)) {
     const k = el("button", "link", t("Use an API key instead"));
-    k.title = t("If the page can't reach magpie (it runs on a server or in Docker)");
+    k.title = t("If the page can't reach sparrow (it runs on a server or in Docker)");
     k.onclick = () => {
       stopSignIn();
       startPluginSignIn(sub, keyWay);
@@ -13250,7 +13250,7 @@ function arrangeAccountRows(list, p) {
 // forgetOwnTitle: what Remove does to the agent's own sign-in, which magpie
 // only reads — it is hidden, and shows again when the agent signs in anew.
 function forgetOwnTitle(a) {
-  return t("magpie stops showing and using {agent}'s own sign-in; its files are left as they are, and it shows again when {agent} signs in anew", { agent: a.agentName });
+  return t("sparrow stops showing and using {agent}'s own sign-in; its files are left as they are, and it shows again when {agent} signs in anew", { agent: a.agentName });
 }
 
 // keptLogin: the account Codex or Claude Code is kept signed in to in
@@ -13339,7 +13339,7 @@ function renderAccounts(a, p) {
     // its Remove, titled as given; true: the own account's, else the plain one
     const forgetOf = (title) => {
       const f = el("button", "text quiet", t("Remove"));
-      if (title) f.title = title !== true ? title : l.own ? forgetOwnTitle(a) : t("magpie forgets this account's sign-in; the account itself is untouched");
+      if (title) f.title = title !== true ? title : l.own ? forgetOwnTitle(a) : t("sparrow forgets this account's sign-in; the account itself is untouched");
       f.onclick = () => accountAction("login/forget", { agent: a.agent, user: l.user }, t("{user} removed", { user: shownText(p, l.user) }));
       return f;
     };
@@ -13358,7 +13358,7 @@ function renderAccounts(a, p) {
         out.onclick = () => forgetAsk("askSignOutLogin", a, l);
         return out;
       }
-      return a.agent === "codex" || ls.some((o) => o !== l && !o.token) ? forgetOf(t("{agent} is signed in to another of its accounts, and magpie forgets this one; the account itself is untouched", { agent: a.agentName })) : "";
+      return a.agent === "codex" || ls.some((o) => o !== l && !o.token) ? forgetOf(t("{agent} is signed in to another of its accounts, and sparrow forgets this one; the account itself is untouched", { agent: a.agentName })) : "";
     };
     row.dataset.accountId = l.user;
     const dot = el("button", "dot tick");
@@ -13445,7 +13445,7 @@ function renderAccounts(a, p) {
     } else if (l.active && kept && l.user !== firstUser) {
       // signed in to, kept so, and tried at its place in the order
       const signed = el("span", "using", l.paused ? t("Paused") : t("Signed in"));
-      signed.title = t("{agent} is kept signed in to this account; requests through magpie go to the accounts in their order", { agent: a.agentName });
+      signed.title = t("{agent} is kept signed in to this account; requests through sparrow go to the accounts in their order", { agent: a.agentName });
       line.append(signed, rmInUse());
       if (on) line.append(makeFirst(l));
     } else if (l.active && tokenUsed) {
@@ -13460,7 +13460,7 @@ function renderAccounts(a, p) {
       // Only switch its sign-in: there is no order, only the one it is on
       // (the owner, 12-22: 正在使用此账号 beside 切换到此账号)
       const using = el("span", "using", l.paused ? t("Paused") : switchOnly ? t(back ? "Using this account for now" : "Using this account") : back ? t("First for now") : ls[1] ? t("First") : t("In use"));
-      if (back && !l.paused) using.title = t("{user} was nearly used up, so magpie signed {agent} in to this one; it goes back to {user} once that has room again", { user: shownText(p, back.user), agent: a.agentName });
+      if (back && !l.paused) using.title = t("{user} was nearly used up, so sparrow signed {agent} in to this one; it goes back to {user} once that has room again", { user: shownText(p, back.user), agent: a.agentName });
       // By weight it is only the one signed in to: the weights share the
       // conversations out, not the order (Wing8Aqua on X read First as the
       // account used most); drawRouting tells it the routing picked now
@@ -13470,7 +13470,7 @@ function renderAccounts(a, p) {
       const forget = forgetOf(true);
       if (l === back) {
         const again = el("span", "using", t(switchOnly ? "Switched back once it has room" : "First again once it has room"));
-        again.title = t("magpie signs {agent} back in to this account once it has room again", { agent: a.agentName }) + (a.agent === "codex" ? " " + t("To spend its credits first: ⋯ › Use credits › Before moving to another account.") : "");
+        again.title = t("sparrow signs {agent} back in to this account once it has room again", { agent: a.agentName }) + (a.agent === "codex" ? " " + t("To spend its credits first: ⋯ › Use credits › Before moving to another account.") : "");
         line.append(again);
       }
       if (kept) {
@@ -13486,8 +13486,8 @@ function renderAccounts(a, p) {
         // Claude Code itself switched to it in its settings.json (liukaybee on X)
         line.append(forget, swUse(t("Switch {agent} itself to this setup-token, in its settings.json; its own sign-in stays", { agent: a.agentName })));
       } else if (l.accessOnly) {
-        const only = el("span", "using", t("magpie only"));
-        only.title = t("Kept access token only: requests through magpie use it until it expires; Codex itself isn't signed in to it, as Codex would renew it");
+        const only = el("span", "using", t("sparrow only"));
+        only.title = t("Kept access token only: requests through sparrow use it until it expires; Codex itself isn't signed in to it, as Codex would renew it");
         line.append(forget, only);
       } else if (l.pi) {
         // pi is signed in to it: Codex isn't, so there is nothing to make first
@@ -13503,7 +13503,7 @@ function renderAccounts(a, p) {
     }
     // agy-cli's and agy-tui's are read only when refreshed, each account on its own row (provider.UsageReadWhenAsked, #8908)
     if (quota && !l.lapsed) line.querySelector(".plan").after(accountRefresh(a.agent, p, l.user));
-    const aq = accountQuota(l.lapsed ? { [l.user]: { error: t(l.lapsed) } } : a.noUsage ? { [l.user]: { error: t(AGY_NO_USAGE), said: t("magpie doesn't read Antigravity's usage") } } : loginUsage[a.agent]?.loading && !quota?.[l.user] ? null : quota, l.user, capFor, p ? (m, w) => windowCapMeter(m, p, l.user, w) : null, a.agent);
+    const aq = accountQuota(l.lapsed ? { [l.user]: { error: t(l.lapsed) } } : a.noUsage ? { [l.user]: { error: t(AGY_NO_USAGE), said: t("sparrow doesn't read Antigravity's usage") } } : loginUsage[a.agent]?.loading && !quota?.[l.user] ? null : quota, l.user, capFor, p ? (m, w) => windowCapMeter(m, p, l.user, w) : null, a.agent);
     // its plan's end, under its line (danzi002); a ChatGPT API sign-in
     // tells none, its Codex twin's reading does (tmr11235 on X)
     const until = l.until || !l.lapsed && quota?.[l.user]?.until;
@@ -13673,7 +13673,7 @@ const quotaFixAt = (q, e, page) => (page && (q.needsAccessKey || q.seeAt) || /Qw
 // quotaWhy: why an allowance wasn't read, in the reader's language; "" for
 // a reason magpie doesn't know
 function quotaWhy(err) {
-  if (/^Claude Code: claude-tui: .{0,40}(stays on its first-run screens|shows its first-run notes)/.test(err)) return t("Finish Claude Code's first-run setup, then refresh. Run magpie claude-code to find its executable.");
+  if (/^Claude Code: claude-tui: .{0,40}(stays on its first-run screens|shows its first-run notes)/.test(err)) return t("Finish Claude Code's first-run setup, then refresh. Run sparrow claude-code to find its executable.");
   const tui = /^Claude Code: claude-tui: (.+?)(?:: |$)/m.exec(err) || /^(Claude Code's interactive mode said nothing[^(]*?) \(/.exec(err);
   if (tui) return t("Allowance unavailable: {why}", { why: tui[1].slice(0, 160) });
   if (/sign-in has expired/.test(err)) return t("Signed out — choose Sign in again on this account under Providers");
@@ -13706,29 +13706,29 @@ function quotaWhy(err) {
   // a GLM key Zhipu or Z.ai refused (zhipuRefused)
   const glm = /^(Zhipu|Z\.ai) didn't take this key/.exec(err);
   if (glm) return t("{vendor} didn't take this key — it expired, was deleted or is mistyped; paste a current one in the provider's settings", { vendor: glm[1] });
-  if (/^OpenCode Go's reply has no rolling/.test(err)) return t("OpenCode Go answered in a form magpie doesn't read — hover for what it sent");
+  if (/^OpenCode Go's reply has no rolling/.test(err)) return t("OpenCode Go answered in a form sparrow doesn't read — hover for what it sent");
   // a remote magpie's card (remote_quotas.go)
   if (/^nothing read on that magpie yet/.test(err)) return t("Nothing read on that computer yet — refresh this card to have it read");
-  if (/^remote magpie doesn't share its quotas/.test(err)) return t("That computer's magpie doesn't share its quotas yet — update magpie there");
-  if (/^remote magpie isn't shared/.test(err)) return t("That computer's magpie isn't shared — turn on Settings › Network and sharing › Share on local network there");
-  if (/^remote magpie tells this key none of its quotas/.test(err)) return t("That computer's magpie tells this key no quotas: it holds the key to a budget, models or accounts — hover for what to change there");
-  if (/^remote magpie didn't take this key/.test(err)) return t("That computer's magpie didn't take this key — use one of its gateway keys in this provider");
-  if (/^couldn't reach the remote magpie/.test(err)) return t("Couldn't reach that computer's magpie — check that it is running and its address");
+  if (/^remote magpie doesn't share its quotas/.test(err)) return t("That computer's sparrow doesn't share its quotas yet — update sparrow there");
+  if (/^remote magpie isn't shared/.test(err)) return t("That computer's sparrow isn't shared — turn on Settings › Network and sharing › Share on local network there");
+  if (/^remote magpie tells this key none of its quotas/.test(err)) return t("That computer's sparrow tells this key no quotas: it holds the key to a budget, models or accounts — hover for what to change there");
+  if (/^remote magpie didn't take this key/.test(err)) return t("That computer's sparrow didn't take this key — use one of its gateway keys in this provider");
+  if (/^couldn't reach the remote magpie/.test(err)) return t("Couldn't reach that computer's sparrow — check that it is running and its address");
   // cards left out as a ticked routing group there doesn't tell its providers
-  if (/^remote magpie doesn't tell w/.test(err)) return t("That magpie doesn't say which providers its routing groups use — update it there");
+  if (/^remote magpie doesn't tell w/.test(err)) return t("That sparrow doesn't say which providers its routing groups use — update it there");
   // a remote magpie's gateway key card (#1547, remote_key_limits.go)
-  if (/^remote magpie is too old to tell this key's limit/.test(err)) return t("That computer's magpie is too old to tell this key's limit — update magpie there");
+  if (/^remote magpie is too old to tell this key's limit/.test(err)) return t("That computer's sparrow is too old to tell this key's limit — update sparrow there");
   // a 404 or 405 from a magpie whose release serves the read: something in
   // front of it answered, not an old magpie (remoteMissing; yunma1688 on X)
   const unpassed = /^remote magpie runs ([^,\s]+), which serves this read, but \S+ answered (\d{3})/.exec(err);
-  if (unpassed) return t("That computer's magpie runs {version} but answered HTTP {status} to this read — a proxy or tunnel in front of it may not pass it; hover for more", { version: unpassed[1], status: unpassed[2] });
+  if (unpassed) return t("That computer's sparrow runs {version} but answered HTTP {status} to this read — a proxy or tunnel in front of it may not pass it; hover for more", { version: unpassed[1], status: unpassed[2] });
   const notMagpie = /^remote magpie's address answered (\d{3})/.exec(err);
-  if (notMagpie) return t("That address answered HTTP {status} and didn't say it is a magpie — check the address and any proxy or tunnel in front of it; hover for more", { status: notMagpie[1] });
-  if (/answered its key's limit in a form magpie doesn't read$/.test(err)) return t("That computer answered this key's limit in a form magpie doesn't read — hover for more");
+  if (notMagpie) return t("That address answered HTTP {status} and didn't say it is a sparrow — check the address and any proxy or tunnel in front of it; hover for more", { status: notMagpie[1] });
+  if (/answered its key's limit in a form magpie doesn't read$/.test(err)) return t("That computer answered this key's limit in a form sparrow doesn't read — hover for more");
   // a ClinePass card with its balance but not its limits (#79)
   if (/^ClinePass limits couldn't be read/.test(err)) return t("ClinePass limits couldn't be read — hover for why");
   // ChatGPT's and agy-cli's (errNotAsked, codex_usage_words.go, siwcNoUsage, errAgyNotAsked; hmy, danzi002 on Discord)
-  if (/not read yet: magpie reads allowances only when you ask/.test(err)) return t("Not read yet — magpie reads allowances only when you ask; refresh this card to read it");
+  if (/not read yet: magpie reads allowances only when you ask/.test(err)) return t("Not read yet — sparrow reads allowances only when you ask; refresh this card to read it");
   // a reading kept standing in for one still under way (errStillReading)
   if (/^still being read: this is the reading kept/.test(err)) return t("Still being read — this is the reading kept from before");
   // agy-cli's: with Only switch agy's sign-in on, an account agy has left
@@ -13738,7 +13738,7 @@ function quotaWhy(err) {
   const chatgpt = /^ChatGPT answered the usage read with HTTP (\d{3})/.exec(err);
   if (chatgpt) return t("ChatGPT answered HTTP {status} — hover for what it said", { status: chatgpt[1] });
   if (/^couldn't reach chatgpt\.com for the usage read/.test(err)) return t("Couldn't reach ChatGPT — check the network or the proxy");
-  if (/^ChatGPT's usage reply isn't one magpie reads/.test(err)) return t("ChatGPT answered in a form magpie doesn't read — hover for what it sent");
+  if (/^ChatGPT's usage reply isn't one magpie reads/.test(err)) return t("ChatGPT answered in a form sparrow doesn't read — hover for what it sent");
   if (/^a ChatGPT API account's usage isn't told through OpenAI's API/.test(err)) return t("OpenAI's API doesn't tell a ChatGPT API account's usage — see chatgpt.com/settings/usage. It shows here while Codex is signed in to the same ChatGPT account");
   // a switched-off subscription is not read (errLeftAlone, login_usage.go)
   if (/^not read yet: this subscription is switched off/.test(err)) return t("Switched off, so no allowance is read — switch it on and refresh");
@@ -13773,7 +13773,7 @@ function agyReason(err) {
   if (/^agy's sign-in is due to be renewed/.test(err)) return t("agy renews this account's sign-in on its next chat, and reads its allowance after that");
   if (/^agy is still reading this account's quota/.test(err)) return t("agy is still reading this allowance — it shows on the next refresh");
   if (/^agy(?:'s own usage read didn't finish| didn't say its version) in/.test(err)) return t("agy took too long to read its usage — refresh to try again; if this stays, check agy's network or proxy");
-  if (/^agy CLI not found/.test(err)) return t("agy isn't installed — sign in to this account again in magpie to install it");
+  if (/^agy CLI not found/.test(err)) return t("agy isn't installed — sign in to this account again in sparrow to install it");
   if (/^agy usage reports require a verified agy version/.test(err)) return t("agy is too old to tell its usage — update Antigravity CLI");
   return "";
 }
@@ -13977,7 +13977,7 @@ const agentShown = (agent, user) => user && accountShownOf(provOfAgent(agent), u
 // as the agent "magpie" (gateway.OwnAgent): the Context page's card read
 // "magpie" beside the user's agents (eiyuuzaki2333 on X: 你也变成agent了吗).
 // "" for any other id.
-const ownAgentName = (id) => /^magpie($|-)/.test(id) ? t("Magpie's own requests") : "";
+const ownAgentName = (id) => /^magpie($|-)/.test(id) ? t("Sparrow's own requests") : "";
 // shownEl: the element naming it, .own-name when the name is the user's,
 // .acct-raw when it is the account itself, hidden though a provider goes
 // by the same name (#2462), and never a word of magpie's (tSaid, i18n.js)
@@ -14119,7 +14119,7 @@ function capHeldOf(q, capFor, paced = () => 0) {
 }
 // directNote: why the cap can't stop an agent signed in itself
 function directNote(agent) {
-  return t("{agent} is signed in to this account and asks its vendor itself, not through magpie, so with no other account on to move it to, {agent} goes on using it past the cap. Add another account, or pick {agent}'s models via magpie, for the cap to hold it", { agent });
+  return t("{agent} is signed in to this account and asks its vendor itself, not through sparrow, so with no other account on to move it to, {agent} goes on using it past the cap. Add another account, or pick {agent}'s models via sparrow, for the cap to hold it", { agent });
 }
 // fallsBack: past every account's cap, requests go on to the provider's
 // fallbacks (Stop at the caps off)
@@ -14131,14 +14131,14 @@ function capHeldNote(held, cap, several, direct, fallsBack) {
     const at = new Date(held.back), far = held.back - Date.now() > 864e5;
     const n = el("span", "using acap-held" + (direct ? " acap-direct" : ""), (held.all ? "" : held.some.join(", ") + " · ")
       + (direct ? t("Ahead of its pace · {agent} still uses it", { agent: direct }) : far ? t("Ahead of its pace · back {when}", { when: resetClock(at) }) : t("Ahead of its pace · back {in}", { in: untilText(at) })));
-    n.title = t("{window} is {n}% used with {gone}% of its time gone by, and is kept to its pace: magpie sends this account nothing {window} counts until {when}, when time has caught up", { window: held.name, n: Math.round(held.used), gone: Math.floor(held.cap), when: at.toLocaleString(intlLang()) })
+    n.title = t("{window} is {n}% used with {gone}% of its time gone by, and is kept to its pace: sparrow sends this account nothing {window} counts until {when}, when time has caught up", { window: held.name, n: Math.round(held.used), gone: Math.floor(held.cap), when: at.toLocaleString(intlLang()) })
       + (direct ? "\n" + directNote(direct) : alone);
     return n;
   }
   const back = held.back ? " · " + resetTip(new Date(held.back)) : "";
   if (direct) {
     const n = el("span", "using acap-held acap-direct", t("At its cap · {agent} still uses it", { agent: direct }));
-    n.title = t("A usage window is at {n}%, past this account's {cap}% cap: requests through magpie are refused with a usage-cap error until it renews", { n: Math.round(held.used), cap })
+    n.title = t("A usage window is at {n}%, past this account's {cap}% cap: requests through sparrow are refused with a usage-cap error until it renews", { n: Math.round(held.used), cap })
       + back
       + "\n" + directNote(direct);
     return n;
@@ -14146,13 +14146,13 @@ function capHeldNote(held, cap, several, direct, fallsBack) {
   if (!held.all) {
     const names = held.some.join(", ");
     const n = el("span", "using acap-held", held.back ? t("{names} at its cap · back {in}", { names, in: untilText(held.back) }) : t("{names} at its cap", { names }));
-    n.title = t("{names} is at {n}%, past this account's {cap}% cap, so magpie sends the requests it counts to the other accounts until it renews; other models still use this account", { names, n: Math.round(held.used), cap })
+    n.title = t("{names} is at {n}%, past this account's {cap}% cap, so sparrow sends the requests it counts to the other accounts until it renews; other models still use this account", { names, n: Math.round(held.used), cap })
       + back
       + (several ? "" : "\n" + (fallsBack ? t("With no other account on, those requests go to this provider's fallbacks until then") : t("With no other account on, those requests are refused with a usage-cap error until then")));
     return n;
   }
   const n = el("span", "using acap-held", held.back ? t("At its cap · back {in}", { in: untilText(held.back) }) : t("At its cap"));
-  n.title = t("A usage window is at {n}%, past this account's {cap}% cap, so magpie counts it as used up and sends requests to the other accounts until that window renews", { n: Math.round(held.used), cap })
+  n.title = t("A usage window is at {n}%, past this account's {cap}% cap, so sparrow counts it as used up and sends requests to the other accounts until that window renews", { n: Math.round(held.used), cap })
     + back + alone;
   return n;
 }
@@ -14202,12 +14202,12 @@ function windowCapMeter(m, p, user, w) {
   else if (own) b.append(el("span", "aq-own", own >= 100 ? t("No cap") : t("Cap {n}%", { n: own })));
   if (paced) b.append(el("span", "aq-own aq-paced", t("Keep pace")));
   const reset = m.title || (w.resetsAt ? resetTip(new Date(w.resetsAt)) : "");
-  b.title = [reset, w.extra && (amount || own && own < 100) ? t("Once this account has spent {n} of its extra usage, magpie sends it nothing past its plan: it is used until its plan runs out, then rests until the plan renews. Click to change", { n: amount ? amountText(amount) : own + "%" })
-    : amount ? t("{window} has a cap of its own: magpie counts this account as used up once it has used {n} of {window}, until it renews. Click to change", { window: name, n: amountText(amount) })
+  b.title = [reset, w.extra && (amount || own && own < 100) ? t("Once this account has spent {n} of its extra usage, sparrow sends it nothing past its plan: it is used until its plan runs out, then rests until the plan renews. Click to change", { n: amount ? amountText(amount) : own + "%" })
+    : amount ? t("{window} has a cap of its own: sparrow counts this account as used up once it has used {n} of {window}, until it renews. Click to change", { window: name, n: amountText(amount) })
     : own >= 100 ? t("No cap on {window}: it is used to 100%, whatever this account's cap. Click to change", { window: name })
-    : own ? t("{window} has a cap of its own: magpie counts this account as used up once {window} is at {n}%, until it renews. Click to change", { window: name, n: own })
+    : own ? t("{window} has a cap of its own: sparrow counts this account as used up once {window} is at {n}%, until it renews. Click to change", { window: name, n: own })
     : !paced && t("Click to give {window} a cap of its own, apart from this account's", { window: name }),
-    paced && t("{window} is kept to its pace: magpie stops using this account while more of it is used than its time gone by, and goes on once time has caught up. Its first 5% is always free to use. Click to change", { window: name })].filter(Boolean).join("\n");
+    paced && t("{window} is kept to its pace: sparrow stops using this account while more of it is used than its time gone by, and goes on once time has caught up. Its first 5% is always free to use. Click to change", { window: name })].filter(Boolean).join("\n");
   menuOpener(b);
   b.onclick = (e) => {
     e.stopPropagation();
@@ -14221,8 +14221,8 @@ function accountCapPill(p, user, cap, direct, forKey, claudeCode) {
   const byWindow = !cap && windowCapsOf(p, user) > 0;
   const pill = el("button", "acap" + (cap || byWindow ? " set" : ""), cap ? t("Cap {n}%", { n: cap }) : byWindow ? t("Caps by window") : t("No cap"));
   pill.type = "button";
-  pill.title = (cap ? t("Stops at {n}% of each usage window: once magpie reads a window at {n}% or past it, it counts this account as used up and sends it nothing more until the window renews. A turn already under way can still take it past {n}%, so the cap doesn't promise the rest is left. Click to change", { n: cap })
-    : t("Used to 100% of its usage windows. Click to cap it at a share of each, so magpie goes on to the other accounts past it"))
+  pill.title = (cap ? t("Stops at {n}% of each usage window: once sparrow reads a window at {n}% or past it, it counts this account as used up and sends it nothing more until the window renews. A turn already under way can still take it past {n}%, so the cap doesn't promise the rest is left. Click to change", { n: cap })
+    : t("Used to 100% of its usage windows. Click to cap it at a share of each, so sparrow goes on to the other accounts past it"))
     + (forKey ? "" : "\n" + t("A window can have a cap of its own: click its meter below"))
     // the room a cap keeps on a Claude account is Claude Code's auto mode
     // check's (maoye_eth on X)
@@ -15319,7 +15319,7 @@ function respellURL(u, api) {
 function moveWhy(m, p) {
   const a = m.why?.args || {};
   switch (m.why?.code) {
-    case "offline": return t("magpie couldn't reach npm to install the plugin. Check the network or proxy, then try again.");
+    case "offline": return t("sparrow couldn't reach npm to install the plugin. Check the network or proxy, then try again.");
     case "install": return t("npm couldn't install the plugin: {line}", { line: a.line });
     case "lapsed": return t("every {name} account needs signing in again. Sign one in above, then move.", { name: p.name });
     case "unserved": return a.user
@@ -15338,7 +15338,7 @@ function renderMove(p) {
   const onPlugin = m.state === "plugin";
   const said = el("div", "", onPlugin
     ? t("The community {name} plugin, with the accounts you had here.", { name: p.name })
-    : t("magpie's built-in · or the community {name} plugin, with the same accounts", { name: p.name }));
+    : t("sparrow's built-in · or the community {name} plugin, with the same accounts", { name: p.name }));
   said.title = m.package; // the npm package: for the curious, not the sentence
   const why = el("div", "move-why");
   why.setAttribute("role", "alert");
@@ -15387,7 +15387,7 @@ function renderMove(p) {
     box.append(note);
   }
   if (!onPlugin) box.append(b, why);
-  return field(t("Runs on"), box, onPlugin ? t("magpie's built-in is retired, so this subscription stays on its plugin.") : t("If an account doesn't work through the plugin, nothing changes."));
+  return field(t("Runs on"), box, onPlugin ? t("sparrow's built-in is retired, so this subscription stays on its plugin.") : t("If an account doesn't work through the plugin, nothing changes."));
 }
 
 async function providerAction(action, body, okMsg, base = "provider/") {
@@ -15457,7 +15457,7 @@ function doneSaving(b) {
 // connect to, by how it failed (provider.RemoteReach; EKvan on Discord)
 function remoteUnreachedMsg(u) {
   const at = { host: u.host, port: u.port };
-  if (u.kind === "refused") return t("Saved, but nothing on {host} takes connections on port {port}: check that magpie is running there with Share on local network on", at);
+  if (u.kind === "refused") return t("Saved, but nothing on {host} takes connections on port {port}: check that sparrow is running there with Share on local network on", at);
   if (u.kind === "name") return t("Saved, but this computer couldn't find {host}: use that computer's IP address, as Share on local network's Address row there shows it", at);
   return t("Saved, but {host} didn't answer on port {port}: that computer may be off or asleep, at another address, or its firewall blocks the port. Share on local network must be on there too", at);
 }
@@ -15471,7 +15471,7 @@ function saidMoved(okMsg, list = providers?.moved, warn = false) {
   let stuck = warn;
   const moved = (list || []).map((m) => {
     const who = m.field === "model" ? m.agent : m.agent + " " + m.field;
-    if (m.error) { stuck = true; return t("{agent} is still on {model}, which magpie no longer serves: {error}", { agent: who, model: m.from, error: m.error }); }
+    if (m.error) { stuck = true; return t("{agent} is still on {model}, which sparrow no longer serves: {error}", { agent: who, model: m.from, error: m.error }); }
     return m.to ? t("{agent} moved to {model}", { agent: who, model: m.to })
       : t("{agent} is back on its default", { agent: who });
   });
@@ -16618,7 +16618,7 @@ function balanceCurve(sub) {
   const last = pts[pts.length - 1], out = last.v > 0 && tr.runsOut ? Date.parse(tr.runsOut) : null;
   const pace = el("span", "qc-range");
   head.append(el("span", "", t("Balance over time")), pace);
-  box.title = t("Solid: the balance as magpie read it, or the one typed less what was spent since. Dashed: a straight line fitted through it since the last top-up, carried on to where it runs out. Click to enlarge.");
+  box.title = t("Solid: the balance as sparrow read it, or the one typed less what was spent since. Dashed: a straight line fitted through it since the last top-up, carried on to where it runs out. Click to enlarge.");
   const W = 300, H = 60;
   const g = sv("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", class: "qc-plot", role: "img" });
   curveZoom(box, g);
@@ -17107,12 +17107,12 @@ function renderPanelUse() {
   const none = l && !l.total && !l.day;
   // why calls may be missing, in plugins/usage/page.js's words once it has run
   const unread = l?.unread && (self.logUnread?.(l.unread) || "—");
-  const out = [bar, el("p", "usage-note", (unread && !none ? unread + " " : "") + t("Calls through magpie or not; local rejections excluded from totals."))];
+  const out = [bar, el("p", "usage-note", (unread && !none ? unread + " " : "") + t("Calls through sparrow or not; local rejections excluded from totals."))];
   if (!l) {
     out.push(el("span", "skeleton pu-sk"), el("span", "skeleton pu-sk"));
   } else if (none) {
     const why = el("div", "pu-none", unread || "");
-    if (!unread) why.append(el("b", "", t(panelUseProvider || panelUsePeriod !== "today" ? "No requests here" : "No requests today")), t("Every request an agent sends to magpie, and every call the agents' own session files record, is counted here."));
+    if (!unread) why.append(el("b", "", t(panelUseProvider || panelUsePeriod !== "today" ? "No requests here" : "No requests today")), t("Every request an agent sends to sparrow, and every call the agents' own session files record, is counted here."));
     out.push(why);
   } else {
     const hitRate = cacheHitOf(l);
@@ -17144,7 +17144,7 @@ function renderPanelUse() {
         b.onclick = () => {
           if (id === cur) return;
           set(id);
-          try { localStorage.setItem("magpie." + key, id); } catch {}
+          try { localStorage.setItem("sparrow." + key, id); } catch {}
           renderPanelUse();
         };
         s.append(b);
@@ -17871,9 +17871,9 @@ function creditsRow(q, cls) {
 }
 function creditsTitle(on, q) {
   if (q?.wallet) return t(on ? "On: once one of this account's windows is used up, its provider bills further requests to the account's wallet balance, so a task goes on. Click to turn it off."
-    : "Off: once one of this account's windows is used up, by magpie's latest reading (refreshed about every minute), magpie holds it till the window renews, and requests go to your other accounts, groups and fallbacks rather than spending its wallet balance. With none of them left, a request is refused with why.");
+    : "Off: once one of this account's windows is used up, by sparrow's latest reading (refreshed about every minute), sparrow holds it till the window renews, and requests go to your other accounts, groups and fallbacks rather than spending its wallet balance. With none of them left, a request is refused with why.");
   return t(on ? "On: once one of this account's windows is used up, ChatGPT answers on the account's credits, if it holds any, so a task goes on. Click to turn it off."
-    : "Off: once one of this account's windows is used up, by magpie's latest reading (refreshed about every minute), magpie holds it till the window renews, and requests go to your other accounts, groups and fallbacks rather than spending its credits. With none of them left, a request is refused with why, unless Auto-use resets is on and its week is used up: then a reset is used first.");
+    : "Off: once one of this account's windows is used up, by sparrow's latest reading (refreshed about every minute), sparrow holds it till the window renews, and requests go to your other accounts, groups and fallbacks rather than spending its credits. With none of them left, a request is refused with why, unless Auto-use resets is on and its week is used up: then a reset is used first.");
 }
 
 function creditsButton(q) {
@@ -17907,25 +17907,25 @@ const CHECKINS = {
   "": {
     pref: "workbuddyCheckin", api: "workbuddy-checkin",
     say: "WorkBuddy's daily check-in, the same as checking in from WorkBuddy itself",
-    on: "On: magpie checks each WorkBuddy (China) account in once a day, as its provider's Daily check-in does. Click to turn it off.",
+    on: "On: sparrow checks each WorkBuddy (China) account in once a day, as its provider's Daily check-in does. Click to turn it off.",
     off: "Check each WorkBuddy (China) account in once a day, as its provider's Daily check-in does",
   },
   trae: {
     pref: "traeCheckin", api: "trae-checkin",
     say: "Trae CN's daily check-in, the same as checking in from Trae itself",
-    on: "On: magpie checks each Trae CN account in once a day, as its provider's Daily check-in does. Click to turn it off.",
+    on: "On: sparrow checks each Trae CN account in once a day, as its provider's Daily check-in does. Click to turn it off.",
     off: "Check each Trae CN account in once a day, as its provider's Daily check-in does",
   },
   minimax: {
     pref: "minimaxCheckin", api: "minimax-checkin",
     say: "MiniMax Code's daily check-in, the same as checking in from MiniMax Code itself",
-    on: "On: magpie checks each MiniMax Code account in once a day, as its provider's Daily check-in does. Click to turn it off.",
+    on: "On: sparrow checks each MiniMax Code account in once a day, as its provider's Daily check-in does. Click to turn it off.",
     off: "Check each MiniMax Code account in once a day, as its provider's Daily check-in does",
   },
   qoder: {
     pref: "qoderCheckin", api: "qoder-checkin",
     say: "Qoder's daily credits, as claiming them in Qoder does",
-    on: "On: magpie claims each Qoder account's daily credits once a day, as its provider's Daily check-in does. Click to turn it off.",
+    on: "On: sparrow claims each Qoder account's daily credits once a day, as its provider's Daily check-in does. Click to turn it off.",
     off: "Claim each Qoder account's daily credits once a day, as its provider's Daily check-in does",
   },
 };
@@ -17933,14 +17933,14 @@ function pluginCheckin(id, name) {
   return {
     plugin: id, api: "plugin-checkin",
     say: t("{name}'s daily check-in, pressed by its plugin", { name }),
-    on: t("On: magpie has the {name} plugin check each account in once a day, as its provider's Daily check-in does. Click to turn it off.", { name }),
+    on: t("On: sparrow has the {name} plugin check each account in once a day, as its provider's Daily check-in does. Click to turn it off.", { name }),
     off: t("Have the {name} plugin check each account in once a day, as its provider's Daily check-in does", { name }),
   };
 }
 // a relay's (a New API site's) own daily check-in, with its balance's
 // access token (dsl_492); its card says it only while it is on
 function relayCheckin(id, name) {
-  const on = t("On: magpie checks {name}'s accounts in on its site once a day, with the access token saved for its balance. Click to turn it off.", { name });
+  const on = t("On: sparrow checks {name}'s accounts in on its site once a day, with the access token saved for its balance. Click to turn it off.", { name });
   return { plugin: id, relay: 1, api: "relay-checkin", say: t("{name}'s daily check-in, as checking in on its site does", { name }), on, off: on };
 }
 const PLUGIN_CHECKIN_INHERITS = {
@@ -17980,7 +17980,7 @@ function checkinRow(q, first, subs) {
           // "already in" before noon with no claim magpie saw: maybe the
           // vendor's day before, so not shown as today's (#3326)
           kind = "wait";
-          text = t("{name} says already checked in; its day may not have turned yet, so magpie asks again later", { name: checkinVendorName(r, q.name) });
+          text = t("{name} says already checked in; its day may not have turned yet, so sparrow asks again later", { name: checkinVendorName(r, q.name) });
           break;
         }
         kind = "ok";
@@ -17990,9 +17990,9 @@ function checkinRow(q, first, subs) {
       case "inactive":
         if (pluginCheckinPending(q)) {
           kind = "wait";
-          text = reason || t("magpie asks again later");
+          text = reason || t("sparrow asks again later");
         } else {
-          text = t(r.outcome === "inactive" ? "No check-in event now" : "Not eligible for the daily check-in") + msg + (r.again ? " · " + t("magpie asks again later") : "");
+          text = t(r.outcome === "inactive" ? "No check-in event now" : "Not eligible for the daily check-in") + msg + (r.again ? " · " + t("sparrow asks again later") : "");
         }
         if (r.msg) row.dataset.why = "";
         break;
@@ -18018,7 +18018,7 @@ function checkinRow(q, first, subs) {
       default:
         kind = "bad";
         // why, in the row: a reason only in the tooltip read as no reason (#808)
-        text = t(on ? "Check-in failed; magpie tries again later" : "Check-in failed") + msg;
+        text = t(on ? "Check-in failed; sparrow tries again later" : "Check-in failed") + msg;
     }
   } else if (q.checkinOff) {
     // left out on its own in Settings (#1902)
@@ -18047,7 +18047,7 @@ function checkinRow(q, first, subs) {
     try {
       prefs = await writingPrefs(api("settings/" + vendor.api, vendor.plugin ? { provider: vendor.plugin, on: !on } : { on: !on }));
       state.settings = prefs;
-      status(t(on ? "Daily check-in turned off" : "Daily check-in turned on; magpie checks in within a few minutes"), "ok");
+      status(t(on ? "Daily check-in turned off" : "Daily check-in turned on; sparrow checks in within a few minutes"), "ok");
       renderQuotas();
     } catch (err) {
       auto.disabled = false;
@@ -18925,7 +18925,7 @@ function drawLedRank(box, l, split, metric, picked, choose, compact) {
     more.forEach((m, i) => l2.append(...(i ? [" · ", m] : [m])));
     if (x.errors) l2.append(" · ", Object.assign(el("span", "rk-bad"), { textContent: t("{n} failed", { n: x.errors }) }));
     // of those, the replies magpie ended stuck in a loop (#1858)
-    if (x.loops) l2.append(" · ", Object.assign(el("span", "rk-bad rk-loop"), { textContent: t("{n} looped", { n: ledNum(x.loops) }), title: t("Replies magpie ended because the model kept repeating itself") }));
+    if (x.loops) l2.append(" · ", Object.assign(el("span", "rk-bad rk-loop"), { textContent: t("{n} looped", { n: ledNum(x.loops) }), title: t("Replies sparrow ended because the model kept repeating itself") }));
     b.append(l1, bar, l2);
     b.onclick = () => choose(x);
     b.onpointerenter = () => box.chart?.emphasize?.(x.id);
@@ -19255,7 +19255,7 @@ function applyPrefs(s, rate) {
   // SPARROW_NAME; starballl on X), as boot.js did for the first paint; the
   // app's windows keep theirs
   const named = s.name || s.nameEnv;
-  if (web) document.title = named ? named + " · magpie" : "magpie";
+  if (web) document.title = named ? named + " · sparrow" : "sparrow";
   // accounts hidden while personal data is masked, until chosen otherwise
   window.hideAccounts?.follow(!s.maskingOff && !!s.redactPersonal);
   // this browser's choice from before it was a setting, carried over once
@@ -19642,7 +19642,7 @@ function renderSettings() {
   modDraw("renderNavPages", () => import("./navpages.js"), () => renderNavPages());
   // the keys that do it too, in the choices' tooltip; a browser tab's
   // keys are its own zoom's, and its size is this browser's alone
-  $("#textSizeSegs").title = web ? t("Everything on this page, larger, in this browser only") : t("Everything in magpie's windows, larger; {keys} too", { keys: textSizeKeys() });
+  $("#textSizeSegs").title = web ? t("Everything on this page, larger, in this browser only") : t("Everything in sparrow's windows, larger; {keys} too", { keys: textSizeKeys() });
   $("#textSizeSegs").replaceChildren(segs(TEXT_SIZES.map((n) => [n, n + "%"]), web ? textSize : s.textSize || 100, (n) => setTextSize(n)));
   $("#traySegs").replaceChildren(segs(TRAYS.map(([id, name]) => [id, t(name)]), s.tray || "panel", (tray) => savePrefs({ ...keep, tray })));
   modDraw("renderPanelKey", () => import("./panelkey.js"), () => renderPanelKey(s));
@@ -19775,18 +19775,18 @@ function renderSettings() {
   }
   // the header's Update pill, kept away for good or for one version; the
   // version row above still says what is out and offers it
-  const pill = row(t("Update button"), t("Shows in the header when a newer magpie is out"),
+  const pill = row(t("Update button"), t("Shows in the header when a newer sparrow is out"),
     "", segs([["off", t("Off")], ["on", t("On")]], s.noUpdatePill ? "off" : "on", (v) => savePrefs({ ...keep, noUpdatePill: v === "off" }).then(renderUpdateBadge)));
   pill.classList.add("update-pill-row");
   // hidden by its × for 3 days: updatesource.js's pillQuiet says so
   // whether magpie asks for a newer version by itself, and how often;
   // off, only the version row's Check asks (#472)
-  row(t("Automatic updates"), t("Checks for a newer magpie by itself"),
+  row(t("Automatic updates"), t("Checks for a newer sparrow by itself"),
     "", segsOO(!s.noAutoUpdate, (v) => savePrefs({ ...keep, noAutoUpdate: !v }))).classList.add("update-auto-row");
   // kept in place while off, dimmed, its height the same (a row or a line
   // taken away would shorten the page under the click), for when they are
   // turned on again
-  row(t("Update check interval"), s.noAutoUpdate ? t("While automatic updates are on") : t("How often magpie looks for a newer version"), "",
+  row(t("Update check interval"), s.noAutoUpdate ? t("While automatic updates are on") : t("How often sparrow looks for a newer version"), "",
     segs(UPDATE_EVERY.map((m) => [m, m < 60 ? t("{n} min", { n: m }) : t("{n} h", { n: m / 60 })]), s.updateEvery || 360,
       (updateEvery) => savePrefs({ ...keep, updateEvery }))).classList.add("update-every-row", ...(s.noAutoUpdate ? ["off"] : []));
   // which versions an update offers (ssharpcc on X): every one as it comes
@@ -19820,12 +19820,12 @@ function renderSettings() {
   const open = el("button", "text", t("Open"));
   open.onclick = () => api("settings/reveal", {}).catch(statusErr);
   // portable (a data folder beside magpie, #508): everything is in there
-  row(t("Config folder"), s.portable ? t("Portable: everything magpie keeps, in the data folder beside it") : t("providers, profiles and these settings"), s.dir, copyBtn(s.dir, t("Path")), open);
+  row(t("Config folder"), s.portable ? t("Portable: everything sparrow keeps, in the data folder beside it") : t("providers, profiles and these settings"), s.dir, copyBtn(s.dir, t("Path")), open);
   // app.log (applog); magpie web writes none
   if (s.log) {
     const o = el("button", "text", t("Open"));
     o.onclick = () => api("settings/log/reveal", {}).catch(statusErr);
-    row(t("Log"), t("What magpie has logged, to send with a bug report"), s.log, copyBtn(s.log, t("Path")), o).id = "logRow";
+    row(t("Log"), t("What sparrow has logged, to send with a bug report"), s.log, copyBtn(s.log, t("Path")), o).id = "logRow";
   }
   // what magpie holds in memory and where (ramuse.js), shown once read
   Object.assign(row(t("Memory in use"), "", ""), { id: "ramRow", hidden: true });
@@ -19849,7 +19849,7 @@ function renderSettings() {
   }
   const lic = el("button", "text", t("View"));
   lic.onclick = showNotices;
-  row(t("Open-source licenses"), t("the notices of the code and data magpie is built with"), "", lic);
+  row(t("Open-source licenses"), t("the notices of the code and data sparrow is built with"), "", lic);
   // gateway mode leaves out what is written into this computer's agents'
   // files, and the alerts its desktop would show, their servers too
   for (const r of [$("#plainNamesSegs").parentElement, ...$$("#alertHead, #alertList, #telegramApiRow, #ntfyServerRow")]) r.hidden = gatewayMode;
@@ -19910,7 +19910,7 @@ function renderSessionReads(s) {
     rw.append(who, val);
     return rw;
   };
-  const rows = [row(t("Agents found later"), t("Read the session history of an agent with no row here, one installed later too. Off, magpie reads only the agents turned on below; what its gateway served is counted either way"),
+  const rows = [row(t("Agents found later"), t("Read the session history of an agent with no row here, one installed later too. Off, sparrow reads only the agents turned on below; what its gateway served is counted either way"),
     r.asked && r.all, (on) => {
       const agents = {};
       for (const a of r.found || []) agents[a.agent] = !!a.on;
@@ -20042,7 +20042,7 @@ async function renderSync(v) {
   // export and import
   row(t("Export"), t("Everything above in one file, sealed with a passphrase, to carry to another computer"), btn(t(syncOpen === "export" ? "Close" : "Export…"), toggle("export")));
   if (syncOpen === "export") box.append(syncFile("exportForm"));
-  row(t("Import"), t("Bring in a file exported from magpie"), btn(t(syncOpen === "import" ? "Close" : "Import…"), toggle("import")));
+  row(t("Import"), t("Bring in a file exported from sparrow"), btn(t(syncOpen === "import" ? "Close" : "Import…"), toggle("import")));
   if (syncOpen === "import") box.append(syncFile("importForm"));
   // Back up by itself (jwaitq), in autobackup.js
   const ab = box.appendChild(el("div"));
@@ -20065,17 +20065,17 @@ function serverFileSaid(f) {
   const size = fmtBytes(f.size || 0);
   switch (f.what) {
     case "empty": return t("the file on the server is empty (0 bytes)");
-    case "cut": return t("the file on the server is a magpie backup cut short ({size}): a write to it was interrupted", { size });
+    case "cut": return t("the file on the server is a sparrow backup cut short ({size}): a write to it was interrupted", { size });
     case "page": {
       let s = f.title ? t("the server answered with a web page (“{title}”) instead of the file", { title: f.title }) : t("the server answered with a web page instead of the file");
       if (f.moved) s += t(", after a redirect to {where}", { where: f.moved });
       return s + t(": check the address is the server's WebDAV address, not its website");
     }
     case "xml": return t("the server answered with an XML document instead of the file: check the address is the server's WebDAV address");
-    case "format": return t("the file on the server is another app's (“{format}”), not a magpie backup", { format: f.format });
-    case "json": return t("the file on the server is a JSON file that isn't a magpie backup ({size})", { size });
+    case "format": return t("the file on the server is another app's (“{format}”), not a sparrow backup", { format: f.format });
+    case "json": return t("the file on the server is a JSON file that isn't a sparrow backup ({size})", { size });
   }
-  return t("the file on the server isn't a magpie backup: it is {type} ({size})", { type: f.type || "?", size });
+  return t("the file on the server isn't a sparrow backup: it is {type} ({size})", { type: f.type || "?", size });
 }
 
 // refreshAfterSync: what a sync or an import brought in reaches the other
@@ -20135,8 +20135,8 @@ function askLANNames(urls, then) {
 }
 
 function selfNote(p) {
-  return t(p.keepSelf ? "This is this magpie itself, used anyway: its models are listed twice, and a request through it passes here twice."
-    : "This is this magpie itself, brought by sync from a computer that uses it. It is left out, so its models aren't listed twice; a request for one is served here.");
+  return t(p.keepSelf ? "This is this sparrow itself, used anyway: its models are listed twice, and a request through it passes here twice."
+    : "This is this sparrow itself, brought by sync from a computer that uses it. It is left out, so its models aren't listed twice; a request for one is served here.");
 }
 
 function tick(label, on) {
@@ -20180,7 +20180,7 @@ function suffixSegs(drawn) {
 // love1sbug on X found the setting seemed to do nothing; "" when none is.
 function noNamesSaid() {
   const names = (state.agents || []).filter((a) => a.wired && a.noNames).map((a) => a.name);
-  return names.length ? t("Changes nothing in {agents}: magpie’s names don’t reach their model lists", { agents: names.join(", ") }) : "";
+  return names.length ? t("Changes nothing in {agents}: sparrow’s names don’t reach their model lists", { agents: names.join(", ") }) : "";
 }
 // noNamesLine is that line, hidden while it says nothing: a page drawn
 // before the agents are read (Routing, a provider's editor) is said again
@@ -20249,8 +20249,8 @@ function renderTrayUsage(s, keep) {
   $("#trayUsageRow").hidden = web;
   if (web) return;
   const mac = document.body.classList.contains("mac");
-  $("#trayUsageSub").textContent = mac ? t("Show your subscriptions' allowances, or the tokens and cost of today or the last 7 days, beside magpie's icon in the menu bar, side by side, refreshed every few minutes")
-    : t("Show your subscriptions' allowances, or the tokens and cost of today or the last 7 days, when pointing at magpie's tray icon, refreshed every few minutes");
+  $("#trayUsageSub").textContent = mac ? t("Show your subscriptions' allowances, or the tokens and cost of today or the last 7 days, beside sparrow's icon in the menu bar, side by side, refreshed every few minutes")
+    : t("Show your subscriptions' allowances, or the tokens and cost of today or the last 7 days, when pointing at sparrow's tray icon, refreshed every few minutes");
   let ids = s.trayUsages || (s.trayUsage ? [s.trayUsage] : []);
   // its menu open on the pill drawn before: that pill stays, told what is
   // saved now, so the ticks go on in the same menu
@@ -20486,7 +20486,7 @@ function renderAutoResetOwn(s) {
 // notifyWarn: why a notification set here wouldn't be seen, said beside
 // each alert, the Masking alert's in Privacy too
 function notifyWarn(s) {
-  return s.notifyProblem === "denied" ? t("Notifications are turned off for magpie in the system's settings")
+  return s.notifyProblem === "denied" ? t("Notifications are turned off for sparrow in the system's settings")
     : s.notifyProblem === "unavailable" ? t("Notifications can't be shown on this system") : "";
 }
 
@@ -20927,7 +20927,7 @@ function renderReplies(s, keep) {
   // whether a Claude account past its plan is sent requests Anthropic
   // bills as extra usage (on unless turned off)
   const x = segRow("claudeExtraRow", t("Spend extra usage"),
-    t("Once a Claude account has used up its plan, Anthropic bills further requests as extra usage. Off, magpie sends the account nothing until its plan renews, and your other accounts take the requests"),
+    t("Once a Claude account has used up its plan, Anthropic bills further requests as extra usage. Off, sparrow sends the account nothing until its plan renews, and your other accounts take the requests"),
     onOff, s.claudeNoExtraUsage ? "off" : "on", (v) => savePrefs({ ...keep, claudeNoExtraUsage: v === "off" }));
   box.append(r, l);
   const cr = $("#claudeRunList");
@@ -21188,7 +21188,7 @@ async function renderUpdate(r, u) {
         again(1000);
         break;
       }
-      if (u.gaveUp) sub.textContent += " · " + t("the gateway stayed busy for an hour, so magpie didn't restart; it updates when you restart or quit it");
+      if (u.gaveUp) sub.textContent += " · " + t("the gateway stayed busy for an hour, so sparrow didn't restart; it updates when you restart or quit it");
       else if (busyNow) sub.textContent += " · " + busyNow;
       if (u.gaveUp) sub.classList.add("wraps");
       btn(t("Restart to update"), (e) => (u.error ? install() : confirmUpdate(u, () => install(), e.currentTarget)));
@@ -21262,8 +21262,8 @@ async function renderUpdate(r, u) {
       // the new version didn't start here (#894): why, and what to do
       const b = u.blocked || {};
       sub.textContent = b.policy
-        ? t("{v} didn't start on this computer: Windows' Smart App Control (or another app control policy) blocked the new version, which isn't signed. magpie stays on {cur}. Download it and run it yourself, or turn Smart App Control off and check again", { v: u.latest || b.version, cur: u.current })
-        : t("{v} didn't start on this computer, so magpie stays on {cur}", { v: u.latest || b.version, cur: u.current }) + (b.error ? " · " + b.error : "");
+        ? t("{v} didn't start on this computer: Windows' Smart App Control (or another app control policy) blocked the new version, which isn't signed. sparrow stays on {cur}. Download it and run it yourself, or turn Smart App Control off and check again", { v: u.latest || b.version, cur: u.current })
+        : t("{v} didn't start on this computer, so sparrow stays on {cur}", { v: u.latest || b.version, cur: u.current }) + (b.error ? " · " + b.error : "");
       sub.title = b.error || u.error || "";
       sub.classList.add("wraps");
       if (u.url) btn(t("Download"), open);
@@ -21408,7 +21408,7 @@ const readerTurn = () => performance.now() < purposeUntil || frameOpen(purposeFr
 const readerScrolls = (ms) => { quotaFocus = ""; purposeUntil = Math.max(purposeUntil, performance.now() + ms); purposeFrames = frameWin(); countFrames(); held = null; guardUntil = 0; };
 function scrollOnPurpose(e, ms = 1000) {
   if (!e?.isTrusted || performance.now() - e.timeStamp > 1000) {
-    console.warn("magpie: a scroll not asked for by the reader was refused");
+    console.warn("sparrow: a scroll not asked for by the reader was refused");
     return false;
   }
   readerScrolls(ms);
@@ -21828,7 +21828,7 @@ let switches = 0, stylesRest, spareSheet;
 function letStylesGo() {
   switches = 0;
   spareSheet ||= document.head.appendChild(document.createElement("style")).sheet;
-  spareSheet.insertRule("magpie-none{}", 0);
+  spareSheet.insertRule("sparrow-none{}", 0);
   spareSheet.deleteRule(0);
   document.body.offsetWidth; // now: a page out of sight never draws
 }

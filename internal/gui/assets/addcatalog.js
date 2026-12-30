@@ -70,7 +70,7 @@ function morePluginsTile(q) {
   const ic = el("span", "puzzle");
   ic.append(svg(PUZZLE, 15, 1.4));
   b.append(ic, nm, svg(CHEV_R, 11, 1.6));
-  b.title = t("Subscriptions magpie doesn't sign in to itself: install a plugin for one in the Plugins tab");
+  b.title = t("Subscriptions sparrow doesn't sign in to itself: install a plugin for one in the Plugins tab");
   b.onclick = () => openPlugins(q);
   return b;
 }
@@ -284,7 +284,7 @@ window.drawCatalog = function (tiles, query, at = sheetAt) {
   const gone = (providers.excluded || []).filter((x) => x.quiet && x.provider && (!f || x.agentName.toLowerCase().includes(f) || x.agent.includes(f)));
   if (gone.length) {
     any = true;
-    const grid = section("Removed from magpie", "still signed in");
+    const grid = section("Removed from sparrow", "still signed in");
     for (const x of gone) {
       const r = el("div", "tile removed");
       r.dataset.pick = "removed:" + x.provider; // not the subscription's own row, named alike
@@ -294,7 +294,7 @@ window.drawCatalog = function (tiles, query, at = sheetAt) {
       back.title = t("its accounts and model picks as they were");
       back.onclick = (e) => { e.stopPropagation(); providerAction("show", { id: x.provider }, t("{name} added back", { name: x.agentName })); };
       const out = el("button", "text action danger", t("Sign out…"));
-      out.title = t("magpie forgets its accounts; adding it again signs in afresh");
+      out.title = t("sparrow forgets its accounts; adding it again signs in afresh");
       out.onclick = (e) => { e.stopPropagation(); forgetAsk("askForgetAccount", x); };
       const acts = el("span", "acts");
       acts.append(back, out);
@@ -304,7 +304,7 @@ window.drawCatalog = function (tiles, query, at = sheetAt) {
   }
   // another computer's magpie is no relay: a heading of its own, after
   // this machine's (Avalon on Discord didn't find it among the relays)
-  for (const [kind, title, hint] of [["vendor", "Vendors", "the makers' own APIs"], ["relay", "Relays", "one key, many vendors"], ["local", "On this machine", ""], ["remote", "Another computer's magpie", "shared on its network"]]) {
+  for (const [kind, title, hint] of [["vendor", "Vendors", "the makers' own APIs"], ["relay", "Relays", "one key, many vendors"], ["local", "On this machine", ""], ["remote", "Another computer's sparrow", "shared on its network"]]) {
     // a vendor's China endpoint is a preset of its own: one row with the global one
     const rows = providers.presets.filter((p) => p.kind === kind && !globalOf(p))
       .map((p) => [p, chinaOf(p)]).filter(([p, cn]) => hit(p) || (cn && hit(cn)));

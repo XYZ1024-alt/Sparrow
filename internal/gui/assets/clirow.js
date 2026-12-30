@@ -21,22 +21,22 @@ window.renderCLI = function renderCLI(r) {
       cliAt = Date.now();
       paint(cliView);
       status(body.tidy ? t("{dir} is off your PATH: terminals opened from now on don't look there", { dir: btn.dataset.dir })
-        : cliView.windows && cliView.shim ? t("Added: magpie.cmd beside {name} runs it as magpie; open a new PowerShell or Command Prompt window to run magpie", { name: exeName(cliView.exe) })
-        : cliView.windows ? t("Added: open a new PowerShell or Command Prompt window to run magpie") : t("Added: open a new terminal window to run magpie"), "ok");
+        : cliView.windows && cliView.shim ? t("Added: sparrow.cmd beside {name} runs it as sparrow; open a new PowerShell or Command Prompt window to run sparrow", { name: exeName(cliView.exe) })
+        : cliView.windows ? t("Added: open a new PowerShell or Command Prompt window to run sparrow") : t("Added: open a new terminal window to run sparrow"), "ok");
     } catch (e) { statusTErr(e); } finally { btn.disabled = false; }
   };
   const paint = (v) => {
-    sub.textContent = v.stuck === "translocated" ? t("macOS runs magpie from a temporary copy until it is moved to Applications: move it there first")
-      : v.stuck === "read-only" ? t("magpie runs from its disk image: copy it to Applications first")
-      : v.ours ? t("In a new terminal, magpie runs this app: {path}", { path: v.command }) + (/\.(cmd|com)$/i.test(v.command || "") ? " (" + t("which runs {name}", { name: exeName(v.exe) }) + ")" : "")
-      : v.command ? t("In a new terminal, magpie runs another copy: {path}", { path: v.command }) + (v.version ? " (" + v.version + ")" : "")
-      : t("A new terminal can't find the magpie command");
+    sub.textContent = v.stuck === "translocated" ? t("macOS runs sparrow from a temporary copy until it is moved to Applications: move it there first")
+      : v.stuck === "read-only" ? t("sparrow runs from its disk image: copy it to Applications first")
+      : v.ours ? t("In a new terminal, sparrow runs this app: {path}", { path: v.command }) + (/\.(cmd|com)$/i.test(v.command || "") ? " (" + t("which runs {name}", { name: exeName(v.exe) }) + ")" : "")
+      : v.command ? t("In a new terminal, sparrow runs another copy: {path}", { path: v.command }) + (v.version ? " (" + v.version + ")" : "")
+      : t("A new terminal can't find the sparrow command");
     add.hidden = v.ours || !v.dir || !!v.stuck;
     add.textContent = v.command ? t("Use this app") : t("Add to PATH");
     // an app not named magpie.exe (the site's magpie-windows-amd64.exe,
     // #942) is given a magpie.cmd beside it that runs it
-    add.title = v.windows && v.shim ? t("Puts {dir} first in your user PATH and writes magpie.cmd there, which runs {name}", { dir: v.dir || "", name: exeName(v.exe) })
-      : v.windows ? t("Puts {dir} first in your user PATH", { dir: v.dir || "" }) : t("Links magpie in {dir}", { dir: v.dir || "" });
+    add.title = v.windows && v.shim ? t("Puts {dir} first in your user PATH and writes sparrow.cmd there, which runs {name}", { dir: v.dir || "", name: exeName(v.exe) })
+      : v.windows ? t("Puts {dir} first in your user PATH", { dir: v.dir || "" }) : t("Links sparrow in {dir}", { dir: v.dir || "" });
     shells.replaceChildren(...(v.shells || []).map((s) => {
       const line = el("div", "cli-shell" + (s.ours ? " on" : ""));
       line.dataset.shell = s.name;
@@ -47,7 +47,7 @@ window.renderCLI = function renderCLI(r) {
       // hasn't gets its own profile's button
       if (!s.ours && s.profile && !v.stuck && !(s.hasDir && !add.hidden)) {
         const b = el("button", "text", t("Add to {file}", { file: s.profile }));
-        b.title = t("Adds ~/.local/bin to {file}'s PATH and links magpie there", { file: s.profile });
+        b.title = t("Adds ~/.local/bin to {file}'s PATH and links sparrow there", { file: s.profile });
         b.onclick = () => go({ shell: s.name }, b);
         line.append(b);
       }

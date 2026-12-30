@@ -25,7 +25,7 @@ func stopBesideElevated() bool {
 	if !ok {
 		return false
 	}
-	log.Printf("magpie: the magpie running on this config (pid %d) runs as administrator, and Windows keeps this launch from reaching it; quit it from its tray icon, then open magpie again", pid)
+	log.Printf("sparrow: the sparrow running on this config (pid %d) runs as administrator, and Windows keeps this launch from reaching it; quit it from its tray icon, then open sparrow again", pid)
 	if why := unanswerable(os.Getenv("CI"), visibleDesktop()); why != "" {
 		return true
 	}

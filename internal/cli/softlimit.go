@@ -42,14 +42,14 @@ const softLimitFloor = 256 << 20
 // says the process may use.
 func softLimitFor(env string, usable func() (int64, string)) (int64, string) {
 	if env != "" {
-		return 0, fmt.Sprintf("magpie: memory limit GOMEMLIMIT=%s, the environment's", env)
+		return 0, fmt.Sprintf("sparrow: memory limit GOMEMLIMIT=%s, the environment's", env)
 	}
 	n, why := usable()
 	if n <= 0 {
-		return 0, "magpie: no soft memory limit: the memory this computer has isn't known"
+		return 0, "sparrow: no soft memory limit: the memory this computer has isn't known"
 	}
 	limit := max(n/4, softLimitFloor)
-	return limit, fmt.Sprintf("magpie: soft memory limit %d MiB, a quarter of %d MiB (%s); GOMEMLIMIT sets another", limit>>20, n>>20, why)
+	return limit, fmt.Sprintf("sparrow: soft memory limit %d MiB, a quarter of %d MiB (%s); GOMEMLIMIT sets another", limit>>20, n>>20, why)
 }
 
 // usableMemory is the memory this process may use, and where that is

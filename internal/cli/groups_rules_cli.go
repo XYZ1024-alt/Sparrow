@@ -15,30 +15,30 @@ import (
 // Routing view's Rules section makes them.
 
 const ruleUsage = `usage:
-  magpie group rule <group>               the group's rules
-  magpie group rule add <group> use=<model> [use-effort=low|medium|high|xhigh|max] [tokens=<n>] [images] [effort=on|low|medium|high|xhigh|max] [agents=a,b…]
+  sparrow group rule <group>               the group's rules
+  sparrow group rule add <group> use=<model> [use-effort=low|medium|high|xhigh|max] [tokens=<n>] [images] [effort=on|low|medium|high|xhigh|max] [agents=a,b…]
                         [intent="<what the message asks for>"] [compact] [time=HH:MM-HH:MM] [days=mon-fri] [tz=<zone>]
                         [folders=<folder>,…] [except-folders=<folder>,…] [when="<field> <op> <value>"]… [classifier=<model>] [at=<n>]
-                                          a rule: a turn that matches it goes to <model>, one of the group's
-                                          (or group/<id>, a group in it), first; a model in the group at an
-                                          effort of its own is named with it (use=glm/glm-5.3-flash:high).
-                                          use=a,b names several, in order: b goes when a can't take the
-                                          request, before the models of the rules after it and the others.
-                                          use-effort= is the reasoning <model> is asked for on the requests
-                                          the rule sends it, whatever the agent asked: at the model's nearest
-                                          level, or as the agent asked when its levels aren't known
-  magpie group rule add <group> pause=<model> [time=HH:MM-HH:MM] [days=mon-fri] [tz=<zone>] [agents=a,b…]
+                                           a rule: a turn that matches it goes to <model>, one of the group's
+                                           (or group/<id>, a group in it), first; a model in the group at an
+                                           effort of its own is named with it (use=glm/glm-5.3-flash:high).
+                                           use=a,b names several, in order: b goes when a can't take the
+                                           request, before the models of the rules after it and the others.
+                                           use-effort= is the reasoning <model> is asked for on the requests
+                                           the rule sends it, whatever the agent asked: at the model's nearest
+                                           level, or as the agent asked when its levels aren't known
+  sparrow group rule add <group> pause=<model> [time=HH:MM-HH:MM] [days=mon-fri] [tz=<zone>] [agents=a,b…]
                         [folders=<folder>,…] [except-folders=<folder>,…] [when="agent is not <a,b…>"]
                         [after=<tokens> [cache-reads]] [at=<n>]
-                                          a pause: while it holds, <model> is left out of the group — sent
-                                          nothing, not even when the others fail or a conversation was on it.
-                                          With after= it holds once <model> has used that many tokens since
-                                          the hours began, or with no hours since the day did
-  magpie group rule rm <group> <n>        remove rule n
-  magpie group rule mv <group> <n> <to>   move rule n to place <to>
-  magpie group rule classifier <group> <model>[,<model>…]
-                                          the model that tells which intent a message is, or
-                                          group/<id>: another group, its models tried in turn
+                                           a pause: while it holds, <model> is left out of the group — sent
+                                           nothing, not even when the others fail or a conversation was on it.
+                                           With after= it holds once <model> has used that many tokens since
+                                           the hours began, or with no hours since the day did
+  sparrow group rule rm <group> <n>        remove rule n
+  sparrow group rule mv <group> <n> <to>   move rule n to place <to>
+  sparrow group rule classifier <group> <model>[,<model>…]
+                                           the model that tells which intent a message is, or
+                                           group/<id>: another group, its models tried in turn
 
   Rules are looked at top first when you send a message (a new turn); the first that
   matches puts its model first, and the group's others stay behind it if it fails.
@@ -50,11 +50,11 @@ const ruleUsage = `usage:
            what the vendor counted the conversation's last request as, whichever is more
   images   it carries an image, attached or given back by a tool, now or earlier in the conversation
   effort   the agent asked for reasoning: on (any), or at least this level
-  agents   it comes from one of these agents (claude, codex, opencode, … as magpie usage names them)
+  agents   it comes from one of these agents (claude, codex, opencode, … as sparrow usage names them)
   intent   the user's message is of this kind, in your words ("writing or fixing tests", "a quick
-           question"): as the turn begins, the group's classifier — any model magpie has, best a small
+           question"): as the turn begins, the group's classifier — any model sparrow has, best a small
            fast one without reasoning, or several (classifier=a,b) or another group of them to fail over — is asked which of the intents that may match the message is,
-           once; if all fail or it can't say, no intent matches. Its call shows in the usage as magpie's own
+           once; if all fail or it can't say, no intent matches. Its call shows in the usage as sparrow's own
   compact  the agent is compacting the conversation (Claude Code's /compact or auto-compact, Codex's,
            OpenCode's, Pi's, Gemini CLI's, Qwen Code's, Kimi's): a cheaper, faster model can write the
            summary. The request is as long as the conversation, so a model known to take less is passed
@@ -65,7 +65,7 @@ const ruleUsage = `usage:
            begins on. Days alone hold all day
   tz       the time zone time and days are in, an IANA name: tz=Asia/Shanghai, or
            time=09:00-18:00@Asia/Shanghai. Without it, this computer's zone ($TZ, or the system's),
-           so magpie on a server in another zone keeps your hours
+           so sparrow on a server in another zone keeps your hours
   folders  the agent works in one of these folders, or a folder inside one (~/work/acme, ~/oss;
            C:\work, which is /mnt/c/work in WSL): a project, or every project under a folder. The
            folder is the one the agent tells its model in the request (Claude Code, Codex, OpenCode,
@@ -78,9 +78,9 @@ const ruleUsage = `usage:
            a subagent's or a small model's too when it doesn't tell its folder, goes elsewhere
   after    (a pause's) the model has used this many tokens (100000000, 100m, 1.5b) since the rule's
            hours began, or since midnight without hours: its uncached input, output and cache writes in
-           magpie's usage, and its cache reads too with cache-reads, whichever group or agent asked.
+           sparrow's usage, and its cache reads too with cache-reads, whichever group or agent asked.
            Requests under way are held at its mean call. It is back when the hours end. The usage log
-           unread leaves the model out, asked again a minute later. A magpie from before after= ignores
+           unread leaves the model out, asked again a minute later. A sparrow from before after= ignores
            the rule
   when     a condition as a field, a way to compare and a value, quoted; give several, each must hold:
              tokens   >= > < <= a length            when="tokens < 20k"
@@ -99,20 +99,20 @@ const ruleUsage = `usage:
              last     the same, over any text of the last user message as sent
                                                     when="last starts with Summarize"
 
-  e.g. magpie group rule add opus-anywhere use=openrouter/google/gemini-3-pro tokens=200k
-       magpie group rule add opus-anywhere use=a/vision-model images
-       magpie group rule add fast use=codex/gpt-5.6-sol:xhigh effort=high
-       magpie group rule add opus-anywhere use=deepseek/deepseek-v4-flash compact
-       magpie group rule add cheap use=glm/glm-5.3 time=14:00-18:00 days=mon-fri
-       magpie group rule add cheap pause=glm/glm-5.3 time=14:00-18:00 days=mon-fri
-       magpie group rule add cheap pause=glm/glm-5.3 time=09:00-18:00 days=mon-fri tz=Asia/Shanghai
-       magpie group rule add cheap pause=glm/glm-5.3 time=08:30-17:30 after=100m
-       magpie group rule add opus-anywhere use=kimi/kimi-k2.6 folders=~/oss
-       magpie group rule add auto-claude-opus-5-5 pause=claude/claude-opus-5-5 except-folders=~/big-task
-       magpie group rule add opus-anywhere use=deepseek/deepseek-v4-flash intent="a quick question" classifier=groq/llama-3.1-8b-instant
-       magpie group rule add fast use=codex/gpt-5.6-sol use-effort=low intent="a quick question"
-       magpie group rule add fast use=deepseek/deepseek-v4-flash when="effort is off" when="not subagent"
-       magpie group rule add fast use=glm/glm-5.3 when="message starts with /review"`
+  e.g. sparrow group rule add opus-anywhere use=openrouter/google/gemini-3-pro tokens=200k
+       sparrow group rule add opus-anywhere use=a/vision-model images
+       sparrow group rule add fast use=codex/gpt-5.6-sol:xhigh effort=high
+       sparrow group rule add opus-anywhere use=deepseek/deepseek-v4-flash compact
+       sparrow group rule add cheap use=glm/glm-5.3 time=14:00-18:00 days=mon-fri
+       sparrow group rule add cheap pause=glm/glm-5.3 time=14:00-18:00 days=mon-fri
+       sparrow group rule add cheap pause=glm/glm-5.3 time=09:00-18:00 days=mon-fri tz=Asia/Shanghai
+       sparrow group rule add cheap pause=glm/glm-5.3 time=08:30-17:30 after=100m
+       sparrow group rule add opus-anywhere use=kimi/kimi-k2.6 folders=~/oss
+       sparrow group rule add auto-claude-opus-5-5 pause=claude/claude-opus-5-5 except-folders=~/big-task
+       sparrow group rule add opus-anywhere use=deepseek/deepseek-v4-flash intent="a quick question" classifier=groq/llama-3.1-8b-instant
+       sparrow group rule add fast use=codex/gpt-5.6-sol use-effort=low intent="a quick question"
+       sparrow group rule add fast use=deepseek/deepseek-v4-flash when="effort is off" when="not subagent"
+       sparrow group rule add fast use=glm/glm-5.3 when="message starts with /review"`
 
 // parseTokens reads 200000, 200k, 1.5m.
 func parseTokens(v string) (int, error) { return provider.ParseTokens(v) }
@@ -144,7 +144,7 @@ func ruleCmd(args []string) error {
 		// magpie group rule <group>: the group, its rules with it
 		if g, err := findGroup(verb); err == nil {
 			if len(g.Rules) == 0 {
-				fmt.Println(muted.Render("  " + g.ID + " has no rules · magpie group rule add " + g.ID + " use=<model> …"))
+				fmt.Println(muted.Render("  " + g.ID + " has no rules · sparrow group rule add " + g.ID + " use=<model> …"))
 				return nil
 			}
 			return showGroup(g)
@@ -156,7 +156,7 @@ func ruleCmd(args []string) error {
 		return err
 	}
 	if g.Hidden {
-		return fmt.Errorf("%s was removed: magpie group restore %s brings it back first", g.ID, g.ID)
+		return fmt.Errorf("%s was removed: sparrow group restore %s brings it back first", g.ID, g.ID)
 	}
 	place := func(s string) (int, error) {
 		n, err := strconv.Atoi(s)
@@ -185,7 +185,7 @@ func ruleCmd(args []string) error {
 		}
 	case "rm", "remove", "delete":
 		if len(rest) != 2 {
-			return fmt.Errorf("magpie group rule rm <group> <n>")
+			return fmt.Errorf("sparrow group rule rm <group> <n>")
 		}
 		i, err := place(rest[1])
 		if err != nil {
@@ -194,7 +194,7 @@ func ruleCmd(args []string) error {
 		g.Rules = slices.Delete(g.Rules, i, i+1)
 	case "mv", "move":
 		if len(rest) != 3 {
-			return fmt.Errorf("magpie group rule mv <group> <n> <to>")
+			return fmt.Errorf("sparrow group rule mv <group> <n> <to>")
 		}
 		i, err := place(rest[1])
 		if err != nil {
@@ -208,7 +208,7 @@ func ruleCmd(args []string) error {
 		g.Rules = slices.Insert(slices.Delete(g.Rules, i, i+1), j, r)
 	case "classifier", "classify":
 		if len(rest) < 2 {
-			return fmt.Errorf("magpie group rule classifier <group> <model>[,<model>…]")
+			return fmt.Errorf("sparrow group rule classifier <group> <model>[,<model>…]")
 		}
 		if !slices.ContainsFunc(g.Rules, func(r provider.Rule) bool { return r.Intent != "" }) {
 			return fmt.Errorf("%s has no rule with an intent to classify for", g.ID)
@@ -216,7 +216,7 @@ func ruleCmd(args []string) error {
 		// several, in order: the next is asked when one can't answer
 		g.SetClassifiers(strings.Split(strings.Join(rest[1:], ","), ","))
 	default:
-		return fmt.Errorf("magpie group rule has no %q\n\n%s", verb, ruleUsage)
+		return fmt.Errorf("sparrow group rule has no %q\n\n%s", verb, ruleUsage)
 	}
 	if err := provider.SaveGroup(g); err != nil {
 		// a rule holding the list up is named by its number in the list

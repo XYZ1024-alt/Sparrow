@@ -46,14 +46,14 @@ window.wallpaperFolderSheet = function (folder) {
     pick.onclick = () => busy(pick, () => change({ choose: true }));
     where.append(pick);
   }
-  const about = el("p", "lib-confirm wf-about", t("Type a folder on the computer or container running magpie. Its PNG, JPEG, GIF and WebP images become the background in turn, a new one each time magpie opens."));
+  const about = el("p", "lib-confirm wf-about", t("Type a folder on the computer or container running sparrow. Its PNG, JPEG, GIF and WebP images become the background in turn, a new one each time sparrow opens."));
 
   // ---- its pictures ----
   const count = el("span", "wf-count"); // how many there are, or how many are picked
   count.setAttribute("role", "status");
   const next = el("span", "wf-next", t("Next image"));
   next.id = "wfNext";
-  next.title = t("Which image from this folder is the background the next time magpie opens");
+  next.title = t("Which image from this folder is the background the next time sparrow opens");
   const order = segs([["", t("Random")], ["name", t("By name")]], folder.order || "", (id) => change({ order: id }).catch(oops));
   order.setAttribute("role", "group");
   order.setAttribute("aria-labelledby", next.id);

@@ -46,7 +46,7 @@ func TestGroupCopyCLI(t *testing.T) {
 	if err := groupCmd([]string{"group", "copy", "nope"}); err == nil {
 		t.Error("copied a group that isn't")
 	}
-	if err := groupCmd([]string{"group", "copy"}); err == nil || !strings.Contains(err.Error(), "magpie group copy <id>") {
+	if err := groupCmd([]string{"group", "copy"}); err == nil || !strings.Contains(err.Error(), "sparrow group copy <id>") {
 		t.Errorf("no id: %v", err)
 	}
 }

@@ -60,7 +60,7 @@ func TestProviderAddVertexPairs(t *testing.T) {
 	for _, args := range [][]string{{"provider", "add", "google-vertex"}, {"provider", "add", "google-vertex", "location=us"}} {
 		err := providerCmd(args)
 		if err == nil || !strings.Contains(err.Error(), "needs the id of your Google Cloud project") ||
-			!strings.Contains(err.Error(), "magpie provider add google-vertex project=") {
+			!strings.Contains(err.Error(), "sparrow provider add google-vertex project=") {
 			t.Fatalf("%v: %v", args[2:], err)
 		}
 	}
@@ -182,7 +182,7 @@ func TestProvidersShowVertexCredentials(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if row := lineWith(out, "google-vertex"); !strings.Contains(row, "magpie provider add google-vertex project=") || strings.Contains(row, "<key>") {
+	if row := lineWith(out, "google-vertex"); !strings.Contains(row, "sparrow provider add google-vertex project=") || strings.Contains(row, "<key>") {
 		t.Fatalf("presets: %q", row)
 	}
 	key := filepath.Join(t.TempDir(), "vertex-sa.json")
@@ -238,10 +238,10 @@ func TestProvidersShowVertexCredentials(t *testing.T) {
 		t.Fatal(err)
 	}
 	out, _ = printed(t, providers)
-	if row := lineWith(out, "google-vertex"); !strings.Contains(row, "switched off") || strings.Contains(row, "Google credentials") || !strings.Contains(row, "magpie provider on google-vertex") {
+	if row := lineWith(out, "google-vertex"); !strings.Contains(row, "switched off") || strings.Contains(row, "Google credentials") || !strings.Contains(row, "sparrow provider on google-vertex") {
 		t.Errorf("list, off: %q", row)
 	}
-	if row := lineWith(out, "vertex-sa"); strings.Contains(row, "magpie provider on") {
+	if row := lineWith(out, "vertex-sa"); strings.Contains(row, "sparrow provider on") {
 		t.Errorf("list, on, says how to turn it on: %q", row)
 	}
 }
@@ -274,7 +274,7 @@ func TestProvidersShowVertexWithoutProject(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if row := lineWith(out, "project "); !strings.Contains(row, want) || !strings.Contains(row, "magpie provider set "+id+" project=") {
+		if row := lineWith(out, "project "); !strings.Contains(row, want) || !strings.Contains(row, "sparrow provider set "+id+" project=") {
 			t.Errorf("show, %s: project %q in\n%s", id, row, out)
 		}
 		if strings.Contains(out, "provider key") || strings.Contains(out, "not set  magpie provider key") {

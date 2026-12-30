@@ -10,21 +10,21 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const lanUsage = `usage: magpie lan [on|off|tunnels [on|off]|localkey [on|off]]
+const lanUsage = `usage: sparrow lan [on|off|tunnels [on|off]|localkey [on|off]]
   Settings › Network and sharing › Share on local network, from a terminal (rael_tao
   on X: a server's gateway listened on [::] after sharing was turned off).
-    magpie lan          whether the gateway is shared, and where it listens
-    magpie lan on       other computers on this network reach it, with a gateway key
-    magpie lan off      only this computer reaches it: it listens on 127.0.0.1
-    magpie lan tunnels on|off
+    sparrow lan          whether the gateway is shared, and where it listens
+    sparrow lan on       other computers on this network reach it, with a gateway key
+    sparrow lan off      only this computer reaches it: it listens on 127.0.0.1
+    sparrow lan tunnels on|off
                         Advanced › Answer tunnels on this computer: a Cloudflare Tunnel,
                         Tailscale Funnel or ngrok to the gateway's port is answered with
                         a gateway key while sharing is off; it still listens on 127.0.0.1
-    magpie lan localkey on|off
+    sparrow lan localkey on|off
                         Advanced › Require a key on this computer: apps on this computer
-                        reach the gateway only with a key; every agent magpie connected
+                        reach the gateway only with a key; every agent sparrow connected
                         is given it
-  The magpie serving the gateway moves at once. SPARROW_ADDR, when set, is where it
+  The sparrow serving the gateway moves at once. SPARROW_ADDR, when set, is where it
   listens whatever is set here; in Docker, publish the port as -p 127.0.0.1:3425:3425
   to keep it on the host.`
 
@@ -84,7 +84,7 @@ func localKeyCmd(args []string) error {
 		case "on", "off":
 			on := args[0] == "on"
 			if on && gateway.LocalKey() == "" {
-				return errors.New("magpie couldn't make the key for this computer's apps in its folder")
+				return errors.New("sparrow couldn't make the key for this computer's apps in its folder")
 			}
 			if err := settings.SetLocalKey(on); err != nil {
 				return err
@@ -116,12 +116,12 @@ func lanStatus() error {
 	}
 	env := os.Getenv("SPARROW_ADDR")
 	if env != "" && gateway.OnNetwork() {
-		fmt.Printf("SPARROW_ADDR=%s has the gateway listen on the network whatever is set here: set it to 127.0.0.1:%s, or unset it, and restart magpie to keep the gateway on this computer\n", env, gateway.Port())
+		fmt.Printf("SPARROW_ADDR=%s has the gateway listen on the network whatever is set here: set it to 127.0.0.1:%s, or unset it, and restart sparrow to keep the gateway on this computer\n", env, gateway.Port())
 	}
 	if l, ok := gateway.ReadListening(); ok {
 		fmt.Printf("the gateway listens on %s (%s, pid %d)\n", l.Addr, l.Serves, l.Pid)
 	} else {
-		fmt.Println("no magpie serves the gateway now")
+		fmt.Println("no sparrow serves the gateway now")
 	}
 	return nil
 }

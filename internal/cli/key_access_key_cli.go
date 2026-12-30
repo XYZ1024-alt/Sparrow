@@ -7,7 +7,7 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const keyAccessKeyUsage = "magpie provider key-access-key <id> <key> <access-key-id> <secret|-> | <id> <key> off"
+const keyAccessKeyUsage = "sparrow provider key-access-key <id> <key> <access-key-id> <secret|-> | <id> <key> off"
 
 // keyAccessKeyCmd gives one of a Volcengine provider's API keys the
 // AccessKey ID and Secret of its own account, which its plan's usage is

@@ -11,7 +11,7 @@ window.framedCheck = async function (p, titled, broke) {
   let r;
   try { r = await api("plugin-pages/framed", { spec: p.entry.spec }); } catch { return; }
   if (!r?.refused || p.frame !== f || !f?.isConnected) return;
-  const why = t("{name}'s page can't be shown in magpie's window: its local service allows only other windows to frame it ({policy}). Update the plugin; if it is up to date, tell its author.", { name: titled(p.entry), policy: r.refused });
-  console.error(`[magpie] ${p.entry.name}: page ${p.entry.key}: ${why}`);
+  const why = t("{name}'s page can't be shown in sparrow's window: its local service allows only other windows to frame it ({policy}). Update the plugin; if it is up to date, tell its author.", { name: titled(p.entry), policy: r.refused });
+  console.error(`[sparrow] ${p.entry.name}: page ${p.entry.key}: ${why}`);
   broke(p.entry.key, why);
 };

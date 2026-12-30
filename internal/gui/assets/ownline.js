@@ -11,7 +11,7 @@ window.ownLine = function (sub) {
   }
   if (!n) return null;
   const line = el("div", "quota-own");
-  line.append(ownBadge(), el("span", "", t(n === 1 ? "{n} request in this period was magpie's own" : "{n} requests in this period were magpie's own", { n: fmtN(n) })));
+  line.append(ownBadge(), el("span", "", t(n === 1 ? "{n} request in this period was sparrow's own" : "{n} requests in this period were sparrow's own", { n: fmtN(n) })));
   line.title = ownWhy();
   return line;
 };

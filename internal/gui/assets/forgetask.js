@@ -11,7 +11,7 @@ export function askForgetSaved(x) {
   const head = el("div", "ehead");
   head.append(icon(x.agentIcon), el("b", "", t(x.users.length === 1 ? "Remove {agent}'s saved account?" : "Remove {agent}'s {n} saved accounts?", { agent: x.agentName, n: x.users.length })));
   ed.append(head);
-  ed.append(el("p", "lib-confirm", t("magpie forgets its copy of {users}. {agent}'s own files and sign-in, and the account itself, are left as they are.", { users: x.users.map((u) => agentShown(x.agent, u)).join(", "), agent: x.agentName })));
+  ed.append(el("p", "lib-confirm", t("sparrow forgets its copy of {users}. {agent}'s own files and sign-in, and the account itself, are left as they are.", { users: x.users.map((u) => agentShown(x.agent, u)).join(", "), agent: x.agentName })));
   const bar = el("div", "bar");
   const go = el("button", "text primary danger-fill", t("Remove"));
   go.onclick = async (e) => {
@@ -45,9 +45,9 @@ export function askForgetSaved(x) {
 export function askForgetAccount(x) {
   const ed = el("div", "editor forget-ask");
   const head = el("div", "ehead");
-  head.append(icon(x.agentIcon), el("b", "", t("Sign {name} out of magpie?", { name: x.agentName })));
+  head.append(icon(x.agentIcon), el("b", "", t("Sign {name} out of sparrow?", { name: x.agentName })));
   ed.append(head);
-  ed.append(el("p", "lib-confirm", t("magpie signs out the accounts it keeps for {name} and forgets them; adding {name} again signs in afresh. The account itself is left as it is.", { name: x.agentName })));
+  ed.append(el("p", "lib-confirm", t("sparrow signs out the accounts it keeps for {name} and forgets them; adding {name} again signs in afresh. The account itself is left as it is.", { name: x.agentName })));
   // the one Codex is signed in to goes last, and Codex with it (ForgetLogin)
   if (x.agent === "codex") ed.append(el("p", "lib-confirm", t("Codex itself is signed out too, as codex logout does.")));
   const bar = el("div", "bar");
@@ -80,7 +80,7 @@ export function askSignOutLogin(a, l) {
   const head = el("div", "ehead");
   head.append(icon(a.agentIcon), el("b", "", t("Sign {agent} out of {user}?", { agent: a.agentName, user: agentShown(a.agent, l.user) })));
   ed.append(head);
-  ed.append(el("p", "lib-confirm", t("{agent} is signed out, as codex logout does, and magpie forgets the account. Sign in again to use it; an open {agent} may need quitting and opening again. The account itself is left as it is.", { agent: a.agentName })));
+  ed.append(el("p", "lib-confirm", t("{agent} is signed out, as codex logout does, and sparrow forgets the account. Sign in again to use it; an open {agent} may need quitting and opening again. The account itself is left as it is.", { agent: a.agentName })));
   const bar = el("div", "bar");
   const go = el("button", "text primary danger-fill", t("Sign out"));
   go.onclick = async (e) => {

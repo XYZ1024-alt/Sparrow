@@ -366,7 +366,7 @@ func TestGroupHelpSaysManagedSelectionsFollowAnIDChange(t *testing.T) {
 			t.Fatalf("magpie group %s: %v", help, err)
 		}
 		for _, want := range []string{
-			"agents magpie set on it move to the new id",
+			"agents sparrow set on it move to the new id",
 			"hand-written or model-list selections may need setting again",
 			"a running client may need a restart",
 		} {

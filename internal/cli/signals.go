@@ -101,7 +101,7 @@ func endHosts() {
 		}
 	}
 	defer signal.Stop(again)
-	fmt.Fprintln(os.Stderr, "magpie: a sign-in is being renewed; quitting once it is saved. Quit again to quit now.")
+	fmt.Fprintln(os.Stderr, "sparrow: a sign-in is being renewed; quitting once it is saved. Quit again to quit now.")
 	select {
 	case <-done:
 	case <-again:

@@ -5,7 +5,7 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const endpointRateUsage = "magpie provider endpoint-rate <id> [chat|responses|anthropic|gemini [rate|default]]"
+const endpointRateUsage = "sparrow provider endpoint-rate <id> [chat|responses|anthropic|gemini [rate|default]]"
 
 // endpointRateCmd shows, or sets, the price rate each of a provider's APIs
 // bills at (@iXerol on X: one router's key serves OpenAI's models and

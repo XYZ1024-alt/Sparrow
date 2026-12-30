@@ -47,14 +47,14 @@ func TestPluginAutoUpdateCLI(t *testing.T) {
 		t.Fatalf("no %s", name)
 		return ""
 	}
-	say("automatic updates: on (magpie updates it by itself within the hour, magpie's default)", ours)
-	say("automatic updates: off (you update it, magpie's default)", theirs)
+	say("automatic updates: on (sparrow updates it by itself within the hour, sparrow's default)", ours)
+	say("automatic updates: off (you update it, sparrow's default)", theirs)
 	say("automatic updates: off (you update it)", ours, "off")
-	say("automatic updates: on (magpie updates it by itself within the hour)", theirs, "on")
+	say("automatic updates: on (sparrow updates it by itself within the hour)", theirs, "on")
 	if choice(ours) != "off" || choice(theirs) != "on" {
 		t.Fatalf("kept %q, %q", choice(ours), choice(theirs))
 	}
-	say("magpie's default", ours, "default")
+	say("sparrow's default", ours, "default")
 	if choice(ours) != "" {
 		t.Fatalf("default kept %q", choice(ours))
 	}
@@ -65,8 +65,8 @@ func TestPluginAutoUpdateCLI(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	say("automatic updates: on (magpie updates it by itself within the hour once it is turned on; it is off now)", theirs)
-	say("automatic updates: on (magpie updates it by itself within the hour once it is turned on; it is off now, magpie's default)", ours)
+	say("automatic updates: on (sparrow updates it by itself within the hour once it is turned on; it is off now)", theirs)
+	say("automatic updates: on (sparrow updates it by itself within the hour once it is turned on; it is off now, sparrow's default)", ours)
 	if err := plugin.SetOff(theirs, false); err != nil {
 		t.Fatal(err)
 	}

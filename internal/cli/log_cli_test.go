@@ -102,7 +102,7 @@ func TestLogRefusesWhatItDoesntKnow(t *testing.T) {
 			t.Errorf("magpie log %v: no error\n%s", args, out)
 		}
 	}
-	if !strings.Contains(helpFor([]string{"log", "--help"}), "usage: magpie log") {
+	if !strings.Contains(helpFor([]string{"log", "--help"}), "usage: sparrow log") {
 		t.Errorf("magpie log --help: %q", helpFor([]string{"log", "--help"}))
 	}
 }

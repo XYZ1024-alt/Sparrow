@@ -79,7 +79,7 @@ func ReplyHeadersOK(names []string) string {
 			return "\"" + n + "\" isn't a header name"
 		}
 		if !ReplyHeaderPassable(n) {
-			return n + " is never passed on: magpie writes it, or it would act on magpie's own address"
+			return n + " is never passed on: sparrow writes it, or it would act on sparrow's own address"
 		}
 	}
 	return ""

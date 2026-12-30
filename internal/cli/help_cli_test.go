@@ -179,7 +179,7 @@ func TestHelpOnEveryCommandDoesNothing(t *testing.T) {
 				if err != nil {
 					t.Errorf("magpie %s: %v", strings.Join(args, " "), err)
 				}
-				if !strings.Contains(out, "magpie") && !strings.Contains(out, "usage") {
+				if !strings.Contains(out, "sparrow") && !strings.Contains(out, "usage") {
 					t.Errorf("magpie %s printed no usage: %q", strings.Join(args, " "), out)
 				}
 				if got := tree(t, root); !reflect.DeepEqual(got, before) {

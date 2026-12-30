@@ -15,7 +15,7 @@ window.askResetSheet = function (q) {
   // a remote magpie's card (office/codex, #3850): that magpie spends it,
   // on the account signed in there
   const remote = q.provider !== "codex" && q.from;
-  if (remote) ed.append(el("p", "lib-confirm reset-remote", t("The magpie on {computer}, where this account is signed in, uses it.", { computer: q.from })));
+  if (remote) ed.append(el("p", "lib-confirm reset-remote", t("The sparrow on {computer}, where this account is signed in, uses it.", { computer: q.from })));
   // which of them is used: the one that runs out first unless the user
   // picks another of those listed one by one (01huadalang on Discord),
   // and the dialog names the one it spends
@@ -111,13 +111,13 @@ window.askResetSheet = function (q) {
 
 // remoteResetError says why a remote magpie used no reset (remote_quotas.go)
 function remoteResetError(err) {
-  if (/^this key is read-only on the remote magpie/.test(err)) return t("This key is read-only on that computer's magpie — give this provider a key with full access to use a reset from here");
+  if (/^this key is read-only on the remote magpie/.test(err)) return t("This key is read-only on that computer's sparrow — give this provider a key with full access to use a reset from here");
   if (/didn't say in time whether the reset was used/.test(err)) return t("That computer didn't say in time whether the reset was used — it may have been. Refresh the card before asking again");
-  if (/^remote magpie doesn't share its quotas/.test(err)) return t("That computer's magpie can't use a reset from here yet — update magpie there");
-  if (/^remote magpie holds this key/.test(err)) return t("That computer's magpie holds this key to a budget, models or accounts, so it uses none of its resets — give this provider a key with full access");
-  if (/^remote magpie isn't shared/.test(err)) return t("That computer's magpie isn't shared — turn on Settings › Network and sharing › Share on local network there");
-  if (/^remote magpie didn't take this key/.test(err)) return t("That computer's magpie didn't take this key — use one of its gateway keys in this provider");
-  if (/^couldn't reach the remote magpie/.test(err)) return t("Couldn't reach that computer's magpie — check that it is running and its address");
+  if (/^remote magpie doesn't share its quotas/.test(err)) return t("That computer's sparrow can't use a reset from here yet — update sparrow there");
+  if (/^remote magpie holds this key/.test(err)) return t("That computer's sparrow holds this key to a budget, models or accounts, so it uses none of its resets — give this provider a key with full access");
+  if (/^remote magpie isn't shared/.test(err)) return t("That computer's sparrow isn't shared — turn on Settings › Network and sharing › Share on local network there");
+  if (/^remote magpie didn't take this key/.test(err)) return t("That computer's sparrow didn't take this key — use one of its gateway keys in this provider");
+  if (/^couldn't reach the remote magpie/.test(err)) return t("Couldn't reach that computer's sparrow — check that it is running and its address");
   return err;
 }
 

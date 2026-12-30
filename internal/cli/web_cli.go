@@ -42,7 +42,7 @@ func webCmd(args []string) error {
 		case a == "--no-open":
 			open = false
 		default:
-			return fmt.Errorf("magpie web: unknown %q · magpie web [--addr host:port] [--lan] [--no-open] [--tls-cert <file> --tls-key <file>], SPARROW_WEB_KEY to keep one key", a)
+			return fmt.Errorf("sparrow web: unknown %q · sparrow web [--addr host:port] [--lan] [--no-open] [--tls-cert <file> --tls-key <file>], SPARROW_WEB_KEY to keep one key", a)
 		}
 	}
 	if lan && addr == webAddr {
@@ -53,8 +53,8 @@ func webCmd(args []string) error {
 	// it serves, is the one to open
 	if a, k := daemon.Web(); a != "" && gateway.ServedBy().Running {
 		link := webLink(a, k)
-		fmt.Println(green.Render("●"), "the magpie service serves this page:", bold.Render(link))
-		fmt.Println(muted.Render("  magpie daemon web off turns it off"))
+		fmt.Println(green.Render("●"), "the sparrow service serves this page:", bold.Render(link))
+		fmt.Println(muted.Render("  sparrow daemon web off turns it off"))
 		if open {
 			openInBrowser(link)
 		}
@@ -64,7 +64,7 @@ func webCmd(args []string) error {
 	// and sharing › Browser access): its own is the one to open
 	if a, k := gui.AppPage(); a != "" && samePort(a, addr) && answers(a) {
 		link := webLink(a, k)
-		fmt.Println(green.Render("●"), "the magpie app serves this page:", bold.Render(link))
+		fmt.Println(green.Render("●"), "the sparrow app serves this page:", bold.Render(link))
 		fmt.Println(muted.Render("  Settings › Network and sharing › Browser access turns it off"))
 		if open {
 			openInBrowser(link)
@@ -96,13 +96,13 @@ func webCmd(args []string) error {
 		// app): this page shows its settings and accounts, read from the
 		// same files, and takes the gateway up when that one stops
 		o := gateway.ServedBy()
-		who := "another magpie"
+		who := "another sparrow"
 		if o.Version != "" {
 			who += " (" + o.Version + ")"
 		}
 		fmt.Println(muted.Render("  the gateway on " + gateway.URL() + " is served by " + who + "; this page shows the same settings and accounts, and serves the gateway once that one stops"))
 		if st, err := daemon.Get(); err == nil && st.Running {
-			fmt.Println(muted.Render("  to have the service serve this page itself: magpie daemon web on"))
+			fmt.Println(muted.Render("  to have the service serve this page itself: sparrow daemon web on"))
 		}
 	}
 	printWeb(w)
@@ -135,7 +135,7 @@ func answers(addr string) bool {
 
 // printWeb prints where a started page is, and what its link carries.
 func printWeb(w *gui.Web) {
-	fmt.Println(green.Render("●"), "magpie web on", bold.Render(w.Link))
+	fmt.Println(green.Render("●"), "sparrow web on", bold.Render(w.Link))
 	if w.BoxLink != "" {
 		fmt.Println(muted.Render("  the LazyCat box's administrators, signed in to the box, open"), w.BoxLink, muted.Render("without the key"))
 	}
@@ -171,9 +171,9 @@ func printWeb(w *gui.Web) {
 // lanWarning is said wherever the page is served on the network.
 func lanWarning() string {
 	if gateway.TLSOn() {
-		return "anyone with the link can change magpie and see its keys"
+		return "anyone with the link can change sparrow and see its keys"
 	}
-	return "anyone with the link can change magpie and see its keys, and the network carries it unencrypted (--tls-cert and --tls-key serve it over https)"
+	return "anyone with the link can change sparrow and see its keys, and the network carries it unencrypted (--tls-cert and --tls-key serve it over https)"
 }
 
 // webLink is the link to a page served on addr with key, from this
@@ -227,10 +227,10 @@ func serveCmd(args []string) error {
 		case strings.HasPrefix(a, "--web="):
 			web = strings.TrimPrefix(a, "--web=")
 			if _, _, err := net.SplitHostPort(web); err != nil {
-				return fmt.Errorf("magpie serve: --web=%s isn't host:port", web)
+				return fmt.Errorf("sparrow serve: --web=%s isn't host:port", web)
 			}
 		default:
-			return fmt.Errorf("magpie serve: unknown %q · magpie serve [--web[=host:port]] [--tls-cert <file> --tls-key <file>]", a)
+			return fmt.Errorf("sparrow serve: unknown %q · sparrow serve [--web[=host:port]] [--tls-cert <file> --tls-key <file>]", a)
 		}
 	}
 	proc.UserPath() // as magpie web's (#3803)
@@ -249,14 +249,14 @@ func serveCmd(args []string) error {
 		w.Close()
 	})()
 	public := advertisedURL()
-	fmt.Println(green.Render("●"), "magpie gateway on", bold.Render(gateway.URL()))
+	fmt.Println(green.Render("●"), "sparrow gateway on", bold.Render(gateway.URL()))
 	fmt.Println(muted.Render("  OpenAI  "), public+"/v1/chat/completions", muted.Render("·"), public+"/v1/responses")
 	fmt.Println(muted.Render("  Anthropic"), public+"/v1/messages")
 	if l := tlsLine(); l != "" {
 		fmt.Println(l)
 	}
 	if !w.ServesGateway() {
-		fmt.Println(amber.Render("!"), "another magpie serves the gateway there: this one serves it once that one stops")
+		fmt.Println(amber.Render("!"), "another sparrow serves the gateway there: this one serves it once that one stops")
 	}
 	printWeb(w)
 	return w.Wait()

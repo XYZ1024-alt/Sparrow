@@ -44,7 +44,7 @@ func handleServedCheck(rw http.ResponseWriter, r *http.Request) {
 	}
 	gw := served.Load()
 	if gw == nil {
-		fail(rw, errors.New("Another magpie serves the gateway: check there"))
+		fail(rw, errors.New("Another sparrow serves the gateway: check there"))
 		return
 	}
 	writeJSON(rw, gw.CheckServed(r.Context(), in.Provider, in.Model, in.Effort, in.Accounts))

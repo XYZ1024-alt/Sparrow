@@ -16,134 +16,134 @@ import (
 // A model's name and reasoning levels, from the terminal: magpie model.
 
 const modelUsage = `usage:
-  magpie model name <provider/model>             the name the model goes by
-  magpie model name <provider/model> <name>      name it so everywhere: in magpie, in the gateway's
-                                                 model list, and in the lists magpie writes into the agents
-  magpie model name <provider/model> --reset     give it back its own name
-  magpie model efforts <provider/model>          the reasoning levels it offers, and those it has
-  magpie model efforts <provider/model> <l>,<l>  offer only these of them, e.g. low,medium,high
-  magpie model efforts <provider/model> --reset  offer every level it has again
-  magpie model efforts <provider/model> off      send it no reasoning field at all
-  magpie model price <provider/model>            what the model costs you, and what you said it costs
-  magpie model price <provider/model> <in>,<out>,<cache read>,<cache write>
-                                                 say what it costs, in USD per million tokens, all four parts as
-                                                 0.12,1.20,0.01,0.15; 0 is a model served for nothing, which is
-                                                 a price, not the absence of one; a fifth part is a 1-hour cache
-                                                 write's (not given: a Claude model's is 2× input, any other's the 4th)
-  magpie model price <provider/model> <in>,<out>,<cache read>,<cache write> --tier 272k <in>,<out>,<cr>,<cw>
-                                                 and what a request whose input, cached tokens included, is over
-                                                 272K costs, the whole request; --tier may be given again
-  magpie model price <provider/model> --reset    take your price off this model
-  magpie model price <model> <in>,<out>,<cache read>,<cache write>
-                                                 what the model costs from any provider you have not priced it
-                                                 for, kept as '*/<model>': for usage whose provider is gone, or
-                                                 a model models.dev doesn't price, e.g. gemini-3-pro-preview
-  magpie model price <model> like                the models a maker prices, the one it most likely is first
-  magpie model price <model> like <model>        count it at that model's price, for one a relay renamed
-                                                 (gemini-4-neon-cc-format like gemini-4-neon); --reset undoes it
-  magpie model prices                            the models you priced
-  magpie model context <provider/model>          how long a request it takes, and what you said it takes
-  magpie model context <provider/model> <n>      say how long, as 200000 or 1m; '<provider>/*' is every model
-  magpie model context <provider/model> --reset  take your limit off this model
-  magpie model output <provider/model>           the most a reply of it may hold, and what you said
-  magpie model output <provider/model> <n>       say the most, as 128000 or 128k; '<provider>/*' is every model
-  magpie model output <provider/model> --reset   take your limit off this model
-  magpie model spec <provider/model>             its context window, max output, vision and reasoning levels
-  magpie model spec <provider/model> [--context <n>] [--output <n>] [--vision on|off] [--reasoning <levels>]
-                                                 say any of them at once, e.g. --reasoning low-high; auto as a
-                                                 value goes back to the vendor's list (magpie model spec --help)
-  magpie model spec <provider/model> --reasoning-override <levels|auto>
-                                                 levels in place of the vendor's list; auto gives its list back
-  magpie model spec <provider/model> --reset     take every value you set off this model
-  magpie model specs                             the models you gave a spec
-  magpie model wire <provider/model>             the name the vendor is asked for, and the one you gave
-  magpie model wire <provider/model> <name>      ask for the model by this name, for a relay that serves it
-  magpie model wire '<provider>/*' <name>        ask for every model of that provider by this name; a * in
-                                                 it is the model, so vendor-c/* asks for model-3 as
-                                                 vendor-c/model-3. Quote it: a shell reads a bare * as a glob
-  magpie model wire <provider/model> --reset     ask for it by the name magpie knows it by again, under an
-                                                 id of its own for a provider that has since been deleted,
-                                                 and says when there was no name of its own to take away
-  magpie model wires                             the names your vendors are asked for models by
-  magpie model id <provider/model>               the id magpie lists the model by, and the provider's own
-  magpie model id <provider/model> <id>          list the model by this id at that provider, e.g.
-                                                 relay-a/deepseek-v4.1-flash-1017 deepseek-v4.1-flash: agents,
-                                                 /v1/models, routing groups, the groups magpie finds, gateway keys
-                                                 and Usage all use it, and relay-a is still asked for
-                                                 deepseek-v4.1-flash-1017. One id is one model of a provider: the
-                                                 latest model given an id has it, and a model of the provider's
-                                                 own with that id is not listed while another is. A provider of
-                                                 your own (a key) only
-  magpie model id <provider/model> --reset       list it by the provider's own id again
-  magpie model ids                               the models you list by an id of your own
-  magpie model api <provider/model>... <api>     ask the model(s) on one API of the provider's: chat,
-                                                 responses, anthropic, gemini, or auto (--reset) for the
-                                                 vendor's list and every URL it has (magpie model api --help)
-  magpie model tier <provider/model> [fast|ultrafast|usual]
-                                                 the speed it is sent at: Codex's Fast or Ultrafast, for every
-                                                 agent with no fast pick of its own (magpie model tier --help)
-  magpie model apis [<provider>]                 the models you set an API for, or each of a provider's
-  magpie model names                             the models you named or narrowed
-  magpie model alias <model> <name>              count the model's usage under another model id in Usage,
-                                                 Sessions and the usage summaries, e.g. deepseek-v4.1-flash
-                                                 deepseek-flash: two ids of one model are one row. Each call is
-                                                 still priced by the id it was made under. Requests, routing and
-                                                 the agents' model lists never change. Ids match as the routing
-                                                 groups match them: a vendor/ prefix, case, "_" or a snapshot
-                                                 date make no difference
-  magpie model alias <model>                     the name the model's usage is counted under
-  magpie model alias <model> --reset             count its usage under its own id again
-  magpie model aliases                           the models whose usage you count under another id
-  magpie model disable <model> [<model>...]      turn models off for every request through magpie: each an id
-                                                 (provider/model or a bare model id) or a glob, * any run of
-                                                 characters and ? one, as '*fable*'. A disabled model leaves
-                                                 every list and routing group, and the gateway refuses it on
-                                                 every route (403). Quote a glob: a shell reads a bare *
-  magpie model enable <model> [<model>...]       take them off the disabled list, as written there
-  magpie model disabled                          the disabled list, and the models each one turns off now
-  magpie model suffix [on|own|off|id|first]      whether the agents' lists name each model with its provider
-  magpie model suffix <agent> [<mode>|every]     one agent's own, or every agent's again
-                                                 (or "routing group") after it: on, as by default, "Sol · OpenAI";
-                                                 own, a name you gave a model just as you wrote it, "Opus 5.5",
-                                                 the others as on; off, "Sol" alone — but two a list would name
-                                                 the same keep it; id, each by the id it is asked for by,
-                                                 "openai/sol", a name you gave as you wrote it; first, the
-                                                 provider before the name, "OpenAI · Sol", so a picker sorting
-                                                 by name keeps each provider's together
-  magpie model compact [on|off|window|<size>]    whether Codex, Claude Code and Grok Build compact a long
-                                                 conversation at 272K: on, as by default, for a model of a
-                                                 longer window (in Claude Code, a Claude model runs to its
-                                                 own); off, at the model's whole window, 1M for a [1m] one;
-                                                 window, at the window each model's list gives by default; a
-                                                 size such as 500k compacts there instead. The app's Long
-                                                 conversations, in Codex's, Claude Code's and Grok Build's
-                                                 settings on the Agents page,
-                                                 is the same switch; a provider's own Compact at (its
-                                                 editor) comes before it
-  magpie model compact-pct <agent> [<percent>|default]
-                                                 where in its window one agent compacts, such as 65: Codex,
-                                                 Claude Code, Grok Build or Qwen Code (claude, codex, grok,
-                                                 qwen); the window is the one Long conversations gives it.
-                                                 default leaves the agent's own; a value you set in the
-                                                 agent's own config stays
-  magpie model context-cap [<size>|off|all|own]  the longest context window any model is told, such as 200k:
-                                                 agents' lists and /v1/models say no more for every model
-                                                 that has no window of its own (magpie model context); a
-                                                 shorter or unknown window stays as it is. off takes it away;
-                                                 all also holds a window you set for a model or its
-                                                 provider (the shorter is told), own leaves those alone
-  magpie model window <agent> [<model>=<size>…|off]
-                                                 the context window one agent is told for a model, apart from
-                                                 every other agent's (dsh compacts earlier than Codex at the
-                                                 same window): <model> is provider/model, group/<id>,
-                                                 provider/*, a bare model id or * (which only shortens);
-                                                 off takes them away. No pairs shows them
-  magpie model compact <agent> [every|off|window|<size>]
-                                                 codex, claude or grok's own Long conversations: every
-                                                 follows the one above; off runs to the whole window;
-                                                 window to each model's default one; a size compacts there
-  magpie model compact codex take-out            takes out of Codex's config.toml the compact limit or
-                                                 window it reads before Long conversations
+  sparrow model name <provider/model>             the name the model goes by
+  sparrow model name <provider/model> <name>      name it so everywhere: in sparrow, in the gateway's
+                                                  model list, and in the lists sparrow writes into the agents
+  sparrow model name <provider/model> --reset     give it back its own name
+  sparrow model efforts <provider/model>          the reasoning levels it offers, and those it has
+  sparrow model efforts <provider/model> <l>,<l>  offer only these of them, e.g. low,medium,high
+  sparrow model efforts <provider/model> --reset  offer every level it has again
+  sparrow model efforts <provider/model> off      send it no reasoning field at all
+  sparrow model price <provider/model>            what the model costs you, and what you said it costs
+  sparrow model price <provider/model> <in>,<out>,<cache read>,<cache write>
+                                                  say what it costs, in USD per million tokens, all four parts as
+                                                  0.12,1.20,0.01,0.15; 0 is a model served for nothing, which is
+                                                  a price, not the absence of one; a fifth part is a 1-hour cache
+                                                  write's (not given: a Claude model's is 2× input, any other's the 4th)
+  sparrow model price <provider/model> <in>,<out>,<cache read>,<cache write> --tier 272k <in>,<out>,<cr>,<cw>
+                                                  and what a request whose input, cached tokens included, is over
+                                                  272K costs, the whole request; --tier may be given again
+  sparrow model price <provider/model> --reset    take your price off this model
+  sparrow model price <model> <in>,<out>,<cache read>,<cache write>
+                                                  what the model costs from any provider you have not priced it
+                                                  for, kept as '*/<model>': for usage whose provider is gone, or
+                                                  a model models.dev doesn't price, e.g. gemini-3-pro-preview
+  sparrow model price <model> like                the models a maker prices, the one it most likely is first
+  sparrow model price <model> like <model>        count it at that model's price, for one a relay renamed
+                                                  (gemini-4-neon-cc-format like gemini-4-neon); --reset undoes it
+  sparrow model prices                            the models you priced
+  sparrow model context <provider/model>          how long a request it takes, and what you said it takes
+  sparrow model context <provider/model> <n>      say how long, as 200000 or 1m; '<provider>/*' is every model
+  sparrow model context <provider/model> --reset  take your limit off this model
+  sparrow model output <provider/model>           the most a reply of it may hold, and what you said
+  sparrow model output <provider/model> <n>       say the most, as 128000 or 128k; '<provider>/*' is every model
+  sparrow model output <provider/model> --reset   take your limit off this model
+  sparrow model spec <provider/model>             its context window, max output, vision and reasoning levels
+  sparrow model spec <provider/model> [--context <n>] [--output <n>] [--vision on|off] [--reasoning <levels>]
+                                                  say any of them at once, e.g. --reasoning low-high; auto as a
+                                                  value goes back to the vendor's list (sparrow model spec --help)
+  sparrow model spec <provider/model> --reasoning-override <levels|auto>
+                                                  levels in place of the vendor's list; auto gives its list back
+  sparrow model spec <provider/model> --reset     take every value you set off this model
+  sparrow model specs                             the models you gave a spec
+  sparrow model wire <provider/model>             the name the vendor is asked for, and the one you gave
+  sparrow model wire <provider/model> <name>      ask for the model by this name, for a relay that serves it
+  sparrow model wire '<provider>/*' <name>        ask for every model of that provider by this name; a * in
+                                                  it is the model, so vendor-c/* asks for model-3 as
+                                                  vendor-c/model-3. Quote it: a shell reads a bare * as a glob
+  sparrow model wire <provider/model> --reset     ask for it by the name sparrow knows it by again, under an
+                                                  id of its own for a provider that has since been deleted,
+                                                  and says when there was no name of its own to take away
+  sparrow model wires                             the names your vendors are asked for models by
+  sparrow model id <provider/model>               the id sparrow lists the model by, and the provider's own
+  sparrow model id <provider/model> <id>          list the model by this id at that provider, e.g.
+                                                  relay-a/deepseek-v4.1-flash-1017 deepseek-v4.1-flash: agents,
+                                                  /v1/models, routing groups, the groups sparrow finds, gateway keys
+                                                  and Usage all use it, and relay-a is still asked for
+                                                  deepseek-v4.1-flash-1017. One id is one model of a provider: the
+                                                  latest model given an id has it, and a model of the provider's
+                                                  own with that id is not listed while another is. A provider of
+                                                  your own (a key) only
+  sparrow model id <provider/model> --reset       list it by the provider's own id again
+  sparrow model ids                               the models you list by an id of your own
+  sparrow model api <provider/model>... <api>     ask the model(s) on one API of the provider's: chat,
+                                                  responses, anthropic, gemini, or auto (--reset) for the
+                                                  vendor's list and every URL it has (sparrow model api --help)
+  sparrow model tier <provider/model> [fast|ultrafast|usual]
+                                                  the speed it is sent at: Codex's Fast or Ultrafast, for every
+                                                  agent with no fast pick of its own (sparrow model tier --help)
+  sparrow model apis [<provider>]                 the models you set an API for, or each of a provider's
+  sparrow model names                             the models you named or narrowed
+  sparrow model alias <model> <name>              count the model's usage under another model id in Usage,
+                                                  Sessions and the usage summaries, e.g. deepseek-v4.1-flash
+                                                  deepseek-flash: two ids of one model are one row. Each call is
+                                                  still priced by the id it was made under. Requests, routing and
+                                                  the agents' model lists never change. Ids match as the routing
+                                                  groups match them: a vendor/ prefix, case, "_" or a snapshot
+                                                  date make no difference
+  sparrow model alias <model>                     the name the model's usage is counted under
+  sparrow model alias <model> --reset             count its usage under its own id again
+  sparrow model aliases                           the models whose usage you count under another id
+  sparrow model disable <model> [<model>...]      turn models off for every request through sparrow: each an id
+                                                  (provider/model or a bare model id) or a glob, * any run of
+                                                  characters and ? one, as '*fable*'. A disabled model leaves
+                                                  every list and routing group, and the gateway refuses it on
+                                                  every route (403). Quote a glob: a shell reads a bare *
+  sparrow model enable <model> [<model>...]       take them off the disabled list, as written there
+  sparrow model disabled                          the disabled list, and the models each one turns off now
+  sparrow model suffix [on|own|off|id|first]      whether the agents' lists name each model with its provider
+  sparrow model suffix <agent> [<mode>|every]     one agent's own, or every agent's again
+                                                  (or "routing group") after it: on, as by default, "Sol · OpenAI";
+                                                  own, a name you gave a model just as you wrote it, "Opus 5.5",
+                                                  the others as on; off, "Sol" alone — but two a list would name
+                                                  the same keep it; id, each by the id it is asked for by,
+                                                  "openai/sol", a name you gave as you wrote it; first, the
+                                                  provider before the name, "OpenAI · Sol", so a picker sorting
+                                                  by name keeps each provider's together
+  sparrow model compact [on|off|window|<size>]    whether Codex, Claude Code and Grok Build compact a long
+                                                  conversation at 272K: on, as by default, for a model of a
+                                                  longer window (in Claude Code, a Claude model runs to its
+                                                  own); off, at the model's whole window, 1M for a [1m] one;
+                                                  window, at the window each model's list gives by default; a
+                                                  size such as 500k compacts there instead. The app's Long
+                                                  conversations, in Codex's, Claude Code's and Grok Build's
+                                                  settings on the Agents page,
+                                                  is the same switch; a provider's own Compact at (its
+                                                  editor) comes before it
+  sparrow model compact-pct <agent> [<percent>|default]
+                                                  where in its window one agent compacts, such as 65: Codex,
+                                                  Claude Code, Grok Build or Qwen Code (claude, codex, grok,
+                                                  qwen); the window is the one Long conversations gives it.
+                                                  default leaves the agent's own; a value you set in the
+                                                  agent's own config stays
+  sparrow model context-cap [<size>|off|all|own]  the longest context window any model is told, such as 200k:
+                                                  agents' lists and /v1/models say no more for every model
+                                                  that has no window of its own (sparrow model context); a
+                                                  shorter or unknown window stays as it is. off takes it away;
+                                                  all also holds a window you set for a model or its
+                                                  provider (the shorter is told), own leaves those alone
+  sparrow model window <agent> [<model>=<size>…|off]
+                                                  the context window one agent is told for a model, apart from
+                                                  every other agent's (dsh compacts earlier than Codex at the
+                                                  same window): <model> is provider/model, group/<id>,
+                                                  provider/*, a bare model id or * (which only shortens);
+                                                  off takes them away. No pairs shows them
+  sparrow model compact <agent> [every|off|window|<size>]
+                                                  codex, claude or grok's own Long conversations: every
+                                                  follows the one above; off runs to the whole window;
+                                                  window to each model's default one; a size compacts there
+  sparrow model compact codex take-out            takes out of Codex's config.toml the compact limit or
+                                                  window it reads before Long conversations
 
   Each is looked for in this order: this model, then <provider id>/*, then the provider's own
   list, then models.dev. --reset removes only the first, and says so when a <provider id>/* value
@@ -156,10 +156,10 @@ const modelUsage = `usage:
   usage and session totals report, and nothing an agent can see, and it is saved without
   rewriting the model lists in the agents' own files.
 
-  e.g. magpie model name claude/claude-opus-5-5 "Opus 5.5"
-       magpie model efforts openai/gpt-6 low,medium,high
-       magpie model price relay-a/gpt-5.5 0.12,0.60,0.01,0.15
-       magpie model context relay-a/claude-opus-5-5 1m`
+  e.g. sparrow model name claude/claude-opus-5-5 "Opus 5.5"
+       sparrow model efforts openai/gpt-6 low,medium,high
+       sparrow model price relay-a/gpt-5.5 0.12,0.60,0.01,0.15
+       sparrow model context relay-a/claude-opus-5-5 1m`
 
 func modelCmd(args []string) error {
 	if len(args) == 0 {
@@ -246,7 +246,7 @@ func splitModelRef(s string) (string, string, error) {
 	ref := strings.TrimPrefix(strings.TrimSpace(s), "magpie/")
 	pid, model, ok := strings.Cut(ref, "/")
 	if !ok || model == "" {
-		return "", "", fmt.Errorf("name a model as provider/model, not %q (magpie models lists them)", s)
+		return "", "", fmt.Errorf("name a model as provider/model, not %q (sparrow models lists them)", s)
 	}
 	return pid, model, nil
 }
@@ -422,7 +422,7 @@ func modelEfforts(args []string) error {
 // had no way to tell magpie sends them all the same (@czhhcz on X).
 func borrowedLine(p *provider.Provider, model string) string {
 	return "  · " + cmp.Or(p.Name, p.ID) + "'s list names no reasoning levels for " + model +
-		": these are the model's own from models.dev, which magpie fits requests to · off sends it no reasoning field"
+		": these are the model's own from models.dev, which sparrow fits requests to · off sends it no reasoning field"
 }
 
 // modelPrice shows what a provider's model is counted at, or sets what the
@@ -466,9 +466,9 @@ func modelPrice(args []string) error {
 			// a call to it counts at no cost until one is given: say how
 			// (#2052)
 			fmt.Println(muted.Render(id), faint.Render("· no price is known for it"))
-			fmt.Println(faint.Render("  · magpie model price " + typedRef(id) +
+			fmt.Println(faint.Render("  · sparrow model price " + typedRef(id) +
 				" <in>,<out>,<cache read>,<cache write> sets it, in USD per 1M tokens"))
-			fmt.Println(faint.Render("  · magpie model price " + typedRef(provider.AnyPriceKey(model)) +
+			fmt.Println(faint.Render("  · sparrow model price " + typedRef(provider.AnyPriceKey(model)) +
 				" <in>,<out>,<cache read>,<cache write> sets it from every provider"))
 			return nil
 		}
@@ -480,10 +480,10 @@ func modelPrice(args []string) error {
 		case "model":
 			fmt.Println(faint.Render("  · what you said this model costs · --reset takes that away"))
 		case "provider":
-			fmt.Println(faint.Render("  · what you said every model of this provider costs · magpie model price " +
+			fmt.Println(faint.Render("  · what you said every model of this provider costs · sparrow model price " +
 				typedRef(p.ID+"/*") + " --reset takes that away"))
 		case "any":
-			fmt.Println(faint.Render("  · what you said this model costs from any provider · magpie model price " +
+			fmt.Println(faint.Render("  · what you said this model costs from any provider · sparrow model price " +
 				typedRef(provider.AnyPriceKey(model)) + " --reset takes that away"))
 		case "ignored":
 			fmt.Println(faint.Render("  · a price you gave is not usable and is ignored"))
@@ -496,11 +496,11 @@ func modelPrice(args []string) error {
 			if _, same := provider.SamePriceIn(&st, p.ID, model); same && !listed && (!made || said) {
 				from = "the maker's price of " + provider.SameAsIn(&st, p.ID, model) + " on models.dev, which you said it is the same as"
 			} else if p.RemotePriced(model) {
-				from = "what the other magpie counts it at"
+				from = "what the other sparrow counts it at"
 			} else if c := p.EndpointCatalog(); c != "" {
 				from = "what models.dev's " + c + " lists at its endpoint, else its maker's"
 			}
-			fmt.Println(faint.Render("  · " + from + " · magpie model price " +
+			fmt.Println(faint.Render("  · " + from + " · sparrow model price " +
 				typedRef(id) + " <in>,<out>,<cache read>,<cache write> to change it"))
 		}
 		return nil
@@ -638,10 +638,10 @@ func anyModelPrice(ref string, rest []string) error {
 			fmt.Println(faint.Render("  · the price of " + like + ", which you said it is counted at · --reset takes that away"))
 			return nil
 		}
-		fmt.Println(muted.Render(key), faint.Render("· no price of yours · magpie model price "+typedRef(key)+" <in>,<out>,<cache read>,<cache write>"))
+		fmt.Println(muted.Render(key), faint.Render("· no price of yours · sparrow model price "+typedRef(key)+" <in>,<out>,<cache read>,<cache write>"))
 		if m, ok := provider.LikelyPricedLike(model); ok {
 			if _, made := provider.MakerPrice(model); !made {
-				fmt.Println(faint.Render("  · magpie model price " + typedRef(model) + " like " + m.ID + " counts it at " + m.ID + "'s price, " + perMillion(*m.Price)))
+				fmt.Println(faint.Render("  · sparrow model price " + typedRef(model) + " like " + m.ID + " counts it at " + m.ID + "'s price, " + perMillion(*m.Price)))
 			}
 		}
 		return nil
@@ -722,7 +722,7 @@ func resetModelPrice(ref string) error {
 			dropped = true
 		}
 		if !dropped {
-			return fmt.Errorf("%s has no price of yours to reset — magpie model prices lists the ones you set", key)
+			return fmt.Errorf("%s has no price of yours to reset — sparrow model prices lists the ones you set", key)
 		}
 		fmt.Println(green.Render("✓"), key,
 			muted.Render("no longer has a price of yours; it is costed at what its provider lists, or its maker's on models.dev"))
@@ -730,10 +730,10 @@ func resetModelPrice(ref string) error {
 	}
 	if !dropped {
 		if _, wide := statedPrice(s.ModelPrices, wid+"/*"); wide {
-			return fmt.Errorf("%s has no price of its own; what it costs is what you set for every model of this provider, %s/*, which magpie model price %s --reset takes away",
+			return fmt.Errorf("%s has no price of its own; what it costs is what you set for every model of this provider, %s/*, which sparrow model price %s --reset takes away",
 				key, wid, typedRef(wid+"/*"))
 		}
-		return fmt.Errorf("%s has no price of its own to reset — magpie model prices lists the ones you set", key)
+		return fmt.Errorf("%s has no price of its own to reset — sparrow model prices lists the ones you set", key)
 	}
 	if !there {
 		fmt.Println(green.Render("✓"), key,
@@ -799,7 +799,7 @@ func modelPrices() error {
 	prices := settings.Load().ModelPrices
 	if len(prices) == 0 {
 		fmt.Println(muted.Render("no model is priced by you yet"))
-		fmt.Println(faint.Render("magpie model price <provider/model> <in>,<out>,<cache read>,<cache write>"))
+		fmt.Println(faint.Render("sparrow model price <provider/model> <in>,<out>,<cache read>,<cache write>"))
 		return nil
 	}
 	for _, id := range slices.Sorted(maps.Keys(prices)) {
@@ -825,15 +825,15 @@ func modelSuffix(args []string) error {
 	if len(args) == 0 {
 		switch provider.SuffixMode() {
 		case provider.SuffixOff:
-			fmt.Println("off", muted.Render("· agents' lists name a model alone, \"Sol\" · magpie model suffix on|own|id|first"))
+			fmt.Println("off", muted.Render("· agents' lists name a model alone, \"Sol\" · sparrow model suffix on|own|id|first"))
 		case provider.SuffixOwn:
-			fmt.Println("own", muted.Render("· a name you gave a model just as you wrote it, \"Opus 5.5\"; the others \"Sol · OpenAI\" · magpie model suffix on|off|id|first"))
+			fmt.Println("own", muted.Render("· a name you gave a model just as you wrote it, \"Opus 5.5\"; the others \"Sol · OpenAI\" · sparrow model suffix on|off|id|first"))
 		case provider.SuffixID:
-			fmt.Println("id", muted.Render("· agents' lists name a model by its id, \"openai/sol\"; a name you gave as you wrote it · magpie model suffix on|own|off|first"))
+			fmt.Println("id", muted.Render("· agents' lists name a model by its id, \"openai/sol\"; a name you gave as you wrote it · sparrow model suffix on|own|off|first"))
 		case provider.SuffixFirst:
-			fmt.Println("first", muted.Render("· agents' lists name a model after its provider, \"OpenAI · Sol\" · magpie model suffix on|own|off|id"))
+			fmt.Println("first", muted.Render("· agents' lists name a model after its provider, \"OpenAI · Sol\" · sparrow model suffix on|own|off|id"))
 		default:
-			fmt.Println("on", muted.Render("· agents' lists name a model with its provider, \"Sol · OpenAI\" · magpie model suffix own|off|id|first"))
+			fmt.Println("on", muted.Render("· agents' lists name a model with its provider, \"Sol · OpenAI\" · sparrow model suffix own|off|id|first"))
 		}
 		return nil
 	}
@@ -849,7 +849,7 @@ func modelSuffix(args []string) error {
 	case "first":
 		mode = provider.SuffixFirst
 	default:
-		return fmt.Errorf("magpie model suffix on|own|off|id|first, not %q", args[0])
+		return fmt.Errorf("sparrow model suffix on|own|off|id|first, not %q", args[0])
 	}
 	if err := provider.SetSuffixMode(mode); err != nil {
 		return err
@@ -869,7 +869,6 @@ func modelSuffix(args []string) error {
 	return nil
 }
 
-
 // modelCompact says whether long conversations are compacted at the
 // working window (settings.WorkingWindow) or the size the user gave, or
 // sets it: off is the app's Full window, every model run to its whole
@@ -881,11 +880,11 @@ func modelCompact(args []string) error {
 	}
 	if len(args) == 0 {
 		if s := settings.Load(); s.FullContext && s.DefaultWindow {
-			fmt.Println("window", muted.Render("· Codex, Claude Code and Grok Build are told each model's default window · magpie model compact on|off"))
+			fmt.Println("window", muted.Render("· Codex, Claude Code and Grok Build are told each model's default window · sparrow model compact on|off"))
 		} else if s.FullContext {
-			fmt.Println("off", muted.Render("· Codex, Claude Code and Grok Build run a conversation to the model's whole window · magpie model compact on"))
+			fmt.Println("off", muted.Render("· Codex, Claude Code and Grok Build run a conversation to the model's whole window · sparrow model compact on"))
 		} else {
-			fmt.Println("on", muted.Render(fmt.Sprintf("· Codex, Claude Code and Grok Build compact at %dK on a longer window; in Claude Code a Claude model runs to its own · magpie model compact off", s.Compact()/1000)))
+			fmt.Println("on", muted.Render(fmt.Sprintf("· Codex, Claude Code and Grok Build compact at %dK on a longer window; in Claude Code a Claude model runs to its own · sparrow model compact off", s.Compact()/1000)))
 		}
 		ownCompacts()
 		return nil
@@ -905,7 +904,7 @@ func modelCompact(args []string) error {
 	default:
 		n, err := provider.ParseTokens(args[0])
 		if err != nil || n <= 0 {
-			return fmt.Errorf("magpie model compact on|off|window|<size such as 500k>, not %q", args[0])
+			return fmt.Errorf("sparrow model compact on|off|window|<size such as 500k>, not %q", args[0])
 		}
 		if err := provider.SetCompactAt(n); err != nil {
 			return err
@@ -934,7 +933,7 @@ func ownCompacts() {
 	s := settings.Load()
 	for _, agent := range settings.CompactAgents {
 		if _, own := s.AgentCompacts[agent]; own {
-			fmt.Println(" ", agent, "has its own:", compactWords(s.ForAgent(agent)), muted.Render("· magpie model compact "+agent+" every follows this one"))
+			fmt.Println(" ", agent, "has its own:", compactWords(s.ForAgent(agent)), muted.Render("· sparrow model compact "+agent+" every follows this one"))
 		}
 	}
 }
@@ -944,9 +943,9 @@ func ownCompacts() {
 func modelContextCap(args []string) error {
 	if len(args) == 0 {
 		if n := settings.Shared().ContextCap; n > 0 {
-			fmt.Println(bold.Render(tokenCount(n)), muted.Render(map[bool]string{true: "· no model is told a longer window, one you set for it or its provider included · magpie model context-cap own", false: "· no model is told a longer window, unless you set one for it or its provider · magpie model context-cap all"}[settings.Shared().ContextCapAll]), muted.Render("· magpie model context-cap off"))
+			fmt.Println(bold.Render(tokenCount(n)), muted.Render(map[bool]string{true: "· no model is told a longer window, one you set for it or its provider included · sparrow model context-cap own", false: "· no model is told a longer window, unless you set one for it or its provider · sparrow model context-cap all"}[settings.Shared().ContextCapAll]), muted.Render("· sparrow model context-cap off"))
 		} else {
-			fmt.Println("off", muted.Render("· every model takes its own window · magpie model context-cap <size>"))
+			fmt.Println("off", muted.Render("· every model takes its own window · sparrow model context-cap <size>"))
 		}
 		return nil
 	}
@@ -970,7 +969,7 @@ func modelContextCap(args []string) error {
 	default:
 		var err error
 		if n, err = provider.ParseTokens(v); err != nil || n <= 0 {
-			return fmt.Errorf("magpie model context-cap <size such as 200k>|off, not %q", args[0])
+			return fmt.Errorf("sparrow model context-cap <size such as 200k>|off, not %q", args[0])
 		}
 	}
 	if err := provider.SetContextCap(n); err != nil {
@@ -993,15 +992,15 @@ func agentCompact(agent string, args []string) error {
 		own, has := s.AgentCompacts[agent]
 		switch a := s.ForAgent(agent); {
 		case !has && agent == "grok" && s.GrokOwnCompact():
-			fmt.Println("every", muted.Render(fmt.Sprintf("· %s, as every agent's is magpie's default · magpie model compact %s <size>|off", grokOwnWords, agent)))
+			fmt.Println("every", muted.Render(fmt.Sprintf("· %s, as every agent's is sparrow's default · sparrow model compact %s <size>|off", grokOwnWords, agent)))
 		case !has:
-			fmt.Println("every", muted.Render(fmt.Sprintf("· %s follows every agent's (%s) · magpie model compact %s <size>|off", agent, compactWords(a), agent)))
+			fmt.Println("every", muted.Render(fmt.Sprintf("· %s follows every agent's (%s) · sparrow model compact %s <size>|off", agent, compactWords(a), agent)))
 		case own.Full && own.Default:
-			fmt.Println("window", muted.Render(fmt.Sprintf("· %s is told each model's default window · magpie model compact %s every", agent, agent)))
+			fmt.Println("window", muted.Render(fmt.Sprintf("· %s is told each model's default window · sparrow model compact %s every", agent, agent)))
 		case own.Full:
-			fmt.Println("off", muted.Render(fmt.Sprintf("· %s runs a conversation to the model's whole window · magpie model compact %s every", agent, agent)))
+			fmt.Println("off", muted.Render(fmt.Sprintf("· %s runs a conversation to the model's whole window · sparrow model compact %s every", agent, agent)))
 		default:
-			fmt.Println(fmt.Sprintf("%dK", a.Compact()/1000), muted.Render(fmt.Sprintf("· %s's own · magpie model compact %s every", agent, agent)))
+			fmt.Println(fmt.Sprintf("%dK", a.Compact()/1000), muted.Render(fmt.Sprintf("· %s's own · sparrow model compact %s every", agent, agent)))
 		}
 		return nil
 	}
@@ -1015,7 +1014,7 @@ func agentCompact(agent string, args []string) error {
 	default:
 		n, err := provider.ParseTokens(args[0])
 		if err != nil || n <= 0 {
-			return fmt.Errorf("magpie model compact %s every|off|window|<size such as 500k>, not %q", agent, args[0])
+			return fmt.Errorf("sparrow model compact %s every|off|window|<size such as 500k>, not %q", agent, args[0])
 		}
 		c = &settings.AgentCompact{At: n}
 	}
@@ -1033,16 +1032,16 @@ func agentCompact(agent string, args []string) error {
 // modelCompactPct says or sets where in its window an agent compacts
 // (settings.AgentCompactPcts), a percent; default leaves the agent's own.
 func modelCompactPct(args []string) error {
-	usage := "magpie model compact-pct " + strings.Join(settings.CompactPctAgents, "|") + " [<1 to 99>|default]"
+	usage := "sparrow model compact-pct " + strings.Join(settings.CompactPctAgents, "|") + " [<1 to 99>|default]"
 	if len(args) == 0 || !slices.Contains(settings.CompactPctAgents, args[0]) {
 		return fmt.Errorf("%s", usage)
 	}
 	agent := args[0]
 	if len(args) == 1 {
 		if p := settings.Load().CompactPercent(agent); p > 0 {
-			fmt.Println(fmt.Sprintf("%d%%", p), muted.Render(fmt.Sprintf("· %s compacts at %d%% of its window · magpie model compact-pct %s default", agent, p, agent)))
+			fmt.Println(fmt.Sprintf("%d%%", p), muted.Render(fmt.Sprintf("· %s compacts at %d%% of its window · sparrow model compact-pct %s default", agent, p, agent)))
 		} else {
-			fmt.Println("default", muted.Render(fmt.Sprintf("· %s compacts where it does itself · magpie model compact-pct %s <percent>", agent, agent)))
+			fmt.Println("default", muted.Render(fmt.Sprintf("· %s compacts where it does itself · sparrow model compact-pct %s <percent>", agent, agent)))
 		}
 		return nil
 	}
@@ -1076,13 +1075,13 @@ const grokOwnWords = "Grok Build compacts at its own threshold (85% of the model
 // takes them away.
 func modelAgentWindow(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("magpie model window <agent> [<model>=<size>…|off]")
+		return fmt.Errorf("sparrow model window <agent> [<model>=<size>…|off]")
 	}
 	id := strings.ToLower(strings.TrimSpace(args[0]))
 	if len(args) == 1 {
 		cur := provider.AgentContexts(id)
 		if len(cur) == 0 {
-			fmt.Println(muted.Render(fmt.Sprintf("%s is told each model's own window · magpie model window %s <model>=<size>", id, id)))
+			fmt.Println(muted.Render(fmt.Sprintf("%s is told each model's own window · sparrow model window %s <model>=<size>", id, id)))
 			return nil
 		}
 		for _, k := range slices.Sorted(maps.Keys(cur)) {
@@ -1098,7 +1097,7 @@ func modelAgentWindow(args []string) error {
 			k, v, ok := strings.Cut(w, "=")
 			n, perr := provider.ParseTokens(v)
 			if !ok || perr != nil || n <= 0 {
-				return fmt.Errorf("magpie model window %s <model>=<size such as 500k>|off, not %q", id, w)
+				return fmt.Errorf("sparrow model window %s <model>=<size such as 500k>|off, not %q", id, w)
 			}
 			cs[k] = n
 		}
@@ -1136,7 +1135,7 @@ func modelNames() error {
 	}
 	slices.Sort(keys)
 	if len(keys) == 0 {
-		fmt.Println(muted.Render("no model is named or narrowed yet · magpie model name <provider/model> <name>"))
+		fmt.Println(muted.Render("no model is named or narrowed yet · sparrow model name <provider/model> <name>"))
 		return nil
 	}
 	w := 0
@@ -1197,7 +1196,7 @@ func modelWires() error {
 		}
 	}
 	if len(rows) == 0 {
-		fmt.Println(muted.Render("no vendor is asked for a model by another name yet · magpie model wire <provider/model> <name>"))
+		fmt.Println(muted.Render("no vendor is asked for a model by another name yet · sparrow model wire <provider/model> <name>"))
 		return nil
 	}
 	for _, r := range rows {
@@ -1277,7 +1276,7 @@ func modelUsageAliases() error {
 		}
 	}
 	if len(rows) == 0 {
-		fmt.Println(muted.Render("no model is counted under another id yet · magpie model alias <model> <name>"))
+		fmt.Println(muted.Render("no model is counted under another id yet · sparrow model alias <model> <name>"))
 		return nil
 	}
 	for _, r := range rows {
@@ -1305,7 +1304,7 @@ func modelContext(args []string) error {
 			if n > 0 {
 				fmt.Println(faint.Render("  · what you said every model of this provider takes, unless that model has a window of its own"))
 			} else {
-				fmt.Println(faint.Render("  · what the vendor's list and models.dev say · magpie model context " + typedRef(id) + " <tokens> to say one for all of them"))
+				fmt.Println(faint.Render("  · what the vendor's list and models.dev say · sparrow model context " + typedRef(id) + " <tokens> to say one for all of them"))
 			}
 			return nil
 		}
@@ -1326,7 +1325,7 @@ func modelContext(args []string) error {
 		case p.Contexts["*"] > 0:
 			fmt.Println(faint.Render("  · what you set for every model of this provider"))
 		default:
-			fmt.Println(faint.Render("  · what the vendor's list and models.dev say · magpie model context " + typedRef(id) + " <tokens> to change it"))
+			fmt.Println(faint.Render("  · what the vendor's list and models.dev say · sparrow model context " + typedRef(id) + " <tokens> to change it"))
 		}
 		return nil
 	}
@@ -1345,11 +1344,11 @@ func modelContext(args []string) error {
 					id, p.ID+"/*", resetCommand("context", p.ID+"/*"))
 			}
 			if _, served := provider.ServedEntryOf(id); served {
-				return fmt.Errorf("%s has no window of its own to reset — magpie model context %s says what it takes now", id, typedRef(id))
+				return fmt.Errorf("%s has no window of its own to reset — sparrow model context %s says what it takes now", id, typedRef(id))
 			}
 			return fmt.Errorf("%s has no window of its own to reset", id)
 		}
-		fmt.Println(green.Render("✓"), id, muted.Render("has no window of your own · magpie model context "+typedRef(id)+" says what it takes now"))
+		fmt.Println(green.Render("✓"), id, muted.Render("has no window of your own · sparrow model context "+typedRef(id)+" says what it takes now"))
 		return nil
 	}
 	n, err := parseTokens(rest[0])
@@ -1393,7 +1392,7 @@ func modelOutput(args []string) error {
 					key, wid+"/*", resetCommand("output", wid+"/*"))
 			}
 			if _, served := provider.ServedEntryOf(key); served {
-				return fmt.Errorf("%s has no reply limit of its own to reset — magpie model output %s says what it answers with now", key, typedRef(key))
+				return fmt.Errorf("%s has no reply limit of its own to reset — sparrow model output %s says what it answers with now", key, typedRef(key))
 			}
 			return fmt.Errorf("%s has no reply limit of its own to reset", key)
 		}
@@ -1404,7 +1403,7 @@ func modelOutput(args []string) error {
 		// provider's model instead of the one taken off here
 		line := "has no reply limit of your own"
 		if clearedEntryIs(key) {
-			line += " · magpie model output " + typedRef(key) + " says what it answers with now"
+			line += " · sparrow model output " + typedRef(key) + " says what it answers with now"
 		}
 		fmt.Println(green.Render("✓"), key, muted.Render(line))
 		return nil
@@ -1424,7 +1423,7 @@ func modelOutput(args []string) error {
 			if n > 0 {
 				fmt.Println(faint.Render("  · what you said every model of this provider answers with, unless that model has a limit of its own"))
 			} else {
-				fmt.Println(faint.Render("  · what the vendor's list and models.dev say · magpie model output " + typedRef(id) + " <tokens> to say one for all of them"))
+				fmt.Println(faint.Render("  · what the vendor's list and models.dev say · sparrow model output " + typedRef(id) + " <tokens> to say one for all of them"))
 			}
 			return nil
 		}
@@ -1451,7 +1450,7 @@ func modelOutput(args []string) error {
 		case s.ModelOutputs[p.ID+"/*"] > 0:
 			fmt.Println(faint.Render("  · what you set for every model of this provider"))
 		default:
-			fmt.Println(faint.Render("  · what the vendor's list and models.dev say · magpie model output " + typedRef(id) + " <tokens> to change it"))
+			fmt.Println(faint.Render("  · what the vendor's list and models.dev say · sparrow model output " + typedRef(id) + " <tokens> to change it"))
 		}
 		return nil
 	}
@@ -1484,7 +1483,7 @@ func typedRef(ref string) string {
 
 // resetCommand is the command that takes a limit off, over the ref as typed.
 func resetCommand(verb, ref string) string {
-	return fmt.Sprintf("magpie model %s %s --reset", verb, typedRef(ref))
+	return fmt.Sprintf("sparrow model %s %s --reset", verb, typedRef(ref))
 }
 
 // resetTakesOff is what the command taking a limit off would take off. The
@@ -1557,7 +1556,7 @@ func modelWire(args []string) error {
 			}
 			if dropped {
 				fmt.Println(green.Render("✓"), pid+"/"+model,
-					muted.Render("no longer has a name of its own; a provider taking that id later is asked for it by the name magpie knows it by"))
+					muted.Render("no longer has a name of its own; a provider taking that id later is asked for it by the name sparrow knows it by"))
 				return nil
 			}
 			// no name is kept under that key, so the id is a mistyped one
@@ -1583,12 +1582,12 @@ func modelWire(args []string) error {
 		fmt.Println(bold.Render(asked), muted.Render("· what "+p.Name+" is asked for, for "+shown))
 		switch {
 		case asked == model:
-			fmt.Println(faint.Render("  · the same name magpie knows it by · magpie model wire " + shown + " <name> to change it"))
+			fmt.Println(faint.Render("  · the same name sparrow knows it by · sparrow model wire " + shown + " <name> to change it"))
 		case model == "*":
 			fmt.Println(faint.Render("  · " + exampleOf(p, asked)))
-			fmt.Println(faint.Render("  · --reset takes it away · magpie model wire " + p.ID + "/<model> <name> gives a single model one of its own"))
+			fmt.Println(faint.Render("  · --reset takes it away · sparrow model wire " + p.ID + "/<model> <name> gives a single model one of its own"))
 		case own:
-			fmt.Println(faint.Render("  · magpie and the agents still know it as " + model + " · --reset asks for that again"))
+			fmt.Println(faint.Render("  · sparrow and the agents still know it as " + model + " · --reset asks for that again"))
 		case one:
 			fmt.Println(faint.Render("  · from the name given for every model of " + p.Name + " (" + every + " " + names["*"] + ")" +
 				" · --reset on it leaves that one in force"))
@@ -1640,7 +1639,7 @@ func modelWire(args []string) error {
 		return nil
 	}
 	fmt.Println(green.Render("✓"), shown, muted.Render("is asked for as"), bold.Render(now),
-		faint.Render("· magpie and the agents still know it as "+model))
+		faint.Render("· sparrow and the agents still know it as "+model))
 	return nil
 }
 
@@ -1669,11 +1668,11 @@ func resetWireName(p provider.Provider, model, id, shown string) error {
 			// provider has nothing like is never asked for by any name,
 			// so naming the one in force would claim a request magpie
 			// does not make
-			return fmt.Errorf("%s is not a model of %s magpie knows of, so there is nothing to take away and none in force: a name is only kept for a model the provider serves, and this one is asked for by no name", id, p.Name)
+			return fmt.Errorf("%s is not a model of %s sparrow knows of, so there is nothing to take away and none in force: a name is only kept for a model the provider serves, and this one is asked for by no name", id, p.Name)
 		}
 		every := "'" + p.ID + "/*'"
 		if provider.HasUpstreamName(p.ID + "/*") {
-			return fmt.Errorf("%s has no name of its own; what it is asked for is %s, the name given for every model of %s, which magpie model wire %s --reset takes away",
+			return fmt.Errorf("%s has no name of its own; what it is asked for is %s, the name given for every model of %s, which sparrow model wire %s --reset takes away",
 				id, now, p.Name, every)
 		}
 		if model == "*" {
@@ -1685,7 +1684,7 @@ func resetWireName(p provider.Provider, model, id, shown string) error {
 			if kept := ownKeptSaid(&p); kept != "" {
 				return fmt.Errorf("%s has no name of its own to reset, so there was nothing to take away: %s", id, kept)
 			}
-			return fmt.Errorf("%s has no name of its own to reset, so there was nothing to take away: every model of %s is already asked for by the name magpie knows it by", id, p.Name)
+			return fmt.Errorf("%s has no name of its own to reset, so there was nothing to take away: every model of %s is already asked for by the name sparrow knows it by", id, p.Name)
 		}
 		return fmt.Errorf("%s has no name of its own to reset, so there was nothing to take away: it is already asked for as %s", id, now)
 	}
@@ -1704,7 +1703,7 @@ func resetWireName(p provider.Provider, model, id, shown string) error {
 			fmt.Println(green.Render("✓"), shown, muted.Render("has no name of its own again ·"), kept)
 			return nil
 		}
-		fmt.Println(green.Render("✓"), shown, muted.Render("· every model of "+p.Name+" is asked for by the name magpie knows it by again"))
+		fmt.Println(green.Render("✓"), shown, muted.Render("· every model of "+p.Name+" is asked for by the name sparrow knows it by again"))
 		return nil
 	}
 	fmt.Println(green.Render("✓"), shown, muted.Render("is asked for as"), bold.Render(model), muted.Render("again"))
@@ -1794,7 +1793,7 @@ func exampleOf(p *provider.Provider, name string) string {
 	if !strings.Contains(name, "*") {
 		return p.Name + " is asked for every one of its models as " + name
 	}
-	const star = " · * is the model magpie knows each of them by"
+	const star = " · * is the model sparrow knows each of them by"
 	names := p.UpstreamNames()
 	model := ""
 	for _, m := range p.Exposed() {
@@ -1812,7 +1811,7 @@ func exampleOf(p *provider.Provider, name string) string {
 // modelDisable adds models, by id or glob, to the disabled list (#1867).
 func modelDisable(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("name the models to disable, by id or glob: magpie model disable '*fable*'")
+		return fmt.Errorf("name the models to disable, by id or glob: sparrow model disable '*fable*'")
 	}
 	if err := provider.DisableModels(args...); err != nil {
 		return err
@@ -1822,20 +1821,20 @@ func modelDisable(args []string) error {
 			continue
 		}
 		hits := provider.DisabledHits(pat)
-		note := "· no model magpie serves matches it now; one that does later is disabled too"
+		note := "· no model sparrow serves matches it now; one that does later is disabled too"
 		if len(hits) > 0 {
 			note = "· " + strings.Join(hits, ", ")
 		}
 		fmt.Println(green.Render("✓"), bold.Render(pat), muted.Render("is disabled "+note))
 	}
-	fmt.Println(muted.Render("  only requests through magpie are refused; magpie model enable <model> takes it back"))
+	fmt.Println(muted.Render("  only requests through sparrow are refused; sparrow model enable <model> takes it back"))
 	return nil
 }
 
 // modelEnable takes models off the disabled list.
 func modelEnable(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("name the models to enable, as magpie model disabled lists them")
+		return fmt.Errorf("name the models to enable, as sparrow model disabled lists them")
 	}
 	missing, err := provider.EnableModels(args...)
 	if err != nil {
@@ -1846,7 +1845,7 @@ func modelEnable(args []string) error {
 			continue
 		}
 		if slices.Contains(missing, pat) {
-			fmt.Println(muted.Render("· " + pat + " was not on the disabled list (magpie model disabled lists it)"))
+			fmt.Println(muted.Render("· " + pat + " was not on the disabled list (sparrow model disabled lists it)"))
 			continue
 		}
 		fmt.Println(green.Render("✓"), bold.Render(pat), muted.Render("is enabled again"))
@@ -1858,12 +1857,12 @@ func modelEnable(args []string) error {
 func modelDisabled() error {
 	list := provider.DisabledModels()
 	if len(list) == 0 {
-		fmt.Println(muted.Render("no model is disabled · magpie model disable <model> turns one off"))
+		fmt.Println(muted.Render("no model is disabled · sparrow model disable <model> turns one off"))
 		return nil
 	}
 	for _, pat := range list {
 		hits := provider.DisabledHits(pat)
-		note := "matches no model magpie serves now"
+		note := "matches no model sparrow serves now"
 		if len(hits) > 0 {
 			note = strings.Join(hits, ", ")
 		}

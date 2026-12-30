@@ -23,7 +23,7 @@ func TestFailSaysAProxyPageByItsTitle(t *testing.T) {
 		t.Fatal(err)
 	}
 	what := "remote magpie answered 524: magpie.example.com | 524: A timeout occurred"
-	if got["what"] != what || got["said"] != "A proxy in front of magpie answered, not magpie ({what})" {
+	if got["what"] != what || got["said"] != "A proxy in front of sparrow answered, not sparrow ({what})" {
 		t.Fatalf("got %v", got)
 	}
 	if strings.Contains(got["error"], "<") {

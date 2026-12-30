@@ -139,15 +139,15 @@ type ShareError struct {
 func (e *ShareError) Error() string {
 	switch e.Why {
 	case "newer":
-		return fmt.Sprintf("this group was shared from a newer magpie (format %d): update magpie to import it", e.Format)
+		return fmt.Sprintf("this group was shared from a newer sparrow (format %d): update sparrow to import it", e.Format)
 	case "no_format":
 		return "this shared group says no format it is in: copy it again with Copy as text"
 	case "unreadable":
 		return fmt.Sprintf("this shared group can't be read: %v", e.Err)
 	case "none_here":
-		return "none of the group's models is in your magpie: " + strings.Join(e.Models, ", ")
+		return "none of the group's models is in your sparrow: " + strings.Join(e.Models, ", ")
 	}
-	return "this is not a routing group shared from magpie: paste its usemagpie.ai/g/ link, or the text from Copy as text in a group's menu"
+	return "this is not a routing group shared from sparrow: paste the text from Copy as text in a group's menu"
 }
 
 func (e *ShareError) Unwrap() error { return e.Err }

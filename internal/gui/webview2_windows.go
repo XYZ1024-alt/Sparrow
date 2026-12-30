@@ -11,10 +11,10 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 	"github.com/XYZ1024-alt/Sparrow/internal/update"
+	"github.com/wailsapp/wails/v3/pkg/application"
 	"golang.org/x/sys/windows"
 )
 
@@ -28,11 +28,11 @@ func webView2Check(app *application.App) bool {
 	if !webView2Missing(app.Env.Info().PlatformInfo) {
 		return true
 	}
-	log.Printf("magpie: no Microsoft Edge WebView2 Runtime, which magpie's windows need; install it from %s, or use magpie web / magpie tui", webView2Page)
+	log.Printf("sparrow: no Microsoft Edge WebView2 Runtime, which sparrow's windows need; install it from %s, or use sparrow web / sparrow tui", webView2Page)
 	title, body := webView2Notice(trayLang(settings.Shared().Lang, systemLang))
 	if webView2Box(title, body) == idYes {
 		if err := windows.ShellExecute(0, windows.StringToUTF16Ptr("open"), windows.StringToUTF16Ptr(webView2Page), nil, nil, windows.SW_SHOWNORMAL); err != nil {
-			log.Println("magpie: opening the WebView2 page:", err)
+			log.Println("sparrow: opening the WebView2 page:", err)
 		}
 	}
 	return false
@@ -86,7 +86,7 @@ func webView2Free(dir string) bool {
 func webView2Prepare() {
 	try := webView2Try(os.Getenv(webView2TryEnv))
 	if try > 0 {
-		log.Printf("magpie: WebView2 start %d of %d, after a failure", try+1, webView2Tries)
+		log.Printf("sparrow: WebView2 start %d of %d, after a failure", try+1, webView2Tries)
 		time.Sleep(webView2Backoff(try))
 	}
 	webView2Ready(webView2Dir(), instanceID(), 30*time.Second)
@@ -104,9 +104,9 @@ func webView2Ready(dir, id string, max time.Duration) {
 	}
 	start := time.Now()
 	if !awaitWebView2Folder(func() bool { return webView2Free(dir) }, max, 250*time.Millisecond, time.Sleep) {
-		log.Printf("magpie: WebView2 folder %s is still held by another process after %s; going on", dir, max)
+		log.Printf("sparrow: WebView2 folder %s is still held by another process after %s; going on", dir, max)
 	} else if d := time.Since(start); d > time.Second {
-		log.Printf("magpie: waited %s for WebView2 folder %s to be free", d.Round(100*time.Millisecond), dir)
+		log.Printf("sparrow: waited %s for WebView2 folder %s to be free", d.Round(100*time.Millisecond), dir)
 	}
 }
 
@@ -135,15 +135,15 @@ func webView2Failed(app *application.App, err error) {
 	if app != nil {
 		ver = fmt.Sprint(app.Env.Info().PlatformInfo["WebView2"])
 	}
-	log.Printf("magpie: %v (WebView2 runtime %q, profile folder %s, held by another process: %t)", err, ver, dir, !webView2Free(dir))
+	log.Printf("sparrow: %v (WebView2 runtime %q, profile folder %s, held by another process: %t)", err, ver, dir, !webView2Free(dir))
 	if !webView2Failure(err) {
 		return
 	}
 	try := webView2Try(os.Getenv(webView2TryEnv)) + 1
 	if try < webView2Tries {
-		log.Printf("magpie: starting again (start %d of %d)", try+1, webView2Tries)
+		log.Printf("sparrow: starting again (start %d of %d)", try+1, webView2Tries)
 		if rerr := update.Respawn(fmt.Sprintf("%s=%d", webView2TryEnv, try)); rerr != nil {
-			log.Println("magpie: starting again:", rerr)
+			log.Println("sparrow: starting again:", rerr)
 		} else {
 			return
 		}

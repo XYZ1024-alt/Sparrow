@@ -19,7 +19,7 @@ func TestProviderUserAgentPair(t *testing.T) {
 	if err := applyPairs(&p, []string{"user-agent=agent"}); err != nil || p.MagpieUserAgent || !p.PassesUserAgent() {
 		t.Fatalf("agent: %v %v", p.MagpieUserAgent, err)
 	}
-	if err := applyPairs(&p, []string{"user-agent=claude"}); err == nil || !strings.Contains(err.Error(), "agent|magpie") {
+	if err := applyPairs(&p, []string{"user-agent=claude"}); err == nil || !strings.Contains(err.Error(), "agent|sparrow") {
 		t.Fatalf("a made-up value: %v", err)
 	}
 	a := provider.Provider{ID: "zcode", Name: "ZCode", Account: &provider.Account{Agent: "zcode"}}
@@ -42,7 +42,7 @@ func TestProviderCompactionPair(t *testing.T) {
 	if err := applyPairs(&p, []string{"compaction=magpie"}); err != nil || p.NativeCompaction {
 		t.Fatalf("magpie: %v %v", p.NativeCompaction, err)
 	}
-	if err := applyPairs(&p, []string{"compaction=sometimes"}); err == nil || !strings.Contains(err.Error(), "native|magpie") {
+	if err := applyPairs(&p, []string{"compaction=sometimes"}); err == nil || !strings.Contains(err.Error(), "native|sparrow") {
 		t.Fatalf("a made-up value: %v", err)
 	}
 	c := provider.Provider{ID: "chat", Name: "Chat", Chat: "https://chat.example/v1", Key: "k"}

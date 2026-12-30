@@ -41,7 +41,7 @@ func cliPlace(exe, dir string) error {
 func cliFiles(exe, dir string) error {
 	if !samePath(dir, filepath.Dir(exe)) {
 		if comLauncher == nil {
-			return fmt.Errorf("this build of magpie has no command to put in %s", dir)
+			return fmt.Errorf("this build of sparrow has no command to put in %s", dir)
 		}
 		if err := othersFolder(dir); err != nil {
 			return err

@@ -67,7 +67,7 @@ func pageImageName(asked string) string {
 		name = strings.TrimRight(string(r[:80]), " .-")
 	}
 	if name == "" {
-		name = "magpie"
+		name = "sparrow"
 	}
 	return name
 }

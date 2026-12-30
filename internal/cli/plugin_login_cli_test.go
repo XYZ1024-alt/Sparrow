@@ -275,7 +275,7 @@ func TestPluginLoginSaysItIsSwitchedOff(t *testing.T) {
 		t.Fatal(err)
 	}
 	out := login()
-	if !strings.Contains(out, "switched off") || !strings.Contains(out, "magpie provider on fakeco") {
+	if !strings.Contains(out, "switched off") || !strings.Contains(out, "sparrow provider on fakeco") {
 		t.Fatalf("signed in to a switched-off provider, and nothing said how to turn it on:\n%s", out)
 	}
 	if p, err := provider.Find("fakeco"); err != nil || !p.Off {
@@ -283,14 +283,14 @@ func TestPluginLoginSaysItIsSwitchedOff(t *testing.T) {
 	}
 	// magpie accounts add, the same sign-in, says it too
 	piped(t, "1", "sk-two-key-2222")
-	if out, err := said(t, func() error { return accountsCmd([]string{"accounts", "add", "fakeco"}) }); err != nil || !strings.Contains(out, "magpie provider on fakeco") {
+	if out, err := said(t, func() error { return accountsCmd([]string{"accounts", "add", "fakeco"}) }); err != nil || !strings.Contains(out, "sparrow provider on fakeco") {
 		t.Fatalf("accounts add: %v\n%s", err, out)
 	}
 	out, err := printed(t, providers)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if row := lineWith(out, "fakeco"); !strings.Contains(row, "switched off") || !strings.Contains(row, "magpie provider on fakeco") {
+	if row := lineWith(out, "fakeco"); !strings.Contains(row, "switched off") || !strings.Contains(row, "sparrow provider on fakeco") {
 		t.Errorf("magpie providers, off: %q", row)
 	}
 }

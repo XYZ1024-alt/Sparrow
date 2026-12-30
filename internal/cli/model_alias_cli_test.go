@@ -37,7 +37,7 @@ func TestModelAliasCmd(t *testing.T) {
 			t.Fatalf("took %v", bad)
 		}
 	}
-	if out, err = runOut(t, "model", "alias", "--help"); err != nil || !strings.Contains(out, "magpie model alias <model> <name>") {
+	if out, err = runOut(t, "model", "alias", "--help"); err != nil || !strings.Contains(out, "sparrow model alias <model> <name>") {
 		t.Fatalf("--help: %q %v", out, err)
 	}
 	if got := settings.Load().UsageAliases; len(got) != 1 {

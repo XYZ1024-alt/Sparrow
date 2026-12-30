@@ -98,7 +98,7 @@ func TestModelAPICmd(t *testing.T) {
 		{"model", "api", "-h"},
 		{"model", "apis", "--help"},
 	} {
-		if out, err := runOut(t, help...); err != nil || !strings.Contains(out, "magpie model api <provider/model>... <api>") {
+		if out, err := runOut(t, help...); err != nil || !strings.Contains(out, "sparrow model api <provider/model>... <api>") {
 			t.Errorf("%v: %q %v", help, out, err)
 		}
 	}

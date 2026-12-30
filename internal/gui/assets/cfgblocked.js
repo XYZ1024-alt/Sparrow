@@ -11,8 +11,8 @@ window.cfgBlockedAsk = function (path) {
   configBlockedAsked = true;
   const m = $("#modal"), under = !m.hidden && !m.classList.contains("out") && !confirmAsk && m.firstElementChild.firstElementChild;
   const ed = el("div", "editor cfg-blocked"), head = el("div", "ehead"), bar = el("div", "bar");
-  head.append(el("b", "", t("magpie can't save its settings")));
-  ed.append(head, el("p", "lib-confirm", t("{path} belongs to another user, often after a command was run with sudo, so magpie can't save providers or settings there. Repair makes it yours again; the system may ask for your password.", { path })));
+  head.append(el("b", "", t("sparrow can't save its settings")));
+  ed.append(head, el("p", "lib-confirm", t("{path} belongs to another user, often after a command was run with sudo, so sparrow can't save providers or settings there. Repair makes it yours again; the system may ask for your password.", { path })));
   const later = el("button", "text", t("Not now")), go = el("button", "text primary", t("Repair"));
   later.onclick = cancelAsk;
   go.onclick = async (e) => {
@@ -22,7 +22,7 @@ window.cfgBlockedAsk = function (path) {
       if ((await api("config/repair", {}))?.canceled) return;
       if (state) state.configBlocked = "";
       closeConfirmAsk();
-      status(t("Repaired: magpie can save again"), "ok");
+      status(t("Repaired: sparrow can save again"), "ok");
     } catch (err) {
       status(err.message, "err", 12000);
     } finally {

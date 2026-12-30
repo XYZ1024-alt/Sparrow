@@ -18,17 +18,17 @@ const WORKBUDDY_RISK = "Tencent may suspend a WorkBuddy account it sees used out
 // a Start Plan used through magpie was suspended with Zhipu's own 405,
 // code 3012 (12-19: three accounts on one machine, a couple of messages;
 // cxzlw on Discord asked for the warning)
-const ZCODE_RISK = "Zhipu may suspend a ZCode Start Plan it sees used outside the ZCode app: accounts have been suspended (405, code 3012) after use through magpie. Use an account you can afford to lose.";
+const ZCODE_RISK = "Zhipu may suspend a ZCode Start Plan it sees used outside the ZCode app: accounts have been suspended (405, code 3012) after use through sparrow. Use an account you can afford to lose.";
 // a plugin's subscription, whose packages declare no risk of their own
 // (qtwaiter on X, 12-24: 检测到您的账户存在异常行为（如反代API等），已被封禁)
 const TELEAGENT_RISK = "TeleAgent has banned an account used through a plugin, naming API proxying as the reason. Use an account you can afford to lose.";
 // every plugin for Xingchi (星驰): its site's own notice names magpie among
 // the local gateways it advises against (chen on Discord, 12-26)
-const XINGCHI_RISK = "Xingchi's own notice advises against connecting through a local gateway such as magpie, and says converting between protocols, rotating keys or leaving out session ids gets an account banned automatically. Use an account you can afford to lose.";
-const QODER_RISK = "Qoder has no public API for this; magpie signs requests as its desktop client would, which Qoder may treat as third-party use and act on. Use an account you can afford to lose.";
+const XINGCHI_RISK = "Xingchi's own notice advises against connecting through a local gateway such as sparrow, and says converting between protocols, rotating keys or leaving out session ids gets an account banned automatically. Use an account you can afford to lose.";
+const QODER_RISK = "Qoder has no public API for this; sparrow signs requests as its desktop client would, which Qoder may treat as third-party use and act on. Use an account you can afford to lose.";
 const NOTES = {
   // Anthropic has banned accounts it saw used from other tools
-  claude: "Anthropic may suspend or ban a Claude account it sees used outside its own apps. magpie sends requests through Claude Code, but Anthropic may still act on them; you use it at your own risk. Use an account you can afford to lose.",
+  claude: "Anthropic may suspend or ban a Claude account it sees used outside its own apps. sparrow sends requests through Claude Code, but Anthropic may still act on them; you use it at your own risk. Use an account you can afford to lose.",
   workbuddy: WORKBUDDY_RISK,
   "workbuddy-ai": WORKBUDDY_RISK,
   zcode: ZCODE_RISK,
@@ -37,16 +37,16 @@ const NOTES = {
   "commandcode-plan": "A Go plan account is used through Command Code's private interface, which Command Code may treat as a breach of its terms and ban the account for. Pro, Max and the other plans use its Provider API. Use a Go account you can afford to lose.",
   qoder: QODER_RISK,
   "qoder-cn": QODER_RISK,
-  zed: "Zed serves these models to its own editor; magpie signs requests as the editor would, which Zed may treat as third-party use and act on. Use an account you can afford to lose.",
-  factory: "Factory serves these models to its own Droid CLI; magpie signs requests as Droid would, which Factory may treat as third-party use and act on. Use an account you can afford to lose.",
-  "mimo-app": "Xiaomi serves these models to its own MiMo app; magpie signs requests as the app would, which Xiaomi may treat as third-party use and act on. Use an account you can afford to lose.",
+  zed: "Zed serves these models to its own editor; sparrow signs requests as the editor would, which Zed may treat as third-party use and act on. Use an account you can afford to lose.",
+  factory: "Factory serves these models to its own Droid CLI; sparrow signs requests as Droid would, which Factory may treat as third-party use and act on. Use an account you can afford to lose.",
+  "mimo-app": "Xiaomi serves these models to its own MiMo app; sparrow signs requests as the app would, which Xiaomi may treat as third-party use and act on. Use an account you can afford to lose.",
 };
 // PLUGIN_OF: the plugins that sign in to a subscription magpie has a note
 // for, known before one is installed: TeleAgent's and Xingchi's
 // (provider.riskyPackages) and magpie's own (TestOwnPluginsMarkedBeforeInstall)
 const PLUGIN_OF = {
   "opencode-teleagent-auth": "teleagent",
-  "@johorion/magpie-teleagent": "teleagent",
+  "@johorion/sparrow-teleagent": "teleagent",
   "magpie-plugin-freemodel": "xingchi",
   "magpie-plugin-gateways": "xingchi",
   "magpie-plugin-juhe": "xingchi",

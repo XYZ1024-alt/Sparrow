@@ -51,7 +51,7 @@ window.renderAlerts = function renderAlerts(s, keep) {
   sub("#checkinAlertSub", t("A notification when an account's automatic check-in keeps failing or needs you to do something"));
   $("#checkinAlertSegs").replaceChildren(segs([["off", t("Off")], ["on", t("On")]], s.checkinAlertOff ? "off" : "on", (v) => savePrefs({ ...keep, checkinAlertOff: v === "off" })));
   // a long task done (itieniu on X): Off, or how long a turn ran, in seconds
-  sub("#turnDoneSub", t("A notification when Claude Code, Codex, OpenCode or another agent going through magpie finishes a task that ran at least this long"));
+  sub("#turnDoneSub", t("A notification when Claude Code, Codex, OpenCode or another agent going through sparrow finishes a task that ran at least this long"));
   const mins = [1, 3, 10];
   const d = s.turnDoneAlert || 0;
   const turnOpts = [["0", t("Off")], ...mins.map((m) => [String(m * 60), t("{n} min", { n: m })])];

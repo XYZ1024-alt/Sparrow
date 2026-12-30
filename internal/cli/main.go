@@ -29,9 +29,9 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
-	"github.com/XYZ1024-alt/Sparrow/internal/tuitools"
 	"github.com/XYZ1024-alt/Sparrow/internal/tui"
 	"github.com/XYZ1024-alt/Sparrow/internal/tuihelper"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuitools"
 	"github.com/XYZ1024-alt/Sparrow/internal/update"
 	stats "github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
@@ -44,71 +44,71 @@ var version = "dev"
 // build with a Google client (davsync.GDriveAvailable).
 func mainUsage() string { return usage }
 
-const usage = `magpie — local AI gateway, provider pool, and usage hub
+const usage = `sparrow — local AI gateway, provider pool, and usage hub
 
-  magpie                          open the app: a window plus a menu bar icon
-  magpie tray                     start in the menu bar only
-  magpie panel                    open the menu bar icon's quick panel, or close it
-  magpie autostart [on|off]       open magpie (in the menu bar) when you log in, or say whether it does
-  magpie tui                      open magpie in the terminal (providers, routing, usage)
-  magpie web [--addr host:port] [--lan] [--no-open] [--tls-cert <file> --tls-key <file>]
-                                  the app's window in a browser, with the gateway
-                                  a new key each run, signed in until the next; SPARROW_WEB_KEY (16+ letters, digits, - . _ ~) keeps one, signed in for 400 days
-                                  behind a reverse proxy, SPARROW_WEB_URL=https://<the page there> prints the link through it
-                                  --tls-cert/--tls-key: the page and the gateway over https:// to other computers
-  magpie <command> --help         what a command takes; -h or --help anywhere does nothing else
-  magpie data [move <folder>|move --home]   where magpie keeps its files and cache, and moving them to another disk
+  sparrow                          open the app: a window plus a menu bar icon
+  sparrow tray                     start in the menu bar only
+  sparrow panel                    open the menu bar icon's quick panel, or close it
+  sparrow autostart [on|off]       open sparrow (in the menu bar) when you log in, or say whether it does
+  sparrow tui                      open sparrow in the terminal (providers, routing, usage)
+  sparrow web [--addr host:port] [--lan] [--no-open] [--tls-cert <file> --tls-key <file>]
+                                   the app's window in a browser, with the gateway
+                                   a new key each run, signed in until the next; SPARROW_WEB_KEY (16+ letters, digits, - . _ ~) keeps one, signed in for 400 days
+                                   behind a reverse proxy, SPARROW_WEB_URL=https://<the page there> prints the link through it
+                                   --tls-cert/--tls-key: the page and the gateway over https:// to other computers
+  sparrow <command> --help         what a command takes; -h or --help anywhere does nothing else
+  sparrow data [move <folder>|move --home]   where sparrow keeps its files and cache, and moving them to another disk
 
-  magpie providers                list your providers: host, key, models
-  magpie presets                  the vendors magpie knows: add one with just a key
-  magpie provider add <preset> <key|-> e.g. magpie provider add deepseek sk-…
-  magpie provider add <name> k=v…      a custom vendor (magpie provider for the fields)
-  magpie provider key|models|test|rm <id>
-  magpie provider fallback <id> <provider/model>…   use these when it's out of quota or down
-  magpie import [-y] <link>       add the provider a magpie://import?… link describes
-  magpie models [<agent>]         every model magpie serves, as provider/model
-  magpie model name <provider/model> <name>|--reset       the name a model goes by, everywhere
-  magpie model efforts <provider/model> <l>,<l>|--reset   the reasoning levels a model offers (magpie model help)
-  magpie model api <provider/model> chat|responses|anthropic|gemini|auto   the API a model is asked on
-  magpie groups                   routing groups: several models served as one, group/<id>
-  magpie group add <name> models=<m1>,<m2> [routing=smart|order|rotate|usage|pace|weight|free|fast|cheap|drain|pace-drain|expiring|free-cheap|fit] [stays=auto|session|turn|off]
-  magpie group <id> | set <id> k=v… | rm <id>   show, change or remove one (magpie group help for more)
-  magpie accounts [agent] [--json]  every subscription magpie knows, with each one's allowance used and when it resets
-  magpie accounts add <agent>     sign in to one more Claude, ChatGPT or Google (Gemini CLI) subscription
-  magpie accounts add copilot [--host <name>.ghe.com]   one more Copilot account, on github.com or an enterprise's GHE.com
-  magpie accounts discovery [on|off]   read agents' sign-ins (default on; SPARROW_NO_ACCOUNTS=1 disables too)
-  magpie accounts import <codex|claude|antigravity|factory|<plugin>> <file>... [--yes]   bring in accounts from other tools' files
-  magpie accounts export <codex|claude> [<email>...] [--format sub2api|cliproxyapi] [--to <folder>] [--yes]   export accounts (0600)
-  magpie accounts switch <agent> <email|name>   switch the active account
-  magpie accounts refresh         renew the saved ChatGPT and Claude sign-ins now
-  magpie accounts alias <agent> <email> [<name>|--clear]   a name of your own for an account
-  magpie claude-code [install [--yes]|remove]   the Claude Code a Claude subscription runs
-  magpie plugin [add <package>|rm|update|on|off|login <provider>|logout <provider>]
-                                  OpenCode provider plugins and pi packages: subscriptions and JS middleware
+  sparrow providers                list your providers: host, key, models
+  sparrow presets                  the vendors sparrow knows: add one with just a key
+  sparrow provider add <preset> <key|-> e.g. sparrow provider add deepseek sk-…
+  sparrow provider add <name> k=v…      a custom vendor (sparrow provider for the fields)
+  sparrow provider key|models|test|rm <id>
+  sparrow provider fallback <id> <provider/model>…   use these when it's out of quota or down
+  sparrow import [-y] <link>       add the provider a magpie://import?… link describes
+  sparrow models [<agent>]         every model sparrow serves, as provider/model
+  sparrow model name <provider/model> <name>|--reset       the name a model goes by, everywhere
+  sparrow model efforts <provider/model> <l>,<l>|--reset   the reasoning levels a model offers (sparrow model help)
+  sparrow model api <provider/model> chat|responses|anthropic|gemini|auto   the API a model is asked on
+  sparrow groups                   routing groups: several models served as one, group/<id>
+  sparrow group add <name> models=<m1>,<m2> [routing=smart|order|rotate|usage|pace|weight|free|fast|cheap|drain|pace-drain|expiring|free-cheap|fit] [stays=auto|session|turn|off]
+  sparrow group <id> | set <id> k=v… | rm <id>   show, change or remove one (sparrow group help for more)
+  sparrow accounts [agent] [--json]  every subscription sparrow knows, with each one's allowance used and when it resets
+  sparrow accounts add <agent>     sign in to one more Claude, ChatGPT or Google (Gemini CLI) subscription
+  sparrow accounts add copilot [--host <name>.ghe.com]   one more Copilot account, on github.com or an enterprise's GHE.com
+  sparrow accounts discovery [on|off]   read agents' sign-ins (default on; SPARROW_NO_ACCOUNTS=1 disables too)
+  sparrow accounts import <codex|claude|antigravity|factory|<plugin>> <file>... [--yes]   bring in accounts from other tools' files
+  sparrow accounts export <codex|claude> [<email>...] [--format sub2api|cliproxyapi] [--to <folder>] [--yes]   export accounts (0600)
+  sparrow accounts switch <agent> <email|name>   switch the active account
+  sparrow accounts refresh         renew the saved ChatGPT and Claude sign-ins now
+  sparrow accounts alias <agent> <email> [<name>|--clear]   a name of your own for an account
+  sparrow claude-code [install [--yes]|remove]   the Claude Code a Claude subscription runs
+  sparrow plugin [add <package>|rm|update|on|off|login <provider>|logout <provider>]
+                                   OpenCode provider plugins and pi packages: subscriptions and JS middleware
 
-  magpie serve [--web[=host:port]] [--tls-cert <file> --tls-key <file>]
-                                  run the gateway alone (the app runs it too); --web serves magpie web's page too
-  magpie daemon [install|uninstall|start|stop|restart|status]
-                                  magpie serve as a service of yours (systemd --user on Linux, launchd on macOS)
-  magpie healthcheck [--addr host:port]   exit 0 when the gateway answers
-  magpie status [--json] [--addr host:port]   which magpie serves the gateway
-  magpie lan [on|off]             share the gateway with other computers on this network, or keep it on loopback
-  magpie heap|cpu|goroutines [<file>]   profiles of the running magpie
-  magpie doctor [--json] [--accounts]   diagnose gateway, providers, accounts, keys, models and usage log
-  magpie log [--path] [-n N] [-f]  where magpie's logs are
-  magpie gateway-key list|add <name> [--read-only]|rotate <id> [--key -]|remove <id>   manage gateway keys
-  magpie tools [<name>]           the tools magpie's MCP servers expose
-  magpie tool <name> [--<param> <value>…] [<words>] [-o <file|folder>] [--json]   call a tool through the running magpie
-  magpie usage [today|7d|30d|all] tokens and cost per agent, model and subscription account (30d)
-  magpie usage --csv [today|7d|30d|all]   every request as CSV
-  magpie route <route id> [--json] [--accounts]   inspect why a request routed where it did
-  magpie quota [<provider>] [--json]  what is left of every subscription, plan and key balance
-  magpie quota wait|history       wait for quota or view quota history
-  magpie statusline [<provider|account>]   one line for Claude Code's status line
-  magpie sync                     refresh the model catalog and vendor model lists
-  magpie settings [list|get <key>|set <key> <value>|reset <key>] [--json]   read and set magpie settings
-  magpie update [check] [--proxy <url>] [--mirror <prefix>] [--addr host:port] [--force]   update magpie
-  magpie licenses                 third-party notices
+  sparrow serve [--web[=host:port]] [--tls-cert <file> --tls-key <file>]
+                                   run the gateway alone (the app runs it too); --web serves sparrow web's page too
+  sparrow daemon [install|uninstall|start|stop|restart|status]
+                                   sparrow serve as a service of yours (systemd --user on Linux, launchd on macOS)
+  sparrow healthcheck [--addr host:port]   exit 0 when the gateway answers
+  sparrow status [--json] [--addr host:port]   which sparrow serves the gateway
+  sparrow lan [on|off]             share the gateway with other computers on this network, or keep it on loopback
+  sparrow heap|cpu|goroutines [<file>]   profiles of the running sparrow
+  sparrow doctor [--json] [--accounts]   diagnose gateway, providers, accounts, keys, models and usage log
+  sparrow log [--path] [-n N] [-f]  where sparrow's logs are
+  sparrow gateway-key list|add <name> [--read-only]|rotate <id> [--key -]|remove <id>   manage gateway keys
+  sparrow tools [<name>]           the tools sparrow's MCP servers expose
+  sparrow tool <name> [--<param> <value>…] [<words>] [-o <file|folder>] [--json]   call a tool through the running sparrow
+  sparrow usage [today|7d|30d|all]  tokens and cost per agent, model and subscription account (30d)
+  sparrow usage --csv [today|7d|30d|all]   every request as CSV
+  sparrow route <route id> [--json] [--accounts]   inspect why a request routed where it did
+  sparrow quota [<provider>] [--json]  what is left of every subscription, plan and key balance
+  sparrow quota wait|history       wait for quota or view quota history
+  sparrow statusline [<provider|account>]   one line for Claude Code's status line
+  sparrow sync                     refresh the model catalog and vendor model lists
+  sparrow settings [list|get <key>|set <key> <value>|reset <key>] [--json]   read and set sparrow settings
+  sparrow update [check] [--proxy <url>] [--mirror <prefix>] [--addr host:port] [--force]   update sparrow
+  sparrow licenses                 third-party notices
 `
 
 var (
@@ -152,7 +152,7 @@ func Main(v string) {
 		if len(os.Args) > 1 {
 			switch os.Args[1] {
 			case "-v", "--version", "version":
-				fmt.Println("magpie", version)
+				fmt.Println("sparrow", version)
 				return
 			case "-h", "--help", "help":
 				fmt.Print(mainUsage())
@@ -169,7 +169,7 @@ func Main(v string) {
 	unreachableStop(os.Args[1:])
 	slices.Sort(ignored)
 	for _, v := range ignored {
-		fmt.Fprintf(os.Stderr, "magpie: ignoring %s: not an absolute path (the programs magpie starts still get it)\n", v)
+		fmt.Fprintf(os.Stderr, "sparrow: ignoring %s: not an absolute path (the programs sparrow starts still get it)\n", v)
 	}
 	if provider.TookOpenedURL(os.Args[1:]) {
 		// Claude Code, signing in for magpie, handed over the page to open
@@ -222,7 +222,7 @@ func runTUI() error {
 
 func tuiCmd(args []string) error {
 	if len(args) > 0 {
-		return fmt.Errorf("magpie tui: unknown %q · magpie tui", args[0])
+		return fmt.Errorf("sparrow tui: unknown %q · sparrow tui", args[0])
 	}
 	return runTUI()
 }
@@ -244,30 +244,30 @@ var startUp = func() {
 	settings.Migrate()
 	// every built-in plugin starts on (plugins.yml), on a new install too
 	if _, err := pluginrt.Settle(); err != nil {
-		fmt.Fprintf(os.Stderr, "magpie: plugins.yml: %v\n", err)
+		fmt.Fprintf(os.Stderr, "sparrow: plugins.yml: %v\n", err)
 	}
 	// the folder is there now: no other account may open it
 	appdir.KeepPrivate()
 	// nor put another program in this one's place
 	update.KeepProgram()
 	if _, err := pluginrt.Refresh(); err != nil {
-		fmt.Fprintf(os.Stderr, "magpie: plugins.yml: %v\n", err)
+		fmt.Fprintf(os.Stderr, "sparrow: plugins.yml: %v\n", err)
 	}
 	// a vendor's keys saved a provider each ("NVIDIA #001"…) are one
 	// provider with those keys, before anything lists them
 	if _, err := provider.FoldCopies(); err != nil {
-		fmt.Fprintf(os.Stderr, "magpie: providers.json: %v\n", err)
+		fmt.Fprintf(os.Stderr, "sparrow: providers.json: %v\n", err)
 	}
 	// what was picked by a provider's id before it was renamed or folded
 	// names it by the one it has now (#8934)
 	if err := provider.HealRenamed(); err != nil {
-		fmt.Fprintf(os.Stderr, "magpie: renamed providers: %v\n", err)
+		fmt.Fprintf(os.Stderr, "sparrow: renamed providers: %v\n", err)
 	}
 	// Settings' search fetch, which turned DeepSeek's native web tools on
 	// before they had a switch of their own, turns that switch on once
 	// (#9689)
 	if _, err := provider.CarryNativeFetch(); err != nil {
-		fmt.Fprintf(os.Stderr, "magpie: DeepSeek web fetch: %v\n", err)
+		fmt.Fprintf(os.Stderr, "sparrow: DeepSeek web fetch: %v\n", err)
 	}
 }
 
@@ -323,7 +323,7 @@ func run(args []string) error {
 	if len(args) > 0 {
 		switch args[0] {
 		case "-v", "--version", "version":
-			fmt.Println("magpie", version)
+			fmt.Println("sparrow", version)
 			return nil
 		case "help":
 			fmt.Print(mainUsage())

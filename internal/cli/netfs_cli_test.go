@@ -23,7 +23,7 @@ func TestWebStartSaysTheFolderIsOnNFS(t *testing.T) {
 	if n := strings.Count(out, "/config/magpie is on NFS"); n != 1 {
 		t.Fatalf("said %d times, want once:\n%s", n, out)
 	}
-	for _, s := range []string{"SQLite", "corrupted", "block storage", "ReadWriteOnce", "usemagpie.ai/docs/docker#block-storage"} {
+	for _, s := range []string{"SQLite", "corrupted", "block storage", "ReadWriteOnce"} {
 		if !strings.Contains(out, s) {
 			t.Errorf("the line lacks %q:\n%s", s, out)
 		}

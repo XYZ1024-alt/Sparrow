@@ -224,7 +224,7 @@ func (m model) updateGroups(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		}
 		if m.confirm != "refind/"+g.ID {
 			m.confirm = "refind/" + g.ID
-			m.flash, m.flashOK = trf("press u again to give %s back to magpie · history keeps your version", g.Name), false
+			m.flash, m.flashOK = trf("press u again to give %s back to sparrow · history keeps your version", g.Name), false
 			return m, nil
 		}
 		m.confirm = ""
@@ -232,7 +232,7 @@ func (m model) updateGroups(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			if err := provider.RefindGroup(g.ID); err != nil {
 				return flashMsg{text: err.Error()}
 			}
-			return flashMsg{text: trf("%s is magpie's auto-discovered group again", g.Name), ok: true}
+			return flashMsg{text: trf("%s is sparrow's auto-discovered group again", g.Name), ok: true}
 		}
 	case "d":
 		if m.confirm != "group/"+g.ID {
@@ -305,11 +305,11 @@ func memberOptions(skip []string, self string) []option {
 func (m *model) openMemberPicker(p pickMsg) {
 	var skip []string
 	crumbs := []string{tr("routing"), p.newGroup, tr("first model")}
-	empty := tr("magpie has no models yet · add a provider first")
+	empty := tr("sparrow has no models yet · add a provider first")
 	if p.group != "" {
 		g, _ := findGroup(p.group)
 		skip, crumbs = g.Members, []string{tr("routing"), g.Name, tr("add a model")}
-		empty = tr("every model magpie has is in it")
+		empty = tr("every model sparrow has is in it")
 	}
 	m.pk = picker{
 		crumbs: crumbs,
@@ -376,7 +376,7 @@ func (m *model) openClassifier(g provider.Group) {
 		input:  newInput(tr("filter models · best a small fast one without reasoning")),
 		items:  list(),
 		relist: list,
-		empty:  tr("magpie has no models yet · add a provider first"),
+		empty:  tr("sparrow has no models yet · add a provider first"),
 		onPick: func(id string) tea.Cmd {
 			return saveGroup(g.ID, func(g *provider.Group) error { g.SetClassifiers(append([]string{id}, g.ClassifierMore...)); return nil }, trf("%s classifies with %s", g.Name, id))
 		},
@@ -552,7 +552,7 @@ func (m model) updateGroup(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		in := newInput(tr("a tag, e.g. relay"))
 		in.SetValue(g.Family)
 		m.openAsk(ask{crumbs: []string{tr("routing"), g.Name, tr("family")}, input: in, empty: true,
-			hint: tr("agents can be shown only some families: magpie visible <agent> <family>"),
+			hint: tr("agents can be shown only some families: sparrow visible <agent> <family>"),
 			onEnter: func(v string) tea.Cmd {
 				return saveGroup(g.ID, func(g *provider.Group) error { g.Family = v; return nil }, trf("%s family %s", g.Name, dash(v)))
 			}})
@@ -692,7 +692,7 @@ func (m model) viewGroups() string {
 	for i := start; i < min(len(m.groups), start+visible); i++ {
 		g := m.groups[i]
 		if i == m.shown {
-			b.WriteString("\n" + pad + "  " + sFaint.Render(tr("removed · found by magpie, taken away: u brings one back")) + "\n")
+			b.WriteString("\n" + pad + "  " + sFaint.Render(tr("removed · found by sparrow, taken away: u brings one back")) + "\n")
 		}
 		marker, name := "  ", sName.Render(padRight(dash(g.Name), nameW))
 		if g.Hidden {
@@ -756,7 +756,7 @@ func (m model) viewGroup() string {
 		head = append(head, trf("family %s", g.Family))
 	}
 	if g.Auto {
-		head = append(head, tr("found by magpie: a change makes it yours"))
+		head = append(head, tr("found by sparrow: a change makes it yours"))
 	}
 	b.WriteString(pad + "  " + sMuted.Render(strings.Join(head, " · ")) + "\n")
 	if g.Note != "" {

@@ -184,7 +184,7 @@ func TestModelPricesCmd(t *testing.T) {
 	if !strings.Contains(out, "no model is priced by you yet") {
 		t.Errorf("with nothing priced: %q; want the machine told none is", out)
 	}
-	if !strings.Contains(out, "magpie model price <provider/model>") {
+	if !strings.Contains(out, "sparrow model price <provider/model>") {
 		t.Errorf("with nothing priced: %q; want the hint at how to price one", out)
 	}
 
@@ -381,15 +381,15 @@ func TestModelHelpNamesThePricesListing(t *testing.T) {
 	}
 	var line string
 	for _, l := range strings.Split(out, "\n") {
-		if strings.HasPrefix(strings.TrimSpace(l), "magpie model prices") {
+		if strings.HasPrefix(strings.TrimSpace(l), "sparrow model prices") {
 			line = l
 			break
 		}
 	}
 	if line == "" {
-		t.Fatalf("the help names no `magpie model prices`:\n%s", out)
+		t.Fatalf("the help names no `sparrow model prices`:\n%s", out)
 	}
-	if !strings.HasPrefix(line, "  magpie model prices") {
+	if !strings.HasPrefix(line, "  sparrow model prices") {
 		t.Errorf("%q; want it listed among the other magpie model commands", line)
 	}
 }
@@ -408,19 +408,19 @@ func TestModelUsageAlignsEveryDescription(t *testing.T) {
 		if line == "" {
 			break // the end of the commands; what follows is prose of its own
 		}
-		if !strings.HasPrefix(line, "  magpie ") {
+		if !strings.HasPrefix(line, "  sparrow ") {
 			at := len(line) - len(strings.TrimLeft(line, " "))
 			if col >= 0 && at != col {
 				t.Errorf("a line a description runs on to starts at column %d, want %d: %q", at, col, line)
 			}
 			continue
 		}
-		rest := line[len("  magpie"):]
+		rest := line[len("  sparrow"):]
 		at := strings.Index(rest, "  ")
 		if at < 0 {
 			continue // the command is too long for a description beside it
 		}
-		at += len("  magpie") + len(rest[at:]) - len(strings.TrimLeft(rest[at:], " "))
+		at += len("  sparrow") + len(rest[at:]) - len(strings.TrimLeft(rest[at:], " "))
 		if col < 0 {
 			col = at
 		} else if at != col {
@@ -599,7 +599,7 @@ func TestModelLimitCmd(t *testing.T) {
 		}
 		// the refusal is a command to paste, not a flag to find in the
 		// help: "a/m --reset" leaves the reader to work out the verb
-		if !strings.Contains(err.Error(), "magpie model "+c.verb+" a/m --reset") {
+		if !strings.Contains(err.Error(), "sparrow model "+c.verb+" a/m --reset") {
 			t.Errorf("%s of 0 tokens: %q; it does not give the command that takes one away", c.what, err.Error())
 		}
 	}
@@ -945,7 +945,7 @@ func TestModelLimitCmdSaysWhenThereIsNoLimitToTakeAway(t *testing.T) {
 		if err == nil {
 			t.Fatalf("%s a/m --reset: %q; want it to say the model has no limit of its own", verb, out)
 		}
-		if !strings.Contains(err.Error(), "magpie model "+verb+" 'a/*' --reset") {
+		if !strings.Contains(err.Error(), "sparrow model "+verb+" 'a/*' --reset") {
 			t.Errorf("%s a/m --reset: %q; want it to point at the provider's own every-model value", verb, err)
 		}
 		if out, err := said(t, func() error { return modelCmd([]string{verb, "a/*", "--reset"}) }); err != nil {
@@ -977,7 +977,7 @@ func TestModelLimitCmdZeroNamesEveryModelOfTheProvider(t *testing.T) {
 		if err == nil {
 			t.Fatalf("%s 'a/*' 0 was accepted", verb)
 		}
-		if !strings.Contains(err.Error(), "magpie model "+verb+" 'a/*' --reset") {
+		if !strings.Contains(err.Error(), "sparrow model "+verb+" 'a/*' --reset") {
 			t.Errorf("%s 'a/*' 0: %q; the command it gives has its wildcard quoted", verb, err)
 		}
 		if !strings.Contains(err.Error(), "every model of a") {
@@ -1050,7 +1050,7 @@ func TestModelUsageGivesEveryCommandADescription(t *testing.T) {
 	}
 	seen := 0
 	for i, line := range rows {
-		if !strings.HasPrefix(line, "  magpie model ") {
+		if !strings.HasPrefix(line, "  sparrow model ") {
 			continue
 		}
 		seen++
@@ -1068,15 +1068,15 @@ func TestModelUsageGivesEveryCommandADescription(t *testing.T) {
 // to leave one.
 func usageColumn(rows []string) int {
 	for _, l := range rows {
-		if !strings.HasPrefix(l, "  magpie model ") {
+		if !strings.HasPrefix(l, "  sparrow model ") {
 			continue
 		}
-		rest := l[len("  magpie"):]
+		rest := l[len("  sparrow"):]
 		at := strings.Index(rest, "  ")
 		if at < 0 {
 			continue // the command is too long for a description beside it
 		}
-		return len("  magpie") + at + len(rest[at:]) - len(strings.TrimLeft(rest[at:], " "))
+		return len("  sparrow") + at + len(rest[at:]) - len(strings.TrimLeft(rest[at:], " "))
 	}
 	return -1
 }
@@ -1085,7 +1085,7 @@ func usageColumn(rows []string) int {
 // text beside it, or, where the command fills the column, the lines under it
 // the description runs on to.
 func usageDescription(rows []string, i, col int) string {
-	rest := rows[i][len("  magpie"):]
+	rest := rows[i][len("  sparrow"):]
 	if at := strings.Index(rest, "  "); at >= 0 {
 		return strings.TrimSpace(rest[at:])
 	}
@@ -1107,7 +1107,7 @@ func usageDescription(rows []string, i, col int) string {
 // included, which spells it the way #280 does.
 func TestModelCmdQuotesAWildcardInEveryCommandItShows(t *testing.T) {
 	for _, verb := range []string{"context", "output"} {
-		row := helpRow("magpie model " + verb + " <provider/model> <n>")
+		row := helpRow("sparrow model " + verb + " <provider/model> <n>")
 		if row == "" {
 			t.Fatalf("the help has no `magpie model %s <provider/model> <n>` row:\n%s", verb, modelUsage)
 		}
@@ -1192,7 +1192,7 @@ func TestModelLimitCmdSaysWhatALimitIsInTheVerbOfItsOwnCommand(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s a/m --reset: %v; the limit set just now cannot be taken off", tc.verb, err)
 		}
-		if !strings.Contains(out, "magpie model "+tc.verb+" a/m says what it "+tc.says+" now") {
+		if !strings.Contains(out, "sparrow model "+tc.verb+" a/m says what it "+tc.says+" now") {
 			t.Errorf("%s a/m --reset: %q; it does not say the limit in the verb of its own command", tc.verb, out)
 		}
 		other := "answers with"
@@ -1238,20 +1238,20 @@ func TestModelWireCmd(t *testing.T) {
 		t.Errorf("naming every model alike said %q", out)
 	}
 	if out := saidArgs(t, "wire", "b/*"); !strings.Contains(out, "B is asked for every one of its models as vendor-c/one") ||
-		strings.Contains(out, "* is the model magpie knows each of them by") {
+		strings.Contains(out, "* is the model sparrow knows each of them by") {
 		t.Errorf("asking about a name with no star in it said %q; want no sentence about the star", out)
 	}
-	if out := saidArgs(t, "wire", "b/*", "vendor-c/*"); !strings.Contains(out, "* is the model magpie knows each of them by") {
+	if out := saidArgs(t, "wire", "b/*", "vendor-c/*"); !strings.Contains(out, "* is the model sparrow knows each of them by") {
 		t.Errorf("naming every model with a star in it said %q; want the star explained", out)
 	}
 	if out := saidArgs(t, "wire", "b/*"); !strings.Contains(out, "b/vendor/m is asked for as vendor-c/vendor/m") ||
-		!strings.Contains(out, "* is the model magpie knows each of them by") {
+		!strings.Contains(out, "* is the model sparrow knows each of them by") {
 		t.Errorf("asking about a name with a star in it said %q", out)
 	}
 
 	// one model of its own, which the provider's name cannot outrank
 	if out := saidArgs(t, "wire", "a/m", "vendor-c/m"); !strings.Contains(out, "is asked for as vendor-c/m") ||
-		!strings.Contains(out, "magpie and the agents still know it as m") {
+		!strings.Contains(out, "sparrow and the agents still know it as m") {
 		t.Errorf("naming one model said %q", out)
 	}
 	if n := wires()["a/m"]; n != "vendor-c/m" {
@@ -1265,7 +1265,7 @@ func TestModelWireCmd(t *testing.T) {
 	// force for the model it is asked for by the name magpie knows it by
 	// again — not read as a name just given
 	if out := saidArgs(t, "wire", "a/m", "   "); !strings.Contains(out, "is asked for as m again") ||
-		strings.Contains(out, "magpie and the agents still know it as m") {
+		strings.Contains(out, "sparrow and the agents still know it as m") {
 		t.Errorf("a name of only whitespace said %q; want the removal it is", out)
 	}
 	if _, ok := wires()["a/m"]; ok {
@@ -1321,7 +1321,7 @@ func TestModelWireCmd(t *testing.T) {
 	if n := wires()["a/*"]; n != "vendor-c/one" {
 		t.Errorf("--reset on a model took the provider's %q away too", n)
 	}
-	if out := saidArgs(t, "wire", "a/*", "--reset"); !strings.Contains(out, "every model of A is asked for by the name magpie knows it by again") {
+	if out := saidArgs(t, "wire", "a/*", "--reset"); !strings.Contains(out, "every model of A is asked for by the name sparrow knows it by again") {
 		t.Errorf("--reset on every model said %q", out)
 	}
 	if got := len(wires()); got != 1 {
@@ -1490,7 +1490,7 @@ func TestModelWireResetWildcardNamesTheModelsThatKeepAName(t *testing.T) {
 		t.Fatal(err)
 	}
 	out = saidArgs(t, "wire", "a/*", "--reset")
-	if !strings.Contains(out, "every model of A is asked for by the name magpie knows it by again") {
+	if !strings.Contains(out, "every model of A is asked for by the name sparrow knows it by again") {
 		t.Errorf("magpie model wire a/* --reset said %q; the names left are for models A no longer serves, and it is asked for none of them", out)
 	}
 	if strings.Contains(out, "vendor-c/m") || strings.Contains(out, "vendor-c/only-a") {
@@ -1781,7 +1781,7 @@ func TestModelWireResetRefusesANameThereIsNot(t *testing.T) {
 	if strings.Contains(out, "✓") {
 		t.Errorf("--reset on a model A does not serve printed a tick: %q", out)
 	}
-	if !strings.Contains(err.Error(), "a/nosuch is not a model of A magpie knows of") {
+	if !strings.Contains(err.Error(), "a/nosuch is not a model of A sparrow knows of") {
 		t.Errorf("--reset on a model A does not serve says %q; want it to say magpie knows no such model", err)
 	}
 	if strings.Contains(err.Error(), "already asked for as") {
@@ -1801,7 +1801,7 @@ func TestModelWireResetRefusesANameThereIsNot(t *testing.T) {
 	if out := saidArgs(t, "wire", "a/*", "vendor-c/one"); !strings.Contains(out, "every model of A is asked for as vendor-c/one") {
 		t.Fatalf("naming every model of A said %q", out)
 	}
-	if out := saidArgs(t, "wire", "a/*", "--reset"); !strings.Contains(out, "every model of A is asked for by the name magpie knows it by again") {
+	if out := saidArgs(t, "wire", "a/*", "--reset"); !strings.Contains(out, "every model of A is asked for by the name sparrow knows it by again") {
 		t.Fatalf("the first --reset on every model said %q", out)
 	}
 	out, err = refusedArgs(t, "wire", "a/*", "--reset")
@@ -1812,7 +1812,7 @@ func TestModelWireResetRefusesANameThereIsNot(t *testing.T) {
 		t.Errorf("--reset over no name at all printed a tick: %q", out)
 	}
 	if !strings.Contains(err.Error(), "a/* has no name of its own to reset") ||
-		!strings.Contains(err.Error(), "every model of A is already asked for by the name magpie knows it by") {
+		!strings.Contains(err.Error(), "every model of A is already asked for by the name sparrow knows it by") {
 		t.Errorf("the second --reset on every model says %q", err)
 	}
 
@@ -1828,7 +1828,7 @@ func TestModelWireResetRefusesANameThereIsNot(t *testing.T) {
 		t.Fatalf("--reset on a model with no name of its own said %q", out)
 	}
 	if !strings.Contains(err.Error(), "a/m has no name of its own") ||
-		!strings.Contains(err.Error(), "magpie model wire 'a/*' --reset") {
+		!strings.Contains(err.Error(), "sparrow model wire 'a/*' --reset") {
 		t.Errorf("the refusal is %q; want the 'a/*' --reset that takes the name in force away", err)
 	}
 	if strings.Contains(out, "✓") {
@@ -1852,11 +1852,11 @@ func TestModelWireResetRefusesANameThereIsNot(t *testing.T) {
 	if err == nil {
 		t.Fatalf("--reset on a model A does not serve, under the provider's own name, said %q", out)
 	}
-	if !strings.Contains(err.Error(), "a/nosuch is not a model of A magpie knows of") ||
+	if !strings.Contains(err.Error(), "a/nosuch is not a model of A sparrow knows of") ||
 		strings.Contains(err.Error(), "vendor-c/one") {
 		t.Errorf("the refusal is %q; want magpie knowing no such model, not the name in force", err)
 	}
-	if out := saidArgs(t, "wire", "a/*", "--reset"); !strings.Contains(out, "every model of A is asked for by the name magpie knows it by again") {
+	if out := saidArgs(t, "wire", "a/*", "--reset"); !strings.Contains(out, "every model of A is asked for by the name sparrow knows it by again") {
 		t.Errorf("--reset on every model said %q", out)
 	}
 	if got := len(wires()); got != 0 {
@@ -1963,7 +1963,7 @@ func TestModelWireResetUnderAProviderShownAsTheGoneId(t *testing.T) {
 // its text up under the line above rather than under the command it belongs
 // to, which is how the wire lines read until they were put in line.
 func TestModelUsageLinesUpItsDescriptions(t *testing.T) {
-	const cmd = "  magpie model "
+	const cmd = "  sparrow model "
 	// where a description starts: past the command and the run of spaces
 	// after it, or — for a wrapped description — at its own first letter
 	startsAt := func(l string) (int, bool) {
@@ -2024,7 +2024,7 @@ func TestModelUsageLinesUpItsDescriptions(t *testing.T) {
 // description is taken from the first space past it — which is where the
 // layout puts it, and which a reader reads as readily as any other line.
 func TestModelUsageGivesEveryCommandItsOwnDescription(t *testing.T) {
-	const cmd = "  magpie model "
+	const cmd = "  sparrow model "
 	// words a sentence cannot end on, which is what a description is left
 	// reading as when the line it carried on into was somebody else's. A
 	// preposition like "by" is not one of them: a description can end on it

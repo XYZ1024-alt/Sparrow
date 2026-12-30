@@ -59,12 +59,12 @@ func appPageOnly(key string, next http.Handler) http.Handler {
 		switch r.Header.Get(windowNameHeader) {
 		case "main", "panel":
 		default:
-			http.Error(w, "this window's page isn't magpie's own", http.StatusForbidden)
+			http.Error(w, "this window's page isn't sparrow's own", http.StatusForbidden)
 			return
 		}
 		if r.Method != http.MethodGet && r.Method != http.MethodHead &&
 			subtle.ConstantTimeCompare([]byte(r.Header.Get(windowKeyHeader)), []byte(key)) != 1 {
-			http.Error(w, "not from magpie's own page", http.StatusForbidden)
+			http.Error(w, "not from sparrow's own page", http.StatusForbidden)
 			return
 		}
 		next.ServeHTTP(w, r)

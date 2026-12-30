@@ -20,7 +20,7 @@ const RAM_PKG = {
 
 function ramName(p) {
   switch (p.kind) {
-    case "app": return "magpie";
+    case "app": return "sparrow";
     case "window": return t("App window");
     case "plugins": return t("Plugins");
     case "rest": return t("Other");
@@ -55,7 +55,7 @@ function ramPaint() {
   if (r.hidden) return;
   const who = el("div", "who");
   who.append(el("div", "name", t("Memory in use")), el("div", "sub ram-parts", ramList(u.parts)));
-  if (u.uses?.length) who.append(el("div", "sub ram-uses", t("Inside magpie: {list}", { list: ramList(u.uses) })));
+  if (u.uses?.length) who.append(el("div", "sub ram-uses", t("Inside sparrow: {list}", { list: ramList(u.uses) })));
   const again = el("button", "text", t("Refresh"));
   again.disabled = !!ramAsking;
   again.onclick = () => loadRam();

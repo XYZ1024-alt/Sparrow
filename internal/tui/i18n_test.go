@@ -99,7 +99,7 @@ func tuiWords(t *testing.T) (all []string, fmts map[string]bool) {
 
 // keepAsIs are field labels that are names, not words: the same in any
 // language, so tr gives them back as they are.
-var keepAsIs = map[string]bool{"magpie": true, "ultracode": true, "harness": true, "opus": true, "sonnet": true, "haiku": true, "fable": true}
+var keepAsIs = map[string]bool{"sparrow": true, "magpie": true, "ultracode": true, "harness": true, "opus": true, "sonnet": true, "haiku": true, "fable": true}
 
 var verbRe = regexp.MustCompile(`%(\[\d+\])?[-+# 0]*\d*(\.\d+)?[a-zA-Z%]`)
 
@@ -170,7 +170,6 @@ func TestEveryWordHasZh(t *testing.T) {
 		}
 	}
 }
-
 
 func TestSpeak(t *testing.T) {
 	for in, want := range map[string]string{"zh": "zh", "zh-TW": "zh", "en": "en", "ja": "en", "de": "en", "ko": "en", "": "en"} {

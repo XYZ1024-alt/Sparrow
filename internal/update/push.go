@@ -62,15 +62,15 @@ type PushMeta struct {
 func PushedRelease(m PushMeta, own, want string) (*Release, error) {
 	switch {
 	case !Released(own):
-		return nil, errors.New("this magpie was built from source, so it doesn't take a release")
+		return nil, errors.New("this sparrow was built from source, so it doesn't take a release")
 	case want == "":
-		return nil, errors.New("this magpie can't replace itself where it runs")
+		return nil, errors.New("this sparrow can't replace itself where it runs")
 	case m.Asset != want:
-		return nil, fmt.Errorf("the file pushed is %q, and this magpie installs from %s", m.Asset, want)
+		return nil, fmt.Errorf("the file pushed is %q, and this sparrow installs from %s", m.Asset, want)
 	case !Released(m.Version):
 		return nil, fmt.Errorf("%q is not a release", m.Version)
 	case !Newer(m.Version, own):
-		return nil, fmt.Errorf("%s is not newer than %s, which this magpie runs", m.Version, own)
+		return nil, fmt.Errorf("%s is not newer than %s, which this sparrow runs", m.Version, own)
 	case strings.TrimSpace(m.Sums) == "" || strings.TrimSpace(m.Sig) == "":
 		return nil, fmt.Errorf("release %s came without its signed checksums; not installed", m.Version)
 	}

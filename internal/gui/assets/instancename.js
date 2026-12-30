@@ -11,7 +11,7 @@ window.instanceName = function instanceName(s, keep) {
   // a redraw (another setting saved) never takes the field from under
   // whoever is typing in it
   if (list.contains(document.activeElement)) return;
-  const field = input(s.name || "", s.nameEnv || "magpie");
+  const field = input(s.name || "", s.nameEnv || "sparrow");
   field.className = "words instance-name";
   field.maxLength = 60;
   field.spellcheck = false;

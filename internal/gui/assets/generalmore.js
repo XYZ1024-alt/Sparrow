@@ -51,7 +51,7 @@ window.drawGeneralMore = function drawGeneralMore(s, keep) {
   const gpu = !web && s.gpu;
   $("#gpuRow").hidden = !gpu;
   if (gpu) {
-    $("#gpuSub").textContent = gpu.env?.length ? t("Set by {vars} in the environment; magpie leaves it as it is", { vars: gpu.env.join(", ") }) : t("Takes effect when magpie next starts");
+    $("#gpuSub").textContent = gpu.env?.length ? t("Set by {vars} in the environment; sparrow leaves it as it is", { vars: gpu.env.join(", ") }) : t("Takes effect when sparrow next starts");
     $("#gpuSegs").replaceChildren(gpu.env?.length ? "" : segs([["off", t("Off")], ["on", t("On")]], (s.gpuRendering ?? gpu.auto) ? "on" : "off",
       (v) => savePrefs({ ...keep, gpuRendering: (v === "on") === gpu.auto ? null : v === "on" })));
   }
@@ -62,8 +62,8 @@ window.drawGeneralMore = function drawGeneralMore(s, keep) {
   const tray = !web && !!s.openInTray;
   $("#openWindowRow").hidden = web;
   $("#openWindowRow .who").title = t(document.body.classList.contains("mac")
-    ? "Off: magpie opens in the menu bar. Click its icon, or open magpie again, for the window"
-    : "Off: magpie opens in the tray. Click its icon, or open magpie again, for the window");
+    ? "Off: sparrow opens in the menu bar. Click its icon, or open sparrow again, for the window"
+    : "Off: sparrow opens in the tray. Click its icon, or open sparrow again, for the window");
   $("#openWindowSegs").replaceChildren(web ? "" : segsOO(!tray, (on) =>
     writingPrefs(api("settings/open-window", { on }))
       .then((ns) => { prefs = state.settings = ns; renderSettings(); })

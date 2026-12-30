@@ -63,7 +63,7 @@ func modelID(args []string) error {
 		fmt.Println(muted.Render("  " + replaced + " had that id: it is listed by its own again"))
 	}
 	if n := strings.TrimSpace(settings.Shared().ModelWires[p.ID+"/"+id]); n != "" {
-		fmt.Println(muted.Render("  a wire name of yours is set for " + p.ID + "/" + id + ": it is asked for as " + n + " (magpie model wire --reset takes it off)"))
+		fmt.Println(muted.Render("  a wire name of yours is set for " + p.ID + "/" + id + ": it is asked for as " + n + " (sparrow model wire --reset takes it off)"))
 	}
 	return nil
 }
@@ -97,7 +97,7 @@ func modelIDs() error {
 		fmt.Printf("%-*s  %s\n", w, k, muted.Render("is asked for as ")+own)
 	}
 	if n == 0 {
-		fmt.Println(muted.Render("no model is listed by an id of yours yet · magpie model id <provider/model> <id>"))
+		fmt.Println(muted.Render("no model is listed by an id of yours yet · sparrow model id <provider/model> <id>"))
 	}
 	return nil
 }

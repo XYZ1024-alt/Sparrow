@@ -96,7 +96,7 @@
     if (!to) return;
     going = true;
     try { await (backTo?.view === to ? $("#navBack").onclick(e) : show(to)); }
-    catch (err) { console.warn("magpie: back", err); }
+    catch (err) { console.warn("sparrow: back", err); }
     going = false;
     if (view === from) pages = had; // unsaved changes, kept
     cur = view;

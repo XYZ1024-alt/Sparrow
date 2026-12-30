@@ -90,7 +90,7 @@ func openArchive(r *http.Request) (io.ReadCloser, int64, string, error) {
 		return nil, 0, "", why
 	}
 	if !ok {
-		return nil, 0, "", errors.New("Not in the archive on this computer: it is saved just after the call, the oldest are removed past the archive's size, or the save failed (magpie's log says why)")
+		return nil, 0, "", errors.New("Not in the archive on this computer: it is saved just after the call, the oldest are removed past the archive's size, or the save failed (sparrow's log says why)")
 	}
 	body, size, err := b.Open(r.Context(), name)
 	if err != nil {
@@ -108,7 +108,7 @@ func archiveMissing(name string) error {
 	case dropped:
 		return errors.New("Not in the archive: too many calls were waiting to be saved at once.")
 	case failed:
-		return errors.New("Not in the archive: saving it failed (magpie's log says why).")
+		return errors.New("Not in the archive: saving it failed (sparrow's log says why).")
 	}
 	return nil
 }
@@ -173,7 +173,7 @@ func archiveRoutes(mux *http.ServeMux) {
 		}
 		defer body.Close()
 		rw.Header().Set("Content-Type", "application/json")
-		rw.Header().Set("Content-Disposition", `attachment; filename="magpie-request-`+name+`.json"`)
+		rw.Header().Set("Content-Disposition", `attachment; filename="sparrow-request-`+name+`.json"`)
 		if size >= 0 {
 			rw.Header().Set("Content-Length", fmt.Sprint(size))
 		}
@@ -187,7 +187,7 @@ func archiveRoutes(mux *http.ServeMux) {
 			return
 		}
 		defer body.Close()
-		path, err := saveDownload(downloads(), "magpie-request-"+name, ".json", body)
+		path, err := saveDownload(downloads(), "sparrow-request-"+name, ".json", body)
 		if err != nil {
 			fail(rw, err)
 			return

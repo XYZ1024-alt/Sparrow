@@ -26,27 +26,27 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const statuslineUsage = `usage: magpie statusline [<provider|account>…]
-       magpie statusline --codex
+const statuslineUsage = `usage: sparrow statusline [<provider|account>…]
+       sparrow statusline --codex
   one line for Claude Code's status line: the model the session's latest turn went
-  to through magpie, then each subscription and plan magpie has, as last read: its
+  to through sparrow, then each subscription and plan sparrow has, as last read: its
   windows' use ("5h 62% 7d 41%"), * on the one that answered last. Accounts that
-  answered through magpie in the last 30 days are shown, all of them when none has;
+  answered through sparrow in the last 30 days are shown, all of them when none has;
   a provider or an account's email, login or name keeps only those.
   Claude Code runs it on every message with the session's JSON on stdin. Turn it on
   with the status line square on Claude Code's row in the Agents page (or
-  magpie claude statusline on), which writes ~/.claude/settings.json's statusLine
+  sparrow claude statusline on), which writes ~/.claude/settings.json's statusLine
   unless a status line of your own (claude-hud, a script) is there; or add it yourself:
-    "statusLine": {"type": "command", "command": "magpie statusline"}
+    "statusLine": {"type": "command", "command": "sparrow statusline"}
   It asks the gateway on this computer (the port in Settings' Gateway address, or SPARROW_ADDR), never
   a vendor, and prints nothing when the gateway isn't running.
   Kimi Code (0.30 on) runs it as tui.toml's [status_line] command, its modes and model
   leading the line: turn it on with the status line square on Kimi Code's row (or
-  magpie kimi statusline on).
+  sparrow kimi statusline on).
   --codex is Codex's footer (Codex 0.171 on): an MCP server Codex starts, showing the
   model the thread's latest turn went to and that account's windows or balance. Turn it
   on with the status line square on Codex's row in the Agents page (or
-  magpie codex statusline on), which writes ~/.codex/config.toml's [mcp_servers.quota_line],
+  sparrow codex statusline on), which writes ~/.codex/config.toml's [mcp_servers.quota_line],
   [features] tui_extensions_statusline and [tui] status_line_provider.`
 
 // statuslineWait bounds each ask of the gateway: Claude Code shows the line
@@ -60,7 +60,7 @@ func statuslineCmd(args []string) error {
 			// Codex's footer: an MCP server Codex starts (statusline_codex.go)
 			return newCodexStatus(gateway.ClientURL()).serve(os.Stdin, os.Stdout)
 		}
-		return fmt.Errorf("magpie statusline takes providers or accounts, or --codex alone, not %q\n%s", args[1], statuslineUsage)
+		return fmt.Errorf("sparrow statusline takes providers or accounts, or --codex alone, not %q\n%s", args[1], statuslineUsage)
 	}
 	fmt.Println(statusline(os.Stdin, args[1:], gateway.ClientURL(), time.Now()))
 	return nil

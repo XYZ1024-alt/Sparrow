@@ -14,7 +14,7 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const daemonUsage = "usage: magpie daemon [install|uninstall|start|stop|restart|status] · magpie daemon install [--web] [--lan] [--addr host:port] [--no-web] [--tls-cert <file> --tls-key <file>|--no-tls] · magpie daemon web [on|off] [--lan] [--addr host:port]"
+const daemonUsage = "usage: sparrow daemon [install|uninstall|start|stop|restart|status] · sparrow daemon install [--web] [--lan] [--addr host:port] [--no-web] [--tls-cert <file> --tls-key <file>|--no-tls] · sparrow daemon web [on|off] [--lan] [--addr host:port]"
 
 // daemonWait is how long install, start and restart wait for the gateway
 // to answer before saying where its log is; a var for the tests.
@@ -65,24 +65,24 @@ func parseDaemon(args []string) (cmd string, w daemonWeb, err error) {
 		case strings.HasPrefix(a, "--addr="):
 			w.addr = strings.TrimPrefix(a, "--addr=")
 		default:
-			return "", w, fmt.Errorf("magpie daemon %s: unknown %q · %s", cmd, a, daemonUsage)
+			return "", w, fmt.Errorf("sparrow daemon %s: unknown %q · %s", cmd, a, daemonUsage)
 		}
 	}
 	if w.addr != "" {
 		if _, _, err := net.SplitHostPort(w.addr); err != nil {
-			return "", w, fmt.Errorf("magpie daemon %s: --addr %s isn't host:port", cmd, w.addr)
+			return "", w, fmt.Errorf("sparrow daemon %s: --addr %s isn't host:port", cmd, w.addr)
 		}
 	}
 	// --lan and --addr say where the page is: it is served
 	if lan || w.addr != "" {
 		if cmd == "web" && w.set && !w.on || off {
-			return "", w, fmt.Errorf("magpie daemon %s: --lan and --addr are for a page that is served", cmd)
+			return "", w, fmt.Errorf("sparrow daemon %s: --lan and --addr are for a page that is served", cmd)
 		}
 		w.set, w.on = true, true
 	}
 	if off {
 		if w.on {
-			return "", w, errors.New("magpie daemon install: --web and --no-web both")
+			return "", w, errors.New("sparrow daemon install: --web and --no-web both")
 		}
 		w.set = true
 	}
@@ -142,7 +142,7 @@ func daemonCmd(args []string) error {
 			return err
 		}
 		if c, _ := gateway.TLSFiles(); noTLS && c != "" {
-			return errors.New("magpie daemon install: --no-tls and a certificate both")
+			return errors.New("sparrow daemon install: --no-tls and a certificate both")
 		}
 		args = append([]string{"install"}, rest...)
 	}
@@ -163,7 +163,7 @@ func daemonCmd(args []string) error {
 			return daemonWebStatus()
 		}
 		if st, _ := daemon.Get(); !st.Installed && !web.on {
-			fmt.Println("the magpie service isn't installed ·", muted.Render("magpie daemon install"))
+			fmt.Println("the sparrow service isn't installed ·", muted.Render("sparrow daemon install"))
 			return nil
 		}
 		err = daemonInstall(web)
@@ -171,7 +171,7 @@ func daemonCmd(args []string) error {
 		if err := daemon.Uninstall(); err != nil {
 			return err
 		}
-		fmt.Println(green.Render("✓"), "the magpie service is removed")
+		fmt.Println(green.Render("✓"), "the sparrow service is removed")
 		return nil
 	case "start":
 		err = daemon.Start()
@@ -179,7 +179,7 @@ func daemonCmd(args []string) error {
 		if err := daemon.Stop(); err != nil {
 			return err
 		}
-		fmt.Println(green.Render("✓"), "the magpie service is stopped")
+		fmt.Println(green.Render("✓"), "the sparrow service is stopped")
 		return nil
 	case "restart":
 		err = daemon.Restart()
@@ -192,7 +192,7 @@ func daemonCmd(args []string) error {
 	st, _ := daemon.Get()
 	switch cmd {
 	case "install", "web":
-		fmt.Println(green.Render("✓"), "magpie serves the gateway as a service, from boot or login, started again when it stops")
+		fmt.Println(green.Render("✓"), "sparrow serves the gateway as a service, from boot or login, started again when it stops")
 		fmt.Println(muted.Render("  file   "), st.File)
 		if c, _ := gateway.TLSFiles(); c != "" && gateway.TLSOn() {
 			fmt.Println(muted.Render("  TLS    "), c, muted.Render("· https:// from other computers"))
@@ -206,10 +206,10 @@ func daemonCmd(args []string) error {
 			fmt.Println(amber.Render("!"), a)
 		}
 		if daemon.Node() == "" {
-			fmt.Println(amber.Render("!"), "no node on the service's PATH: plugins, and the MCP servers they start, need Node.js; install it, then run `magpie daemon install` again")
+			fmt.Println(amber.Render("!"), "no node on the service's PATH: plugins, and the MCP servers they start, need Node.js; install it, then run `sparrow daemon install` again")
 		}
 	default:
-		fmt.Println(green.Render("✓"), "the magpie service is "+cmd+"ed")
+		fmt.Println(green.Render("✓"), "the sparrow service is "+cmd+"ed")
 	}
 	deadline := time.Now().Add(daemonWait)
 	for {
@@ -277,12 +277,12 @@ func daemonWebStatus() error {
 		return err
 	}
 	if !st.Installed {
-		fmt.Println("the magpie service isn't installed ·", muted.Render("magpie daemon install --web"))
+		fmt.Println("the sparrow service isn't installed ·", muted.Render("sparrow daemon install --web"))
 		return nil
 	}
 	a, k := daemon.Web()
 	if a == "" {
-		fmt.Println("the magpie service serves no page ·", muted.Render("magpie daemon web on"))
+		fmt.Println("the sparrow service serves no page ·", muted.Render("sparrow daemon web on"))
 		return nil
 	}
 	printDaemonWeb(a, k)
@@ -297,9 +297,9 @@ func daemonStatus() error {
 	base := gateway.ClientURL()
 	served := gateway.ServedAt(base)
 	if !st.Installed {
-		fmt.Println("the magpie service isn't installed ·", muted.Render("magpie daemon install"))
+		fmt.Println("the sparrow service isn't installed ·", muted.Render("sparrow daemon install"))
 		if served.Running {
-			fmt.Println(muted.Render("  another magpie (the app, magpie serve) answers on"), base)
+			fmt.Println(muted.Render("  another sparrow (the app, sparrow serve) answers on"), base)
 		}
 		return nil
 	}
@@ -307,7 +307,7 @@ func daemonStatus() error {
 	if st.Running {
 		mark, word = green.Render("●"), "running"
 	}
-	line := "the magpie service is " + word
+	line := "the sparrow service is " + word
 	if st.PID > 0 {
 		line += " · pid " + strconv.Itoa(st.PID)
 	}

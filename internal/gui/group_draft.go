@@ -13,10 +13,10 @@ import (
 	"time"
 
 	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
-	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
 	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 func pickFound(m string) bool {
@@ -42,7 +42,7 @@ func translateAuto() (string, error) {
 
 func completeAs(gw *gateway.Server, agentName, ua string, ctx context.Context, model, effort, system, user string) (string, error) {
 	if gw == nil {
-		return "", errors.New("the gateway isn't served by this magpie")
+		return "", errors.New("the gateway isn't served by this sparrow")
 	}
 	proto := gw.AskProtocol(model)
 	var body []byte
@@ -111,7 +111,9 @@ func completeAs(gw *gateway.Server, agentName, ua string, ctx context.Context, m
 	case provider.Chat:
 		var out struct {
 			Choices []struct {
-				Message struct{ Content string `json:"content"` } `json:"message"`
+				Message struct {
+					Content string `json:"content"`
+				} `json:"message"`
 			} `json:"choices"`
 		}
 		if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil {
@@ -421,7 +423,7 @@ func groupPatternsRoute(mux *http.ServeMux) {
 					s.Meant, s.MeantModels = provider.PatternMeant(clean)
 				}
 				if provider.PatternTooSlow(clean) {
-					s = patternSaid{Pattern: p, Models: []string{}, Refused: "regexp", Error: "it takes too long to match: magpie gave up on it"}
+					s = patternSaid{Pattern: p, Models: []string{}, Refused: "regexp", Error: "it takes too long to match: sparrow gave up on it"}
 				}
 			}
 			out = append(out, s)

@@ -25,21 +25,21 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const cpuUsage = `usage: magpie cpu [<file>] [--seconds N]
-  records a Go CPU profile of the magpie serving the gateway on this computer (the app,
-  the menu bar, magpie serve or magpie web) for 30 seconds, or N from 5 to 120, for a
-  report of magpie using too much CPU. While it records, use magpie as you do when it is
+const cpuUsage = `usage: sparrow cpu [<file>] [--seconds N]
+  records a Go CPU profile of the sparrow serving the gateway on this computer (the app,
+  the menu bar, sparrow serve or sparrow web) for 30 seconds, or N from 5 to 120, for a
+  report of sparrow using too much CPU. While it records, use sparrow as you do when it is
   busy: run Codex or whichever agent it was. The profile is written to <file>, else to
-  magpie-cpu-<date>-<time>.pb.gz in this folder, and never over a file that is there.
-  magpie then prints the file, the CPU time the process used while recording and its
+  sparrow-cpu-<date>-<time>.pb.gz in this folder, and never over a file that is there.
+  sparrow then prints the file, the CPU time the process used while recording and its
   goroutines: send both. The profile holds where the time went (function names, source
-  lines) and the path of the magpie program, not keys or messages; go tool pprof <file>
+  lines) and the path of the sparrow program, not keys or messages; go tool pprof <file>
   reads it. It asks the gateway at the port in Settings' Gateway address (or SPARROW_ADDR) over loopback.`
 
 // cpuArgs reads magpie cpu's arguments: the file, "" for the default, and
 // the seconds to record.
 func cpuArgs(args []string) (file string, secs int, err error) {
-	const form = "(magpie cpu [<file>] [--seconds N])"
+	const form = "(sparrow cpu [<file>] [--seconds N])"
 	secs = gateway.CPUSeconds
 	seen := false
 	setSecs := func(v string) error {
@@ -73,7 +73,7 @@ func cpuArgs(args []string) (file string, secs int, err error) {
 		case a == "-" || strings.TrimSpace(a) == "":
 			return "", 0, fmt.Errorf("%q is not a file name: nothing was recorded %s", a, form)
 		case file != "":
-			return "", 0, fmt.Errorf("magpie cpu takes one file: nothing was recorded %s", form)
+			return "", 0, fmt.Errorf("sparrow cpu takes one file: nothing was recorded %s", form)
 		default:
 			file = a
 		}
@@ -88,18 +88,18 @@ func cpuCmd(args []string) error {
 		return err
 	}
 	if file == "" {
-		file = "magpie-cpu-" + time.Now().Format("20060102-150405") + ".pb.gz"
+		file = "sparrow-cpu-" + time.Now().Format("20060102-150405") + ".pb.gz"
 	}
 	// before the seconds of recording, not after them: the file is
 	// opened without writing over one again once the profile is here
 	if _, err := os.Lstat(file); err == nil {
-		return fmt.Errorf("%s is there already: name another file (magpie cpu <file>)", file)
+		return fmt.Errorf("%s is there already: name another file (sparrow cpu <file>)", file)
 	}
 	base := gateway.ClientURL()
 	if err := pingMagpie(base); err != nil {
 		return err
 	}
-	fmt.Printf("%s magpie's CPU for %ds, until %s. Use magpie as you do when it is busy (run Codex) until then.\n",
+	fmt.Printf("%s sparrow's CPU for %ds, until %s. Use sparrow as you do when it is busy (run Codex) until then.\n",
 		green.Render("Recording"), secs, time.Now().Add(time.Duration(secs)*time.Second).Format("15:04:05"))
 	prof, stats, err := fetchCPU(base, secs)
 	if err != nil {
@@ -107,7 +107,7 @@ func cpuCmd(args []string) error {
 	}
 	if err := appdir.WriteNew(file, prof); err != nil {
 		if errors.Is(err, os.ErrExist) {
-			return fmt.Errorf("%s is there already: name another file (magpie cpu <file>)", file)
+			return fmt.Errorf("%s is there already: name another file (sparrow cpu <file>)", file)
 		}
 		return err
 	}
@@ -126,7 +126,7 @@ func pingMagpie(base string) error {
 	c := gateway.SelfClient(5 * time.Second)
 	res, err := c.Get(base + "/")
 	if err != nil {
-		return fmt.Errorf("no magpie answers at %s, so there is nothing to profile: is magpie running? (%v)", base, err)
+		return fmt.Errorf("no sparrow answers at %s, so there is nothing to profile: is sparrow running? (%v)", base, err)
 	}
 	defer res.Body.Close()
 	io.Copy(io.Discard, io.LimitReader(res.Body, 4096))
@@ -141,7 +141,7 @@ func fetchCPU(base string, secs int) ([]byte, gateway.CPUStats, error) {
 	c := gateway.SelfClient(time.Duration(secs)*time.Second + 2*time.Minute)
 	res, err := c.Get(base + gateway.CPUPath + "?seconds=" + url.QueryEscape(strconv.Itoa(secs)))
 	if err != nil {
-		return nil, st, fmt.Errorf("no magpie answers at %s, so there is nothing to profile: is magpie running? (%v)", base, err)
+		return nil, st, fmt.Errorf("no sparrow answers at %s, so there is nothing to profile: is sparrow running? (%v)", base, err)
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(res.Body)
@@ -149,7 +149,7 @@ func fetchCPU(base string, secs int) ([]byte, gateway.CPUStats, error) {
 		return nil, st, fmt.Errorf("the profile from %s was cut off: %w", base, err)
 	}
 	if res.StatusCode == http.StatusNotFound {
-		return nil, st, fmt.Errorf("the magpie at %s is older than this one and has no CPU profile: update it, then run magpie cpu again", base)
+		return nil, st, fmt.Errorf("the sparrow at %s is older than this one and has no CPU profile: update it, then run sparrow cpu again", base)
 	}
 	if res.StatusCode != http.StatusOK {
 		var e struct {
@@ -161,13 +161,13 @@ func fetchCPU(base string, secs int) ([]byte, gateway.CPUStats, error) {
 		if json.Unmarshal(body, &e) == nil && e.Error.Message != "" {
 			msg = e.Error.Message
 		}
-		return nil, st, fmt.Errorf("the magpie at %s answered %s: %s", base, res.Status, msg)
+		return nil, st, fmt.Errorf("the sparrow at %s answered %s: %s", base, res.Status, msg)
 	}
 	if !bytes.HasPrefix(body, []byte{0x1f, 0x8b}) {
-		return nil, st, fmt.Errorf("what %s answered is not a CPU profile (%d bytes): is it magpie?", base, len(body))
+		return nil, st, fmt.Errorf("what %s answered is not a CPU profile (%d bytes): is it sparrow?", base, len(body))
 	}
 	if err := json.Unmarshal([]byte(res.Header.Get(gateway.CPUStatsHeader)), &st); err != nil {
-		return nil, st, fmt.Errorf("the magpie at %s sent no CPU numbers with its profile: %v", base, err)
+		return nil, st, fmt.Errorf("the sparrow at %s sent no CPU numbers with its profile: %v", base, err)
 	}
 	return body, st, nil
 }
@@ -179,7 +179,7 @@ func cpuSummary(st gateway.CPUStats) string {
 	if st.Window {
 		who += ", with a window"
 	}
-	fmt.Fprintf(&b, "  process     %d (%s) magpie %s, up %s\n", st.PID, who, st.Version, st.Uptime)
+	fmt.Fprintf(&b, "  process     %d (%s) sparrow %s, up %s\n", st.PID, who, st.Version, st.Uptime)
 	if st.CPUKnown && st.Seconds > 0 {
 		fmt.Fprintf(&b, "  CPU         %.2fs in the %.1fs recorded (%.0f%% of one core)\n", st.CPU, st.Seconds, 100*st.CPU/st.Seconds)
 		fmt.Fprintf(&b, "  CPU total   %.1fs since it started\n", st.CPUTotal)

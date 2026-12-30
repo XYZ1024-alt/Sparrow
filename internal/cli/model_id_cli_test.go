@@ -48,7 +48,7 @@ func TestModelIDCmd(t *testing.T) {
 			t.Fatalf("took %v", bad)
 		}
 	}
-	if out, err = runOut(t, "model", "id", "--help"); err != nil || !strings.Contains(out, "magpie model id <provider/model> <id>") {
+	if out, err = runOut(t, "model", "id", "--help"); err != nil || !strings.Contains(out, "sparrow model id <provider/model> <id>") {
 		t.Fatalf("--help: %q %v", out, err)
 	}
 	if got := settings.Load().ModelIDs; len(got) != 1 {

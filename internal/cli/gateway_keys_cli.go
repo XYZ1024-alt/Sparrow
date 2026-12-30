@@ -154,7 +154,7 @@ func gatewayKeysTo(out io.Writer, args []string) error {
 		args = args[:2]
 	}
 	if (action == "list" && len(args) != 1) || (action != "list" && len(args) != 2) {
-		return fmt.Errorf("usage: magpie gateway-key list | add <name> [--key <value> | --key -] [--read-only] | rotate <id> [--key <value> | --key -] | remove <id> | limit <id> [list | off | reset [<n>] | remove <n> | [add] day|week|month|total|<N>d|<N>h|account [--reset-day <1-31> [--reset-at HH:MM] [--zone <IANA zone>]] [--account <provider>/<account> --window <name> [--stop-at <percent>]] [--tokens N] [--cost USD] [--cache-reads] [--model <provider>/<model>|<provider>/* ...]] | models <id> [all | none | <provider>/<model>|<provider>/*|re:<regexp> ...] | aliases <id> [none | <name>=<provider>/<model> ...] | accounts <id> [all | <provider>/<account>|<provider>/<key id> ...] | quotas <id> [on | off] | kinds <id> [all | chat] | concurrency <id> [<n> | off] | sessions <id> [<n> | off] | skydive <id> [<minutes> | off] | key-group <id> [<name> | none] | tier <id> [follow | standard | fast | ultrafast] | levels <id> [<lowest>|any <highest>|any | any] | routing <id> [follow | smart | order | drain | pace-drain | rotate | usage | pace | weight | free | fast | cheap | expiring | free-cheap | fit | <plugin>/<name>] | redact <id> [follow | on | off] | mcp <id> [all | none | <server>|<server>/<tool> ...] | access <id> [read-only | full] | usage <id> [on | off] | move <id> <place> | issue --ttl <duration> [--name <name>] [--models a,b] [--accounts a,b] [--tokens N] [--cost USD] [--read-only] [--from <id>] | issuer <id> [on | off] | oidc [list | add --key <id> --repo owner/name … | remove <rule id>]")
+		return fmt.Errorf("usage: sparrow gateway-key list | add <name> [--key <value> | --key -] [--read-only] | rotate <id> [--key <value> | --key -] | remove <id> | limit <id> [list | off | reset [<n>] | remove <n> | [add] day|week|month|total|<N>d|<N>h|account [--reset-day <1-31> [--reset-at HH:MM] [--zone <IANA zone>]] [--account <provider>/<account> --window <name> [--stop-at <percent>]] [--tokens N] [--cost USD] [--cache-reads] [--model <provider>/<model>|<provider>/* ...]] | models <id> [all | none | <provider>/<model>|<provider>/*|re:<regexp> ...] | aliases <id> [none | <name>=<provider>/<model> ...] | accounts <id> [all | <provider>/<account>|<provider>/<key id> ...] | quotas <id> [on | off] | kinds <id> [all | chat] | concurrency <id> [<n> | off] | sessions <id> [<n> | off] | skydive <id> [<minutes> | off] | key-group <id> [<name> | none] | tier <id> [follow | standard | fast | ultrafast] | levels <id> [<lowest>|any <highest>|any | any] | routing <id> [follow | smart | order | drain | pace-drain | rotate | usage | pace | weight | free | fast | cheap | expiring | free-cheap | fit | <plugin>/<name>] | redact <id> [follow | on | off] | mcp <id> [all | none | <server>|<server>/<tool> ...] | access <id> [read-only | full] | usage <id> [on | off] | move <id> <place> | issue --ttl <duration> [--name <name>] [--models a,b] [--accounts a,b] [--tokens N] [--cost USD] [--read-only] [--from <id>] | issuer <id> [on | off] | oidc [list | add --key <id> --repo owner/name … | remove <rule id>]")
 	}
 	switch action {
 	case "list", "add", "rotate", "remove":
@@ -215,7 +215,7 @@ func gatewayKeysTo(out io.Writer, args []string) error {
 	}
 	if action == "add" {
 		if strings.HasPrefix(args[1], "-") {
-			return fmt.Errorf("usage: magpie gateway-key add <name> [--key <value> | --key -] [--read-only]")
+			return fmt.Errorf("usage: sparrow gateway-key add <name> [--key <value> | --key -] [--read-only]")
 		}
 		in = access.Change{Name: args[1], Secret: own, ReadOnly: readOnly}
 	}
@@ -256,7 +256,7 @@ func gatewayKeysTo(out io.Writer, args []string) error {
 // is that much used, as last read (pppuuu on Discord), whatever the key
 // spent itself; with no reading of it the key is refused too.
 func gatewayKeyLimit(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key limit <id> [off | reset [<n>] | remove <n> | [add] day|week|month|total|<N>d|<N>h|account [--reset-day <1-31> [--reset-at HH:MM] [--zone <IANA zone>]] [--account <provider>/<account> --window <name> [--stop-at <percent>]] [--tokens N] [--cost USD] [--cache-reads] [--model <provider>/<model>|<provider>/* ...]]")
+	usage := fmt.Errorf("usage: sparrow gateway-key limit <id> [off | reset [<n>] | remove <n> | [add] day|week|month|total|<N>d|<N>h|account [--reset-day <1-31> [--reset-at HH:MM] [--zone <IANA zone>]] [--account <provider>/<account> --window <name> [--stop-at <percent>]] [--tokens N] [--cost USD] [--cache-reads] [--model <provider>/<model>|<provider>/* ...]]")
 	if len(args) == 0 {
 		return usage
 	}
@@ -278,7 +278,7 @@ func gatewayKeyLimit(out io.Writer, args []string) error {
 				if len(have) == 0 {
 					return nil, fmt.Errorf("%s has no limit", keys[i].Name)
 				}
-				return nil, fmt.Errorf("a limit's number is 1 to %d, as `magpie gateway-key limit %s` lists them: %q", len(have), id, v)
+				return nil, fmt.Errorf("a limit's number is 1 to %d, as `sparrow gateway-key limit %s` lists them: %q", len(have), id, v)
 			}
 			n--
 			return &n, nil
@@ -346,7 +346,7 @@ func gatewayKeyLimit(out io.Writer, args []string) error {
 						strings.EqualFold(l.Account, v.Account) && strings.EqualFold(l.AccountWindow, v.AccountWindow)
 				})
 				if n < 0 {
-					return fmt.Errorf("%s has %d limits and none %s%s: add one with `magpie gateway-key limit %s add %s ...`, or take one off with `remove <n>`", keys[i].Name, len(have), perPhrase(v), onModels(v), id, args[1])
+					return fmt.Errorf("%s has %d limits and none %s%s: add one with `sparrow gateway-key limit %s add %s ...`, or take one off with `remove <n>`", keys[i].Name, len(have), perPhrase(v), onModels(v), id, args[1])
 				}
 				in.Index = &n
 			}
@@ -397,7 +397,7 @@ func perPhrase(l *access.Limit) string {
 func monthlyPhrase(r *access.MonthlyReset) string {
 	zone := r.Zone
 	if zone == "" {
-		zone = "magpie's time zone"
+		zone = "sparrow's time zone"
 	}
 	return fmt.Sprintf("day %d at %02d:%02d (%s)", r.Day, r.Hour, r.Minute, zone)
 }
@@ -569,7 +569,7 @@ func parseKeyLimit(window string, rest []string, usage error) (*access.Limit, er
 //	magpie gateway-key models <id> none                     no model: MCP servers only
 //	magpie gateway-key models <id> openai/gpt-5 anthropic/*  only these
 func gatewayKeyModels(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key models <id> [all | none | <provider>/<model>|<provider>/*|re:<regexp> ...]")
+	usage := fmt.Errorf("usage: sparrow gateway-key models <id> [all | none | <provider>/<model>|<provider>/*|re:<regexp> ...]")
 	if len(args) == 0 {
 		return usage
 	}
@@ -623,7 +623,7 @@ func gatewayKeyModels(out io.Writer, args []string) error {
 //	magpie gateway-key aliases <id> fast=openai/gpt-5 ...    only these
 func gatewayKeyAliases(out io.Writer, args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: magpie gateway-key aliases <id> [none | <name>=<provider>/<model> ...]")
+		return fmt.Errorf("usage: sparrow gateway-key aliases <id> [none | <name>=<provider>/<model> ...]")
 	}
 	id := args[0]
 	if len(args) > 1 {
@@ -632,7 +632,7 @@ func gatewayKeyAliases(out io.Writer, args []string) error {
 			for _, a := range args[1:] {
 				name, target, ok := strings.Cut(a, "=")
 				if !ok {
-					return fmt.Errorf("usage: magpie gateway-key aliases <id> [none | <name>=<provider>/<model> ...]: %q has no =", a)
+					return fmt.Errorf("usage: sparrow gateway-key aliases <id> [none | <name>=<provider>/<model> ...]: %q has no =", a)
 				}
 				as[name] = target
 			}
@@ -671,7 +671,7 @@ func gatewayKeyAliases(out io.Writer, args []string) error {
 //	magpie gateway-key mcp <id> github fs/read_file    only these
 func gatewayKeyMCP(out io.Writer, args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: magpie gateway-key mcp <id> [all | none | <server>|<server>/<tool> ...]")
+		return fmt.Errorf("usage: sparrow gateway-key mcp <id> [all | none | <server>|<server>/<tool> ...]")
 	}
 	id := args[0]
 	if len(args) > 1 {
@@ -682,7 +682,7 @@ func gatewayKeyMCP(out io.Writer, args []string) error {
 		case len(l) == 1 && l[0] == "none":
 			l = []string{access.NoMCP}
 		case slices.ContainsFunc(l, func(e string) bool { return strings.HasPrefix(e, "-") }):
-			return fmt.Errorf("usage: magpie gateway-key mcp <id> [all | none | <server>|<server>/<tool> ...]")
+			return fmt.Errorf("usage: sparrow gateway-key mcp <id> [all | none | <server>|<server>/<tool> ...]")
 		}
 		if _, err := access.Update("mcp-key", access.Change{Key: id, MCP: l}); err != nil {
 			return err
@@ -719,7 +719,7 @@ func limitWords(k access.Key, now time.Time) string { return "-" }
 // key may use every other, those signed in later too.
 func gatewayKeyAccounts(out io.Writer, args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: magpie gateway-key accounts <id> [all | <provider>/<account>|<provider>/<key id>|<provider>/!<account>|@<group>|!@<group> ...]")
+		return fmt.Errorf("usage: sparrow gateway-key accounts <id> [all | <provider>/<account>|<provider>/<key id>|<provider>/!<account>|@<group>|!@<group> ...]")
 	}
 	id := args[0]
 	if len(args) > 1 {
@@ -764,7 +764,7 @@ func gatewayKeyAccounts(out io.Writer, args []string) error {
 //	magpie gateway-key groups rename <group> <name>
 //	magpie gateway-key groups remove <group>           unless a key names it
 func gatewayKeyGroups(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key groups [list | add <name> <provider>/<account>... | set <group> <provider>/<account>... | rename <group> <name> | remove <group>]")
+	usage := fmt.Errorf("usage: sparrow gateway-key groups [list | add <name> <provider>/<account>... | set <group> <provider>/<account>... | rename <group> <name> | remove <group>]")
 	if len(args) == 0 {
 		args = []string{"list"}
 	}
@@ -778,7 +778,7 @@ func gatewayKeyGroups(out io.Writer, args []string) error {
 			return err
 		}
 		if len(gs) == 0 {
-			_, err = fmt.Fprintln(out, "No account groups. Add one: magpie gateway-key groups add <name> <provider>/<account>...")
+			_, err = fmt.Fprintln(out, "No account groups. Add one: sparrow gateway-key groups add <name> <provider>/<account>...")
 			return err
 		}
 		names := provider.AccountNames()
@@ -803,7 +803,7 @@ func gatewayKeyGroups(out io.Writer, args []string) error {
 		if err != nil {
 			return err
 		}
-		_, err = fmt.Fprintf(out, "Added the account group %s (%s). Use it: magpie gateway-key accounts <id> @%s, or !@%s to keep it out\n", g.Name, g.ID, g.ID, g.ID)
+		_, err = fmt.Fprintf(out, "Added the account group %s (%s). Use it: sparrow gateway-key accounts <id> @%s, or !@%s to keep it out\n", g.Name, g.ID, g.ID, g.ID)
 		return err
 	case "set", "rename":
 		if len(args) < 2 || (args[0] == "rename" && len(args) != 3) {
@@ -856,7 +856,7 @@ func gatewayKeyGroups(out io.Writer, args []string) error {
 //	magpie gateway-key quotas <id>         whether it is
 //	magpie gateway-key quotas <id> on|off  tell it them, or none (#1981)
 func gatewayKeyQuotas(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key quotas <id> [on | off]")
+	usage := fmt.Errorf("usage: sparrow gateway-key quotas <id> [on | off]")
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -894,7 +894,7 @@ func gatewayKeyQuotas(out io.Writer, args []string) error {
 //	magpie gateway-key kinds <id>           which it lists
 //	magpie gateway-key kinds <id> all|chat  every kind, or chat models alone
 func gatewayKeyKinds(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key kinds <id> [all | chat]")
+	usage := fmt.Errorf("usage: sparrow gateway-key kinds <id> [all | chat]")
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -932,7 +932,7 @@ func gatewayKeyKinds(out io.Writer, args []string) error {
 //	magpie gateway-key concurrency <id> <n>|off            at most n at once, or no cap
 //	magpie gateway-key concurrency <id> [<n>] no-queue|queue  past it turned away at once, or waiting
 func gatewayKeyConcurrency(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key concurrency <id> [<n> | off] [no-queue | queue], n a whole number from 1 to %d", access.MaxKeyConcurrency)
+	usage := fmt.Errorf("usage: sparrow gateway-key concurrency <id> [<n> | off] [no-queue | queue], n a whole number from 1 to %d", access.MaxKeyConcurrency)
 	if len(args) == 0 || len(args) > 3 {
 		return usage
 	}
@@ -1005,7 +1005,7 @@ func gatewayKeyConcurrency(out io.Writer, args []string) error {
 //	magpie gateway-key sessions <id>           its limit, or none
 //	magpie gateway-key sessions <id> <n>|off   at most n at once, or none
 func gatewayKeySessions(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key sessions <id> [<n> | off], n a whole number from 1 to %d", access.MaxKeySessions)
+	usage := fmt.Errorf("usage: sparrow gateway-key sessions <id> [<n> | off], n a whole number from 1 to %d", access.MaxKeySessions)
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -1051,7 +1051,7 @@ func gatewayKeySessions(out io.Writer, args []string) error {
 //	magpie gateway-key skydive <id>                its time, and what is used
 //	magpie gateway-key skydive <id> <minutes>|off  that many a day, or no limit
 func gatewayKeySkydive(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key skydive <id> [<minutes> | off], a whole number of minutes a day from 1 to %d", access.MaxSkydiveMinutes)
+	usage := fmt.Errorf("usage: sparrow gateway-key skydive <id> [<minutes> | off], a whole number of minutes a day from 1 to %d", access.MaxSkydiveMinutes)
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -1103,7 +1103,7 @@ func gatewayKeySkydive(out io.Writer, args []string) error {
 //	magpie gateway-key key-group <id> <name>|none   put it in a group, or take it out
 func gatewayKeyGroup(out io.Writer, args []string) error {
 	if len(args) == 0 || len(args) > 2 {
-		return fmt.Errorf("usage: magpie gateway-key key-group <id> [<name> | none]")
+		return fmt.Errorf("usage: sparrow gateway-key key-group <id> [<name> | none]")
 	}
 	id := args[0]
 	if len(args) == 2 {
@@ -1152,7 +1152,7 @@ func gatewayKeyGroup(out io.Writer, args []string) error {
 //	magpie gateway-key tier <id> follow|standard|fast|ultrafast     set it
 func gatewayKeyTier(out io.Writer, args []string) error {
 	if len(args) == 0 || len(args) > 2 {
-		return fmt.Errorf("usage: magpie gateway-key tier <id> [follow | standard | fast | ultrafast]")
+		return fmt.Errorf("usage: sparrow gateway-key tier <id> [follow | standard | fast | ultrafast]")
 	}
 	id := args[0]
 	if len(args) == 2 {
@@ -1183,7 +1183,7 @@ func gatewayKeyTier(out io.Writer, args []string) error {
 //	magpie gateway-key levels <id> any                  any level
 func gatewayKeyLevels(out io.Writer, args []string) error {
 	if len(args) == 0 || len(args) > 3 || len(args) == 2 && args[1] != "any" {
-		return fmt.Errorf("usage: magpie gateway-key levels <id> [<lowest> <highest> | any], each of %s, or any", strings.Join(catalog.EffortRank[1:], ", "))
+		return fmt.Errorf("usage: sparrow gateway-key levels <id> [<lowest> <highest> | any], each of %s, or any", strings.Join(catalog.EffortRank[1:], ", "))
 	}
 	id := args[0]
 	if len(args) > 1 {
@@ -1224,7 +1224,7 @@ func gatewayKeyLevels(out io.Writer, args []string) error {
 //	magpie gateway-key routing <id> follow|smart|order|drain|pace-drain|rotate|usage|pace|weight|free|fast|cheap|expiring|free-cheap|fit|<plugin>/<name>
 func gatewayKeyRouting(out io.Writer, args []string) error {
 	if len(args) == 0 || len(args) > 2 {
-		return fmt.Errorf("usage: magpie gateway-key routing <id> [follow | smart | order | drain | pace-drain | rotate | usage | pace | weight | free | fast | cheap | expiring | fit | <plugin>/<name>]")
+		return fmt.Errorf("usage: sparrow gateway-key routing <id> [follow | smart | order | drain | pace-drain | rotate | usage | pace | weight | free | fast | cheap | expiring | fit | <plugin>/<name>]")
 	}
 	id := args[0]
 	if len(args) == 2 {
@@ -1253,7 +1253,7 @@ func gatewayKeyRouting(out io.Writer, args []string) error {
 //	magpie gateway-key redact <id> follow|on|off        set it
 func gatewayKeyRedact(out io.Writer, args []string) error {
 	if len(args) == 0 || len(args) > 2 {
-		return fmt.Errorf("usage: magpie gateway-key redact <id> [follow | on | off]")
+		return fmt.Errorf("usage: sparrow gateway-key redact <id> [follow | on | off]")
 	}
 	id := args[0]
 	if len(args) == 2 {
@@ -1293,7 +1293,7 @@ func accessWord(k access.Key) string {
 //	magpie gateway-key access <id>                 which it has
 //	magpie gateway-key access <id> read-only|full  quotas and usage alone, or what its other limits let it
 func gatewayKeyAccess(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key access <id> [read-only | full]")
+	usage := fmt.Errorf("usage: sparrow gateway-key access <id> [read-only | full]")
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -1316,7 +1316,7 @@ func gatewayKeyAccess(out io.Writer, args []string) error {
 	}
 	k := keys[i]
 	if k.Browser {
-		_, err = fmt.Fprintf(out, "%s: Magpie Browser's, it connects the extension and uses no model, MCP server, stats or write\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: Sparrow Browser's, it connects the extension and uses no model, MCP server, stats or write\n", k.Name)
 	} else if k.ReadOnly {
 		_, err = fmt.Fprintf(out, "%s: read-only, it reads quotas and usage and uses no model, MCP server or write\n", k.Name)
 	} else {
@@ -1333,7 +1333,7 @@ func gatewayKeyAccess(out io.Writer, args []string) error {
 //
 // Only here and in the app: the API itself never sets it.
 func gatewayKeyAdmin(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key admin <id> [off | local | any]")
+	usage := fmt.Errorf("usage: sparrow gateway-key admin <id> [off | local | any]")
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -1357,11 +1357,11 @@ func gatewayKeyAdmin(out io.Writer, args []string) error {
 	k := keys[i]
 	switch k.Admin {
 	case access.AdminLocal:
-		_, err = fmt.Fprintf(out, "%s: may manage magpie (/v1/magpie/admin/) from this computer\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: may manage sparrow (/v1/magpie/admin/) from this computer\n", k.Name)
 	case access.AdminAny:
-		_, err = fmt.Fprintf(out, "%s: may manage magpie (/v1/magpie/admin/) from this computer and, while magpie is shared, from other machines\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: may manage sparrow (/v1/magpie/admin/) from this computer and, while sparrow is shared, from other machines\n", k.Name)
 	default:
-		_, err = fmt.Fprintf(out, "%s: may not manage magpie\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: may not manage sparrow\n", k.Name)
 	}
 	return err
 }
@@ -1374,7 +1374,7 @@ func gatewayKeyAdmin(out io.Writer, args []string) error {
 //
 // Only here and in the app: the API itself never sets it.
 func gatewayKeyLibrary(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key library <id> [off | local | any]")
+	usage := fmt.Errorf("usage: sparrow gateway-key library <id> [off | local | any]")
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -1400,7 +1400,7 @@ func gatewayKeyLibrary(out io.Writer, args []string) error {
 	case access.AdminLocal:
 		_, err = fmt.Fprintf(out, "%s: may write the Library's instructions and skills (/v1/magpie/admin/library/) from this computer\n", k.Name)
 	case access.AdminAny:
-		_, err = fmt.Fprintf(out, "%s: may write the Library's instructions and skills (/v1/magpie/admin/library/) from this computer and, while magpie is shared, from other machines\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: may write the Library's instructions and skills (/v1/magpie/admin/library/) from this computer and, while sparrow is shared, from other machines\n", k.Name)
 	default:
 		_, err = fmt.Fprintf(out, "%s: may not write the Library\n", k.Name)
 	}
@@ -1414,7 +1414,7 @@ func gatewayKeyLibrary(out io.Writer, args []string) error {
 //
 //	magpie gateway-key memory <id> [on | off]
 func gatewayKeyMemory(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key memory <id> [on | off]")
+	usage := fmt.Errorf("usage: sparrow gateway-key memory <id> [on | off]")
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -1441,9 +1441,9 @@ func gatewayKeyMemory(out io.Writer, args []string) error {
 		return fmt.Errorf("Key not found")
 	}
 	if k := keys[i]; k.Memory {
-		_, err = fmt.Fprintf(out, "%s: its agents on other computers may read and save Magpie Memory, and are given the Library's skills, while magpie is shared\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: its agents on other computers may read and save Sparrow Memory, and are given the Library's skills, while sparrow is shared\n", k.Name)
 	} else {
-		_, err = fmt.Fprintf(out, "%s: Magpie Memory only for the agents on this computer\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: Sparrow Memory only for the agents on this computer\n", k.Name)
 	}
 	return err
 }
@@ -1453,7 +1453,7 @@ func gatewayKeyMemory(out io.Writer, args []string) error {
 //
 //	magpie gateway-key usage <id> [on | off]
 func gatewayKeyUsage(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key usage <id> [on | off]")
+	usage := fmt.Errorf("usage: sparrow gateway-key usage <id> [on | off]")
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -1480,7 +1480,7 @@ func gatewayKeyUsage(out io.Writer, args []string) error {
 		return fmt.Errorf("Key not found")
 	}
 	if k := keys[i]; k.Usage {
-		_, err = fmt.Fprintf(out, "%s: a magpie with this key shows every request here (time, model, tokens, cost) and what rests; no text, no account names\n", k.Name)
+		_, err = fmt.Fprintf(out, "%s: a sparrow with this key shows every request here (time, model, tokens, cost) and what rests; no text, no account names\n", k.Name)
 	} else {
 		_, err = fmt.Fprintf(out, "%s: this computer's usage is not shown on other computers\n", k.Name)
 	}
@@ -1495,7 +1495,7 @@ func gatewayKeyUsage(out io.Writer, args []string) error {
 //	magpie gateway-key move <id> <place>
 func gatewayKeyMove(out io.Writer, args []string) error {
 	if len(args) != 2 {
-		return fmt.Errorf("usage: magpie gateway-key move <id> <place>")
+		return fmt.Errorf("usage: sparrow gateway-key move <id> <place>")
 	}
 	keys, err := access.List()
 	if err != nil {
@@ -1503,7 +1503,7 @@ func gatewayKeyMove(out io.Writer, args []string) error {
 	}
 	n, err := strconv.Atoi(args[1])
 	if err != nil || n < 1 || n > len(keys) {
-		return fmt.Errorf("a key's place is 1 to %d, as `magpie gateway-key list` lists them: %q", len(keys), args[1])
+		return fmt.Errorf("a key's place is 1 to %d, as `sparrow gateway-key list` lists them: %q", len(keys), args[1])
 	}
 	n--
 	if _, err := access.Update("move-key", access.Change{Key: args[0], Index: &n}); err != nil {
@@ -1523,7 +1523,7 @@ func gatewayKeyMove(out io.Writer, args []string) error {
 // --from issues it under a key that may issue keys (issuer <id> on), held
 // to that key as POST /v1/magpie/keys with it would be.
 func gatewayKeyIssue(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key issue --ttl <duration, e.g. 1h> [--name <name>] [--models <provider>/<model>,...] [--accounts <provider>/<account>,...] [--tokens N] [--cost USD] [--read-only] [--from <id>] [--json]")
+	usage := fmt.Errorf("usage: sparrow gateway-key issue --ttl <duration, e.g. 1h> [--name <name>] [--models <provider>/<model>,...] [--accounts <provider>/<account>,...] [--tokens N] [--cost USD] [--read-only] [--from <id>] [--json]")
 	var in access.Issue
 	asJSON := false
 	list := func(v string) []string {
@@ -1601,7 +1601,7 @@ func gatewayKeyIssue(out io.Writer, args []string) error {
 //
 //	magpie gateway-key issuer <id> [on | off]
 func gatewayKeyIssuer(out io.Writer, args []string) error {
-	usage := fmt.Errorf("usage: magpie gateway-key issuer <id> [on | off]")
+	usage := fmt.Errorf("usage: sparrow gateway-key issuer <id> [on | off]")
 	if len(args) == 0 || len(args) > 2 {
 		return usage
 	}
@@ -1629,4 +1629,3 @@ func gatewayKeyIssuer(out io.Writer, args []string) error {
 	}
 	return err
 }
-

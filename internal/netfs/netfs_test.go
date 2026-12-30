@@ -126,12 +126,12 @@ func TestMagpieFoldersAndTheWarning(t *testing.T) {
 		t.Fatalf("find = %+v", ms)
 	}
 	w := Warning(ms)
-	for _, s := range []string{"/config/magpie and /config/cache/magpie are on NFS", "SQLite", "corrupted", "block storage", "ReadWriteOnce", "usemagpie.ai/docs/docker#block-storage"} {
+	for _, s := range []string{"/config/magpie and /config/cache/magpie are on NFS", "SQLite", "corrupted", "block storage", "ReadWriteOnce"} {
 		if !strings.Contains(w, s) {
 			t.Errorf("Warning lacks %q: %s", s, w)
 		}
 	}
-	if w := Warning(ms[:1]); !strings.HasPrefix(w, "magpie's folder /config/magpie is on NFS") {
+	if w := Warning(ms[:1]); !strings.HasPrefix(w, "sparrow's folder /config/magpie is on NFS") {
 		t.Errorf("one folder: %s", w)
 	}
 	if Warning(nil) != "" {

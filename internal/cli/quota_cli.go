@@ -16,23 +16,23 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const quotaUsage = `usage: magpie quota [<provider>…] [--json]
-       magpie quota reset [<codex account>|<provider>[/<account>]] [--card <n>] [--yes]
-       magpie quota auto-reset [<codex account>] [week|expiring] [on|off]
-       magpie quota auto-reset lead [<minutes or hours, like 30m or 3h>|default]
-       magpie quota auto-reset days [<least>-<most>, like 0-7|default]
-       magpie quota auto-reset wait [<hours, like 24h>|off]
-       magpie quota credits [<codex account>] [on|first|last|off]
-       magpie quota alert [<percent>|off] [--balance <amount>|off]
-       magpie quota wait <provider|account> [--timeout <duration>] [--quiet]
-       magpie quota history [<provider|account>…] [--days <n>] [--json]
-       magpie quota refresh <provider> [<account>] [--json]
-       magpie quota action <provider>[/<account>] [<action>] [--yes]
-  what is left of every subscription, plan and key magpie has: each window's use and
+const quotaUsage = `usage: sparrow quota [<provider>…] [--json]
+       sparrow quota reset [<codex account>|<provider>[/<account>]] [--card <n>] [--yes]
+       sparrow quota auto-reset [<codex account>] [week|expiring] [on|off]
+       sparrow quota auto-reset lead [<minutes or hours, like 30m or 3h>|default]
+       sparrow quota auto-reset days [<least>-<most>, like 0-7|default]
+       sparrow quota auto-reset wait [<hours, like 24h>|off]
+       sparrow quota credits [<codex account>] [on|first|last|off]
+       sparrow quota alert [<percent>|off] [--balance <amount>|off]
+       sparrow quota wait <provider|account> [--timeout <duration>] [--quiet]
+       sparrow quota history [<provider|account>…] [--days <n>] [--json]
+       sparrow quota refresh <provider> [<account>] [--json]
+       sparrow quota action <provider>[/<account>] [<action>] [--yes]
+  what is left of every subscription, plan and key sparrow has: each window's use and
   when it starts again, and each key's balance, asked of the vendors now (or less than
   a minute ago). --json is for scripts and agents, each entry with lastServedAt, when it
   last answered through the gateway, and last: true on the latest; the gateway answers the same at
-  GET http://127.0.0.1:3425/v1/magpie/quotas (on the port in Settings' Gateway address), and to another machine only while magpie is
+  GET http://127.0.0.1:3425/v1/magpie/quotas (on the port in Settings' Gateway address), and to another machine only while sparrow is
   shared on the local network, with its key as the API key (Authorization: Bearer or x-api-key)
   A plugin's card that holds resets of its own (MiniMax's reset cards) says how many
   too; quota reset minimax-code[/<account>] uses the one that runs out first, asking
@@ -68,7 +68,7 @@ const quotaUsage = `usage: magpie quota [<provider>…] [--json]
   one spent by hand aren't held to it, off (the default) spends one however soon
   the week renews, and alone it says what is set.
   quota credits off keeps a Codex account from spending its credits: once one of
-  its windows is used up, by magpie's latest reading (refreshed about every
+  its windows is used up, by sparrow's latest reading (refreshed about every
   minute), routing holds it as used up until that window renews and the request
   goes to the other accounts, groups and fallbacks, or is refused with why (with
   auto-reset on, its week used up and no one else left, it spends a reset first).
@@ -80,20 +80,20 @@ const quotaUsage = `usage: magpie quota [<provider>…] [--json]
   on: while the account holds credits, routing keeps it where it was and Codex stays
   signed in to it, instead of going to an account with room. Alone it says which
   accounts don't spend theirs and which spend them first or last.
-  quota alert 80 has the magpie app notify when any window of a subscription or plan
+  quota alert 80 has the sparrow app notify when any window of a subscription or plan
   reaches 80% used, once each time the window runs (not windows set aside, such as
   on-demand spending); --balance 5 when a balance falls to 5 or under, in its own
   currency or credits, once until topped up past it. off turns either off, and alone
   it says what is set. Both are off until set.
-  quota wait codex returns once any Codex account magpie has on has allowance again
+  quota wait codex returns once any Codex account sparrow has on has allowance again
   (a window that stops it no longer used up), and an account's email or login, or
   <provider>/<account>, waits for that one alone: it reads the vendors itself, gateway
   running or not, again shortly after the soonest reset (every 1 to 10 minutes), and
   says on stderr what it waits for. For a script to go on with work it stopped:
-  until codex exec …; do magpie quota wait codex || break; done. Exit 0 once there
+  until codex exec …; do sparrow quota wait codex || break; done. Exit 0 once there
   is allowance, 1 when --timeout (30m, 6h) passes first, 2 for a name it doesn't
   know, 130 on Ctrl+C.
-  quota history is what magpie has read of each subscription's and plan's windows
+  quota history is what sparrow has read of each subscription's and plan's windows
   over time, kept 45 days (UTC times, a reading only when it changed, each window's
   runs apart by when they reset): the latest readings of each window, or with --json
   every one since --days days ago, as GET /v1/magpie/quotas/history?days=&provider=&user=
@@ -103,13 +103,13 @@ const quotaUsage = `usage: magpie quota [<provider>…] [--json]
   quota refresh reads one card again, as its refresh button on the Usage page does:
   the provider's, or of the one account named (<provider>/<account> works too), and
   shows only it, --json with each card's readAt and error. A saved Claude account is
-  read by running Claude Code's /usage in its own folder, which plain magpie quota
+  read by running Claude Code's /usage in its own folder, which plain sparrow quota
   never does. A card read less than 30 seconds ago isn't asked again: what was read
   then is shown.
-  quota action lists the buttons a plugin's card names (▸ in magpie quota), and with
+  quota action lists the buttons a plugin's card names (▸ in sparrow quota), and with
   one's id has the plugin run it for that account, as pressing it on the Usage page
   does: asking first when the plugin said to (--yes doesn't), then saying what came
-  of it and the page to open, if the plugin gave one. Only you run one; magpie never
+  of it and the page to open, if the plugin gave one. Only you run one; sparrow never
   does by itself.`
 
 // quotaCmd: magpie quota [<provider>…] [--json]
@@ -288,7 +288,7 @@ func quotaResetCmd(args []string) error {
 			return nil
 		default:
 			if strings.HasPrefix(a, "-") {
-				return fmt.Errorf("magpie quota reset doesn't know %s", a)
+				return fmt.Errorf("sparrow quota reset doesn't know %s", a)
 			}
 			if user != "" {
 				return fmt.Errorf("one account at a time: %s or %s", user, a)
@@ -470,7 +470,7 @@ func quotaAutoResetCmd(args []string) error {
 		}
 	}
 	if when != "" && !set {
-		return fmt.Errorf("say on or off: magpie quota auto-reset <account> %s on", when)
+		return fmt.Errorf("say on or off: sparrow quota auto-reset <account> %s on", when)
 	}
 	if !set && user == "" {
 		// the accounts there are: one removed isn't listed, its switch
@@ -480,7 +480,7 @@ func quotaAutoResetCmd(args []string) error {
 			return !slices.ContainsFunc(there, func(l provider.Login) bool { return strings.EqualFold(l.User, u) })
 		})
 		if len(on) == 0 {
-			fmt.Println(muted.Render("no ChatGPT account uses a reset by itself ·"), "magpie quota auto-reset <account> on")
+			fmt.Println(muted.Render("no ChatGPT account uses a reset by itself ·"), "sparrow quota auto-reset <account> on")
 			return nil
 		}
 		for _, u := range on {
@@ -525,7 +525,7 @@ func quotaAutoResetCmd(args []string) error {
 func quotaResetLeadCmd(args []string) error {
 	switch {
 	case len(args) > 1:
-		return fmt.Errorf("one lead at a time, like: magpie quota auto-reset lead 2h")
+		return fmt.Errorf("one lead at a time, like: sparrow quota auto-reset lead 2h")
 	case len(args) == 0:
 		s := settings.Load()
 		say := "used " + leadWords(s.ResetLead()) + " before it expires"
@@ -572,7 +572,7 @@ func quotaResetLeadCmd(args []string) error {
 func quotaResetWaitCmd(args []string) error {
 	switch {
 	case len(args) > 1:
-		return fmt.Errorf("one wait at a time, like: magpie quota auto-reset wait 24h")
+		return fmt.Errorf("one wait at a time, like: sparrow quota auto-reset wait 24h")
 	case len(args) == 0:
 		fmt.Println(resetWaitWords())
 		return nil
@@ -620,7 +620,7 @@ func resetWaitWords() string {
 func quotaResetDaysCmd(args []string) error {
 	switch {
 	case len(args) > 1:
-		return fmt.Errorf("one range at a time, like: magpie quota auto-reset days 0-7")
+		return fmt.Errorf("one range at a time, like: sparrow quota auto-reset days 0-7")
 	case len(args) == 0:
 		fmt.Println("a reset is used by itself", resetDaysWords())
 		return nil
@@ -709,7 +709,7 @@ func autoResetSay(user string) string {
 func printResetsUsed(user string) {
 	used := provider.ResetsUsed(user)
 	if len(used) == 0 {
-		fmt.Println(muted.Render("magpie hasn't used any of its resets in the last 90 days"))
+		fmt.Println(muted.Render("sparrow hasn't used any of its resets in the last 90 days"))
 		return
 	}
 	for _, u := range used {
@@ -752,11 +752,11 @@ func quotaCreditsCmd(args []string) error {
 		s := settings.Load()
 		off, first, last := s.CodexNoCredits, s.CodexCreditsFirst, s.CodexCreditsLast
 		if len(off) == 0 && len(first) == 0 && len(last) == 0 {
-			fmt.Println(muted.Render("every ChatGPT account spends its credits once its allowance is used up ·"), "magpie quota credits <account> first|last|off")
+			fmt.Println(muted.Render("every ChatGPT account spends its credits once its allowance is used up ·"), "sparrow quota credits <account> first|last|off")
 			return nil
 		}
 		for _, u := range off {
-			fmt.Println(muted.Render("○"), shownAccount("codex", u), muted.Render("doesn't spend its credits: held once magpie reads a window used up"))
+			fmt.Println(muted.Render("○"), shownAccount("codex", u), muted.Render("doesn't spend its credits: held once sparrow reads a window used up"))
 		}
 		for _, u := range first {
 			if provider.CodexCreditsFirst(u) {
@@ -784,7 +784,7 @@ func quotaCreditsCmd(args []string) error {
 		case provider.CreditsLast:
 			fmt.Println(who, "spends its credits once its allowance is used up, only after every other account, key and fallback")
 		default:
-			fmt.Println(who, "doesn't spend its credits: once magpie reads a window used up it is held till it renews")
+			fmt.Println(who, "doesn't spend its credits: once sparrow reads a window used up it is held till it renews")
 		}
 		return nil
 	}
@@ -799,7 +799,7 @@ func quotaCreditsCmd(args []string) error {
 	case provider.CreditsLast:
 		fmt.Println(green.Render("✓"), who+":", "spends its credits once its allowance is used up, but only after every other account, key and fallback that isn't on its credits")
 	default:
-		fmt.Println(green.Render("✓"), who+":", "no longer spends its credits: once magpie reads a window used up, requests go to the other accounts till it renews")
+		fmt.Println(green.Render("✓"), who+":", "no longer spends its credits: once sparrow reads a window used up, requests go to the other accounts till it renews")
 	}
 	return nil
 }
@@ -890,7 +890,7 @@ func quotaAlertCmd(args []string) error {
 		fmt.Println("; no balance alert")
 	}
 	if s.UsageAlert > 0 || s.BalanceAlert > 0 {
-		fmt.Println(muted.Render("  the notifications come from the magpie app, while it runs"))
+		fmt.Println(muted.Render("  the notifications come from the sparrow app, while it runs"))
 	}
 	return nil
 }
@@ -967,7 +967,7 @@ func untold(p provider.Provider) provider.Quota {
 	if p.Account != nil {
 		why := provider.UsageUnread(p.Account.UsageAgent())
 		if why == "" {
-			why = "no reading of it yet · magpie quota refresh " + p.ID + " reads it"
+			why = "no reading of it yet · sparrow quota refresh " + p.ID + " reads it"
 		}
 		return provider.Quota{Provider: p.ID, Name: p.Name, Kind: "subscription", Windows: []provider.QuotaSpan{}, Error: why}
 	}
@@ -1027,7 +1027,7 @@ func quotaHistoryCmd(args []string) error {
 		if len(only) > 0 {
 			return fmt.Errorf("no readings kept of %s", strings.Join(only, ", "))
 		}
-		fmt.Println(muted.Render("nothing kept yet ·"), "a subscription's or plan's windows are kept here as magpie reads them")
+		fmt.Println(muted.Render("nothing kept yet ·"), "a subscription's or plan's windows are kept here as sparrow reads them")
 		return nil
 	}
 	for _, h := range hs {

@@ -56,7 +56,7 @@
   }
   async function run(act, e) {
     busy = true;
-    try { await act(e); } catch (err) { console.warn("magpie: back/forward", err); } finally { busy = false; }
+    try { await act(e); } catch (err) { console.warn("sparrow: back/forward", err); } finally { busy = false; }
   }
 
   // the header's Back, to the page a settings link came from; Forward goes
@@ -85,7 +85,7 @@
   };
 
   const web = document.body.classList.contains("web");
-  if (web) import("./webback.js").catch((err) => console.warn("magpie: back", err));
+  if (web) import("./webback.js").catch((err) => console.warn("sparrow: back", err));
   const SIDE = { 3: -1, 4: 1 };
   // which side button an event is of; WebKitGTK's is told by the window
   function side(e) {

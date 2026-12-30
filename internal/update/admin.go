@@ -57,7 +57,7 @@ var run = func(name string, args ...string) ([]byte, error) {
 }
 
 // asAdmin runs a shell script as root, after the system's password prompt.
-func asAdmin(script string) error { return AsAdmin("magpie is updating itself.", script) }
+func asAdmin(script string) error { return AsAdmin("sparrow is updating itself.", script) }
 
 // AsAdmin runs a shell script as root, after the system's password prompt,
 // which says why (on a Mac). ErrCanceled is the prompt dismissed.

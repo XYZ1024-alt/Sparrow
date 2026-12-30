@@ -68,11 +68,11 @@ func (p *Packaged) Command() string {
 
 // Say is the sentence a terminal is told: who updates this magpie, and how.
 func (p *Packaged) Say() string {
-	s := "this magpie was installed with " + p.Name()
+	s := "this sparrow was installed with " + p.Name()
 	if p.Package != "" {
 		s += " (package " + p.Package + ")"
 	}
-	s += ", which updates it, not magpie"
+	s += ", which updates it, not sparrow"
 	if c := p.Command(); c != "" {
 		s += ": " + c
 		if p.Manager == "pacman" {

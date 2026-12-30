@@ -18,114 +18,114 @@ import (
 // the same provider.SaveGroup, DeleteGroup and ShowGroup.
 
 const groupUsage = `usage:
-  magpie groups                           list routing groups: yours, then those magpie found
-  magpie group <id>                       show one group and its models (also: magpie group show <id>)
-  magpie group add <name> models=<m1>[,m2…] [routing=…] [stays=…]
-                                          make a group; agents pick it as group/<id>, the id made from the name;
-                                          a name in use replaces that group
-  magpie group set <id> k=v…              change one: name, note (your own word on it, shown under its name:
-                                          note='for the work key'; empty clears it),
-                                          models (the whole list, in order, patterns too),
-                                          models+=<m>[,m2…] (append), models-=<m>[,m2…] (drop), routing, stays,
-                                          context (how long a request agents are told it takes: 272k; smallest
-                                          is its smallest model's; empty is its largest model's),
-                                          compact (where Codex and Claude Code compact a conversation on it: 200k;
-                                          empty leaves it to its models' and Long conversations),
-                                          output (the reply limit agents are told for it: 64k; empty is its models'),
-                                          levels (the reasoning levels agents are offered:
-                                          levels=none,low,medium,high,xhigh,max; empty is those every model has —
-                                          a model without the one asked is sent its nearest),
-                                          family (a tag: magpie visible shows agents families, not each group),
-                                          id (what agents pick it as: id=gpt-6-astra drops auto-; the groups
-                                          it is in follow; agents magpie set on it move to the new id;
-                                          hand-written or model-list selections may need setting again,
-                                          and a running client may need a restart),
-                                          effort=auto (the classifier picks each turn's reasoning; needs classifier=),
-                                          effort=agent (the agent's again), classifier=<provider/model>|group/<id>
-                                          (or several, a,b: b asked when a can't answer),
-                                          intent-sure=<0…1> (how sure the classifier must be of an intent for it
-                                          to count; 0 takes its likeliest however unsure, "none of these" never
-                                          counting; empty is the 0.4 groups have always asked),
-                                          classify-prompt="<text>" (your own instructions to the classifier on
-                                          telling the intents apart, in place of magpie's; it still answers with
-                                          the intent's number; empty keeps magpie's),
-                                          classify-image=yes (the classifier, when it takes images, is shown the
-                                          first image of the message made small, 384 px, sent to its provider;
-                                          classify-image=no, the default, tells it how many there are),
-                                          wait-full=yes (a member whose requests at once are all out keeps the
-                                          request waiting for it, within its queue size and wait, rather than
-                                          the next member taking it; wait-full=no, the default, moves it on),
-                                          pick=<model> (routing=manual, every request to that one of its models),
-                                          review=<model> (the member that checks the others' final answers before
-                                          the agent has them, and answers again one it finds wrong; those answers
-                                          don't stream; none turns it off),
-                                          fast=<m1>[,m2…] (the models sent in their vendor's fast mode; empty for none),
-                                          ultra=<m1>[,m2…] (those of them sent in the faster Ultrafast mode of a ChatGPT
-                                          account that offers it, priority otherwise; each is made fast too; empty for none),
-                                          speed=fast|ultrafast|standard (the group's own: every model with a fast mode
-                                          and none of its own above is sent at it; standard, the default, leaves it to the agent),
-                                          standard=<m1>[,m2…] (the models left at the agent's own speed whatever speed= says),
-                                          rule-only=<m1>[,m2…] (the models that take only the requests a rule of the
-                                          group sends them: for any other they are out of the group, not tried and
-                                          not a fallback; one no rule names is sent nothing; empty for none),
-                                          weight=<m1>=<n>[,m2=<n>…] (each model's share under routing=weight,
-                                          0.1 to 1000 with one decimal at most; a model not named keeps its own,
-                                          1 by default; empty for all 1),
-                                          cap=<m1>=<n>[,m2=<n>…] (how many of the group's requests a model may have
-                                          in flight at once, 1 to 1000: one full is passed for the next model in order
-                                          with room, all full wait; 0 takes one's off, empty every one's),
-                                          listed=no (its models leave the lists agents see, offered through the
-                                          group alone; listed=yes lists them too again)
-  magpie group pick <id> <model>          route the group manually, every request to that one of its models
-                                          (as clicking it on the group's card in the Routing view does)
-  magpie group copy <id> [name]           duplicate a group with its models, routing and rules, listed after it
-                                          (name: "<its name> copy" when left out; also: magpie group duplicate)
-  magpie group template [kind] [name]     a group for a common need, made of your own models in one go; without
-                                          a kind, lists them and the models each would take: smart (hard turns
-                                          to the strongest model, easy ones to a cheap one, a classifier telling
-                                          them apart), thrifty (a cheap model first, the strongest for high
-                                          reasoning or when the cheap ones fail), steady (the strongest model of
-                                          each of up to three providers, each behind the other). A name or id in
-                                          use is numbered, never replaced
-  magpie group share <id> [--title <t>] [--about <text>] [--by <name>] [--unlisted]
-                                          share a group at a usemagpie.ai/g/… link: listed on usemagpie.ai/groups,
-                                          or --unlisted, opened only by its link. Its models, routing and rules
-                                          go; no key, account or folder, and a provider you added yourself is
-                                          named custom. Again, it updates the link; --stop takes it down;
-                                          --text prints it as text to paste instead, sending nothing. A group
-                                          removed leaves its link up: share <link> --stop takes it down.
-                                          --replace puts it over a version another computer shared; --auto on
-                                          takes such a version by itself, unless you changed the group here
-  magpie group token <id> [--out <file>]  the management token of a group you shared, to manage that share from
-                                          another computer too: anyone who has it can change or take down the share
-  magpie group import <link|text|-> [--over <id>]
-                                          add a group shared at a usemagpie.ai/g/… link (or as text): each model
-                                          you don't have goes to the same model from a provider you have, or is
-                                          left out; --over <id> replaces that group (the author's newer version)
-  magpie group import - [--to <id> | --add]
-                                          manage a share here with its management token, read from stdin: with your
-                                          group <id>, or with one added from the share. Without -, it is asked for
-  magpie group rm <id>…                   remove groups (one magpie found is hidden instead)
-  magpie group restore <id>               bring back a group magpie found that you removed, or give one you
-                                          changed back to magpie (your version stays in its history)
-  magpie group auto [on|off]              whether magpie finds groups on its own (on by default); off, none is
-                                          listed or served — yours, and found ones you changed, stay — and an
-                                          agent set to one is moved to its model from one provider; on brings
-                                          them back
-  magpie group auto skip <provider>…      keep providers out of the groups magpie finds (groups you made or
-                                          changed keep them); skip none lets every one back in
-  magpie group auto one [on|off]          a model one provider alone serves is a found group too (off by
-                                          default), so auto/<model> is there before a second provider lists it
-                                          and stays when one goes; groups you made or changed stay as they are
-  magpie group rule add|rm|mv <id> …      rules: which model a turn goes to first, by its length, an image,
-                                          the reasoning asked for or the agent (magpie group rule help)
+  sparrow groups                           list routing groups: yours, then those sparrow found
+  sparrow group <id>                       show one group and its models (also: sparrow group show <id>)
+  sparrow group add <name> models=<m1>[,m2…] [routing=…] [stays=…]
+                                           make a group; agents pick it as group/<id>, the id made from the name;
+                                           a name in use replaces that group
+  sparrow group set <id> k=v…              change one: name, note (your own word on it, shown under its name:
+                                           note='for the work key'; empty clears it),
+                                           models (the whole list, in order, patterns too),
+                                           models+=<m>[,m2…] (append), models-=<m>[,m2…] (drop), routing, stays,
+                                           context (how long a request agents are told it takes: 272k; smallest
+                                           is its smallest model's; empty is its largest model's),
+                                           compact (where Codex and Claude Code compact a conversation on it: 200k;
+                                           empty leaves it to its models' and Long conversations),
+                                           output (the reply limit agents are told for it: 64k; empty is its models'),
+                                           levels (the reasoning levels agents are offered:
+                                           levels=none,low,medium,high,xhigh,max; empty is those every model has —
+                                           a model without the one asked is sent its nearest),
+                                           family (a tag: sparrow visible shows agents families, not each group),
+                                           id (what agents pick it as: id=gpt-6-astra drops auto-; the groups
+                                           it is in follow; agents sparrow set on it move to the new id;
+                                           hand-written or model-list selections may need setting again,
+                                           and a running client may need a restart),
+                                           effort=auto (the classifier picks each turn's reasoning; needs classifier=),
+                                           effort=agent (the agent's again), classifier=<provider/model>|group/<id>
+                                           (or several, a,b: b asked when a can't answer),
+                                           intent-sure=<0…1> (how sure the classifier must be of an intent for it
+                                           to count; 0 takes its likeliest however unsure, "none of these" never
+                                           counting; empty is the 0.4 groups have always asked),
+                                           classify-prompt="<text>" (your own instructions to the classifier on
+                                           telling the intents apart, in place of sparrow's; it still answers with
+                                           the intent's number; empty keeps sparrow's),
+                                           classify-image=yes (the classifier, when it takes images, is shown the
+                                           first image of the message made small, 384 px, sent to its provider;
+                                           classify-image=no, the default, tells it how many there are),
+                                           wait-full=yes (a member whose requests at once are all out keeps the
+                                           request waiting for it, within its queue size and wait, rather than
+                                           the next member taking it; wait-full=no, the default, moves it on),
+                                           pick=<model> (routing=manual, every request to that one of its models),
+                                           review=<model> (the member that checks the others' final answers before
+                                           the agent has them, and answers again one it finds wrong; those answers
+                                           don't stream; none turns it off),
+                                           fast=<m1>[,m2…] (the models sent in their vendor's fast mode; empty for none),
+                                           ultra=<m1>[,m2…] (those of them sent in the faster Ultrafast mode of a ChatGPT
+                                           account that offers it, priority otherwise; each is made fast too; empty for none),
+                                           speed=fast|ultrafast|standard (the group's own: every model with a fast mode
+                                           and none of its own above is sent at it; standard, the default, leaves it to the agent),
+                                           standard=<m1>[,m2…] (the models left at the agent's own speed whatever speed= says),
+                                           rule-only=<m1>[,m2…] (the models that take only the requests a rule of the
+                                           group sends them: for any other they are out of the group, not tried and
+                                           not a fallback; one no rule names is sent nothing; empty for none),
+                                           weight=<m1>=<n>[,m2=<n>…] (each model's share under routing=weight,
+                                           0.1 to 1000 with one decimal at most; a model not named keeps its own,
+                                           1 by default; empty for all 1),
+                                           cap=<m1>=<n>[,m2=<n>…] (how many of the group's requests a model may have
+                                           in flight at once, 1 to 1000: one full is passed for the next model in order
+                                           with room, all full wait; 0 takes one's off, empty every one's),
+                                           listed=no (its models leave the lists agents see, offered through the
+                                           group alone; listed=yes lists them too again)
+  sparrow group pick <id> <model>          route the group manually, every request to that one of its models
+                                           (as clicking it on the group's card in the Routing view does)
+  sparrow group copy <id> [name]           duplicate a group with its models, routing and rules, listed after it
+                                           (name: "<its name> copy" when left out; also: sparrow group duplicate)
+  sparrow group template [kind] [name]     a group for a common need, made of your own models in one go; without
+                                           a kind, lists them and the models each would take: smart (hard turns
+                                           to the strongest model, easy ones to a cheap one, a classifier telling
+                                           them apart), thrifty (a cheap model first, the strongest for high
+                                           reasoning or when the cheap ones fail), steady (the strongest model of
+                                           each of up to three providers, each behind the other). A name or id in
+                                           use is numbered, never replaced
+  sparrow group share <id> [--title <t>] [--about <text>] [--by <name>] [--unlisted]
+                                           share a group as a link or text:
+                                           or --unlisted, opened only by its link. Its models, routing and rules
+                                           go; no key, account or folder, and a provider you added yourself is
+                                           named custom. Again, it updates the link; --stop takes it down;
+                                           --text prints it as text to paste instead, sending nothing. A group
+                                           removed leaves its link up: share <link> --stop takes it down.
+                                           --replace puts it over a version another computer shared; --auto on
+                                           takes such a version by itself, unless you changed the group here
+  sparrow group token <id> [--out <file>]  the management token of a group you shared, to manage that share from
+                                           another computer too: anyone who has it can change or take down the share
+  sparrow group import <link|text|-> [--over <id>]
+                                           add a group shared as text (or a link): each model
+                                           you don't have goes to the same model from a provider you have, or is
+                                           left out; --over <id> replaces that group (the author's newer version)
+  sparrow group import - [--to <id> | --add]
+                                           manage a share here with its management token, read from stdin: with your
+                                           group <id>, or with one added from the share. Without -, it is asked for
+  sparrow group rm <id>…                   remove groups (one sparrow found is hidden instead)
+  sparrow group restore <id>               bring back a group sparrow found that you removed, or give one you
+                                           changed back to sparrow (your version stays in its history)
+  sparrow group auto [on|off]              whether sparrow finds groups on its own (on by default); off, none is
+                                           listed or served — yours, and found ones you changed, stay — and an
+                                           agent set to one is moved to its model from one provider; on brings
+                                           them back
+  sparrow group auto skip <provider>…      keep providers out of the groups sparrow finds (groups you made or
+                                           changed keep them); skip none lets every one back in
+  sparrow group auto one [on|off]          a model one provider alone serves is a found group too (off by
+                                           default), so auto/<model> is there before a second provider lists it
+                                           and stays when one goes; groups you made or changed stay as they are
+  sparrow group rule add|rm|mv <id> …      rules: which model a turn goes to first, by its length, an image,
+                                           the reasoning asked for or the agent (sparrow group rule help)
 
-  magpie finds a group for each model two or more providers serve (auto-<model>, never stored;
-  magpie group auto off stops it);
+  sparrow finds a group for each model two or more providers serve (auto-<model>, never stored;
+  sparrow group auto off stops it);
   removing one stores {"id":…,"hidden":true} in providers.json, which is what keeps it removed:
   take that record out of the file and the group is back
 
-  models   provider/model ids as magpie models lists them; a bare model id works when one provider serves it;
+  models   provider/model ids as sparrow models lists them; a bare model id works when one provider serves it;
            group/<id> puts another group in it, routed by its own routing and rules in its place —
            never one the group is in already (that would put it in itself), at most 8 groups deep
            provider/model:<effort> fixes the member's reasoning — none, minimal, low, medium, high, xhigh
@@ -135,13 +135,13 @@ const groupUsage = `usage:
            provider/model:low+high gives it several levels for the agent to choose from, each sent at the
            level the model has nearest, and the group offers agents those for it
            provider/model[:effort][:fast]#<account> sends it on that one account or key of its provider alone,
-           by its id or the name magpie accounts shows: the same model on two accounts is two members, and
+           by its id or the name sparrow accounts shows: the same model on two accounts is two members, and
            with routing order they are tried top first (codex/gpt-6-astra#work codex/gpt-6-astra#home)
            provider/model[:effort]:fast sends the member in its vendor's fast mode: priority processing on a
            ChatGPT account (Codex's Fast) or an OpenAI key, Cursor's -fast model, Claude's fast mode on an
            Anthropic key or a Claude subscription for Opus 5, 5.5 and Fable 5.2; a model without one is
            refused (codex/gpt-6.1-sol:high:fast)
-           a pattern puts in every model it matches, as magpie models lists them now and later: a glob, where
+           a pattern puts in every model it matches, as sparrow models lists them now and later: a glob, where
            * is any run of characters, / too, over the provider/model id in any case (openrouter/*:free,
            *-free, opencode-zen/*), or re:<regexp> matching the whole id, in any case too (re:openrouter/.*:(free|beta));
            (?-i) in the regexp makes case matter (re:(?-i)openrouter/.*:FREE).
@@ -149,8 +149,8 @@ const groupUsage = `usage:
            (free:workbuddy/*): the vendor's free flag as last read, not a promise of no charge.
            Quote it for the shell. The group keeps the pattern, not its models: one the vendor adds joins,
            one it drops leaves. The models you name come first, in your order, then those the patterns
-           match, in the order magpie models lists them; one both named and matched keeps its named place.
-           A pattern never matches a group. models-=<pattern> drops the pattern; magpie group <id> shows
+           match, in the order sparrow models lists them; one both named and matched keeps its named place.
+           A pattern never matches a group. models-=<pattern> drops the pattern; sparrow group <id> shows
            how many models each matches now, and says when one matches nothing
   routing  smart   (default) of the subscriptions with quota to spare, the one renewing soonest first
            order   the first model until it can't answer, then the next
@@ -176,7 +176,7 @@ const groupUsage = `usage:
                    account that answered is still asked and its error goes to the agent
   effort   agent   (default) each request reasons as much as the agent asked, but at a member's own :<effort>
            auto    as a turn begins, the group's classifier — Jev, from a TypeSafe provider
-                   (magpie provider add typesafe key=…), or any model, as Jev Router on OpenRouter,
+                   (sparrow provider add typesafe key=…), or any model, as Jev Router on OpenRouter,
                    asked in words — rates how hard it is, and the turn's requests
                    reason at low, medium, high or xhigh in place of the agent's level; only those
                    the agent asked to reason, never one it turned off (none). A route's effort
@@ -184,23 +184,23 @@ const groupUsage = `usage:
                    group, effort=auto of its own, is asked only when this one gave no pick:
                    the outermost pick stands
 
-  e.g. magpie group add "Opus anywhere" models=claude/claude-opus-5-5,copilot/claude-opus-5.5 routing=order
-       magpie group set opus-anywhere stays=session models+=openrouter/anthropic/claude-opus-5.5
-       magpie group set auto-gpt-6-astra id=gpt-6-astra
-       magpie group add Everything models=group/opus-anywhere,deepseek/deepseek-v4-flash routing=order
-       magpie group set opus-anywhere effort=auto classifier=typesafe/jev-latest
-       magpie group add Fast models=codex/gpt-5.6-luna:low,deepseek/deepseek-v4-flash,glm/glm-5.3-flash:high
-       magpie group set fast models+=gcloud/gemini-3.8-flash:medium
-       magpie group add my-free-pool models='openrouter/*:free,opencode-zen/*-free' routing=order
-       magpie group set opus-anywhere routing=weight weight=claude/claude-opus-5-5=3
-       magpie group set deepseek-anywhere routing=fast   # the provider that answered it fastest lately first
-       magpie group set deepseek-anywhere routing=cheap  # the provider it costs least on now first (DeepSeek's off-peak hours)
-       magpie group set free-pool routing=drain          # one account until it is used up, then the next, never back
-       magpie group set checkins routing=expiring        # free quota first, the soonest to expire first; paid only when none is left
-       magpie group set checkins routing=free-cheap      # free quota first, the soonest to expire first; then the cheapest paid
-       magpie group set mixed routing=fit                # the smallest context window that holds the request first; the big ones kept for long requests
-       magpie group pick opus-anywhere copilot/claude-opus-5.5
-       magpie claude group/opus-anywhere`
+  e.g. sparrow group add "Opus anywhere" models=claude/claude-opus-5-5,copilot/claude-opus-5.5 routing=order
+       sparrow group set opus-anywhere stays=session models+=openrouter/anthropic/claude-opus-5.5
+       sparrow group set auto-gpt-6-astra id=gpt-6-astra
+       sparrow group add Everything models=group/opus-anywhere,deepseek/deepseek-v4-flash routing=order
+       sparrow group set opus-anywhere effort=auto classifier=typesafe/jev-latest
+       sparrow group add Fast models=codex/gpt-5.6-luna:low,deepseek/deepseek-v4-flash,glm/glm-5.3-flash:high
+       sparrow group set fast models+=gcloud/gemini-3.8-flash:medium
+       sparrow group add my-free-pool models='openrouter/*:free,opencode-zen/*-free' routing=order
+       sparrow group set opus-anywhere routing=weight weight=claude/claude-opus-5-5=3
+       sparrow group set deepseek-anywhere routing=fast   # the provider that answered it fastest lately first
+       sparrow group set deepseek-anywhere routing=cheap  # the provider it costs least on now first (DeepSeek's off-peak hours)
+       sparrow group set free-pool routing=drain          # one account until it is used up, then the next, never back
+       sparrow group set checkins routing=expiring        # free quota first, the soonest to expire first; paid only when none is left
+       sparrow group set checkins routing=free-cheap      # free quota first, the soonest to expire first; then the cheapest paid
+       sparrow group set mixed routing=fit                # the smallest context window that holds the request first; the big ones kept for long requests
+       sparrow group pick opus-anywhere copilot/claude-opus-5.5
+       sparrow claude group/opus-anywhere`
 
 // routingNames: each routing's value in the file, what the CLI calls it,
 // and the other spellings it takes.
@@ -249,7 +249,7 @@ func parseRouting(v string) (string, error) {
 		}
 		names = append(names, r.name)
 	}
-	return "", fmt.Errorf("routing %q is not one magpie has: %s, or <plugin>/<name> for a gateway plugin's", v, strings.Join(names, ", "))
+	return "", fmt.Errorf("routing %q is not one sparrow has: %s, or <plugin>/<name> for a gateway plugin's", v, strings.Join(names, ", "))
 }
 
 func parseStays(v string) (string, error) {
@@ -261,7 +261,7 @@ func parseStays(v string) (string, error) {
 		}
 		names = append(names, s.name)
 	}
-	return "", fmt.Errorf("stays %q is not one magpie has: %s", v, strings.Join(names, ", "))
+	return "", fmt.Errorf("stays %q is not one sparrow has: %s", v, strings.Join(names, ", "))
 }
 
 // routingName is what the CLI calls routing v: a plugin's, or one it
@@ -414,7 +414,7 @@ func memberResolver(keep []string) func(string) (string, error) {
 					return provider.GroupPrefix + g.ID, nil
 				}
 			}
-			return "", fmt.Errorf("magpie has no group %q (magpie groups lists them)", gid)
+			return "", fmt.Errorf("sparrow has no group %q (sparrow groups lists them)", gid)
 		}
 		if slices.Contains(ids, id) || slices.Contains(keep, id) {
 			return id, nil
@@ -447,11 +447,11 @@ func memberResolver(keep []string) func(string) (string, error) {
 		default:
 			return "", fmt.Errorf("%s is served by %d providers; name one: %s", id, len(hits), strings.Join(hits, ", "))
 		}
-		msg := fmt.Sprintf("magpie knows no model %q", id)
+		msg := fmt.Sprintf("sparrow knows no model %q", id)
 		if near := closeMatches(id, slices.Concat(ids, media), 6); len(near) > 0 {
 			msg += "; did you mean " + strings.Join(near, ", ") + "?"
 		}
-		return "", fmt.Errorf("%s (magpie models lists them)", msg)
+		return "", fmt.Errorf("%s (sparrow models lists them)", msg)
 	}
 	return resolve
 }
@@ -558,7 +558,7 @@ func applyGroupPairs(g *provider.Group, pairs []string, resolve func(string) (st
 	for _, kv := range pairs {
 		k, v, ok := strings.Cut(kv, "=")
 		if !ok {
-			return fmt.Errorf("expected key=value, got %q (magpie group help)", kv)
+			return fmt.Errorf("expected key=value, got %q (sparrow group help)", kv)
 		}
 		var err error
 		switch strings.ToLower(strings.TrimSpace(k)) {
@@ -854,7 +854,7 @@ func applyGroupPairs(g *provider.Group, pairs []string, resolve func(string) (st
 				g.Review, err = pickMember(g.Members, v)
 			}
 		default:
-			return fmt.Errorf("unknown field %q (fields: name, note, models, models+, models-, routing, pick, review, stays, context, levels, family, effort, classifier, intent-sure, classify-prompt, classify-image, wait-full, fast, ultra, speed, standard, rule-only, weight, cap, listed; magpie group help)", k)
+			return fmt.Errorf("unknown field %q (fields: name, note, models, models+, models-, routing, pick, review, stays, context, levels, family, effort, classifier, intent-sure, classify-prompt, classify-image, wait-full, fast, ultra, speed, standard, rule-only, weight, cap, listed; sparrow group help)", k)
 		}
 		if err != nil {
 			return err
@@ -905,7 +905,7 @@ func findGroup(ref string) (provider.Group, error) {
 		}
 	}
 	if len(ids) == 0 {
-		return provider.Group{}, fmt.Errorf("no group %q; there are none yet (magpie group add <name> models=…)", ref)
+		return provider.Group{}, fmt.Errorf("no group %q; there are none yet (sparrow group add <name> models=…)", ref)
 	}
 	return provider.Group{}, fmt.Errorf("no group %q (groups: %s)", ref, strings.Join(ids, ", "))
 }
@@ -940,7 +940,7 @@ func groupCmd(args []string) error {
 		return nil
 	case "add", "new":
 		if len(rest) == 0 || strings.Contains(rest[0], "=") {
-			return fmt.Errorf("magpie group add <name> models=<m1>[,m2…] [routing=…] [stays=…]\n\n%s", groupUsage)
+			return fmt.Errorf("sparrow group add <name> models=<m1>[,m2…] [routing=…] [stays=…]\n\n%s", groupUsage)
 		}
 		if err := notFlag(rest[0], "a name"); err != nil {
 			return err
@@ -959,7 +959,7 @@ func groupCmd(args []string) error {
 		return showGroup(g)
 	case "set", "edit":
 		if len(rest) < 2 {
-			return fmt.Errorf("magpie group set <id> k=v…\n\n%s", groupUsage)
+			return fmt.Errorf("sparrow group set <id> k=v…\n\n%s", groupUsage)
 		}
 		g, err := setGroup(rest[0], rest[1:])
 		if err != nil {
@@ -973,7 +973,7 @@ func groupCmd(args []string) error {
 		return showGroup(g)
 	case "rm", "remove", "delete":
 		if len(rest) < 1 {
-			return fmt.Errorf("magpie group rm <id>…")
+			return fmt.Errorf("sparrow group rm <id>…")
 		}
 		gs, err := removeGroups(rest)
 		if err != nil {
@@ -981,7 +981,7 @@ func groupCmd(args []string) error {
 		}
 		for _, g := range gs {
 			if g.Auto {
-				fmt.Println(green.Render("✓"), "removed", bold.Render(g.Name), muted.Render("· magpie found it, so it's hidden: magpie group restore "+g.ID+" brings it back"))
+				fmt.Println(green.Render("✓"), "removed", bold.Render(g.Name), muted.Render("· sparrow found it, so it's hidden: sparrow group restore "+g.ID+" brings it back"))
 			} else {
 				fmt.Println(green.Render("✓"), "removed", bold.Render(g.Name))
 			}
@@ -989,7 +989,7 @@ func groupCmd(args []string) error {
 		return nil
 	case "pick", "use":
 		if len(rest) != 2 {
-			return fmt.Errorf("magpie group pick <id> <model>")
+			return fmt.Errorf("sparrow group pick <id> <model>")
 		}
 		g, err := setGroup(rest[0], []string{"pick=" + rest[1]})
 		if err != nil {
@@ -999,7 +999,7 @@ func groupCmd(args []string) error {
 		return showGroup(g)
 	case "copy", "duplicate", "dup", "clone":
 		if len(rest) < 1 {
-			return fmt.Errorf("magpie group copy <id> [name]")
+			return fmt.Errorf("sparrow group copy <id> [name]")
 		}
 		for _, w := range rest[1:] {
 			if err := notFlag(w, "a name"); err != nil {
@@ -1011,7 +1011,7 @@ func groupCmd(args []string) error {
 			return err
 		}
 		if src.Hidden {
-			return fmt.Errorf("%s was removed: magpie group restore %s brings it back first", src.ID, src.ID)
+			return fmt.Errorf("%s was removed: sparrow group restore %s brings it back first", src.ID, src.ID)
 		}
 		g, err := provider.CopyGroup(src.ID, strings.Join(rest[1:], " "))
 		if err != nil {
@@ -1025,7 +1025,7 @@ func groupCmd(args []string) error {
 		return ruleCmd(rest)
 	case "show":
 		if len(rest) != 1 {
-			return fmt.Errorf("magpie group show <id>")
+			return fmt.Errorf("sparrow group show <id>")
 		}
 		g, err := findGroup(rest[0])
 		if err != nil {
@@ -1036,7 +1036,7 @@ func groupCmd(args []string) error {
 		return autoGroupsCmd(rest)
 	case "restore", "unhide":
 		if len(rest) != 1 {
-			return fmt.Errorf("magpie group restore <id>")
+			return fmt.Errorf("sparrow group restore <id>")
 		}
 		g, err := restoreGroup(rest[0])
 		if err != nil {
@@ -1050,7 +1050,7 @@ func groupCmd(args []string) error {
 		return showGroup(g)
 	}
 	if len(rest) > 0 {
-		return fmt.Errorf("magpie group has no %q\n\n%s", verb, groupUsage)
+		return fmt.Errorf("sparrow group has no %q\n\n%s", verb, groupUsage)
 	}
 	g, err := findGroup(verb)
 	if err != nil {
@@ -1066,7 +1066,7 @@ func addGroup(name string, pairs []string) (provider.Group, error) {
 	}
 	if g.ID = strings.ToLower(strings.TrimSpace(g.ID)); g.ID != "" {
 		if old, err := findGroup(g.ID); err == nil && old.ID == g.ID {
-			return g, fmt.Errorf("there is a group %s already: magpie group set %s k=v… changes it", g.ID, g.ID)
+			return g, fmt.Errorf("there is a group %s already: sparrow group set %s k=v… changes it", g.ID, g.ID)
 		}
 	} else {
 		// a group is known by its name: adding one under a name taken
@@ -1083,7 +1083,7 @@ func addGroup(name string, pairs []string) (provider.Group, error) {
 		g.Name = g.ID
 	}
 	if len(g.Members) == 0 && len(g.Match) == 0 {
-		return g, fmt.Errorf("a group needs a model in it: models=<provider/model>[,…] (magpie models lists them), or a pattern: models='openrouter/*:free'")
+		return g, fmt.Errorf("a group needs a model in it: models=<provider/model>[,…] (sparrow models lists them), or a pattern: models='openrouter/*:free'")
 	}
 	if err := provider.SaveGroup(g); err != nil {
 		return g, err
@@ -1097,14 +1097,14 @@ func setGroup(ref string, pairs []string) (provider.Group, error) {
 		return g, err
 	}
 	if g.Hidden {
-		return g, fmt.Errorf("%s was removed: magpie group restore %s brings it back first", g.ID, g.ID)
+		return g, fmt.Errorf("%s was removed: sparrow group restore %s brings it back first", g.ID, g.ID)
 	}
 	from := g.ID
 	if err := applyGroupPairs(&g, pairs, memberResolver(g.Members), true); err != nil {
 		return g, err
 	}
 	if len(g.Members) == 0 && len(g.Match) == 0 {
-		return g, fmt.Errorf("a group needs a model in it; magpie group rm %s removes it", from)
+		return g, fmt.Errorf("a group needs a model in it; sparrow group rm %s removes it", from)
 	}
 	pruneRules(&g)
 	to := strings.ToLower(strings.TrimSpace(g.ID))
@@ -1148,7 +1148,7 @@ func removeGroups(refs []string) ([]provider.Group, error) {
 			return nil, err
 		}
 		if g.Hidden {
-			return nil, fmt.Errorf("%s is removed already; magpie group restore %s brings it back", g.ID, g.ID)
+			return nil, fmt.Errorf("%s is removed already; sparrow group restore %s brings it back", g.ID, g.ID)
 		}
 		gs, ids = append(gs, g), append(ids, g.ID)
 	}
@@ -1159,12 +1159,12 @@ func removeGroup(ref string) (provider.Group, error) {
 	g, err := findGroup(ref)
 	if err != nil {
 		if id, ok := removedOnly(ref); ok {
-			return g, fmt.Errorf("%s is removed already (and no two providers serve its model now); magpie group restore %s brings it back", id, id)
+			return g, fmt.Errorf("%s is removed already (and no two providers serve its model now); sparrow group restore %s brings it back", id, id)
 		}
 		return g, err
 	}
 	if g.Hidden {
-		return g, fmt.Errorf("%s is removed already; magpie group restore %s brings it back", g.ID, g.ID)
+		return g, fmt.Errorf("%s is removed already; sparrow group restore %s brings it back", g.ID, g.ID)
 	}
 	return g, provider.DeleteGroup(g.ID)
 }
@@ -1307,15 +1307,15 @@ func servedEntry(names map[string]provider.Entry, model string) (provider.Entry,
 func autoGroupsCmd(args []string) error {
 	if len(args) == 0 {
 		if provider.AutoGroupsOn() {
-			fmt.Println("found groups are", green.Render("on"), muted.Render("· a model two or more providers serve is a group of them (auto-<model>); magpie group auto off turns them off"))
+			fmt.Println("found groups are", green.Render("on"), muted.Render("· a model two or more providers serve is a group of them (auto-<model>); sparrow group auto off turns them off"))
 		} else {
-			fmt.Println("found groups are", amber.Render("off"), muted.Render("· only the groups you made or changed; magpie group auto on brings the others back"))
+			fmt.Println("found groups are", amber.Render("off"), muted.Render("· only the groups you made or changed; sparrow group auto on brings the others back"))
 		}
 		if skip := provider.AutoGroupSkip(); len(skip) > 0 {
-			fmt.Println("left out:", strings.Join(skip, ", "), muted.Render("· magpie group auto skip none lets them back in"))
+			fmt.Println("left out:", strings.Join(skip, ", "), muted.Render("· sparrow group auto skip none lets them back in"))
 		}
 		if provider.AutoGroupsOfOneOn() {
-			fmt.Println("groups of one provider are", green.Render("on"), muted.Render("· magpie group auto one off"))
+			fmt.Println("groups of one provider are", green.Render("on"), muted.Render("· sparrow group auto one off"))
 		}
 		return nil
 	}
@@ -1329,10 +1329,10 @@ func autoGroupsCmd(args []string) error {
 	case "one":
 		return autoGroupsOfOneCmd(args[1:])
 	default:
-		return fmt.Errorf("magpie group auto [on|off|skip <provider>…|skip none|one on|off]")
+		return fmt.Errorf("sparrow group auto [on|off|skip <provider>…|skip none|one on|off]")
 	}
 	if len(args) > 1 {
-		return fmt.Errorf("magpie group auto [on|off]")
+		return fmt.Errorf("sparrow group auto [on|off]")
 	}
 	if err := provider.SetAutoGroups(on); err != nil {
 		return err
@@ -1353,7 +1353,7 @@ func autoGroupSkipCmd(args []string) error {
 	if len(args) == 0 {
 		skip := provider.AutoGroupSkip()
 		if len(skip) == 0 {
-			fmt.Println("no provider is left out of found groups", muted.Render("· magpie group auto skip <provider>… leaves them out"))
+			fmt.Println("no provider is left out of found groups", muted.Render("· sparrow group auto skip <provider>… leaves them out"))
 		} else {
 			fmt.Println("left out of found groups:", strings.Join(skip, ", "))
 		}
@@ -1368,7 +1368,7 @@ func autoGroupSkipCmd(args []string) error {
 		for _, a := range args {
 			id := strings.ToLower(strings.TrimSpace(a))
 			if !have[id] {
-				return fmt.Errorf("no provider %q (magpie providers lists their ids)", a)
+				return fmt.Errorf("no provider %q (sparrow providers lists their ids)", a)
 			}
 			ids = append(ids, id)
 		}
@@ -1391,9 +1391,9 @@ func autoGroupSkipCmd(args []string) error {
 func autoGroupsOfOneCmd(args []string) error {
 	if len(args) == 0 {
 		if provider.AutoGroupsOfOneOn() {
-			fmt.Println("groups of one provider are", green.Render("on"), muted.Render("· a model one provider serves is a found group too (auto-<model>); magpie group auto one off"))
+			fmt.Println("groups of one provider are", green.Render("on"), muted.Render("· a model one provider serves is a found group too (auto-<model>); sparrow group auto one off"))
 		} else {
-			fmt.Println("groups of one provider are", amber.Render("off"), muted.Render("· a found group is a model two or more providers serve; magpie group auto one on"))
+			fmt.Println("groups of one provider are", amber.Render("off"), muted.Render("· a found group is a model two or more providers serve; sparrow group auto one on"))
 		}
 		return nil
 	}
@@ -1403,10 +1403,10 @@ func autoGroupsOfOneCmd(args []string) error {
 		on = true
 	case "off", "false", "no", "0":
 	default:
-		return fmt.Errorf("magpie group auto one [on|off]")
+		return fmt.Errorf("sparrow group auto one [on|off]")
 	}
 	if len(args) > 1 {
-		return fmt.Errorf("magpie group auto one [on|off]")
+		return fmt.Errorf("sparrow group auto one [on|off]")
 	}
 	if err := provider.SetAutoGroupsOfOne(on); err != nil {
 		return err
@@ -1414,7 +1414,7 @@ func autoGroupsOfOneCmd(args []string) error {
 	if on {
 		fmt.Println(green.Render("✓"), "groups of one provider are on", muted.Render("· a model one provider serves is a found group too"))
 		if !provider.AutoGroupsOn() {
-			fmt.Println(" ", muted.Render("found groups are off, so none is listed yet · magpie group auto on"))
+			fmt.Println(" ", muted.Render("found groups are off, so none is listed yet · sparrow group auto on"))
 		}
 	} else {
 		fmt.Println(green.Render("✓"), "groups of one provider are off", muted.Render("· a request for one goes to its model"))
@@ -1433,10 +1433,10 @@ func groups() error {
 		}
 	}
 	if len(shown) == 0 {
-		fmt.Println(muted.Render("no routing groups yet ·"), "magpie group add <name> models=<m1>,<m2>", muted.Render("· magpie group help"))
+		fmt.Println(muted.Render("no routing groups yet ·"), "sparrow group add <name> models=<m1>,<m2>", muted.Render("· sparrow group help"))
 	}
 	if !provider.AutoGroupsOn() {
-		defer fmt.Println(" ", muted.Render("found groups are off · magpie group auto on brings them back"))
+		defer fmt.Println(" ", muted.Render("found groups are off · sparrow group auto on brings them back"))
 	}
 	names, uses := catalogByID(), groupUses()
 	for _, e := range provider.Served() {
@@ -1525,7 +1525,7 @@ func groups() error {
 	}
 	if len(ids) > 0 {
 		fmt.Println()
-		fmt.Println(" ", muted.Render("removed: "+strings.Join(ids, ", ")+" · magpie group restore <id> brings one back"))
+		fmt.Println(" ", muted.Render("removed: "+strings.Join(ids, ", ")+" · sparrow group restore <id> brings one back"))
 		fmt.Println(" ", muted.Render("  (each is a {\"hidden\": true} record in providers.json that keeps it removed; deleting the record brings it back)"))
 	}
 	return nil
@@ -1535,17 +1535,17 @@ func showGroup(g provider.Group) error {
 	kv := func(k, v string) { fmt.Printf("  %s %s\n", muted.Render(pad(k, 9)), v) }
 	head := bold.Render(g.Name) + muted.Render("  "+g.Ref())
 	if g.Auto {
-		head += faint.Render("  found by magpie — changing it makes it yours")
+		head += faint.Render("  found by sparrow — changing it makes it yours")
 	}
 	if g.Hidden {
-		head += amber.Render("  removed") + muted.Render(" · magpie group restore "+g.ID)
+		head += amber.Render("  removed") + muted.Render(" · sparrow group restore "+g.ID)
 	}
 	fmt.Println(" ", head)
 	if g.Note != "" {
 		kv("note", g.Note)
 	}
 	if g.Routing == provider.Manual {
-		kv("routing", "manual"+muted.Render("  every request to "+g.Picked()+"; magpie group pick "+g.ID+" <model> picks another"))
+		kv("routing", "manual"+muted.Render("  every request to "+g.Picked()+"; sparrow group pick "+g.ID+" <model> picks another"))
 	} else {
 		kv("routing", routingName(g.Routing))
 	}
@@ -1644,7 +1644,7 @@ func showGroup(g provider.Group) error {
 		kv("intent-sure", fmt.Sprintf("%g", *g.IntentSure)+muted.Render("  how sure the classifier must be of an intent for it to count; 0 takes its likeliest"))
 	}
 	if g.ClassifyPrompt != "" {
-		kv("classify-prompt", g.ClassifyPrompt+muted.Render("  the classifier's instructions, in place of magpie's"))
+		kv("classify-prompt", g.ClassifyPrompt+muted.Render("  the classifier's instructions, in place of sparrow's"))
 	}
 	if g.ClassifyImage {
 		kv("classify-image", "yes"+muted.Render("  the classifier, when it takes images, is shown the message's first image, made small"))
@@ -1675,7 +1675,7 @@ func whyNotServed(member string) string {
 	}
 	if slices.ContainsFunc(p.Available(), func(m catalog.Model) bool { return m.ID == model }) &&
 		!slices.ContainsFunc(p.Exposed(), func(m catalog.Model) bool { return m.ID == model }) {
-		return "not served: not exposed · magpie provider models " + p.ID + " +" + model
+		return "not served: not exposed · sparrow provider models " + p.ID + " +" + model
 	}
 	return "not served"
 }
@@ -1695,7 +1695,7 @@ func templateCmd(rest []string) error {
 				fmt.Println("  " + muted.Render("classifier "+strings.Join(tp.Group.Classifiers(), ", ")))
 			}
 		}
-		fmt.Println(muted.Render("magpie group template <kind> [name] adds one"))
+		fmt.Println(muted.Render("sparrow group template <kind> [name] adds one"))
 		return nil
 	}
 	kind := strings.ToLower(rest[0])

@@ -8,7 +8,7 @@
 window.appSignInMenu = function (a, b) {
   const ls = a.signIns, on = ls.find((l) => l.active), ag = { agent: a.name };
   const opts = ls.map((l) => ({ v: "u:" + l.uid, name: l.user, literalName: true, note: l.lapsed ? "Sign-in required" : "" }));
-  const more = t("Sign in to another account in {agent}; magpie keeps each one it is signed in to", ag);
+  const more = t("Sign in to another account in {agent}; sparrow keeps each one it is signed in to", ag);
   opts.push({ v: "add", name: "Add an account…", note: more });
   const others = ls.filter((l) => !l.active);
   if (others.length) opts.push({ v: "forget", name: "Forget an account…", note: "" });
@@ -32,7 +32,7 @@ window.appSignInMenu = function (a, b) {
       // the second menu: only one not signed in now can be forgotten
       openProtoMenu(b, others.map((x) => ({ v: "u:" + x.uid, name: x.user, literalName: true, note: "" })), "", async (w) => {
         const x = others.find((o) => "u:" + o.uid === w);
-        if (x && await confirmAction(t("Forget {name}?", { name: x.user }), t("magpie forgets this account; {agent} stays signed in as it is. Sign in to it in {agent} again to have it back.", ag), t("Forget"))) act("forget", x);
+        if (x && await confirmAction(t("Forget {name}?", { name: x.user }), t("sparrow forgets this account; {agent} stays signed in as it is. Sign in to it in {agent} again to have it back.", ag), t("Forget"))) act("forget", x);
       }, "Forget an account…", "sess-menu", "right");
     } else if (l && !l.active) act("switch", l);
   }, "Switch accounts only", "sess-menu", "right");

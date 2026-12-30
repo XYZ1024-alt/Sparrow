@@ -9,8 +9,8 @@
 window.qianwenPlanField = (p) => field(t("Token Plan allowances"), renderQianwenPlan(p), p.qianwenPlan.bailian
   // Bailian's editor: the AccessKey under Advanced reads Bailian's own
   // console, and the Qwen sign-in is the other way (cxzlw on Discord)
-  ? t("Give the Alibaba Cloud account's AccessKey under Advanced and the plan's usage is read from Bailian's console, as Alibaba's own bl CLI reads it. Or sign in to the Qwen AI platform: in Beijing it is the same service. magpie uses either only to read usage.")
-  : t("The plan's usage is told only to a sign-in on the Qwen AI platform. magpie keeps it for this and nothing else."));
+  ? t("Give the Alibaba Cloud account's AccessKey under Advanced and the plan's usage is read from Bailian's console, as Alibaba's own bl CLI reads it. Or sign in to the Qwen AI platform: in Beijing it is the same service. sparrow uses either only to read usage.")
+  : t("The plan's usage is told only to a sign-in on the Qwen AI platform. sparrow keeps it for this and nothing else."));
 
 // renderQianwenPlan: a sign-in to the Qwen AI platform, approved in the
 // user's browser, per provider id, and with more than one key each key's

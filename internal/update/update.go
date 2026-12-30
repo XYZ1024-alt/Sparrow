@@ -990,7 +990,7 @@ func InstallBinaryAside(staged, exe string) (string, error) {
 			if err := tryStart(staged); heldOpen(err) {
 				// held, not refused: kept, for a restart to try again
 				// once whatever holds it lets go
-				return "", &saidError{"couldn't start the new version to check it: another program still has the download open (often an antivirus checking it); restart to update again in a minute, or let magpie through it", err}
+				return "", &saidError{"couldn't start the new version to check it: another program still has the download open (often an antivirus checking it); restart to update again in a minute, or let sparrow through it", err}
 			} else if err != nil {
 				os.Remove(staged)
 				dropStage(staged)
@@ -1029,7 +1029,7 @@ func InstallBinaryAside(staged, exe string) (string, error) {
 		if heldOpen(err) {
 			// the reason and what to do, shown as is in the version row
 			// and the Update pill's tooltip, without the paths
-			err = &saidError{fmt.Sprintf("couldn't put the new version in place of %s: another program still has the download open (often an antivirus checking it): let magpie through it and restart to update again, or download the new version and put it in place of this one", filepath.Base(exe)), err}
+			err = &saidError{fmt.Sprintf("couldn't put the new version in place of %s: another program still has the download open (often an antivirus checking it): let sparrow through it and restart to update again, or download the new version and put it in place of this one", filepath.Base(exe)), err}
 		}
 		if linked {
 			// exe never left its place: only its second name goes (or,
@@ -1256,9 +1256,9 @@ func asideError(exe string, err error) error {
 	var hint string
 	switch {
 	case heldOpen(err):
-		hint = "another program has it open (often an antivirus or OneDrive): let magpie through it and restart to update again, or download the new version and put it in place of this one"
+		hint = "another program has it open (often an antivirus or OneDrive): let sparrow through it and restart to update again, or download the new version and put it in place of this one"
 	case errors.Is(err, fs.ErrPermission):
-		hint = "Windows doesn't let magpie change files in " + filepath.Dir(exe) + " (an antivirus' folder protection, or the folder's permissions): let magpie through, or download the new version and put it in place of this one"
+		hint = "Windows doesn't let sparrow change files in " + filepath.Dir(exe) + " (an antivirus' folder protection, or the folder's permissions): let sparrow through, or download the new version and put it in place of this one"
 	default:
 		hint = "download the new version and put it in place of this one"
 	}
@@ -1775,7 +1775,7 @@ func fetch(ctx context.Context, a Asset, path string) error {
 	limit := max(fetchMax, a.Size)
 	n, err := io.Copy(f, io.LimitReader(body, limit-have+1))
 	if err == nil && have+n > limit {
-		err = fmt.Errorf("download %s: more than %d MB came, which no file of magpie's is", name, limit>>20)
+		err = fmt.Errorf("download %s: more than %d MB came, which no file of sparrow's is", name, limit>>20)
 	}
 	if err == nil {
 		// on disk before it is checked and put in: a power cut just after

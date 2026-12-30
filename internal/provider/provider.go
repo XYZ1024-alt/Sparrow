@@ -2084,12 +2084,12 @@ func save(p Provider, picked bool, stamps stampMode) error {
 				return fmt.Errorf("%s: %q isn't a certificate's SHA-256 fingerprint (64 hex digits)", p.ID, v)
 			}
 			if !p.TakesServerPin() {
-				return fmt.Errorf("%s: a trusted server certificate is only for an https:// address of your own: a provider you added with a base URL of its own, Remote magpie, or a preset you pointed at your own server", p.ID)
+				return fmt.Errorf("%s: a trusted server certificate is only for an https:// address of your own: a provider you added with a base URL of its own, Remote sparrow, or a preset you pointed at your own server", p.ID)
 			}
 		}
 		if p.ClientCert != "" || p.ClientKey != "" || p.ServerCA != "" {
 			if !p.TakesClientCert() {
-				return fmt.Errorf("%s: a client certificate or server CA is only for a provider you added with a base URL of its own, or Remote magpie", p.ID)
+				return fmt.Errorf("%s: a client certificate or server CA is only for a provider you added with a base URL of its own, or Remote sparrow", p.ID)
 			}
 			for _, f := range []*string{&p.ClientCert, &p.ClientKey, &p.ServerCA} {
 				v, err := CertPath(*f)

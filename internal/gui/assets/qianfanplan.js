@@ -2,7 +2,7 @@
 // sign-in forms (stepfun_plan.go, qianfan_plan.go). app.js imports this
 // when such a provider's editor opens, so it weighs nothing on the core.
 window.renderStepPlan = function renderStepPlan(sp, id, n) {
-  n ||= { route: "stepfun", bm: "magpie · StepFun", state: t("Signed in · the Usage page shows the Step Plan"),
+  n ||= { route: "stepfun", bm: "sparrow · StepFun", state: t("Signed in · the Usage page shows the Step Plan"),
     open: t("Sign in to StepFun in your browser ↗"), ok: t("Signed in to StepFun") };
   const box = el("div", "stepplan");
   if (sp.signedIn) {
@@ -60,7 +60,7 @@ window.renderStepPlan = function renderStepPlan(sp, id, n) {
 
 window.stepPlanField = (p) => {
   const sp = p.stepPlan;
-  return field(t("Step Plan allowances"), renderStepPlan(sp, p.id), !sp.keyReads && t("A key tells only the balance. The Step Plan's 5-hour, weekly and credit windows are told only to a StepFun sign-in: bring yours here once and magpie keeps it (for 30 days), used for nothing else."));
+  return field(t("Step Plan allowances"), renderStepPlan(sp, p.id), !sp.keyReads && t("A key tells only the balance. The Step Plan's 5-hour, weekly and credit windows are told only to a StepFun sign-in: bring yours here once and sparrow keeps it (for 30 days), used for nothing else."));
 };
 
 window.qianfanPlanField = (p) => {
@@ -74,7 +74,7 @@ window.qianfanPlanField = (p) => {
 // words and why)
 window.qianfanSteps = (sp, id, ended, n = {}) => {
   const box = renderStepPlan(ended ? { ...sp, signedIn: false } : sp, id, {
-    route: "qianfan", bm: "magpie · Qianfan", state: t("Signed in · the Usage page shows the Token Plan"),
+    route: "qianfan", bm: "sparrow · Qianfan", state: t("Signed in · the Usage page shows the Token Plan"),
     open: t("Sign in to the Baidu Cloud console in your browser ↗"), ok: t("Signed in to the Baidu Cloud console"),
   });
   if (ended) box.prepend(el("div", "state ended", t("Baidu Cloud ended this sign-in. Bring a new one:")));
@@ -96,4 +96,4 @@ window.qianfanSteps = (sp, id, ended, n = {}) => {
   }
   return box;
 };
-window.qianfanWhy = () => t("A key tells nothing of the plan's usage. Its month is told only to a sign-in on Baidu Cloud's console: bring yours here once and magpie keeps it, used for nothing else. If magpie can't use what the bookmarklet copied, paste the Cookie header of the console's request from your browser's developer tools.");
+window.qianfanWhy = () => t("A key tells nothing of the plan's usage. Its month is told only to a sign-in on Baidu Cloud's console: bring yours here once and sparrow keeps it, used for nothing else. If sparrow can't use what the bookmarklet copied, paste the Cookie header of the console's request from your browser's developer tools.");

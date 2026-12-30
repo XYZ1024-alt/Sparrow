@@ -5,7 +5,7 @@
 // riskNoteOf
 import "./riskmark.js";
 
-const importStatus = { added: "Added", updated: "Updated with this sign-in", exists: "Already in magpie", failed: "Not added" };
+const importStatus = { added: "Added", updated: "Updated with this sign-in", exists: "Already in sparrow", failed: "Not added" };
 
 // importSheetSay: the sheet's words, beside importSay's (app.js): its
 // title, what it takes, what it does to the tool the file came from, and

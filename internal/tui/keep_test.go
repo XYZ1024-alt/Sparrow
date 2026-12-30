@@ -36,7 +36,7 @@ func TestKeepGatewayAsTheTerminalQuits(t *testing.T) {
 	gone := gatewayGoneNote()
 
 	d := setup("linux", false, false, false, nil)
-	if msg := keepGateway(true); !d.installed || d.bg || !strings.Contains(msg, "magpie daemon uninstall") {
+	if msg := keepGateway(true); !d.installed || d.bg || !strings.Contains(msg, "sparrow daemon uninstall") {
 		t.Errorf("no service: %+v %q", *d, msg)
 	}
 	d = setup("linux", false, true, false, nil)
@@ -67,7 +67,7 @@ func TestKeepGatewayAsTheTerminalQuits(t *testing.T) {
 	// note says how to have it handed on where no desktop logs in, as
 	// with a package's entry on NixOS-WSL (#3756)
 	d = setup("linux", true, false, false, nil)
-	if msg := keepGateway(true); d.installed || d.bg || d.started || !strings.HasPrefix(msg, gone) || !strings.Contains(msg, "magpie autostart off") {
+	if msg := keepGateway(true); d.installed || d.bg || d.started || !strings.HasPrefix(msg, gone) || !strings.Contains(msg, "sparrow autostart off") {
 		t.Errorf("app at login: %+v %q", *d, msg)
 	}
 }

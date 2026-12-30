@@ -77,7 +77,7 @@ magpie.plugin("usage", (ctx) => {
       <input class="sess-filter" id="ledQ" type="search" spellcheck="false" autocomplete="off" placeholder="Search models, providers, sessions" data-tp>
       <button class="text" id="ledExport" type="button" title="Save every request listed, all pages, as a CSV file in Downloads" data-tt><span data-t>Export CSV</span></button>
     </div>
-    <p class="usage-note" id="ledScope" data-t>Calls through magpie or not; local rejections excluded from totals.</p>
+    <p class="usage-note" id="ledScope" data-t>Calls through sparrow or not; local rejections excluded from totals.</p>
     <div class="reads-later" id="ledReads" role="group" hidden></div>
     <div class="led-dash" id="ledDash" hidden>
       <div class="led-strip" id="ledKpi"></div>
@@ -124,7 +124,7 @@ magpie.plugin("usage", (ctx) => {
       <button class="sess-pick" id="sessFolder" type="button" hidden></button>
       <button class="sess-pick" id="sessLabel" type="button" hidden></button>
     </div>
-    <p class="usage-note" id="sessScope" data-t>The agents' own sessions, through magpie or not, and calls through magpie that carry a session ID.</p>
+    <p class="usage-note" id="sessScope" data-t>The agents' own sessions, through sparrow or not, and calls through sparrow that carry a session ID.</p>
     <section class="stats" id="sessStats"></section>
     <section class="chart sess-chart" id="sessChart" hidden></section>
     <div class="sess-grid" id="sessGrid" hidden>

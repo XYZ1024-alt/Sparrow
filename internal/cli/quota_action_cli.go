@@ -35,13 +35,13 @@ func quotaActionCmd(args []string) error {
 			return nil
 		default:
 			if strings.HasPrefix(a, "-") {
-				return fmt.Errorf("magpie quota action doesn't know %s", a)
+				return fmt.Errorf("sparrow quota action doesn't know %s", a)
 			}
 			names = append(names, a)
 		}
 	}
 	if len(names) == 0 || len(names) > 2 {
-		return fmt.Errorf("usage: magpie quota action <provider>[/<account>] [<action>] [--yes]")
+		return fmt.Errorf("usage: sparrow quota action <provider>[/<account>] [<action>] [--yes]")
 	}
 	id, user, _ := strings.Cut(names[0], "/")
 	if p, err := provider.Find(id); err == nil {
@@ -75,7 +75,7 @@ func quotaActionCmd(args []string) error {
 		for _, a := range q.Actions {
 			fmt.Printf("  %-20s %s\n", a.ID, a.Label)
 		}
-		fmt.Println(faint.Render("  magpie quota action " + id + "/" + q.User + " <action> runs one"))
+		fmt.Println(faint.Render("  sparrow quota action " + id + "/" + q.User + " <action> runs one"))
 		return nil
 	}
 	var act *plugin.UsageAction
@@ -85,7 +85,7 @@ func quotaActionCmd(args []string) error {
 		}
 	}
 	if act == nil {
-		return fmt.Errorf("%s has no action %s · magpie quota action %s lists them", who, names[1], names[0])
+		return fmt.Errorf("%s has no action %s · sparrow quota action %s lists them", who, names[1], names[0])
 	}
 	return pressCardAction(q, who, act, yes)
 }

@@ -34,7 +34,7 @@ func healthcheck(args []string) error {
 	defer res.Body.Close()
 	b, _ := io.ReadAll(io.LimitReader(res.Body, 4096))
 	if res.StatusCode != http.StatusOK || !bytes.Contains(b, []byte(`"magpie"`)) {
-		return fmt.Errorf("%s answers %s, not as a magpie gateway", base, res.Status)
+		return fmt.Errorf("%s answers %s, not as a sparrow gateway", base, res.Status)
 	}
 	return nil
 }
@@ -45,10 +45,10 @@ func healthcheck(args []string) error {
 func clientBase(name string, args []string) (string, error) {
 	rest, addr, err := addrFlag(args)
 	if err != nil {
-		return "", fmt.Errorf("magpie %s: %w", name, err)
+		return "", fmt.Errorf("sparrow %s: %w", name, err)
 	}
 	if len(rest) > 0 {
-		return "", fmt.Errorf("magpie %s: unknown %q · usage: magpie %s [--addr host:port]", name, rest[0], name)
+		return "", fmt.Errorf("sparrow %s: unknown %q · usage: sparrow %s [--addr host:port]", name, rest[0], name)
 	}
 	if addr == "" {
 		return gateway.ClientURL(), nil

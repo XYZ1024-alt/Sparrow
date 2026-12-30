@@ -23,7 +23,7 @@
     files: "Files it read, and images",
     results: "What the other tools it called returned",
     chat: "What you and the model said, turn by turn",
-    upstream: "Counted by the vendor beyond what your agent sent: added on the way by the provider, a plugin or magpie",
+    upstream: "Counted by the vendor beyond what your agent sent: added on the way by the provider, a plugin or sparrow",
   };
   const CELLS = 400;
   const partName = (k) => t(PART_NAMES[k] || k);
@@ -1395,7 +1395,7 @@
     if (set.locked) note.textContent = t("{name} is set and comes first", { name: set.locked });
     else if (own) note.textContent = t("{model} compacts at its own {value}, which comes first", { model: own.model, value: fmtK(own.value) });
     else if (set.source == "long") note.textContent = prefs?.agentCompacts?.[agent.split("@")[0]] ? t("Long conversations in {agent}", { agent: agentLabel(agent) }) : t("Long conversations, shared by Codex, Claude Code and Grok Build");
-    else if (set.ours) note.textContent = t("Set by magpie");
+    else if (set.ours) note.textContent = t("Set by sparrow");
     else if (set.value && a.compact && +set.value > a.compact.window && a.compact.window) note.textContent = t("You set {value}; the model's {window} comes first", { value: show(set.value), window: fmtK(a.compact.window) });
     else if (set.value) note.textContent = t("You set {value}", { value: show(set.value) });
     else note.textContent = t("The agent's default");
@@ -1477,7 +1477,7 @@
     };
     // what Codex's config.toml sets before magpie, taken over on the
     // reader's click (sufeng1894 on X: locked, with no way to adjust it)
-    if (set.take || aset.take) btn(t("Let magpie set it"), () => send("takeover"), " primary ctx-tune-take");
+    if (set.take || aset.take) btn(t("Let sparrow set it"), () => send("takeover"), " primary ctx-tune-take");
     if (!as) {} else if (aset.locked) cav(t("Background compaction: Codex's config.toml sets {key}, which comes first", { key: aset.locked }));
     else if (as.held?.length) cav(codexHeld(as.held));
     else if (aset.ours && +aset.value === as.percent) {
@@ -1557,12 +1557,12 @@
       return;
     }
     const seen = el("div", "row-head ctx-sess-head");
-    seen.append(el("span", "label", t("Through magpie")), el("span", "grow"));
+    seen.append(el("span", "label", t("Through sparrow")), el("span", "grow"));
     pane.append(seen);
-    pane.append(el("p", "usage-note", t("What each agent's prompts hold, as magpie's gateway read them: the score and tags are worked out from the requests of the range.")));
+    pane.append(el("p", "usage-note", t("What each agent's prompts hold, as sparrow's gateway read them: the score and tags are worked out from the requests of the range.")));
     if (!ctxData.agents.length) {
       const empty = el("div", "ctx-none");
-      empty.append(el("b", "", t("No prompts read yet")), el("span", "", t("Requests your agents send through magpie show here.")));
+      empty.append(el("b", "", t("No prompts read yet")), el("span", "", t("Requests your agents send through sparrow show here.")));
       pane.append(empty);
       return;
     }

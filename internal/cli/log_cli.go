@@ -25,14 +25,14 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/tui"
 )
 
-const logUsage = `usage: magpie log [--path] [-n N] [-f]
-  where magpie's logs are on this computer: the app's own (the app, the menu bar and the
+const logUsage = `usage: sparrow log [--path] [-n N] [-f]
+  where sparrow's logs are on this computer: the app's own (the app, the menu bar and the
   panel write it, wherever they were opened from), the one before it, and the logs of
-  magpie serve as a service (magpie daemon) or left running by magpie tui, when there are.
+  sparrow serve as a service (sparrow daemon) or left running by sparrow tui, when there are.
   --path  the app's log alone, its path only
   -n N    the app log's last N lines (100 with -f)
   -f      the app log's last lines, then each line as it is written, until Ctrl+C
-  Send the app's log with a report. It holds what magpie did, not your keys, prompts or replies.`
+  Send the app's log with a report. It holds what sparrow did, not your keys, prompts or replies.`
 
 // logCmd: magpie log [--path] [-n N] [-f]
 func logCmd(args []string) error {
@@ -45,16 +45,16 @@ func logCmd(args []string) error {
 			follow = true
 		case a == "-n" || a == "--lines":
 			if i+1 == len(args) {
-				return errors.New("-n takes a number of lines (magpie log -n 200)")
+				return errors.New("-n takes a number of lines (sparrow log -n 200)")
 			}
 			i++
 			n, err := strconv.Atoi(args[i])
 			if err != nil || n < 0 {
-				return fmt.Errorf("-n takes a number of lines, not %q (magpie log -n 200)", args[i])
+				return fmt.Errorf("-n takes a number of lines, not %q (sparrow log -n 200)", args[i])
 			}
 			lines = n
 		default:
-			return fmt.Errorf("unknown argument %s (magpie log [--path] [-n N] [-f])", a)
+			return fmt.Errorf("unknown argument %s (sparrow log [--path] [-n N] [-f])", a)
 		}
 	}
 	path := applog.Path()
@@ -82,16 +82,16 @@ func logsHere(path string) string {
 	if _, err := os.Stat(path); err != nil {
 		fmt.Fprintf(&b, "  the app's log: nothing yet; the app writes it once it is opened\n")
 	} else {
-		fmt.Fprintf(&b, "  the app's log (Settings › About › Log); magpie log -f follows it\n")
+		fmt.Fprintf(&b, "  the app's log (Settings › About › Log); sparrow log -f follows it\n")
 	}
 	if old := filepath.Join(filepath.Dir(path), applog.OldName); exists(old) {
 		fmt.Fprintf(&b, "%s\n  the app's log before it, kept once it reached %d MiB\n", old, applog.Limit>>20)
 	}
 	if st, err := daemon.Get(); err == nil && st.Installed && st.Logs != "" {
-		fmt.Fprintf(&b, "%s\n  magpie serve as a service (magpie daemon)\n", st.Logs)
+		fmt.Fprintf(&b, "%s\n  sparrow serve as a service (sparrow daemon)\n", st.Logs)
 	}
 	if bg := tui.BackgroundLog(); exists(bg) {
-		fmt.Fprintf(&b, "%s\n  magpie serve left running by magpie tui as it quit\n", bg)
+		fmt.Fprintf(&b, "%s\n  sparrow serve left running by sparrow tui as it quit\n", bg)
 	}
 	return b.String()
 }
@@ -135,7 +135,7 @@ func tailLog(w io.Writer, path string, n int, follow bool, stop <-chan struct{})
 	f, err := os.Open(path)
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) && follow {
-			fmt.Fprintf(os.Stderr, "magpie: %s isn't there yet: waiting for the app to write it\n", path)
+			fmt.Fprintf(os.Stderr, "sparrow: %s isn't there yet: waiting for the app to write it\n", path)
 		} else if errors.Is(err, os.ErrNotExist) {
 			return fmt.Errorf("%s isn't there yet: the app writes it once it is opened", path)
 		} else {

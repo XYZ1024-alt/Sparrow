@@ -83,7 +83,7 @@ window.tlsCertRows = function ({ p, pr, draft, at, certTakes, http1Takes, onHTTP
   if (certTakes()) {
     const box = el("div", "client-cert");
     for (const [k, label, hold] of [["clientCert", t("Certificate"), "client.pem"], ["clientKey", t("Key"), "client-key.pem"], ["serverCA", t("Server CA"), "ca.pem"]]) {
-      const i = input(draft[k] || "", "~/magpie-laptop/" + hold);
+      const i = input(draft[k] || "", "~/sparrow-laptop/" + hold);
       i.className = "words cert-" + k;
       i.setAttribute("aria-label", label);
       i.oninput = () => { draft[k] = i.value; };
@@ -137,7 +137,7 @@ function addressesRow(p, draft, remote) {
   box.onkeydown = (e) => e.stopPropagation();
   box.oninput = () => { draft.addresses = box.value.split(/[\s,]+/).filter(Boolean); };
   return field(t("Other addresses"), box, remote
-    ? t("The same magpie reached another way, such as Tailscale or EasyTier, one per line. When an address takes no connection, the next is tried.")
+    ? t("The same sparrow reached another way, such as Tailscale or EasyTier, one per line. When an address takes no connection, the next is tried.")
     : t("Backup base URLs, one per line. When an address takes no connection, the next is tried; an error the server answers is not sent elsewhere."));
 }
 

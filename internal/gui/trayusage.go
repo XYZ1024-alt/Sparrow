@@ -589,7 +589,7 @@ func trayNotAsked(lang string, cards []provider.SubscriptionQuota) []provider.Su
 // trayAskedOnly is the tooltip's line for a card whose usage magpie reads
 // only when the user refreshes it (agy-cli's and agy-tui's, provider.UsageReadWhenAsked)
 // and hasn't read yet.
-const trayAskedOnly = "magpie reads its usage only when you refresh it"
+const trayAskedOnly = "sparrow reads its usage only when you refresh it"
 
 // trayWithheldCard is a usage card's name when magpie reads none of that
 // provider's usage (provider.UsageWithheldCard); a var for tests.
@@ -616,7 +616,7 @@ func trayWithheld(lang string, ids []string, shown []provider.SubscriptionQuota)
 			continue
 		}
 		if name, ok := trayWithheldCard(pid); ok {
-			why := "magpie doesn't read its usage: reading it can get the account suspended"
+			why := "sparrow doesn't read its usage: reading it can get the account suspended"
 			if trayReadWhenAsked(pid) {
 				why = trayAskedOnly
 			}
@@ -734,9 +734,9 @@ var trayQuerySum = func(p usage.Period) usage.Totals { return usage.QueryPage(p,
 // known price; nothing beneath the tokens when none had one. Its name is
 // the tooltip, which spells out the input, output and cache, in lang.
 func trayTotalCard(lang, id string, t usage.Totals, currency string, rate float64) provider.SubscriptionQuota {
-	when := "Today in magpie"
+	when := "Today in sparrow"
 	if p, _ := trayTotalPeriod(id); p == usage.Week {
-		when = "Last 7 days in magpie"
+		when = "Last 7 days in sparrow"
 	}
 	rows := []string{"Σ" + trayCount(lang, t.Tokens()+t.CacheRead+t.CacheWrite)}
 	tip := trayText(lang, when) + "\n" + trayTokens(lang, t)
@@ -805,7 +805,7 @@ func trayTokens(lang string, t usage.Totals) string {
 // Discord: in English on a Windows magpie set to Chinese).
 func trayIdleTip(lang string, t usage.Totals, currency string, rate float64) string {
 	if t.Calls == 0 {
-		return "magpie\n" + trayText(lang, "Today: no requests yet")
+		return "sparrow\n" + trayText(lang, "Today: no requests yet")
 	}
 	line := trayText(lang, "Today: %s", trayTokens(lang, t)) + "\n"
 	if t.Cost > 0 {
@@ -819,7 +819,7 @@ func trayIdleTip(lang string, t usage.Totals, currency string, rate float64) str
 	if t.Calls == 1 {
 		n = "%d request"
 	}
-	return "magpie\n" + line + trayText(lang, n, t.Calls)
+	return "sparrow\n" + line + trayText(lang, n, t.Calls)
 }
 
 // trayChineseUnits is Settings' 万/亿 choice, read when a count is said.

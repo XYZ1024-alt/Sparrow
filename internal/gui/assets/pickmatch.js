@@ -49,7 +49,7 @@ window.pickPatterns = function (holder, p, redraw) {
       if (!typed) return;
       const [a] = await ask([typed]).catch((e) => (statusErr(e), []));
       if (!a || draft !== d) return;
-      if (a.refused) return status(a.refused === "id" ? t("A pattern has a * in it, or starts with re:") : t("{pattern} is not a regular expression magpie can read", { pattern: a.clean || typed }), "warn");
+      if (a.refused) return status(a.refused === "id" ? t("A pattern has a * in it, or starts with re:") : t("{pattern} is not a regular expression sparrow can read", { pattern: a.clean || typed }), "warn");
       // one that matches none: the one its writer most likely meant, as
       // a routing group's editor takes it
       const kept = !a.models?.length && a.meant ? a.meant : a.clean;

@@ -104,17 +104,17 @@ func serveUpdateAsked(follow *serveFollow) func(want string) provider.RemoteUpda
 			defer cancel()
 			rel, err := serveLatest(ctx)
 			if err != nil {
-				log.Println("update asked by a magpie using this one:", err)
+				log.Println("update asked by a sparrow using this one:", err)
 				return
 			}
 			if !update.Newer(rel.Version, version) {
 				return
 			}
 			if err := servePutIn(ctx, rel, app, exe); err != nil {
-				log.Println("update asked by a magpie using this one:", err)
+				log.Println("update asked by a sparrow using this one:", err)
 				return
 			}
-			log.Printf("updated to %s, asked by a magpie using this one; restarting once idle", rel.Version)
+			log.Printf("updated to %s, asked by a sparrow using this one; restarting once idle", rel.Version)
 		}()
 		return provider.RemoteUpdate{State: "updating"}
 	}
@@ -145,7 +145,7 @@ func (s servePusher) PushAsset() (string, provider.RemoteUpdate) {
 func (s servePusher) TakePush(ctx context.Context, rel *update.Release) error {
 	app, exe, out := serveWhere(s.follow)
 	if out.State != "" {
-		return errors.New("this magpie can't replace itself where it runs")
+		return errors.New("this sparrow can't replace itself where it runs")
 	}
 	if !serveUpdating.CompareAndSwap(false, true) {
 		return errors.New("an update is already being put in there; push again once it is in")
@@ -154,6 +154,6 @@ func (s servePusher) TakePush(ctx context.Context, rel *update.Release) error {
 	if err := servePutIn(ctx, rel, app, exe); err != nil {
 		return err
 	}
-	log.Printf("updated to %s, pushed from a magpie using this one; restarting once idle", rel.Version)
+	log.Printf("updated to %s, pushed from a sparrow using this one; restarting once idle", rel.Version)
 	return nil
 }

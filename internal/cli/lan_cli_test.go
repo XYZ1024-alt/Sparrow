@@ -31,7 +31,7 @@ func TestLanCmd(t *testing.T) {
 		t.Errorf("SPARROW_ADDR named while unset: %q", out)
 	}
 	for _, bad := range [][]string{{"--help"}, {"yes"}, {"on", "off"}} {
-		if _, err := stdoutOf(t, func() error { return lanCmd(bad) }); err == nil || !strings.Contains(err.Error(), "usage: magpie lan") {
+		if _, err := stdoutOf(t, func() error { return lanCmd(bad) }); err == nil || !strings.Contains(err.Error(), "usage: sparrow lan") {
 			t.Errorf("%q: %v, want the usage", bad, err)
 		}
 		if settings.Load().LAN {
@@ -62,7 +62,7 @@ func TestLanTunnelsCmd(t *testing.T) {
 		t.Fatalf("on: %v %+v %q", err, s.Tunnels, out)
 	}
 	for _, bad := range [][]string{{"tunnels", "--help"}, {"tunnels", "yes"}, {"tunnels", "on", "off"}} {
-		if _, err := stdoutOf(t, func() error { return lanCmd(bad) }); err == nil || !strings.Contains(err.Error(), "usage: magpie lan") {
+		if _, err := stdoutOf(t, func() error { return lanCmd(bad) }); err == nil || !strings.Contains(err.Error(), "usage: sparrow lan") {
 			t.Errorf("%q: %v, want the usage", bad, err)
 		}
 		if !settings.Load().Tunnels {

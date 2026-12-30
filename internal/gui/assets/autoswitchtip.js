@@ -15,9 +15,9 @@ window.autoSwitchTip = function (box, head, p) {
   if (!m || !(m.mode === "moves" || m.mode === "kept" && !m.routed) || box.querySelector(":scope > .hint")) return;
   const codex = p.account?.agent === "codex";
   const lines = codex
-    ? [t("When the account runs low, magpie signs Codex in to your next account, as codex login does. Sessions already open keep their account until they are restarted."),
+    ? [t("When the account runs low, sparrow signs Codex in to your next account, as codex login does. Sessions already open keep their account until they are restarted."),
       t("Requests still come from Codex itself. Use only accounts that are yours: sharing one is against OpenAI's terms.")]
-    : [t("When the account runs low, magpie signs Claude Code in to your next account, as /login does. Sessions already open keep their account until they are restarted."),
+    : [t("When the account runs low, sparrow signs Claude Code in to your next account, as /login does. Sessions already open keep their account until they are restarted."),
       t("Requests still go from Claude Code straight to Anthropic, unchanged. Use only accounts that are yours: sharing one is against Anthropic's terms.")];
   box.classList.add("hint-row");
   box.append(...lines.map((s) => el("p", "hint", s)));
@@ -38,11 +38,11 @@ function signInMovesLine(p, agent) {
   if (m.mode !== "moves") return "";
   const on = m.soonest
     ? m.share >= 100
-      ? t("When the account {agent} is signed in to is used up, magpie signs it in to the ticked account with room whose weekly allowance resets soonest.", { agent })
-      : t("When the account {agent} is signed in to reaches {share}%, magpie signs it in to the ticked account with room whose weekly allowance resets soonest.", { agent, share: m.share })
+      ? t("When the account {agent} is signed in to is used up, sparrow signs it in to the ticked account with room whose weekly allowance resets soonest.", { agent })
+      : t("When the account {agent} is signed in to reaches {share}%, sparrow signs it in to the ticked account with room whose weekly allowance resets soonest.", { agent, share: m.share })
     : m.share >= 100
-    ? t("When the account {agent} is signed in to is used up, magpie signs it in to the next ticked account with room.", { agent })
-    : t("When the account {agent} is signed in to reaches {share}%, magpie signs it in to the next ticked account with room.", { agent, share: m.share });
+    ? t("When the account {agent} is signed in to is used up, sparrow signs it in to the next ticked account with room.", { agent })
+    : t("When the account {agent} is signed in to reaches {share}%, sparrow signs it in to the next ticked account with room.", { agent, share: m.share });
   return on + (locale === "zh" || locale === "zh-TW" || locale === "ja" ? "" : " ") + (m.back ? t("It goes back to the first once that has room again.") : t("It stays on that one till it runs low too."));
 }
 
@@ -91,7 +91,7 @@ window.autoSwitchBox = function (a, p, ls, kept) {
   const post = (keepLogin) => {
     const body = { id: p.id, keepLogin };
     if (keepLogin && keepAs) body.keepLoginAs = keepAs;
-    accountAction("provider/keeplogin", body, !keepLogin ? t("magpie moves {agent} to an account with room again", { agent: a.agentName })
+    accountAction("provider/keeplogin", body, !keepLogin ? t("sparrow moves {agent} to an account with room again", { agent: a.agentName })
       : keepAs ? t("{agent} stays signed in to {user}", { agent: a.agentName, user: shownText(p, keepAs) }) : t("{agent} stays signed in to the first account", { agent: a.agentName }));
   };
   sw.onclick = () => {

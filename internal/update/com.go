@@ -190,7 +190,7 @@ func writeCom(launcher []byte, dir, exe string) (string, error) {
 	}
 	f, err := appdir.CreateProgram(filepath.Dir(p), ".sparrow-com-*")
 	if err != nil {
-		return "", fmt.Errorf("writing %s, which runs %s as magpie: %w", p, filepath.Base(exe), err)
+		return "", fmt.Errorf("writing %s, which runs %s as sparrow: %w", p, filepath.Base(exe), err)
 	}
 	tmp := f.Name()
 	_, err = f.Write(want)
@@ -206,7 +206,7 @@ func writeCom(launcher []byte, dir, exe string) (string, error) {
 	}
 	if err != nil {
 		os.Remove(tmp)
-		return "", fmt.Errorf("writing %s, which runs %s as magpie: %w", p, filepath.Base(exe), err)
+		return "", fmt.Errorf("writing %s, which runs %s as sparrow: %w", p, filepath.Base(exe), err)
 	}
 	return p, nil
 }

@@ -85,5 +85,5 @@ var cliVersion = func(path string) string {
 	if err != nil {
 		return ""
 	}
-	return strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(string(out)), "magpie"))
+	return strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(string(out)), "sparrow"))
 }

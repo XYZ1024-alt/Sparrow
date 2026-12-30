@@ -20,7 +20,6 @@ import (
 	"github.com/charmbracelet/lipgloss"
 
 	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
-	stats "github.com/XYZ1024-alt/Sparrow/internal/usage"
 	"github.com/XYZ1024-alt/Sparrow/internal/daemon"
 	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
 	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
@@ -28,310 +27,311 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
+	stats "github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 var amber = lipgloss.NewStyle().Foreground(lipgloss.AdaptiveColor{Light: "#B45309", Dark: "#F2B544"})
 
 const providerUsage = `usage:
-  magpie providers                        list providers, keys and who uses them
-  magpie presets                          list the vendors magpie knows out of the box
-  magpie provider <id>                    show one provider and its models
-  magpie provider show <id>               the same
-  magpie provider add <preset> <key|->    add a preset vendor   e.g. magpie provider add deepseek sk-… (- reads the key from stdin)
-                                          again, it adds another (deepseek-2); k=v pairs too: id, name, header.X-Foo
-  magpie provider add <name> k=v…         add a custom vendor   k: url, anthropic, responses, gemini, decide, decisions, key, models, catalog, icon, header.X-Foo, balance, balance.path, balance.method, balance.token, models.url, media.url, media.api, list, search, user-agent,
-                                          access.key, access.secret (a Volcengine access key, or a Tencent Cloud SecretId and SecretKey, for its plan's windows;
-                                          on Amazon Bedrock an AWS access key, which signs requests in place of an API key),
-                                          access.token (a temporary AWS access key's session token)
-  magpie provider set <id> k=v…           change a provider's settings, with the same k=v pairs as add;
-                                          quota.<name>.used=$data.month.used quota.<name>.limit=100
-                                          quota.<name>.url=… quota.<name>.method=GET|POST quota.<name>.reset=…
-                                          quota.<name>.period=day|week|month quota.<name>.models=a,b
-                                          quota.<name>.stats=true quota.<name>.alert=80
-                                          quota.<name>.expiring=sum(a.*.expiring) quota.<name>.expires=a.*.expires_at
-                                          (an allowance the vendor keeps apart under this key; quota.<name>= with
-                                          an empty value removes one)
-                                          codex=as-sent sends Codex's Responses requests as Codex sent them
-                                          (a relay that checks they are Codex's own), codex=default fits them;
-                                          user-agent=agent, the default, sends the User-Agent the agent gave
-                                          (pi, opencode…); user-agent=magpie sends magpie's in its place;
-                                          compaction=native asks the provider Codex's own compaction and hands
-                                          Codex its sealed item as it came (a Responses API, a ChatGPT account,
-                                          Copilot), compaction=magpie, the default, has magpie summarise
-                                          routing=smart|order|rotate|usage|pace|weight|free|fast|drain|pace-drain spreads
-                                          requests over its keys or accounts (fast: the one that answered fastest lately
-                                          first; drain: one until it is used up, then the next, never back to an earlier
-                                          one; pace-drain: the one with the most left per hour until it renews, kept
-                                          until it is used up, then picked again);
-                                          prompt=as-written sends Antigravity the system prompt exactly as written;
-                                          prompt=default, the default, rewords the lines Google answers with a
-                                          false 429 (Codex's, Claude Code's, Hermes' old persona, oh-my-pi's)
-                                          additional-tools=on sends a tool Claude Code's tool search loads to its
-                                          Responses API where it was loaded (an additional_tools item, which
-                                          keeps the cache); OpenAI's API and a ChatGPT (Codex) account do so by
-                                          default; additional-tools=off puts it with the other tools,
-                                          additional-tools=default is magpie's
-                                          resolve.<host>=<IP>[,dns:<name>…] connects a host of its base URLs there
-                                          (curl --resolve: the URL's name stays for TLS and Host); empty takes the
-                                          host's out, resolve= clears them all
-                                          image-files=off sends DeepSeek's API an agent's images inline on every
-                                          turn; image-files=on, the default, uploads each once (for a day)
-                                          and names it by its file id
-                                          native-fetch=on lets DeepSeek's own Anthropic API read pages in search
-                                          turns with DeepSeek's own web tools and Fetch API; native-fetch=off,
-                                          the default, runs plain web search only
-                                          flex=on asks Volcengine Ark's pay as you go at its Flex tier
-                                          (service_tier flex, 在线推理（低优）) where a request names no tier;
-                                          flex=off, the default, at Ark's default
-                                          addresses=<url>[,<url>…], on a Remote magpie, its other addresses (the same
-                                          computer through Tailscale, EasyTier…), and on a provider added with its
-                                          own base URL, its backup base URLs, typed as the base URL is: a request
-                                          goes to the one that last answered, and on to the next only when it
-                                          takes no connection (an error or a 5xx answer stays); addresses= clears them
-                                          upstream-providers=on, on a Remote magpie, names its models by the
-                                          provider serving each there (Claude · Office › RelayA); off, the
-                                          default, as that magpie's own list names them
-                                          patience=2m keeps a request to it alone (not through a group) that long
-                                          while it is busy or briefly rate limited, asking again after a pause
-                                          (at most 4m); patience=off hands the agent the error at once;
-                                          patience=default, 1m
-                                          socket=auto sends its Responses turns over the Responses WebSocket,
-                                          over HTTP when it can't, and over HTTP alone for 10m once the host
-                                          refuses it; socket=on tries it every turn; socket=off sends them
-                                          over HTTP alone; socket=default, auto on api.openai.com, else off
-                                          errors=pass sends the agent its errors as the vendor sent them:
-                                          asked once, nothing read into them, no other provider tried;
-                                          errors=magpie, the default, has magpie handle them
-                                          stream=only always asks the vendor streamed, gathering SSE into
-                                          JSON when a client sends stream:false (for stream-only relays);
-                                          stream=off asks the vendor for every reply whole, for a relay
-                                          whose streams hang; stream=on, the default, follows the request
-  magpie provider key <id> <key|->        change the API key (- or --stdin reads it from stdin, out of the shell's history)
-  magpie provider keys <id> [add [key…|-]]   print every key, one a line, or add keys (as words,
-                                          or one a line on stdin), to carry them to another magpie
-  magpie provider icon <id> <file|name>   give a custom provider a picture (PNG, JPEG, SVG…) or a built-in icon
-  magpie provider fallback <id> <provider/model>…   where requests go when it's out of quota or down (none clears)
-  magpie provider models <id> [ids…]      fetch the vendor's model list, or choose which models to expose:
-                                          ids… replace the list, +id adds one, -id takes one out, all: the default,
-                                          none: serve none of them, its balance and usage still shown,
-                                          best: only the newest of each family it lists (Opus 5.6 replaces 5.5 once listed; Bedrock serves both),
-                                          free: only those it lists free, as they change (both fetch its list every 6h)
-  magpie provider refresh <id>            fetch the vendor's model list again (as the app's Fetch models)
-  magpie provider refresh-every <id> [6h|1d|off]
-                                          have the gateway (magpie serve, the app) fetch the list again by itself
-                                          once it is that old (at least 10m; off: only when asked)
-  magpie provider auto-include <id> [rule…|none]
-                                          rules over a model's id, in any case (a glob with *, e.g. 'gpt-*' '*claude*',
-                                          or 're:…' a regular expression, where (?-i) makes case matter): the listed models one matches are exposed
-                                          now, and each one a later fetch newly lists; picks are only added to
-  magpie provider account-models <id> [account|key [ids…|all]]
-                                          the models one account or key alone serves; all: every model the provider has
-  magpie provider account-cap <id> [account [percent|off]]
-                                          use a subscription account up to a share of each usage window (e.g. 70):
-                                          at it, routing takes the account for used up until the window renews
-  magpie provider account-cap <id> <account> --window <name> [percent|none|default]
-                                          a share for one window alone (e.g. "5 hours" 50): none is no cap on it,
-                                          default has it follow the account's cap
-  magpie provider account-cap <id> <account> --window <name> pace|no-pace
-                                          keep a window to its pace, with or without a share: past its first 5%,
-                                          the account stops while more of it is used than its time gone by, and
-                                          goes on once time has caught up (no-pace: no longer)
-  magpie provider account-cap <id> <account> --window <name> --amount <n|off>
-                                          a fixed amount of a window counted in a unit (e.g. "Daily credits" 300),
-                                          by the vendor's count, spending outside magpie included
-  magpie provider pool <id> [--accounts a,b,… [--for 7d]] [--cap percent|off] [--stop on|off] [--careful on|off]
-                                          a subscription's accounts as one pool: which are in use and in what order,
-                                          each one's cap, --stop: answer 429 at the caps rather than go on to the
-                                          fallbacks, --careful: read usage again near a cap, holding what can't be read,
-                                          --for: the accounts left out are used again after that long (7d, 12h)
-  magpie provider account-concurrency <id> [account|key [n|off|default]]
-                                          how many requests one account or key has out at once, over every model,
-                                          routing group and agent: its own, off for none, default for the provider's
-  magpie provider spend-cap <id> [key [usd [day|month|total]|off]]
-                                          how much an API key may spend, in USD as the Usage page prices its calls,
-                                          a day (the default), a month or in all from now: at it, routing takes the
-                                          key for used up and goes on to the other keys and the fallbacks
-  magpie provider budget <id> [day|week|month <amount>|<n> tokens [--cache-reads]|tokens off|off]
-                                          how much a provider of API keys may spend a day, a week or a month, every
-                                          key and model together, in USD (or ¥) as the Usage page prices its calls,
-                                          or how many tokens it may use (100m tokens: uncached input, output and
-                                          cache writes; --cache-reads counts cache reads too), whoever asks: at one,
-                                          routing skips the provider until that period renews
-  magpie provider key-rate <id> [key [rate|default | factor <f>|default]]
-                                          the price rate one API key bills at against the official price, as a relay
-                                          bills its key groups apart (e.g. 0.5): the Usage page counts that key's calls
-                                          at it; default has it bill at the provider's rate. factor multiplies a rate
-                                          read from the relay (top-up rate) for that key, e.g. 1.5; default for none
-  magpie provider endpoint-rate <id> [chat|responses|anthropic|gemini [rate|default]]
-                                          the price rate one API of a provider bills at against the official price,
-                                          as a router bills each maker's models apart (e.g. gemini 0.5): the Usage
-                                          page counts calls on that API at it; default has it bill at the provider's
-                                          rate. A key's own rate (key-rate) stands over it
-  magpie provider key-balance <id> [key [usd|¥cny|off] [--refill monthly[:day]|weekly[:mon…sun]|daily|off] [--expiring amount@yyyy-mm-dd|off]… [--expiring-remove [amount@]yyyy-mm-dd]…]
-                                          the balance on an API key whose vendor tells none, typed from its own page
-                                          in USD or in yuan (¥100): the Usage page shows it less what magpie prices the
-                                          key's calls at since; with --refill it is whole again each month or week;
-                                          --expiring adds credit that counts through a day and is spent first
-                                          (each one a grant, the soonest spent first; off takes every one off)
-  magpie provider key-balance-token <id> <key> <token|-> [user-id] | <id> <key> off
-                                          the access token (and new-api user ID) of the account an API key is of,
-                                          where the provider's balance token is another account's: that key's balance
-                                          is asked with them. - keeps the saved token; off asks it as the provider says
-  magpie provider key-access-key <id> <key> <access-key-id> <secret|-> | <id> <key> off
-                                          the Volcengine AccessKey ID and Secret of the account an API key is of,
-                                          where the provider's access key is another account's: that key's plan usage
-                                          is read with them, on a card of its own. - keeps the saved Secret; off reads
-                                          it with the provider's
-  magpie provider account-weight <id> [account [n|default]]
-                                          a subscription account's share of the requests with routing=weight:
-                                          one weighing 3 takes three for each one weighing 1 takes (default 1)
-  magpie provider queue <id> [length [seconds] | refuse]
-                                          how many may wait for each account or key past its limit, and how long;
-                                          past either a request is turned away with a 429 (0: no bound). refuse
-                                          queues none: past the limit a request goes to the next account, key or
-                                          member at once, else is turned away with a 429
-  magpie provider rpm <id> [n|off]        how many requests each account or key sends the vendor in any minute;
-                                          one more waits for room, up to 2 minutes, then is turned away with a 429
-  magpie provider sessions <id> [n|off]   how many conversations each account or key serves at once; a new one
-                                          past them goes to the next account, idle 30 minutes frees one
-  magpie provider first-token <id> [seconds|off]
-                                          how long a streamed reply may take to begin before the next account or key
-                                          is asked; the last is asked again once, then waited for (off: the group's, or none)
-  magpie provider at-once <id> [n|off|default]
-                                          how many of its accounts or keys take requests at the same time, the first
-                                          in the list; the next takes over when one runs out or fails (off: no limit,
-                                          default: what its plugin says)
-  magpie provider quota-rest <id> [30m|6h|7d|until 08:00|until 00:00+08:00|default]
-                                          how long a key sits out once the vendor says it is out of its allowance
-                                          without saying when it is back (default: 15 minutes; at most 8 days),
-                                          or until the time of day a daily allowance comes back, on this
-                                          computer's clock or at the vendor's offset from UTC
-  magpie provider rest-cap <id> [1m|30m|6h|1d|off|default]
-                                          the most a key or account sits out while it keeps failing or being
-                                          rate limited, its rest doubling each time from a minute (default:
-                                          10 minutes for a failure, 30 for a rate limit; at most 8 days);
-                                          off: one that fails without saying why (a relay's 5xx) doesn't
-                                          rest at all, while out of quota, its key refused or rate limited
-                                          still rests it
-  magpie provider agents <id> [all|<agent>,…]
-                                          the agents that alone may use it (claude,codex; magpie for magpie's
-                                          own requests), or all: another agent isn't shown its models, and a
-                                          request of its for one goes to the model's fallbacks or is refused
-  magpie provider limit-rest <id> [both|quota|never]
-                                          what sets a key or account aside: out of quota or rate limited
-                                          (both, the default), only once its quota is used up, so a 429 with
-                                          quota left doesn't, or never; for a provider you added or a plugin's
-  magpie provider limit-rest-cap <id> [5m|30m|2h|1d|default]
-                                          the most a key or account sits out once the vendor says it is out of
-                                          quota or credit or rate limited, a reset time it names included
-                                          (default: as long as the vendor says)
-  magpie provider retry-in-place <id> yes|no
-                                          no: the last one left isn't asked again after a 429, a busy moment
-                                          or a dropped connection; the agent is told at once (default: yes)
-  magpie provider retries <id> [count=0..10|default] [on=<codes>|default] [pass=<codes>|default]
-                                          how many times a failed request is asked again, at which status
-                                          codes (429, 500-599), and which go to the agent at once; default:
-                                          as in Settings (#10287)
-  magpie provider listed <id> [yes|no|ungrouped]
-                                          no: its models serve only through routing groups, not in the list;
-                                          ungrouped: one leaves an agent's list only while a routing group in
-                                          that list has it (default: yes; without a value, how it is now)
-  magpie provider this-device <id> yes|no
-                                          yes: kept on this computer; sync neither sends it out nor lets
-                                          another computer's copy replace or remove it
-  magpie provider report-agents <id> yes|no
-                                          a Remote magpie: yes lists this computer's connected agents and the
-                                          models they are set to on its Agents page (default: no)
-  magpie provider off|on <id>             switch it off (kept, but no agent or request uses it), or on again
-  magpie provider off <id> --for 1h       switch it off for a while (1h, 1d, 7d, 30d), then on again by itself
-  magpie provider test <id> [--as codex|claude-code] [model…]
-                                          send a tiny request through each endpoint, or to each model;
-                                          --as asks it as that agent does, for a relay that serves only it
-  magpie provider rm <id>                 remove a provider
+  sparrow providers                        list providers, keys and who uses them
+  sparrow presets                          list the vendors sparrow knows out of the box
+  sparrow provider <id>                    show one provider and its models
+  sparrow provider show <id>               the same
+  sparrow provider add <preset> <key|->    add a preset vendor   e.g. sparrow provider add deepseek sk-… (- reads the key from stdin)
+                                           again, it adds another (deepseek-2); k=v pairs too: id, name, header.X-Foo
+  sparrow provider add <name> k=v…         add a custom vendor   k: url, anthropic, responses, gemini, decide, decisions, key, models, catalog, icon, header.X-Foo, balance, balance.path, balance.method, balance.token, models.url, media.url, media.api, list, search, user-agent,
+                                           access.key, access.secret (a Volcengine access key, or a Tencent Cloud SecretId and SecretKey, for its plan's windows;
+                                           on Amazon Bedrock an AWS access key, which signs requests in place of an API key),
+                                           access.token (a temporary AWS access key's session token)
+  sparrow provider set <id> k=v…           change a provider's settings, with the same k=v pairs as add;
+                                           quota.<name>.used=$data.month.used quota.<name>.limit=100
+                                           quota.<name>.url=… quota.<name>.method=GET|POST quota.<name>.reset=…
+                                           quota.<name>.period=day|week|month quota.<name>.models=a,b
+                                           quota.<name>.stats=true quota.<name>.alert=80
+                                           quota.<name>.expiring=sum(a.*.expiring) quota.<name>.expires=a.*.expires_at
+                                           (an allowance the vendor keeps apart under this key; quota.<name>= with
+                                           an empty value removes one)
+                                           codex=as-sent sends Codex's Responses requests as Codex sent them
+                                           (a relay that checks they are Codex's own), codex=default fits them;
+                                           user-agent=agent, the default, sends the User-Agent the agent gave
+                                           (pi, opencode…); user-agent=sparrow sends sparrow's in its place;
+                                           compaction=native asks the provider Codex's own compaction and hands
+                                           Codex its sealed item as it came (a Responses API, a ChatGPT account,
+                                           Copilot), compaction=sparrow, the default, has sparrow summarise
+                                           routing=smart|order|rotate|usage|pace|weight|free|fast|drain|pace-drain spreads
+                                           requests over its keys or accounts (fast: the one that answered fastest lately
+                                           first; drain: one until it is used up, then the next, never back to an earlier
+                                           one; pace-drain: the one with the most left per hour until it renews, kept
+                                           until it is used up, then picked again);
+                                           prompt=as-written sends Antigravity the system prompt exactly as written;
+                                           prompt=default, the default, rewords the lines Google answers with a
+                                           false 429 (Codex's, Claude Code's, Hermes' old persona, oh-my-pi's)
+                                           additional-tools=on sends a tool Claude Code's tool search loads to its
+                                           Responses API where it was loaded (an additional_tools item, which
+                                           keeps the cache); OpenAI's API and a ChatGPT (Codex) account do so by
+                                           default; additional-tools=off puts it with the other tools,
+                                           additional-tools=default is sparrow's
+                                           resolve.<host>=<IP>[,dns:<name>…] connects a host of its base URLs there
+                                           (curl --resolve: the URL's name stays for TLS and Host); empty takes the
+                                           host's out, resolve= clears them all
+                                           image-files=off sends DeepSeek's API an agent's images inline on every
+                                           turn; image-files=on, the default, uploads each once (for a day)
+                                           and names it by its file id
+                                           native-fetch=on lets DeepSeek's own Anthropic API read pages in search
+                                           turns with DeepSeek's own web tools and Fetch API; native-fetch=off,
+                                           the default, runs plain web search only
+                                           flex=on asks Volcengine Ark's pay as you go at its Flex tier
+                                           (service_tier flex, 在线推理（低优）) where a request names no tier;
+                                           flex=off, the default, at Ark's default
+                                           addresses=<url>[,<url>…], on a Remote sparrow, its other addresses (the same
+                                           computer through Tailscale, EasyTier…), and on a provider added with its
+                                           own base URL, its backup base URLs, typed as the base URL is: a request
+                                           goes to the one that last answered, and on to the next only when it
+                                           takes no connection (an error or a 5xx answer stays); addresses= clears them
+                                           upstream-providers=on, on a Remote sparrow, names its models by the
+                                           provider serving each there (Claude · Office › RelayA); off, the
+                                           default, as that sparrow's own list names them
+                                           patience=2m keeps a request to it alone (not through a group) that long
+                                           while it is busy or briefly rate limited, asking again after a pause
+                                           (at most 4m); patience=off hands the agent the error at once;
+                                           patience=default, 1m
+                                           socket=auto sends its Responses turns over the Responses WebSocket,
+                                           over HTTP when it can't, and over HTTP alone for 10m once the host
+                                           refuses it; socket=on tries it every turn; socket=off sends them
+                                           over HTTP alone; socket=default, auto on api.openai.com, else off
+                                           errors=pass sends the agent its errors as the vendor sent them:
+                                           asked once, nothing read into them, no other provider tried;
+                                           errors=sparrow, the default, has sparrow handle them
+                                           stream=only always asks the vendor streamed, gathering SSE into
+                                           JSON when a client sends stream:false (for stream-only relays);
+                                           stream=off asks the vendor for every reply whole, for a relay
+                                           whose streams hang; stream=on, the default, follows the request
+  sparrow provider key <id> <key|->        change the API key (- or --stdin reads it from stdin, out of the shell's history)
+  sparrow provider keys <id> [add [key…|-]]   print every key, one a line, or add keys (as words,
+                                           or one a line on stdin), to carry them to another sparrow
+  sparrow provider icon <id> <file|name>   give a custom provider a picture (PNG, JPEG, SVG…) or a built-in icon
+  sparrow provider fallback <id> <provider/model>…   where requests go when it's out of quota or down (none clears)
+  sparrow provider models <id> [ids…]      fetch the vendor's model list, or choose which models to expose:
+                                           ids… replace the list, +id adds one, -id takes one out, all: the default,
+                                           none: serve none of them, its balance and usage still shown,
+                                           best: only the newest of each family it lists (Opus 5.6 replaces 5.5 once listed; Bedrock serves both),
+                                           free: only those it lists free, as they change (both fetch its list every 6h)
+  sparrow provider refresh <id>            fetch the vendor's model list again (as the app's Fetch models)
+  sparrow provider refresh-every <id> [6h|1d|off]
+                                           have the gateway (sparrow serve, the app) fetch the list again by itself
+                                           once it is that old (at least 10m; off: only when asked)
+  sparrow provider auto-include <id> [rule…|none]
+                                           rules over a model's id, in any case (a glob with *, e.g. 'gpt-*' '*claude*',
+                                           or 're:…' a regular expression, where (?-i) makes case matter): the listed models one matches are exposed
+                                           now, and each one a later fetch newly lists; picks are only added to
+  sparrow provider account-models <id> [account|key [ids…|all]]
+                                           the models one account or key alone serves; all: every model the provider has
+  sparrow provider account-cap <id> [account [percent|off]]
+                                           use a subscription account up to a share of each usage window (e.g. 70):
+                                           at it, routing takes the account for used up until the window renews
+  sparrow provider account-cap <id> <account> --window <name> [percent|none|default]
+                                           a share for one window alone (e.g. "5 hours" 50): none is no cap on it,
+                                           default has it follow the account's cap
+  sparrow provider account-cap <id> <account> --window <name> pace|no-pace
+                                           keep a window to its pace, with or without a share: past its first 5%,
+                                           the account stops while more of it is used than its time gone by, and
+                                           goes on once time has caught up (no-pace: no longer)
+  sparrow provider account-cap <id> <account> --window <name> --amount <n|off>
+                                           a fixed amount of a window counted in a unit (e.g. "Daily credits" 300),
+                                           by the vendor's count, spending outside sparrow included
+  sparrow provider pool <id> [--accounts a,b,… [--for 7d]] [--cap percent|off] [--stop on|off] [--careful on|off]
+                                           a subscription's accounts as one pool: which are in use and in what order,
+                                           each one's cap, --stop: answer 429 at the caps rather than go on to the
+                                           fallbacks, --careful: read usage again near a cap, holding what can't be read,
+                                           --for: the accounts left out are used again after that long (7d, 12h)
+  sparrow provider account-concurrency <id> [account|key [n|off|default]]
+                                           how many requests one account or key has out at once, over every model,
+                                           routing group and agent: its own, off for none, default for the provider's
+  sparrow provider spend-cap <id> [key [usd [day|month|total]|off]]
+                                           how much an API key may spend, in USD as the Usage page prices its calls,
+                                           a day (the default), a month or in all from now: at it, routing takes the
+                                           key for used up and goes on to the other keys and the fallbacks
+  sparrow provider budget <id> [day|week|month <amount>|<n> tokens [--cache-reads]|tokens off|off]
+                                           how much a provider of API keys may spend a day, a week or a month, every
+                                           key and model together, in USD (or ¥) as the Usage page prices its calls,
+                                           or how many tokens it may use (100m tokens: uncached input, output and
+                                           cache writes; --cache-reads counts cache reads too), whoever asks: at one,
+                                           routing skips the provider until that period renews
+  sparrow provider key-rate <id> [key [rate|default | factor <f>|default]]
+                                           the price rate one API key bills at against the official price, as a relay
+                                           bills its key groups apart (e.g. 0.5): the Usage page counts that key's calls
+                                           at it; default has it bill at the provider's rate. factor multiplies a rate
+                                           read from the relay (top-up rate) for that key, e.g. 1.5; default for none
+  sparrow provider endpoint-rate <id> [chat|responses|anthropic|gemini [rate|default]]
+                                           the price rate one API of a provider bills at against the official price,
+                                           as a router bills each maker's models apart (e.g. gemini 0.5): the Usage
+                                           page counts calls on that API at it; default has it bill at the provider's
+                                           rate. A key's own rate (key-rate) stands over it
+  sparrow provider key-balance <id> [key [usd|¥cny|off] [--refill monthly[:day]|weekly[:mon…sun]|daily|off] [--expiring amount@yyyy-mm-dd|off]… [--expiring-remove [amount@]yyyy-mm-dd]…]
+                                           the balance on an API key whose vendor tells none, typed from its own page
+                                           in USD or in yuan (¥100): the Usage page shows it less what sparrow prices the
+                                           key's calls at since; with --refill it is whole again each month or week;
+                                           --expiring adds credit that counts through a day and is spent first
+                                           (each one a grant, the soonest spent first; off takes every one off)
+  sparrow provider key-balance-token <id> <key> <token|-> [user-id] | <id> <key> off
+                                           the access token (and new-api user ID) of the account an API key is of,
+                                           where the provider's balance token is another account's: that key's balance
+                                           is asked with them. - keeps the saved token; off asks it as the provider says
+  sparrow provider key-access-key <id> <key> <access-key-id> <secret|-> | <id> <key> off
+                                           the Volcengine AccessKey ID and Secret of the account an API key is of,
+                                           where the provider's access key is another account's: that key's plan usage
+                                           is read with them, on a card of its own. - keeps the saved Secret; off reads
+                                           it with the provider's
+  sparrow provider account-weight <id> [account [n|default]]
+                                           a subscription account's share of the requests with routing=weight:
+                                           one weighing 3 takes three for each one weighing 1 takes (default 1)
+  sparrow provider queue <id> [length [seconds] | refuse]
+                                           how many may wait for each account or key past its limit, and how long;
+                                           past either a request is turned away with a 429 (0: no bound). refuse
+                                           queues none: past the limit a request goes to the next account, key or
+                                           member at once, else is turned away with a 429
+  sparrow provider rpm <id> [n|off]        how many requests each account or key sends the vendor in any minute;
+                                           one more waits for room, up to 2 minutes, then is turned away with a 429
+  sparrow provider sessions <id> [n|off]   how many conversations each account or key serves at once; a new one
+                                           past them goes to the next account, idle 30 minutes frees one
+  sparrow provider first-token <id> [seconds|off]
+                                           how long a streamed reply may take to begin before the next account or key
+                                           is asked; the last is asked again once, then waited for (off: the group's, or none)
+  sparrow provider at-once <id> [n|off|default]
+                                           how many of its accounts or keys take requests at the same time, the first
+                                           in the list; the next takes over when one runs out or fails (off: no limit,
+                                           default: what its plugin says)
+  sparrow provider quota-rest <id> [30m|6h|7d|until 08:00|until 00:00+08:00|default]
+                                           how long a key sits out once the vendor says it is out of its allowance
+                                           without saying when it is back (default: 15 minutes; at most 8 days),
+                                           or until the time of day a daily allowance comes back, on this
+                                           computer's clock or at the vendor's offset from UTC
+  sparrow provider rest-cap <id> [1m|30m|6h|1d|off|default]
+                                           the most a key or account sits out while it keeps failing or being
+                                           rate limited, its rest doubling each time from a minute (default:
+                                           10 minutes for a failure, 30 for a rate limit; at most 8 days);
+                                           off: one that fails without saying why (a relay's 5xx) doesn't
+                                           rest at all, while out of quota, its key refused or rate limited
+                                           still rests it
+  sparrow provider agents <id> [all|<agent>,…]
+                                           the agents that alone may use it (claude,codex; sparrow for sparrow's
+                                           own requests), or all: another agent isn't shown its models, and a
+                                           request of its for one goes to the model's fallbacks or is refused
+  sparrow provider limit-rest <id> [both|quota|never]
+                                           what sets a key or account aside: out of quota or rate limited
+                                           (both, the default), only once its quota is used up, so a 429 with
+                                           quota left doesn't, or never; for a provider you added or a plugin's
+  sparrow provider limit-rest-cap <id> [5m|30m|2h|1d|default]
+                                           the most a key or account sits out once the vendor says it is out of
+                                           quota or credit or rate limited, a reset time it names included
+                                           (default: as long as the vendor says)
+  sparrow provider retry-in-place <id> yes|no
+                                           no: the last one left isn't asked again after a 429, a busy moment
+                                           or a dropped connection; the agent is told at once (default: yes)
+  sparrow provider retries <id> [count=0..10|default] [on=<codes>|default] [pass=<codes>|default]
+                                           how many times a failed request is asked again, at which status
+                                           codes (429, 500-599), and which go to the agent at once; default:
+                                           as in Settings (#10287)
+  sparrow provider listed <id> [yes|no|ungrouped]
+                                           no: its models serve only through routing groups, not in the list;
+                                           ungrouped: one leaves an agent's list only while a routing group in
+                                           that list has it (default: yes; without a value, how it is now)
+  sparrow provider this-device <id> yes|no
+                                           yes: kept on this computer; sync neither sends it out nor lets
+                                           another computer's copy replace or remove it
+  sparrow provider report-agents <id> yes|no
+                                           a Remote sparrow: yes lists this computer's connected agents and the
+                                           models they are set to on its Agents page (default: no)
+  sparrow provider off|on <id>             switch it off (kept, but no agent or request uses it), or on again
+  sparrow provider off <id> --for 1h       switch it off for a while (1h, 1d, 7d, 30d), then on again by itself
+  sparrow provider test <id> [--as codex|claude-code] [model…]
+                                           send a tiny request through each endpoint, or to each model;
+                                           --as asks it as that agent does, for a relay that serves only it
+  sparrow provider rm <id>                 remove a provider
 
-  e.g. magpie provider add "My Relay" url=https://relay.example.com/v1 key=sk-…
-       magpie provider add "Own Claude" anthropic=https://gw.example.com key=sk-… catalog=anthropic
-       magpie provider add "My Relay" url=https://relay.example.com/v1 key=sk-… header.X-Org-Id=acme
-       magpie provider add remote-magpie sk-magpie-… url=http://192.168.1.20:3425 id=office
-                                   (another computer's magpie, shared on its network: its models and routing
+  e.g. sparrow provider add "My Relay" url=https://relay.example.com/v1 key=sk-…
+       sparrow provider add "Own Claude" anthropic=https://gw.example.com key=sk-… catalog=anthropic
+       sparrow provider add "My Relay" url=https://relay.example.com/v1 key=sk-… header.X-Org-Id=acme
+       sparrow provider add remote-magpie sk-magpie-… url=http://192.168.1.20:3425 id=office
+                                   (another computer's sparrow, shared on its network: its models and routing
                                     groups as office/…, each request sent on in the API the agent spoke)
-       magpie provider add bailian-decision sk-… workspace=<workspace id>   (or region= ap-southeast-1, us-east-1, eu-central-1,
+       sparrow provider add bailian-decision sk-… workspace=<workspace id>   (or region= ap-southeast-1, us-east-1, eu-central-1,
                                     ap-northeast-1 or cn-hongkong for that region's workspace, or token-plan with an sk-sp- key)
-       magpie provider add bailian-token-plan sk-sp-…   (Bailian's Token Plan: its chat models, and its decision model for routing groups;
+       sparrow provider add bailian-token-plan sk-sp-…   (Bailian's Token Plan: its chat models, and its decision model for routing groups;
                                     qwen-token-plan is the Qwen AI platform's, qwen-decision its pay-as-you-go decision model)
-       magpie provider add qwencloud sk-ws-… region=us-east-1   (Qwen Cloud, Alibaba's international platform, pay as you go;
+       sparrow provider add qwencloud sk-ws-… region=us-east-1   (Qwen Cloud, Alibaba's international platform, pay as you go;
                                     qwencloud-token-plan sk-sp-… is its Token Plan)
-       magpie provider add google-vertex project=my-project impersonate=vertex@my-project.iam.gserviceaccount.com
+       sparrow provider add google-vertex project=my-project impersonate=vertex@my-project.iam.gserviceaccount.com
                                    (Google Vertex AI in your Google Cloud project, with no key: signed with gcloud's
                                     Application Default Credentials (gcloud auth application-default login) unless
                                     credentials=<file> names another, a service account key too; impersonate= needs
                                     roles/iam.serviceAccountTokenCreator on that account; location= global (the
                                     default), us, eu or a region such as us-central1; set changes them, empty clears)
-       magpie provider add google-vertex AQ.Ab8R…   (Vertex AI express mode: an API key, no project or gcloud; Gemini
+       sparrow provider add google-vertex AQ.Ab8R…   (Vertex AI express mode: an API key, no project or gcloud; Gemini
                                     models only. project= beside it asks that project's address with the key;
                                     url=https://my-proxy.example.com asks a gateway that answers as Vertex AI does)
-       magpie provider add "My Decider" decide=https://decide.example.com/v1 key=sk-… models=my-decision-model
+       sparrow provider add "My Decider" decide=https://decide.example.com/v1 key=sk-… models=my-decision-model
                                    (a System One API, POST …/systemone: it routes groups, its models are never an agent's)
-       magpie provider set my-relay decisions=https://api.openai.com/v1
+       sparrow provider set my-relay decisions=https://api.openai.com/v1
                                    (OpenAI's Decisions API, POST …/decisions, asked there with its key, chat staying at
                                     its url; decisions= alone asks it where chat goes again)
-       magpie provider add anthropic sk-… id=anthropic-ws2 name="Anthropic WS2" header.anthropic-workspace-id=wrkspc_…
-       magpie provider set my-relay models.url=https://relay.example.com/api/models catalog=
-       magpie provider set my-relay media.url=https://relay.example.com/v3 media.api=ark
+       sparrow provider add anthropic sk-… id=anthropic-ws2 name="Anthropic WS2" header.anthropic-workspace-id=wrkspc_…
+       sparrow provider set my-relay models.url=https://relay.example.com/api/models catalog=
+       sparrow provider set my-relay media.url=https://relay.example.com/v3 media.api=ark
                                    (its images and videos at /v3 in Volcengine Ark's format, chat at its url)
-       magpie provider set volcengine list=off models=ep-20261108-abcde
+       sparrow provider set volcengine list=off models=ep-20261108-abcde
                                    (its model list is never asked for: only the models given by id are served)
-       magpie provider set my-relay resolve.relay.example.com=10.0.0.5,dns:gw.corp.example
+       sparrow provider set my-relay resolve.relay.example.com=10.0.0.5,dns:gw.corp.example
                                    (Advanced › Connect to: connects to 10.0.0.5, then gw.corp.example's
                                     address, while TLS and Host still say relay.example.com)
-       magpie provider set office addresses=http://100.101.2.3:3425,http://10.144.0.2:3425
-                                   (Advanced › Other addresses: the office magpie through Tailscale and
+       sparrow provider set office addresses=http://100.101.2.3:3425,http://10.144.0.2:3425
+                                   (Advanced › Other addresses: the office sparrow through Tailscale and
                                     EasyTier, asked when its own address takes no connection)
-       magpie provider set my-relay addresses=https://backup.relay.example.com/v1
+       sparrow provider set my-relay addresses=https://backup.relay.example.com/v1
                                    (Advanced › Other addresses: the relay's backup, asked at the same paths
                                     when its base URL takes no connection)
-       magpie provider set my-relay search=yes
+       sparrow provider set my-relay search=yes
                                    (the relay answers Claude Code's WebSearch and Codex's web search itself, web_search
-                                    and web.run's /alpha/search: those go to it as sent, not through magpie's search)
-       magpie provider add lmstudio address=http://192.168.1.5:1234
-       magpie provider set lmstudio address=192.168.1.5:1234
+                                    and web.run's /alpha/search: those go to it as sent, not through sparrow's search)
+       sparrow provider add lmstudio address=http://192.168.1.5:1234
+       sparrow provider set lmstudio address=192.168.1.5:1234
                                    (Ollama, LM Studio, oMLX, MLX-Serve, llama.cpp, GPUStack, Strata or Magnitude on
                                     another port or computer: each of its URLs moves there, keeping its path; address=
                                     alone puts it back at the default)
-       magpie provider set ollama unmasked=yes
+       sparrow provider set ollama unmasked=yes
                                    (Settings' redaction leaves its requests as written, at any address: your call,
                                     so mind a relay that passes them on to a vendor; a subscription or a plugin's
-                                    provider too, whose vendor gets them so; never another magpie)
-       magpie provider set local-model replay-reasoning=on
+                                    provider too, whose vendor gets them so; never another sparrow)
+       sparrow provider set local-model replay-reasoning=on
                                    (a Chat upstream gets a conversation's reasoning_content back, for a local
                                     or relayed thinking model whose host and model aren't known to want it;
                                     turns that carry no reasoning are not filled with a space)
-       magpie provider set claude fallback-for-others=no
+       sparrow provider set claude fallback-for-others=no
                                    (no other model's fallback, nor a routing group's next after one:
                                     a local model that is down or full doesn't send its requests on to it)
-       magpie provider set modelscope free=yes
+       sparrow provider set modelscope free=yes
                                    (every model of it counts as free, so a Free first routing spends it before
                                     paid ones, as a free daily quota; prices and Usage's costs stay as listed)
-       magpie provider set my-relay billing=plan
+       sparrow provider set my-relay billing=plan
                                    (marks it on a plan, or billing=payg pay as you go, on Providers and Routing;
-                                    billing=auto goes back to magpie's reading of its endpoints)
-       magpie provider set 100milionseek max-images=8 max-images.gemini-3-flash=10
+                                    billing=auto goes back to sparrow's reading of its endpoints)
+       sparrow provider set 100milionseek max-images=8 max-images.gemini-3-flash=10
                                    (the most images one request to it may carry, counted over the whole
                                     conversation: past it the oldest are left out, each replaced by a line
                                     of text, the latest message's images kept; max-images.<model> for one
                                     of its models; 0 or empty clears it)
-       magpie provider set my-relay image-size=1024
+       sparrow provider set my-relay image-size=1024
                                    (every image of a request to it, the whole conversation's, fitted to 1024 px
                                     on its long edge and written again smaller before it is sent; an image at
                                     a URL, or one that wouldn't come out smaller, goes as it came;
                                     image-size=off, the default, sends them as they came)
-       magpie provider add "My Relay" url=https://relay.example.com/v1 key=sk-… balance=https://relay.example.com/api/usage/token balance.path='$data.total_available / 500000'
-       magpie provider set my-relay balance.path='(1 - credits.monthlyCredits / 70) %'
-       magpie provider set my-relay balance.path='剩余: $left; 重置: quota.resetsAt@'
+       sparrow provider add "My Relay" url=https://relay.example.com/v1 key=sk-… balance=https://relay.example.com/api/usage/token balance.path='$data.total_available / 500000'
+       sparrow provider set my-relay balance.path='(1 - credits.monthlyCredits / 70) %'
+       sparrow provider set my-relay balance.path='剩余: $left; 重置: quota.resetsAt@'
                                    (a part ending in "@" is a time, not an amount: Unix seconds or milliseconds, or a date, shown as its date)
-       magpie provider set my-relay balance.method=POST
+       sparrow provider set my-relay balance.method=POST
                                    (a balance endpoint that answers only a POST: asked with no body)
-       magpie provider set my-relay balance=https://relay.example.com/api/user/self balance.path='$data.quota / 500000' balance.token=<access token> header.New-Api-User=<user id>
+       sparrow provider set my-relay balance=https://relay.example.com/api/user/self balance.path='$data.quota / 500000' balance.token=<access token> header.New-Api-User=<user id>
                                    (a new-api relay's whole account: its access token and user id, from its personal settings)
                                    (balance.path: where the amount is in the reply, or a sum of those with + - * / and
                                     brackets; $ or ¥ in front adds the sign, % after it shows a percent of 1;
@@ -339,12 +339,12 @@ const providerUsage = `usage:
                                     a list's items are a.*.used, or a[status=active].used for those that match,
                                     in sum() max() min() count(): 'sum(a.*.used) / sum(a.*.cap) %'; one the reply
                                     hasn't shows — and the others still show)
-       magpie provider set my-relay context=272k context.gpt-6=1m
+       sparrow provider set my-relay context=272k context.gpt-6=1m
                                    (context: how long a request agents are told the models take, over what the
                                     vendor or models.dev says; context.<model> for one of them; empty clears)
-       magpie provider set opencode-go family=ocgo
-       magpie provider set my-relay id=relay   (renames it: groups and agents on my-relay/… move to relay/…)
-                                   (family: a tag for which agents are shown its models, see magpie visible)`
+       sparrow provider set opencode-go family=ocgo
+       sparrow provider set my-relay id=relay   (renames it: groups and agents on my-relay/… move to relay/…)
+                                   (family: a tag for which agents are shown its models, see sparrow visible)`
 
 // firstKeyShown is p's first key as magpie providers shows it: by the
 // name the user gave it (KeyShown), the mask muted beside it, else masked.
@@ -402,7 +402,7 @@ func providers() error {
 		if bad != nil {
 			return bad
 		}
-		fmt.Println(muted.Render("no providers yet ·"), "magpie provider add deepseek sk-…", muted.Render("· magpie presets lists the vendors"))
+		fmt.Println(muted.Render("no providers yet ·"), "sparrow provider add deepseek sk-…", muted.Render("· sparrow presets lists the vendors"))
 		return nil
 	}
 	uses := usesByProvider()
@@ -427,7 +427,7 @@ func providers() error {
 		if p.Off {
 			// the user's own switch, kept as they set it: how to undo it
 			// is said beside it, never done for them
-			r.uses = strings.TrimSpace(muted.Render("magpie provider on "+p.ID) + "  " + r.uses)
+			r.uses = strings.TrimSpace(muted.Render("sparrow provider on "+p.ID) + "  " + r.uses)
 		}
 		if e := p.ListError(); e != "" {
 			r.uses += amber.Render("  ! couldn't list its models: " + e)
@@ -457,7 +457,7 @@ func providers() error {
 		}
 		back := ""
 		if x.Provider != "" {
-			back = " · magpie provider add " + x.Provider + " brings it back"
+			back = " · sparrow provider add " + x.Provider + " brings it back"
 		}
 		fmt.Println(" ", muted.Render(name+" is signed in but not offered: "+x.Why+back))
 	}
@@ -485,18 +485,18 @@ func presets() error {
 	for _, pr := range append(all, provider.Presets()...) {
 		if pr.Kind != kind {
 			kind = pr.Kind
-			fmt.Println(faint.Render("  " + map[provider.Kind]string{provider.KindPartner: "partners (sponsors)", provider.KindVendor: "vendors", provider.KindRelay: "relays", provider.KindLocal: "local", provider.KindRemote: "another computer's magpie"}[kind]))
+			fmt.Println(faint.Render("  " + map[provider.Kind]string{provider.KindPartner: "partners (sponsors)", provider.KindVendor: "vendors", provider.KindRelay: "relays", provider.KindLocal: "local", provider.KindRemote: "another computer's sparrow"}[kind]))
 		}
 		name := bold.Render(pr.Name)
 		if pr.Sponsored && pr.Kind != provider.KindPartner {
 			name += " " + faint.Render("sponsored")
 		}
-		state := muted.Render("magpie provider add " + pr.ID + " <key>")
+		state := muted.Render("sparrow provider add " + pr.ID + " <key>")
 		if pr.NoKey {
-			state = muted.Render("magpie provider add " + pr.ID)
+			state = muted.Render("sparrow provider add " + pr.ID)
 		}
 		if pr.ID == provider.VertexPreset {
-			state = muted.Render("magpie provider add " + pr.ID + " project=<project id>")
+			state = muted.Render("sparrow provider add " + pr.ID + " project=<project id>")
 		}
 		if have[pr.ID] {
 			state = green.Render("✓ added")
@@ -523,16 +523,16 @@ func models(args []string) error {
 		entries, hidden = provider.CatalogFor(agentID)
 	}
 	if _, only := provider.PickedModels(agentID); len(entries) == 0 && len(hidden) > 0 && len(provider.KeptEntries(agentID)) == len(hidden) {
-		fmt.Println(amber.Render("!"), agentID, "is shown none of them: every provider is kept to other agents", muted.Render("· magpie provider agents <id> all"))
+		fmt.Println(amber.Render("!"), agentID, "is shown none of them: every provider is kept to other agents", muted.Render("· sparrow provider agents <id> all"))
 	} else if len(entries) == 0 && agentID != "" && only {
-		fmt.Println(amber.Render("!"), agentID, "is shown none of them: it is shown only the models picked for it, and none is", muted.Render("· tick some in its list on the Agents page, or magpie visible "+agentID+" --show-new"))
+		fmt.Println(amber.Render("!"), agentID, "is shown none of them: it is shown only the models picked for it, and none is", muted.Render("· tick some in its list on the Agents page, or sparrow visible "+agentID+" --show-new"))
 	} else if len(entries) == 0 && agentID != "" {
 		names, _ := provider.VisibleTo(agentID)
-		fmt.Println(amber.Render("!"), agentID, "is shown none of them: nothing is in", strings.Join(names, ", "), muted.Render("· magpie visible "+agentID+" all shows it every model"))
+		fmt.Println(amber.Render("!"), agentID, "is shown none of them: nothing is in", strings.Join(names, ", "), muted.Render("· sparrow visible "+agentID+" all shows it every model"))
 	} else if len(entries) == 0 && bad != nil {
 		return bad
 	} else if len(entries) == 0 {
-		fmt.Println(muted.Render("no models yet · add a provider first:"), "magpie provider add deepseek sk-…")
+		fmt.Println(muted.Render("no models yet · add a provider first:"), "sparrow provider add deepseek sk-…")
 		return nil
 	}
 	w := 0
@@ -575,7 +575,7 @@ func models(args []string) error {
 		}
 		if ids, why := notExposed(p); len(ids) > 0 {
 			fmt.Println(faint.Render("  "+p.Name+": "+plural(len(ids), "more model")+" in its list, not exposed ("+why+"): ") + muted.Render(listSome(ids, 6)))
-			fmt.Println(faint.Render("    magpie provider models " + p.ID + " +<model> exposes one"))
+			fmt.Println(faint.Render("    sparrow provider models " + p.ID + " +<model> exposes one"))
 		}
 	}
 	fmt.Println(faint.Render("  " + v1))
@@ -638,7 +638,7 @@ func providerCmd(args []string) error {
 			return showProvider(*p)
 		}
 		if len(rest) != 1 {
-			return fmt.Errorf("magpie provider show <id>")
+			return fmt.Errorf("sparrow provider show <id>")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -650,7 +650,7 @@ func providerCmd(args []string) error {
 	case "set":
 		// the same k=v pairs as add, on a provider already here
 		if len(rest) < 2 {
-			return fmt.Errorf("magpie provider set <id> k=v…\n\n%s", providerUsage)
+			return fmt.Errorf("sparrow provider set <id> k=v…\n\n%s", providerUsage)
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -695,13 +695,13 @@ func providerCmd(args []string) error {
 		return nil
 	case "key":
 		if len(rest) != 2 {
-			return fmt.Errorf("magpie provider key <id> <key | ->")
+			return fmt.Errorf("sparrow provider key <id> <key | ->")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
 			return err
 		}
-		key, err := keyArg(rest[1], "magpie provider key <id> <key | ->")
+		key, err := keyArg(rest[1], "sparrow provider key <id> <key | ->")
 		if err != nil {
 			return err
 		}
@@ -713,7 +713,7 @@ func providerCmd(args []string) error {
 		return nil
 	case "icon":
 		if len(rest) != 2 {
-			return fmt.Errorf("magpie provider icon <id> <picture file | built-in name | \"\">")
+			return fmt.Errorf("sparrow provider icon <id> <picture file | built-in name | \"\">")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -738,7 +738,7 @@ func providerCmd(args []string) error {
 		// where requests go when this provider is out of quota, rate
 		// limited or down; "none" clears the list
 		if len(rest) < 1 {
-			return fmt.Errorf("magpie provider fallback <id> [provider/model… | group/<id>… | none]")
+			return fmt.Errorf("sparrow provider fallback <id> [provider/model… | group/<id>… | none]")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -751,7 +751,7 @@ func providerCmd(args []string) error {
 					// a routing group's id ("group/<id>") resolves too: the
 					// gateway sends the request through the group
 					if _, _, ok := provider.Resolve(id); !ok {
-						return fmt.Errorf("magpie knows no model or group %q (magpie models lists them)", id)
+						return fmt.Errorf("sparrow knows no model or group %q (sparrow models lists them)", id)
 					}
 					p.Fallback = append(p.Fallback, id)
 				}
@@ -764,7 +764,7 @@ func providerCmd(args []string) error {
 			}
 		}
 		if len(p.Fallback) == 0 {
-			fmt.Println(p.Name, muted.Render("has no fallback · magpie provider fallback "+p.ID+" <provider/model>…"))
+			fmt.Println(p.Name, muted.Render("has no fallback · sparrow provider fallback "+p.ID+" <provider/model>…"))
 			return nil
 		}
 		fmt.Println(green.Render("✓"), p.Name, "falls back to", strings.Join(p.Fallback, muted.Render(" → ")),
@@ -772,7 +772,7 @@ func providerCmd(args []string) error {
 		return nil
 	case "rm", "remove", "delete":
 		if len(rest) != 1 {
-			return fmt.Errorf("magpie provider rm <id>")
+			return fmt.Errorf("sparrow provider rm <id>")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -797,7 +797,7 @@ func providerCmd(args []string) error {
 			}
 		}
 		if len(rest) < 1 {
-			return fmt.Errorf("magpie provider test <id> [--as codex|claude-code] [model…]")
+			return fmt.Errorf("sparrow provider test <id> [--as codex|claude-code] [model…]")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -883,7 +883,7 @@ func providerCmd(args []string) error {
 		// no: the last one left isn't asked again after a 429, a busy
 		// moment or a dropped connection (provider.RetryInPlaceOff, #1421)
 		if len(rest) != 2 || (rest[1] != "yes" && rest[1] != "no") {
-			return fmt.Errorf("magpie provider retry-in-place <id> yes|no")
+			return fmt.Errorf("sparrow provider retry-in-place <id> yes|no")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -896,7 +896,7 @@ func providerCmd(args []string) error {
 		if p.RetryInPlaceOff {
 			fmt.Printf("%s · the last one left isn't asked again in place: a 429, a busy moment or a dropped connection goes to the agent at once\n", p.Name)
 		} else {
-			fmt.Printf("%s · the last one left is asked again in place after a 429, a busy moment or a dropped connection (magpie's own)\n", p.Name)
+			fmt.Printf("%s · the last one left is asked again in place after a 429, a busy moment or a dropped connection (sparrow's own)\n", p.Name)
 		}
 		return nil
 	case "retries":
@@ -906,7 +906,7 @@ func providerCmd(args []string) error {
 		// only through the routing groups they are in; ungrouped: only those
 		// in a group the list has do (#2105)
 		if len(rest) != 1 && (len(rest) != 2 || !slices.Contains([]string{"yes", "no", "ungrouped"}, rest[1])) {
-			return fmt.Errorf("magpie provider listed <id> yes|no|ungrouped")
+			return fmt.Errorf("sparrow provider listed <id> yes|no|ungrouped")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -935,7 +935,7 @@ func providerCmd(args []string) error {
 		// yes: sync neither sends the provider out nor lets another
 		// computer's copy replace or remove it (treydtw on X)
 		if len(rest) != 2 || (rest[1] != "yes" && rest[1] != "no") {
-			return fmt.Errorf("magpie provider this-device <id> yes|no")
+			return fmt.Errorf("sparrow provider this-device <id> yes|no")
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
@@ -954,7 +954,7 @@ func providerCmd(args []string) error {
 		// off: kept with its keys, but agents are given none of its
 		// models and no request goes to it; with --for, for that long,
 		// then on again by itself (KaCli Core H on Discord)
-		const offUsage = "magpie provider off <id> [--for 1h|1d|7d|30d], or magpie provider on <id>"
+		const offUsage = "sparrow provider off <id> [--for 1h|1d|7d|30d], or sparrow provider on <id>"
 		var offFor time.Duration
 		var err error
 		switch {
@@ -992,14 +992,14 @@ func providerCmd(args []string) error {
 		return nil
 	case "models", "refresh", "fetch":
 		if len(rest) < 1 {
-			return fmt.Errorf("magpie provider %s <id> [model ids to expose…]", verb)
+			return fmt.Errorf("sparrow provider %s <id> [model ids to expose…]", verb)
 		}
 		p, err := provider.Find(rest[0])
 		if err != nil {
 			return err
 		}
 		if len(rest) > 1 && verb != "models" {
-			return fmt.Errorf("magpie provider %s <id> fetches its list · magpie provider models <id> <ids…> picks from it", verb)
+			return fmt.Errorf("sparrow provider %s <id> fetches its list · sparrow provider models <id> <ids…> picks from it", verb)
 		}
 		if len(rest) > 1 {
 			before := *p
@@ -1074,7 +1074,7 @@ func providerCmd(args []string) error {
 // addProvider: `magpie provider add <preset> [key]` or `magpie provider add <name> k=v…`
 func addProvider(rest []string) error {
 	if len(rest) == 0 {
-		return fmt.Errorf("magpie provider add <preset> <key>   or   magpie provider add <name> k=v…\n\n%s", providerUsage)
+		return fmt.Errorf("sparrow provider add <preset> <key>   or   sparrow provider add <name> k=v…\n\n%s", providerUsage)
 	}
 	if len(rest) == 1 && slices.ContainsFunc(provider.Excluded(), func(x provider.Exclusion) bool { return x.Provider == strings.ToLower(rest[0]) }) {
 		// a signed-in account the user removed comes back with its picks
@@ -1087,7 +1087,7 @@ func addProvider(rest []string) error {
 	if pr, err := provider.FromPreset(strings.ToLower(rest[0])); err == nil {
 		p = pr
 		if len(rest) > 1 && !strings.Contains(rest[1], "=") {
-			key, err := keyArg(rest[1], fmt.Sprintf("magpie provider add %s <key | ->", rest[0]))
+			key, err := keyArg(rest[1], fmt.Sprintf("sparrow provider add %s <key | ->", rest[0]))
 			if err != nil {
 				return err
 			}
@@ -1098,7 +1098,7 @@ func addProvider(rest []string) error {
 		}
 	} else {
 		if strings.HasPrefix(rest[0], "-") {
-			return fmt.Errorf("magpie provider add <preset> <key>   or   magpie provider add <name> k=v…\n\n%s", providerUsage)
+			return fmt.Errorf("sparrow provider add <preset> <key>   or   sparrow provider add <name> k=v…\n\n%s", providerUsage)
 		}
 		p = provider.Provider{Name: rest[0]}
 		rest = rest[1:]
@@ -1111,7 +1111,7 @@ func addProvider(rest []string) error {
 	id, err := provider.Add(p)
 	if err != nil && p.IsVertex() && (p.Vertex == nil || strings.TrimSpace(p.Vertex.Project) == "") {
 		// the pair that gives the project, which Save's words don't name
-		return fmt.Errorf("%w · magpie provider add %s project=<your Google Cloud project's id>, or give an API key", err, p.Preset)
+		return fmt.Errorf("%w · sparrow provider add %s project=<your Google Cloud project's id>, or give an API key", err, p.Preset)
 	}
 	if err != nil {
 		return err
@@ -1197,14 +1197,14 @@ func announce(id string) error {
 	}
 	n := len(saved.Exposed())
 	if saved.DecideOnly() {
-		fmt.Println("  it routes groups: magpie group set <id> effort=auto classifier="+saved.ID+"/"+saved.Jev(),
+		fmt.Println("  it routes groups: sparrow group set <id> effort=auto classifier="+saved.ID+"/"+saved.Jev(),
 			muted.Render("· or a rule's intent=…"))
 		return nil
 	}
 	if n == 0 {
-		fmt.Println(amber.Render("!"), "no models exposed yet ·", "magpie provider models", saved.ID, "<ids…>")
+		fmt.Println(amber.Render("!"), "no models exposed yet ·", "sparrow provider models", saved.ID, "<ids…>")
 	} else {
-		fmt.Printf("  %d models in the catalog · %s\n", n, muted.Render("magpie models"))
+		fmt.Printf("  %d models in the catalog · %s\n", n, muted.Render("sparrow models"))
 	}
 	return nil
 }
@@ -1259,7 +1259,7 @@ func showProviderAsking(p provider.Provider, ask bool) error {
 		kv("limit-rest", v+muted.Render("  "+limitRestSaid(v)))
 	}
 	if p.MagpieUserAgent {
-		kv("user-agent", "magpie's"+muted.Render("  not the one the agent gave"))
+		kv("user-agent", "sparrow's"+muted.Render("  not the one the agent gave"))
 	}
 	if p.Unredacted {
 		why := "  Settings' redaction leaves its requests as written"
@@ -1321,7 +1321,7 @@ func showProviderAsking(p provider.Provider, ask bool) error {
 		}
 		project := v.Project
 		if !p.Ready() {
-			project = amber.Render(cmp.Or(project, "not set")) + muted.Render("  magpie provider set "+p.ID+" project=…")
+			project = amber.Render(cmp.Or(project, "not set")) + muted.Render("  sparrow provider set "+p.ID+" project=…")
 		}
 		if p.Key != "" {
 			// an API key: express mode, or the project's address
@@ -1347,7 +1347,7 @@ func showProviderAsking(p provider.Provider, ask bool) error {
 	case p.Ready():
 		kv("key", muted.Render("none needed"))
 	default:
-		kv("key", amber.Render("not set")+muted.Render("  magpie provider key "+p.ID+" …"))
+		kv("key", amber.Render("not set")+muted.Render("  sparrow provider key "+p.ID+" …"))
 	}
 	kv("catalog", p.Catalog)
 	kv("website", p.Website)
@@ -1408,7 +1408,7 @@ func showProviderAsking(p provider.Provider, ask bool) error {
 	}
 	kv("models", fmt.Sprintf("%d exposed of %d %s", len(ms), len(p.Available()), muted.Render("from "+src)))
 	if ids, why := notExposed(p); len(ids) > 0 {
-		kv("not shown", fmt.Sprintf("%s %s", listSome(ids, 8), muted.Render("· "+why+" · magpie provider models "+p.ID+" +<model> exposes one")))
+		kv("not shown", fmt.Sprintf("%s %s", listSome(ids, 8), muted.Render("· "+why+" · sparrow provider models "+p.ID+" +<model> exposes one")))
 	}
 	names := p.ModelNames()
 	for i, m := range ms {
@@ -1694,14 +1694,14 @@ func applyPairs(p *provider.Provider, pairs []string) error {
 			// clears them. A preset's, a subscription's and a plugin's
 			// address is its vendor's.
 			if p.Account != nil || p.IsVertex() || p.Preset != "" && !p.IsRemoteMagpie() {
-				return fmt.Errorf("addresses are a Remote magpie's or a provider's added with its own base URL; %s is neither", p.ID)
+				return fmt.Errorf("addresses are a Remote sparrow's or a provider's added with its own base URL; %s is neither", p.ID)
 			}
 			p.Addresses = strings.FieldsFunc(v, func(r rune) bool { return r == ',' || r == ' ' || r == '\n' })
 		case "upstream-providers":
 			// on: a Remote magpie's models named by the provider serving
 			// each there (Provider.UpstreamProviders, lcc580 on X)
 			if !p.IsRemoteMagpie() {
-				return fmt.Errorf("upstream-providers is a Remote magpie's; %s is not one", p.ID)
+				return fmt.Errorf("upstream-providers is a Remote sparrow's; %s is not one", p.ID)
 			}
 			switch strings.ToLower(v) {
 			case "on", "yes":
@@ -1766,9 +1766,9 @@ func applyPairs(p *provider.Provider, pairs []string) error {
 			switch strings.ToLower(v) {
 			case "pass", "pass-through", "passthrough", "on", "yes":
 				on = true
-			case "magpie", "default", "off", "no":
+			case "sparrow", "magpie", "default", "off", "no":
 			default:
-				return fmt.Errorf("errors=pass|magpie, not %q", v)
+				return fmt.Errorf("errors=pass|sparrow, not %q", v)
 			}
 			if on && !p.TakesPassErrors() {
 				return fmt.Errorf("%s isn't a provider with an API key; errors= is for one", p.Name)
@@ -1802,9 +1802,9 @@ func applyPairs(p *provider.Provider, pairs []string) error {
 			switch strings.ToLower(v) {
 			case "agent", "pass", "yes", "on":
 				on = true
-			case "magpie", "default", "no", "off":
+			case "sparrow", "magpie", "default", "no", "off":
 			default:
-				return fmt.Errorf("user-agent=agent|magpie, not %q", v)
+				return fmt.Errorf("user-agent=agent|sparrow, not %q", v)
 			}
 			if on && p.Account != nil {
 				return fmt.Errorf("%s signs in as its own client, which sends the User-Agent it does; user-agent= is for a provider with an API key", p.Name)
@@ -1828,10 +1828,10 @@ func applyPairs(p *provider.Provider, pairs []string) error {
 			switch strings.ToLower(v) {
 			case "native", "yes", "on":
 				p.NativeCompaction = true
-			case "magpie", "default", "no", "off":
+			case "sparrow", "magpie", "default", "no", "off":
 				p.NativeCompaction = false
 			default:
-				return fmt.Errorf("compaction=native|magpie, not %q", v)
+				return fmt.Errorf("compaction=native|sparrow, not %q", v)
 			}
 		case "unmasked":
 			// yes: the provider gets the requests as written, unmasked by
@@ -2018,7 +2018,7 @@ func applyPairs(p *provider.Provider, pairs []string) error {
 	if decisionsSet && !p.TakesDecisions() {
 		// told now that the other pairs are in (url= can make it Azure's):
 		// a sign-in's Save drops it, and the rest are never asked there
-		return fmt.Errorf("decisions=: %s is asked for decisions at its own address; only a provider with an API key takes another, and not Azure, a plugin's or a Remote magpie", p.Name)
+		return fmt.Errorf("decisions=: %s is asked for decisions at its own address; only a provider with an API key takes another, and not Azure, a plugin's or a Remote sparrow", p.Name)
 	}
 	if p.NativeCompaction && !p.CarriesCompaction() {
 		if compactionSet {
@@ -2303,16 +2303,16 @@ func keyNote() string {
 	// that address too, never from loopback, so the token printed beside
 	// this is refused here as well (#8879)
 	if u, err := url.Parse(gateway.URL()); err == nil && gateway.OnNetwork() && !net.ParseIP(u.Hostname()).IsLoopback() {
-		return "(not taken here: it listens on " + u.Hostname() + " alone, so this machine needs an enabled gateway key too — magpie gateway-key add <name>)"
+		return "(not taken here: it listens on " + u.Hostname() + " alone, so this machine needs an enabled gateway key too — sparrow gateway-key add <name>)"
 	}
 	if gateway.KeyHere() {
 		return "(asked of this computer's apps too: Advanced › Require a key on this computer; from other machines, an enabled gateway key)"
 	}
 	if settings.Shared().LAN || gateway.OnNetwork() {
 		if gateway.InContainer() {
-			return "(anything works inside the container; from its host and other machines, an enabled gateway key — magpie gateway-key add <name>)"
+			return "(anything works inside the container; from its host and other machines, an enabled gateway key — sparrow gateway-key add <name>)"
 		}
-		return "(anything works from this machine; from others, an enabled gateway key — magpie gateway-key add <name>)"
+		return "(anything works from this machine; from others, an enabled gateway key — sparrow gateway-key add <name>)"
 	}
 	return "(anything works; the gateway only listens on localhost)"
 }
@@ -2331,7 +2331,7 @@ const containerNote = "these are the container's own addresses: other machines u
 func containerLine() string {
 	if gateway.LazyCatURL() != "" && !gateway.LazyCatBox() {
 		port := gateway.Port()
-		return muted.Render("  only devices with the LazyCat client reach " + gateway.LazyCatURL() + "; for the box's LAN IP on port " + port + ", forward port " + port + " to Magpie in LazyCat's LAN port forwarding app")
+		return muted.Render("  only devices with the LazyCat client reach " + gateway.LazyCatURL() + "; for the box's LAN IP on port " + port + ", forward port " + port + " to Sparrow in LazyCat's LAN port forwarding app")
 	}
 	if u := gateway.ContainerHostURL(); u != "" {
 		return muted.Render("  other containers on this host ") + u
@@ -2373,7 +2373,7 @@ func advertisedURL() string {
 // signed-out agents, magpie's folder on a network filesystem.
 func printServe() {
 	public := advertisedURL()
-	fmt.Println(green.Render("●"), "magpie gateway on", bold.Render(gateway.URL()))
+	fmt.Println(green.Render("●"), "sparrow gateway on", bold.Render(gateway.URL()))
 	fmt.Println(muted.Render("  OpenAI  "), public+"/v1/chat/completions", muted.Render("·"), public+"/v1/responses")
 	fmt.Println(muted.Render("  Anthropic"), public+"/v1/messages")
 	fmt.Println(muted.Render("  key     "), gateway.OwnKey(), muted.Render(keyNote()))
@@ -2391,9 +2391,9 @@ func printServe() {
 		fmt.Println(l)
 	}
 	if n == 0 {
-		fmt.Println(amber.Render("!"), "no models yet ·", "magpie provider add deepseek sk-…")
+		fmt.Println(amber.Render("!"), "no models yet ·", "sparrow provider add deepseek sk-…")
 	} else {
-		fmt.Printf("  %d models · %s\n", n, muted.Render("magpie models"))
+		fmt.Printf("  %d models · %s\n", n, muted.Render("sparrow models"))
 	}
 	for _, x := range provider.Excluded() {
 		if x.SignedOut {
@@ -2441,7 +2441,7 @@ func serve() error {
 	if exe := follow.restartTo(); exe != "" {
 		// the plugin hosts end, waited for, first, as magpie web's
 		// reexec does (#3285)
-		log.Printf("magpie serve: restarting into %s", exe)
+		log.Printf("sparrow serve: restarting into %s", exe)
 		return serveRestart(exe, os.Args[1:], os.Environ(), plugin.EndHosts)
 	}
 	return err
@@ -2461,7 +2461,7 @@ func importCmd(args []string) error {
 		}
 	}
 	if link == "" {
-		return errors.New("magpie import [-y] 'magpie://import?…'")
+		return errors.New("sparrow import [-y] 'magpie://import?…'")
 	}
 	// a plugin link installs nothing by itself, here too: it says how
 	if plugin.IsLink(link) {
@@ -2470,7 +2470,7 @@ func importCmd(args []string) error {
 			return err
 		}
 		fmt.Println("The link names the plugin " + name + ". Read what it does, then install it with:")
-		fmt.Println("  magpie plugin add " + name)
+		fmt.Println("  sparrow plugin add " + name)
 		return nil
 	}
 	p, err := provider.ParseImport(link)
@@ -2495,7 +2495,7 @@ func importCmd(args []string) error {
 		}
 	}
 	if p.Key == "" && !p.Ready() {
-		fmt.Println(amber.Render("!"), "the link has no key · magpie provider key", p.ID, "<key>")
+		fmt.Println(amber.Render("!"), "the link has no key · sparrow provider key", p.ID, "<key>")
 	}
 	return saveNew(p)
 }
@@ -2515,7 +2515,7 @@ func fetchedFrom(p provider.Provider) string {
 // (#474), each account's with none named, all for every one the provider has.
 func accountModelsCmd(rest []string) error {
 	if len(rest) < 1 {
-		return fmt.Errorf("magpie provider account-models <id> [account|key [model ids…|all]]")
+		return fmt.Errorf("sparrow provider account-models <id> [account|key [model ids…|all]]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -2602,7 +2602,7 @@ func keyLabel(k provider.KeyInfo) string {
 // kept to its pace too (provider.AccountWindowPaces); with --amount too, a fixed amount of
 // that window's own unit, credits or requests (provider.AccountWindowAmounts).
 func accountCapCmd(rest []string) error {
-	usage := fmt.Errorf("magpie provider account-cap <id> [account [percent|off]]\n       magpie provider account-cap <id> <account> --window <name> [percent|none|default|pace|no-pace]\n       magpie provider account-cap <id> <account> --window <name> --amount <n|off>")
+	usage := fmt.Errorf("sparrow provider account-cap <id> [account [percent|off]]\n       sparrow provider account-cap <id> <account> --window <name> [percent|none|default|pace|no-pace]\n       sparrow provider account-cap <id> <account> --window <name> --amount <n|off>")
 	window, windowSet := "", false
 	amount, amountSet := "", false
 	for i := 0; i < len(rest); i++ {
@@ -2637,7 +2637,7 @@ func accountCapCmd(rest []string) error {
 		return err
 	}
 	if !p.TakesUsageCap() {
-		return fmt.Errorf("%s has keys with no usage windows magpie reads, not subscription accounts with windows to cap", p.Name)
+		return fmt.Errorf("%s has keys with no usage windows sparrow reads, not subscription accounts with windows to cap", p.Name)
 	}
 	if amountSet {
 		n, err := parseWindowAmount(amount)
@@ -2771,7 +2771,7 @@ func parseWindowCap(s string) (float64, error) {
 // /v1/magpie/concurrency and on the app's account rows.
 func accountConcurrencyCmd(rest []string) error {
 	if len(rest) < 1 {
-		return fmt.Errorf("magpie provider account-concurrency <id> [account|key [n|off|default]]")
+		return fmt.Errorf("sparrow provider account-concurrency <id> [account|key [n|off|default]]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -2828,7 +2828,7 @@ func accountConcurrencyCmd(rest []string) error {
 // the requests, 1 when none is set.
 func accountWeightCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 3 {
-		return fmt.Errorf("magpie provider account-weight <id> [account [n|default]]")
+		return fmt.Errorf("sparrow provider account-weight <id> [account [n|default]]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -2871,7 +2871,7 @@ func accountWeightCmd(rest []string) error {
 		}
 	}
 	if p.Routing != provider.Weighted {
-		fmt.Println(muted.Render("Weights count with routing=weight: magpie provider set " + p.ID + " routing=weight"))
+		fmt.Println(muted.Render("Weights count with routing=weight: sparrow provider set " + p.ID + " routing=weight"))
 	}
 	return nil
 }
@@ -2881,7 +2881,7 @@ func accountWeightCmd(rest []string) error {
 // (#892).
 func queueCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 3 {
-		return fmt.Errorf("magpie provider queue <id> [length [seconds] | refuse]")
+		return fmt.Errorf("sparrow provider queue <id> [length [seconds] | refuse]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -2944,7 +2944,7 @@ func queueCmd(rest []string) error {
 // free models take 20).
 func rpmCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 2 {
-		return fmt.Errorf("magpie provider rpm <id> [n|off]")
+		return fmt.Errorf("sparrow provider rpm <id> [n|off]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -2979,7 +2979,7 @@ func rpmCmd(rest []string) error {
 // is sent to its next account.
 func sessionLimitCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 2 {
-		return fmt.Errorf("magpie provider sessions <id> [n|off]")
+		return fmt.Errorf("sparrow provider sessions <id> [n|off]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -3014,7 +3014,7 @@ func sessionLimitCmd(rest []string) error {
 // (GoForceX on X).
 func firstTokenCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 2 {
-		return fmt.Errorf("magpie provider first-token <id> [seconds|off]")
+		return fmt.Errorf("sparrow provider first-token <id> [seconds|off]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -3049,7 +3049,7 @@ func firstTokenCmd(rest []string) error {
 // at once got the address refused with a 405, two didn't). The others wait
 // in reserve, in the list's order.
 func atOnceCmd(rest []string) error {
-	usage := fmt.Errorf("magpie provider at-once <id> [n|off|default]")
+	usage := fmt.Errorf("sparrow provider at-once <id> [n|off|default]")
 	if len(rest) < 1 || len(rest) > 2 {
 		return usage
 	}
@@ -3089,7 +3089,7 @@ func atOnceCmd(rest []string) error {
 // vendor says one is out of its allowance without saying when it is back
 // (#1772: Ollama Cloud's weekly limit, asked again every 15 minutes).
 func quotaRestCmd(rest []string) error {
-	usage := fmt.Errorf("magpie provider quota-rest <id> [30m|6h|7d|until 08:00|until 00:00+08:00|default]")
+	usage := fmt.Errorf("sparrow provider quota-rest <id> [30m|6h|7d|until 08:00|until 00:00+08:00|default]")
 	if len(rest) == 3 && (rest[1] == "until" || rest[1] == "at") {
 		rest = []string{rest[0], rest[2]}
 	}
@@ -3124,7 +3124,7 @@ func quotaRestCmd(rest []string) error {
 	} else if d := p.QuotaRestFor(); d > 0 {
 		fmt.Printf("%s · a key out of its allowance, with no word of when it is back, sits out %s\n", p.Name, restWords(d))
 	} else {
-		fmt.Printf("%s · a key out of its allowance, with no word of when it is back, sits out 15 minutes (magpie's own)\n", p.Name)
+		fmt.Printf("%s · a key out of its allowance, with no word of when it is back, sits out 15 minutes (sparrow's own)\n", p.Name)
 	}
 	return nil
 }
@@ -3133,7 +3133,7 @@ func quotaRestCmd(rest []string) error {
 // while they keep failing or being rate limited (#2008).
 func restCapCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 2 {
-		return fmt.Errorf("magpie provider rest-cap <id> [1m|30m|6h|1d|off|default]")
+		return fmt.Errorf("sparrow provider rest-cap <id> [1m|30m|6h|1d|off|default]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -3152,11 +3152,11 @@ func restCapCmd(rest []string) error {
 		}
 	}
 	if p.NoFailRest() {
-		fmt.Printf("%s · a key or account that fails without saying why doesn't rest: the next request asks it again. Out of quota or credit, its key refused or its model not served still rests it; rate limited, at most 30 minutes (magpie's own)\n", p.Name)
+		fmt.Printf("%s · a key or account that fails without saying why doesn't rest: the next request asks it again. Out of quota or credit, its key refused or its model not served still rests it; rate limited, at most 30 minutes (sparrow's own)\n", p.Name)
 	} else if p.RestCap > 0 {
 		fmt.Printf("%s · a key or account that keeps failing sits out at most %s\n", p.Name, restWords(time.Duration(p.RestCap)*time.Minute))
 	} else {
-		fmt.Printf("%s · a key or account that keeps failing sits out at most 10 minutes, 30 when rate limited (magpie's own)\n", p.Name)
+		fmt.Printf("%s · a key or account that keeps failing sits out at most 10 minutes, 30 when rate limited (sparrow's own)\n", p.Name)
 	}
 	return nil
 }
@@ -3164,7 +3164,7 @@ func restCapCmd(rest []string) error {
 // onlyAgentsCmd sets or shows the agents a provider is kept to
 // (provider.SetOnlyAgents).
 func onlyAgentsCmd(rest []string) error {
-	const usage = "magpie provider agents <id> [all|<agent>,…]"
+	const usage = "sparrow provider agents <id> [all|<agent>,…]"
 	if len(rest) < 1 || len(rest) > 1 && strings.HasPrefix(rest[1], "-") {
 		return errors.New(usage)
 	}
@@ -3222,7 +3222,7 @@ func agentIDsOf(list string) ([]string, error) {
 // (provider.LimitRests).
 func limitRestCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 2 {
-		return fmt.Errorf("magpie provider limit-rest <id> [both|quota|never]")
+		return fmt.Errorf("sparrow provider limit-rest <id> [both|quota|never]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -3248,14 +3248,14 @@ func limitRestSaid(v string) string {
 	case provider.LimitRestNever:
 		return "a key or account never rests for a limit: the next request asks it as usual"
 	}
-	return "a key or account rests when it is out of quota or rate limited (magpie's own)"
+	return "a key or account rests when it is out of quota or rate limited (sparrow's own)"
 }
 
 // limitRestCapCmd sets or shows the most a provider's keys and accounts
 // sit out for a limit, a time the vendor names included (#1421).
 func limitRestCapCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 2 {
-		return fmt.Errorf("magpie provider limit-rest-cap <id> [5m|30m|2h|1d|default]")
+		return fmt.Errorf("sparrow provider limit-rest-cap <id> [5m|30m|2h|1d|default]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -3276,7 +3276,7 @@ func limitRestCapCmd(rest []string) error {
 	if p.LimitRestCap > 0 {
 		fmt.Printf("%s · a key or account out of quota or credit, or rate limited, sits out at most %s, a time the vendor names included\n", p.Name, restWords(time.Duration(p.LimitRestCap)*time.Minute))
 	} else {
-		fmt.Printf("%s · a key or account out of quota or credit, or rate limited, sits out as long as the vendor says (magpie's own)\n", p.Name)
+		fmt.Printf("%s · a key or account out of quota or credit, or rate limited, sits out as long as the vendor says (sparrow's own)\n", p.Name)
 	}
 	return nil
 }
@@ -3330,7 +3330,6 @@ func restWords(d time.Duration) string {
 	return plural(int(d/time.Minute), "minute")
 }
 
-
 // editPicks works out a provider's picks from `magpie provider models <id>
 // args…`: plain ids replace them, all (or -) gives the default back, and
 // +id / -id add one to or take one out of the models exposed now, so a
@@ -3349,7 +3348,7 @@ func editPicks(p provider.Provider, args []string) ([]string, error) {
 		return slices.Clone(args), nil
 	}
 	if edits != len(args) {
-		return nil, fmt.Errorf("give either the whole list (magpie provider models %s a b c) or only changes (+a -b), not both", p.ID)
+		return nil, fmt.Errorf("give either the whole list (sparrow provider models %s a b c) or only changes (+a -b), not both", p.ID)
 	}
 	picks := slices.Clone(p.Models)
 	if len(picks) == 0 {
@@ -3374,7 +3373,7 @@ func editPicks(p provider.Provider, args []string) ([]string, error) {
 	}
 	if len(picks) == 0 {
 		// no picks means the default list, not none
-		return nil, fmt.Errorf("that leaves no model exposed · to serve none of %s's models: magpie provider models %s none; to keep them for routing groups alone: magpie provider listed %s no", p.Name, p.ID, p.ID)
+		return nil, fmt.Errorf("that leaves no model exposed · to serve none of %s's models: sparrow provider models %s none; to keep them for routing groups alone: sparrow provider listed %s no", p.Name, p.ID, p.ID)
 	}
 	return picks, nil
 }
@@ -3461,7 +3460,7 @@ func printPicksChange(before, after provider.Provider, args []string, groupsByMo
 		fmt.Println(" ", amber.Render("-"), list(gone))
 	}
 	if replaced && len(gone) > 0 && len(after.Models) > 0 {
-		fmt.Println(muted.Render("  the ids given are now the whole list · to add one and keep the rest: magpie provider models " + after.ID + " +<model>"))
+		fmt.Println(muted.Render("  the ids given are now the whole list · to add one and keep the rest: sparrow provider models " + after.ID + " +<model>"))
 	}
 	for _, id := range gone {
 		for _, group := range groupsByModel[id] {
@@ -3488,7 +3487,7 @@ func printPicksChange(before, after provider.Provider, args []string, groupsByMo
 // provider's list by itself (#2135).
 func refreshEveryCmd(rest []string) error {
 	if len(rest) < 1 || len(rest) > 2 {
-		return fmt.Errorf("magpie provider refresh-every <id> [30m|6h|1d|off]")
+		return fmt.Errorf("sparrow provider refresh-every <id> [30m|6h|1d|off]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -3503,9 +3502,9 @@ func refreshEveryCmd(rest []string) error {
 		}
 	}
 	if d := p.RefreshInterval(); d > 0 {
-		fmt.Printf("%s · its model list is fetched by the gateway every %s (magpie serve, or the app, running)\n", p.Name, p.RefreshSchedule())
+		fmt.Printf("%s · its model list is fetched by the gateway every %s (sparrow serve, or the app, running)\n", p.Name, p.RefreshSchedule())
 	} else {
-		fmt.Printf("%s · its model list is fetched only when asked (magpie provider refresh %s, or Fetch models)\n", p.Name, p.ID)
+		fmt.Printf("%s · its model list is fetched only when asked (sparrow provider refresh %s, or Fetch models)\n", p.Name, p.ID)
 	}
 	return nil
 }
@@ -3514,7 +3513,7 @@ func refreshEveryCmd(rest []string) error {
 // are exposed by (#2135); none clears them.
 func autoIncludeCmd(rest []string) error {
 	if len(rest) < 1 {
-		return fmt.Errorf("magpie provider auto-include <id> [rule…|none]")
+		return fmt.Errorf("sparrow provider auto-include <id> [rule…|none]")
 	}
 	p, err := provider.Find(rest[0])
 	if err != nil {
@@ -3615,7 +3614,7 @@ func listChangeNote(c *provider.ListChange) string {
 // status codes asked again, pass= those handed to the agent at once; each
 // default to go back to Settings'.
 func retriesCmd(rest []string) error {
-	const usage = "magpie provider retries <id> [count=0..10|default] [on=<codes>|default] [pass=<codes>|default]"
+	const usage = "sparrow provider retries <id> [count=0..10|default] [on=<codes>|default] [pass=<codes>|default]"
 	if len(rest) < 1 {
 		return errors.New(usage)
 	}

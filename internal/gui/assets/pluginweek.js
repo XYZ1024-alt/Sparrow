@@ -94,9 +94,9 @@ export function draw(grid, p, { opens, byline, showSource, logo, kindOf, usersOf
     return box;
   }
   grid.append(hero(p.day));
-  if (p.used.length) grid.append(rankList(t("Most used"), t("in magpie, last week"), p.used, (l) => t(SHORT[kindOf(l)]) + " · " + t("{n} use it", { n: count(usersOf(l)) })));
+  if (p.used.length) grid.append(rankList(t("Most used"), t("in sparrow, last week"), p.used, (l) => t(SHORT[kindOf(l)]) + " · " + t("{n} use it", { n: count(usersOf(l)) })));
   else grid.append(rankList(t("Most downloaded"), t("last week, on npm"), p.downloaded, (l) => t(SHORT[kindOf(l)]) + " · ↓" + t("{n}/week", { n: count(hotOf(l)) })));
-  if (p.liked.length) grid.append(rankList(t("Most liked"), t("liked in magpie"), p.liked, (l) => "♥ " + count(likesOf(l)) + " · " + t(SHORT[kindOf(l)])));
+  if (p.liked.length) grid.append(rankList(t("Most liked"), t("liked in sparrow"), p.liked, (l) => "♥ " + count(likesOf(l)) + " · " + t(SHORT[kindOf(l)])));
   if (p.trending?.length) grid.append(rankList(t("Trending"), t("rising fastest this week"), p.trending, (l) => t(SHORT[kindOf(l)]) + " · " + t("+{n} this week", { n: count(freshOf(l)) })));
   const cards = grid.children.length;
   if (cards === 2) grid.classList.add("two");

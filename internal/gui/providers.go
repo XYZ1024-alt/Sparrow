@@ -2439,7 +2439,7 @@ func failMove(rw http.ResponseWriter, err error) {
 
 // errRetired answers a move back to a built-in subscription, which magpie
 // no longer runs: its plugin does.
-var errRetired = errors.New("magpie's built-in subscriptions are retired: their community plugins run them")
+var errRetired = errors.New("sparrow's built-in subscriptions are retired: their community plugins run them")
 
 // moveProvider and adoptProvider are provider.Move and Adopt, for tests
 // to stand in for.
@@ -4583,7 +4583,7 @@ func providerRoutes(mux *http.ServeMux, w Windows) {
 				return
 			}
 			if p.Preset != provider.RemoteMagpiePreset {
-				fail(rw, errors.New("only a Remote magpie takes an update pushed from here"))
+				fail(rw, errors.New("only a Remote sparrow takes an update pushed from here"))
 				return
 			}
 			if r.PathValue("action") == "pushlook" {

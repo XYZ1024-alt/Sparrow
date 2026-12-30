@@ -236,7 +236,7 @@ func TestModelsSayWhatIsNotExposed(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !strings.Contains(out, "deepseek-flash") || !strings.Contains(out, "not picked") || !strings.Contains(out, "magpie provider models og +<model>") {
+		if !strings.Contains(out, "deepseek-flash") || !strings.Contains(out, "not picked") || !strings.Contains(out, "sparrow provider models og +<model>") {
 			t.Errorf("%s said %q; want deepseek-flash named as not picked, and how to expose it", name, out)
 		}
 	}
@@ -276,7 +276,7 @@ func TestGroupMemberNotExposedSaysHow(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !strings.Contains(out, "not exposed · magpie provider models og +deepseek-flash") {
+		if !strings.Contains(out, "not exposed · sparrow provider models og +deepseek-flash") {
 			t.Errorf("%s said %q; want how to expose og/deepseek-flash", name, out)
 		}
 	}

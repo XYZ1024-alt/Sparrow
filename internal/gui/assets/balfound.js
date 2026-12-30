@@ -47,7 +47,7 @@ window.balFoundShow = function (r) {
   line.hidden = !line.dataset.show || !!(draft.balanceURL || "").trim();
   if (miss) {
     const none = el("span", "", t("Not detected"));
-    none.title = t("magpie asked this relay where relays tell a key its balance, and found none. Put in a Balance URL of your own, or detect again");
+    none.title = t("sparrow asked this relay where relays tell a key its balance, and found none. Put in a Balance URL of your own, or detect again");
     const again = el("button", "text action", t("Detect again"));
     again.type = "button";
     again.onclick = () => document.querySelector(".editor .bal-check")?.click();
@@ -55,8 +55,8 @@ window.balFoundShow = function (r) {
     return;
   }
   if (!r.found) return;
-  const txt = el("span", "", t("Found by magpie: {url}", { url: r.found + (r.foundField ? " " + r.foundField : "") }));
-  txt.title = t("magpie asked this relay where relays tell a key its balance, and reads it here. If the amount is wrong, put in your own Balance URL and field; magpie looks again each day");
+  const txt = el("span", "", t("Found by sparrow: {url}", { url: r.found + (r.foundField ? " " + r.foundField : "") }));
+  txt.title = t("sparrow asked this relay where relays tell a key its balance, and reads it here. If the amount is wrong, put in your own Balance URL and field; sparrow looks again each day");
   const use = el("button", "text action", t("Use"));
   use.type = "button";
   use.title = t("Put this query in the Balance URL and Balance field, to change it");

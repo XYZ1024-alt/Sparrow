@@ -88,11 +88,11 @@ func AddLauncher(name string, args ...string) (string, error) {
 	if !v.Ours {
 		var err error
 		if v, err = addCLI(""); err != nil {
-			return "", fmt.Errorf("the magpie command isn't on your PATH, and putting it there failed: %w", err)
+			return "", fmt.Errorf("the sparrow command isn't on your PATH, and putting it there failed: %w", err)
 		}
 	}
 	if !v.Ours || v.Command == "" {
-		return "", errors.New("the magpie command isn't on your PATH: add it in Settings › Command line, then run this again")
+		return "", errors.New("the sparrow command isn't on your PATH: add it in Settings › Command line, then run this again")
 	}
 	p := filepath.Join(filepath.Dir(v.Command), LauncherFile(runtime.GOOS, name))
 	return p, addLauncherBeside(v, name, args...)
@@ -118,7 +118,7 @@ func writeLauncher(exe, p, text string) error {
 			return nil
 		}
 		if !strings.Contains(string(b), launcherMark) {
-			return fmt.Errorf("%s is there already, and isn't magpie's: nothing was written", p)
+			return fmt.Errorf("%s is there already, and isn't sparrow's: nothing was written", p)
 		}
 	}
 	return writeScript(p, text)

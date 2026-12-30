@@ -90,7 +90,7 @@ func usageLines(cmd string) string {
 	var b strings.Builder
 	in := false
 	for _, l := range strings.Split(usage, "\n") {
-		if rest, ok := strings.CutPrefix(l, "  magpie "); ok {
+		if rest, ok := strings.CutPrefix(l, "  sparrow "); ok {
 			in = rest == cmd || strings.HasPrefix(rest, cmd+" ")
 		} else if !strings.HasPrefix(l, "          ") {
 			in = false
@@ -101,4 +101,3 @@ func usageLines(cmd string) string {
 	}
 	return b.String()
 }
-

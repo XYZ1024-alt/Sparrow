@@ -85,7 +85,7 @@ func TestDoctorCmd(t *testing.T) {
 	if exitOf(err) != 0 {
 		t.Errorf("exit %d (%v), want 0\n%s", exitOf(err), err, out)
 	}
-	for _, want := range []string{"gateway    ok       127.0.0.1:", "\naddresses  ok       2 checked\n", "\naccounts   ok       2 checked · by what magpie last read\n",
+	for _, want := range []string{"gateway    ok       127.0.0.1:", "\naddresses  ok       2 checked\n", "\naccounts   ok       2 checked · by what sparrow last read\n",
 		"\nmodels     ok       ", "\nreasoning  ok       ", "\nusage log  unknown  nothing has been written to it yet; ", "\nsetup      ok       sha256:"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("no %q in\n%s", want, out)
@@ -138,7 +138,6 @@ func TestDoctorCmdProblem(t *testing.T) {
 	}
 }
 
-
 // With no magpie running that is the problem, and what only a running one
 // knows is unknown, never read as no account resting. One too old to be
 // asked, or that doesn't answer in full, is no problem of the setup: it
@@ -155,14 +154,14 @@ func TestDoctorCmdUnasked(t *testing.T) {
 	if exitOf(err) != 1 {
 		t.Errorf("none running: exit %d (%v), want 1", exitOf(err), err)
 	}
-	for _, want := range []string{"gateway    problem  " + addr + ": no magpie answers there", "\naccounts   unknown  no magpie is running\n", "\naddresses  unknown  no magpie is running\n", "\nsetup      unknown  no magpie is running\n"} {
+	for _, want := range []string{"gateway    problem  " + addr + ": no sparrow answers there", "\naccounts   unknown  no sparrow is running\n", "\naddresses  unknown  no sparrow is running\n", "\nsetup      unknown  no sparrow is running\n"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("none running: no %q in\n%s", want, out)
 		}
 	}
 	const (
 		magpie = `{"name":"magpie","version":"0.1.1","pid":7,"serves":"serve"}`
-		older  = "the running gateway is older than this command: restart magpie"
+		older  = "the running gateway is older than this command: restart sparrow"
 		fine   = `{"object":"list","data":[{"check":"accounts","about":"kelvarn","state":"ok","why":"kelvarn"},{"check":"addresses","about":"kelvarn","state":"ok"}]}`
 	)
 	for name, x := range map[string]struct {
@@ -175,10 +174,10 @@ func TestDoctorCmdUnasked(t *testing.T) {
 		"an older magpie":            {magpie, false, 404, "404 page not found", older},
 		"another program's list":     {magpie, false, 200, fine, older},
 		"another program's 404":      {magpie, false, 404, `{"error":{"message":"kelvarn"}}`, older},
-		"another program's error":    {magpie, false, 502, `{"error":{"message":"kelvarn"}}`, "the running gateway answered 502 Bad Gateway, and not with its checks: restart magpie"},
+		"another program's error":    {magpie, false, 502, `{"error":{"message":"kelvarn"}}`, "the running gateway answered 502 Bad Gateway, and not with its checks: restart sparrow"},
 		"one that says no version":   {`{"title":"magpie"}`, false, 200, fine, older},
-		"doctor's own, cut off":      {magpie, true, 200, `{"object":"list","data":[{"check":"acc`, "the running magpie's answer can't be read"},
-		"doctor's own, of a refusal": {magpie, true, 403, `{"error":{"message":"this key is held"}}`, "the running magpie wouldn't say: this key is held"},
+		"doctor's own, cut off":      {magpie, true, 200, `{"object":"list","data":[{"check":"acc`, "the running sparrow's answer can't be read"},
+		"doctor's own, of a refusal": {magpie, true, 403, `{"error":{"message":"this key is held"}}`, "the running sparrow wouldn't say: this key is held"},
 	} {
 		there := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if r.URL.Path != gateway.DoctorPath {
@@ -203,9 +202,9 @@ func TestDoctorCmdUnasked(t *testing.T) {
 			if args[len(args)-1] == "--json" {
 				continue
 			}
-			gw := "gateway    ok       " + addr + ": magpie 0.1.1, started as serve, pid 7"
+			gw := "gateway    ok       " + addr + ": sparrow 0.1.1, started as serve, pid 7"
 			if x.root != magpie {
-				gw = "gateway    unknown  " + addr + ": what answers there says no version of magpie's"
+				gw = "gateway    unknown  " + addr + ": what answers there says no version of sparrow's"
 			}
 			for _, want := range []string{gw, "\naccounts   unknown  " + x.says, "\naddresses  unknown  " + x.says, "\nsetup      unknown  " + x.says} {
 				if !strings.Contains(out, want) {
@@ -234,7 +233,7 @@ func TestDoctorText(t *testing.T) {
 		{Check: "accounts", About: "fine", Name: "Fine", State: "ok"},
 	}}, now)
 	want := "gateway    ok       127.0.0.1:3425: magpie v1, pid 7\n" +
-		"accounts   problem  1 problem · by what magpie last read\n" +
+		"accounts   problem  1 problem · by what sparrow last read\n" +
 		"  note     ChatGPT (codex): 1 of its 2 accounts can serve now\n" +
 		"           codex/ab12: resting,[2J rate limited · until " + at.Format(time.DateTime) + "\n" +
 		"  problem  RK (rk): signed out\n"

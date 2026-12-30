@@ -71,7 +71,7 @@ window.useForSheet = async function (from) {
   let answered = false;
   const ed = el("div", "editor uf-sheet");
   const head = el("div", "ehead");
-  head.append(el("b", "", t(fresh ? "What do you want to do with magpie?" : "Choose which pages to show")));
+  head.append(el("b", "", t(fresh ? "What do you want to do with sparrow?" : "Choose which pages to show")));
   ed.append(head);
   ed.append(el("p", "uf-sub", t("What you tick keeps its pages in view; the rest move under “More features”. This only changes what shows: it turns nothing on or off.")));
   const base = el("div", "uf-base");
@@ -103,7 +103,7 @@ window.useForSheet = async function (from) {
   ed.append(list);
   const bar = el("div", "bar");
   const all = el("button", "text", t(fresh ? "Show everything, I'll look around" : "Show every page"));
-  const ok = el("button", "text primary", t(fresh ? "Start using magpie" : "Done"));
+  const ok = el("button", "text primary", t(fresh ? "Start using sparrow" : "Done"));
   all.type = ok.type = "button";
   const send = async (goals, b) => {
     answered = true;
@@ -154,7 +154,7 @@ function hint(show) {
   x.append(svg("M4.5 4.5l7 7M11.5 4.5l-7 7", 12, 1.6));
   go.onclick = () => window.useForSheet("before");
   x.onclick = () => { h.remove(); post("usefor/hint", {}).catch(statusErr); };
-  h.append(el("span", "uf-hint-t", t("magpie can now show only the pages you use.")), go, x);
+  h.append(el("span", "uf-hint-t", t("sparrow can now show only the pages you use.")), go, x);
   page.prepend(h);
 }
 
@@ -250,7 +250,7 @@ function foot(off) {
 // not in gateway mode, whose pages aren't picked (useForRowDraw)
 function adjust() {
   if (gatewayMode) return [];
-  const b = el("button", "uf-more-adjust", t("Change how I use magpie…"));
+  const b = el("button", "uf-more-adjust", t("Change how I use sparrow…"));
   b.type = "button";
   b.onclick = () => window.useForSheet();
   return [b];
@@ -287,7 +287,7 @@ function strip(off) {
 }
 function stripMenu(b) {
   const items = b.off.map((v) => ({ v, name: pageName(v), literalName: true }));
-  if (!gatewayMode) items.push({ v: "", name: "Change how I use magpie…" });
+  if (!gatewayMode) items.push({ v: "", name: "Change how I use sparrow…" });
   openProtoMenu(b, items, null, (v) => v ? bring(v) : window.useForSheet(), "More features", "uf-menu", "right");
   const box = document.querySelector(".uf-menu");
   box.setAttribute("aria-label", t("More features"));

@@ -340,7 +340,7 @@ function quotaAll(cards, cls = "", max = Infinity) {
   }
   if (all.unread) {
     const u = el("span", "quota-all-unknown", t("{n} accounts not read yet", { n: all.unread }));
-    u.title = t("magpie reads these accounts only when you refresh them; until then they are left out of these figures");
+    u.title = t("sparrow reads these accounts only when you refresh them; until then they are left out of these figures");
     box.append(u);
   }
   return box;

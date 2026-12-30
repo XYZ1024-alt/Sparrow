@@ -114,7 +114,7 @@ func usageKeyID(v string) (string, error) {
 }
 
 func usageTo(out io.Writer, args []string) error {
-	const how = "usage: magpie usage [--csv] [--agent <id>] [--key <gateway key>] [--model <id>] [--provider <id>] [--account <name>] [--days <n>|--last <dur>] [today|7d|30d|all]"
+	const how = "usage: sparrow usage [--csv] [--agent <id>] [--key <gateway key>] [--model <id>] [--provider <id>] [--account <name>] [--days <n>|--last <dur>] [today|7d|30d|all]"
 	asCSV := false
 	if i := slices.Index(args, "--csv"); i > 0 {
 		asCSV, args = true, slices.Delete(slices.Clone(args), i, i+1)
@@ -291,7 +291,7 @@ func usageTo(out io.Writer, args []string) error {
 		return nil
 	}
 	if s.Calls == 0 && d.Calls == 0 {
-		fmt.Fprintln(out, muted.Render("no calls "+title+" ·"), "route an agent through magpie and its usage shows up here")
+		fmt.Fprintln(out, muted.Render("no calls "+title+" ·"), "route an agent through sparrow and its usage shows up here")
 		fmt.Fprintln(out, faint.Render("  "+stats.Path()))
 		return nil
 	}
@@ -304,11 +304,11 @@ func usageTo(out io.Writer, args []string) error {
 	if s.Calls > 0 {
 		printUsage(out, s, title, names)
 	} else if unread == nil {
-		fmt.Fprintln(out, muted.Render("no calls through magpie "+title))
+		fmt.Fprintln(out, muted.Render("no calls through sparrow "+title))
 	}
 	if d.Calls > 0 {
 		fmt.Fprintln(out)
-		fmt.Fprintln(out, muted.Render("not through magpie · the agents' own requests, read from their session files"))
+		fmt.Fprintln(out, muted.Render("not through sparrow · the agents' own requests, read from their session files"))
 		printUsage(out, d, title, names)
 	}
 	fmt.Fprintln(out, faint.Render("  "+stats.Path()))

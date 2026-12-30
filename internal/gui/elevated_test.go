@@ -11,7 +11,7 @@ func TestElevatedNoticeSaysWhatToDo(t *testing.T) {
 	_, en := elevatedNotice("en")
 	for _, lang := range []string{"en", "zh", "zh-TW", "ja", "de", "ko"} {
 		title, body := elevatedNotice(lang)
-		quit := trayText(lang, "Quit magpie")
+		quit := trayText(lang, "Quit sparrow")
 		if title == "" || !strings.Contains(body, quit) || strings.Contains(body, "%") {
 			t.Errorf("%s: %q %q (Quit is %q)", lang, title, body, quit)
 		}
@@ -19,7 +19,7 @@ func TestElevatedNoticeSaysWhatToDo(t *testing.T) {
 			t.Errorf("%s isn't translated", lang)
 		}
 	}
-	if title, body := elevatedNotice("pt"); title != elevatedWords["en"][0] || !strings.Contains(body, `"Quit magpie"`) {
+	if title, body := elevatedNotice("pt"); title != elevatedWords["en"][0] || !strings.Contains(body, `"Quit sparrow"`) {
 		t.Errorf("a language without words falls back to English: %q %q", title, body)
 	}
 }

@@ -113,7 +113,7 @@ func serveAdmin(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	} else if who.KeyID != "" && who.Admin == "" {
-		adminError(w, http.StatusForbidden, "this gateway key may not manage magpie")
+		adminError(w, http.StatusForbidden, "this gateway key may not manage sparrow")
 		return
 	}
 	adminMux.ServeHTTP(w, r)
@@ -152,7 +152,7 @@ func adminAPI() http.Handler {
 	mux.HandleFunc("GET /routing-groups/{id...}", func(w http.ResponseWriter, r *http.Request) {
 		g, ok := adminGroup(r.PathValue("id"))
 		if !ok {
-			adminError(w, http.StatusNotFound, "magpie has no routing group "+strconv.Quote(r.PathValue("id")))
+			adminError(w, http.StatusNotFound, "sparrow has no routing group "+strconv.Quote(r.PathValue("id")))
 			return
 		}
 		writeJSON(w, g)
@@ -235,7 +235,7 @@ func adminMayChangeKey(w http.ResponseWriter, r *http.Request) bool {
 		for _, k := range keys {
 			if k.ID == in.Key {
 				if why := adminKeptKey(k); why != "" {
-					adminError(w, http.StatusForbidden, "this key "+why+", so the management API doesn't change it: use `magpie gateway-key` or the app")
+					adminError(w, http.StatusForbidden, "this key "+why+", so the management API doesn't change it: use `sparrow gateway-key` or the app")
 					return false
 				}
 			}
@@ -261,7 +261,7 @@ func adminMayChangeKey(w http.ResponseWriter, r *http.Request) bool {
 			continue
 		}
 		if why := adminKeptKey(k); why != "" {
-			adminError(w, http.StatusForbidden, "the key group "+strconv.Quote(group)+" has a key that "+why+", and a change to one key of a group is made to each, so the management API doesn't change the group's keys: use `magpie gateway-key` or the app")
+			adminError(w, http.StatusForbidden, "the key group "+strconv.Quote(group)+" has a key that "+why+", and a change to one key of a group is made to each, so the management API doesn't change the group's keys: use `sparrow gateway-key` or the app")
 			return false
 		}
 	}
@@ -273,9 +273,9 @@ func adminMayChangeKey(w http.ResponseWriter, r *http.Request) bool {
 func adminKeptKey(k access.Key) string {
 	switch {
 	case k.Admin != "":
-		return "may manage magpie"
+		return "may manage sparrow"
 	case k.Memory:
-		return "may use Magpie Memory from another computer"
+		return "may use Sparrow Memory from another computer"
 	case k.Library != "":
 		return "may write the Library's instructions and skills"
 	case k.Usage:
@@ -332,7 +332,7 @@ func adminGroupWrite(app http.Handler, w http.ResponseWriter, r *http.Request, c
 			return
 		}
 		if _, ok := adminGroup(id); ok && id != "" {
-			adminError(w, http.StatusConflict, "magpie has a routing group "+strconv.Quote(id)+" already: change it with update")
+			adminError(w, http.StatusConflict, "sparrow has a routing group "+strconv.Quote(id)+" already: change it with update")
 			return
 		}
 	} else {
@@ -341,12 +341,12 @@ func adminGroupWrite(app http.Handler, w http.ResponseWriter, r *http.Request, c
 		}
 		cur, ok := adminGroup(from)
 		if !ok || from == "" {
-			adminError(w, http.StatusNotFound, "magpie has no routing group "+strconv.Quote(from))
+			adminError(w, http.StatusNotFound, "sparrow has no routing group "+strconv.Quote(from))
 			return
 		}
 		if from != id && id != "" {
 			if _, taken := adminGroup(id); taken {
-				adminError(w, http.StatusConflict, "magpie has a routing group "+strconv.Quote(id)+" already")
+				adminError(w, http.StatusConflict, "sparrow has a routing group "+strconv.Quote(id)+" already")
 				return
 			}
 		}
@@ -448,14 +448,14 @@ func adminKeepsWhereKeysGo(w http.ResponseWriter, r *http.Request) bool {
 		p, err := provider.Find(id)
 		if err != nil || p == nil {
 			if adminRemovedAccount(id) {
-				adminError(w, http.StatusForbidden, strconv.Quote(id)+" is an account removed from magpie: add it again in the app first")
+				adminError(w, http.StatusForbidden, strconv.Quote(id)+" is an account removed from sparrow: add it again in the app first")
 				return false
 			}
 			continue
 		}
 		low, ok := adminProviderFields(p)
 		if !ok {
-			adminError(w, http.StatusServiceUnavailable, "magpie couldn't read the provider "+strconv.Quote(id))
+			adminError(w, http.StatusServiceUnavailable, "sparrow couldn't read the provider "+strconv.Quote(id))
 			return false
 		}
 		saved = append(saved, low)
@@ -476,7 +476,7 @@ func adminKeepsWhereKeysGo(w http.ResponseWriter, r *http.Request) bool {
 				continue
 			}
 			adminError(w, http.StatusForbidden, "the management API doesn't change a saved provider's "+strconv.Quote(k)+
-				", as its saved keys would be sent with it: change it in the app or with `magpie provider`")
+				", as its saved keys would be sent with it: change it in the app or with `sparrow provider`")
 			return false
 		}
 	}

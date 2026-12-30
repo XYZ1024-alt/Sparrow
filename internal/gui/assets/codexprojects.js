@@ -7,7 +7,7 @@
 
 window.codexProjectsNote = function (codexNote, accountAction) {
   const box = codexNote("", t("The Codex app shows fewer projects than you have"),
-    t("Quit the Codex app and open it again to get your projects back. magpie shares them between your accounts while it is closed."));
+    t("Quit the Codex app and open it again to get your projects back. sparrow shares them between your accounts while it is closed."));
   const ok = el("button", "text", t("Got it"));
   ok.onclick = () => accountAction("codex/daemon/dismiss-projects", {});
   box.append(ok);

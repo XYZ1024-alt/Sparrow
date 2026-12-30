@@ -53,7 +53,7 @@ func TestRouteCmd(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, want := range []string{"route 7001 · " + at.Format(time.DateTime) + " · 200", "asked     smart · effort high", "sent      rk/m · effort medium · as m-upstream", "served    m-0910",
-		"not kept on who answered last · failed", "1.2s in tries that failed · 12ms magpie's own · 1.5s until it was sent · 2.1s to the first token · 5.4s in all",
+		"not kept on who answered last · failed", "1.2s in tries that failed · 12ms sparrow's own · 1.5s until it was sent · 2.1s to the first token · 5.4s in all",
 		"  1  rk/m · RK · rk/k1 · effort high\n     429 · rate limited · 1.2s · resting until " + at.Add(time.Minute).Format(time.DateTime) + ", rate limited\n     slow down",
 		"  2  rk/m · RK · rk/k2 · effort medium\n     200 · 4.2s · first token 900ms\n",
 		"\norder\n  1  rk/m · RK · rk/k1 · 42% used\n  2  rk/m · RK · rk/k2\n", "\nleft out\n     rk/m · RK · rk/k3 · its provider's budget is spent\n"} {
@@ -80,7 +80,7 @@ func TestRouteCmd(t *testing.T) {
 		args []string
 		say  string
 	}{
-		{[]string{"route"}, "usage: magpie route <route id>"},
+		{[]string{"route"}, "usage: sparrow route <route id>"},
 		{[]string{"route", "abc"}, "is not a route id"},
 		{[]string{"route", "-5"}, "unknown argument -5"},
 		{[]string{"route", "7001", "7002"}, "one route id at a time"},
@@ -90,7 +90,7 @@ func TestRouteCmd(t *testing.T) {
 			t.Errorf("magpie %s: %v %q", strings.Join(c.args, " "), err, out)
 		}
 	}
-	if out, err := runOut(t, "route", "--help"); err != nil || !strings.Contains(out, "usage: magpie route <route id>") {
+	if out, err := runOut(t, "route", "--help"); err != nil || !strings.Contains(out, "usage: sparrow route <route id>") {
 		t.Errorf("--help: %v %q", err, out)
 	}
 }
@@ -117,7 +117,7 @@ func TestRouteCmdWithAnOlderOrNoGateway(t *testing.T) {
 	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(old.URL, "http://"))
 	const (
 		magpie   = `{"name":"magpie","version":"0.1.7280"}`
-		older    = "the running gateway is older than this command: restart magpie"
+		older    = "the running gateway is older than this command: restart sparrow"
 		cantTell = "can't tell: what answers on "
 		today    = `{"route":{"id":7001,"time":"2026-12-24T06:00:00Z","asked":"rk/m","done":true,"status":200,"tries":[{"model":"rk/m","name":"RK","who":"bob@kelvarn.io","kind":"key","done":true,"status":429,"fail":"rate"}],"error":"slow down ops@kelvarn.io"}}`
 		gone     = `{"error":{"code":null,"message":"no route 7001 here: it is no longer in the trace or the history","param":null,"type":"not_found_error"}}`
@@ -150,7 +150,7 @@ func TestRouteCmdWithAnOlderOrNoGateway(t *testing.T) {
 		t.Errorf("a refusal: %v", err)
 	}
 	t.Setenv("SPARROW_ADDR", "127.0.0.1:1")
-	if _, err := runOut(t, "route", "7001"); err == nil || !strings.Contains(err.Error(), "no magpie answers on") {
+	if _, err := runOut(t, "route", "7001"); err == nil || !strings.Contains(err.Error(), "no sparrow answers on") {
 		t.Errorf("none: %v", err)
 	}
 }

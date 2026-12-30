@@ -65,7 +65,7 @@ func drainOnSignal(g *gateway.Server, sig os.Signal) {
 		linger = min(kubeLinger, grace/2)
 	}
 	g.Drain(grace - linger)
-	log.Printf("magpie: SIGTERM, finishing the requests in flight (up to %s; SPARROW_DRAIN sets it)", grace)
+	log.Printf("sparrow: SIGTERM, finishing the requests in flight (up to %s; SPARROW_DRAIN sets it)", grace)
 	if linger > 0 {
 		lingerSleep(linger)
 	}
@@ -85,6 +85,6 @@ func drainGrace() time.Duration {
 	if d, err := time.ParseDuration(v); err == nil && d >= 0 {
 		return d
 	}
-	log.Printf("magpie: SPARROW_DRAIN=%q is neither seconds nor a duration (30, 90s); draining for %s", v, unsetDrain())
+	log.Printf("sparrow: SPARROW_DRAIN=%q is neither seconds nor a duration (30, 90s); draining for %s", v, unsetDrain())
 	return unsetDrain()
 }

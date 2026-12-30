@@ -95,9 +95,9 @@ func (p *program) updatedWaiting() bool {
 	if p == nil || !update.Released(version) || !update.Replaced(p.exe, p.then) {
 		return false
 	}
-	log.Printf("magpie serve: %s was updated while this one waited; restarting into it", p.exe)
+	log.Printf("sparrow serve: %s was updated while this one waited; restarting into it", p.exe)
 	if err := serveRestart(p.exe, os.Args[1:], os.Environ(), func() {}); err != nil {
-		log.Printf("magpie serve: %v; %s serves", err, version)
+		log.Printf("sparrow serve: %v; %s serves", err, version)
 		return false
 	}
 	return true
@@ -141,7 +141,7 @@ func (f *serveFollow) check(now time.Time) bool {
 	f.mu.Lock()
 	if f.due.IsZero() {
 		f.due = now
-		log.Printf("magpie serve: %s was updated; restarting into it once the gateway is idle", f.exe)
+		log.Printf("sparrow serve: %s was updated; restarting into it once the gateway is idle", f.exe)
 	}
 	waited := now.Sub(f.due)
 	f.mu.Unlock()

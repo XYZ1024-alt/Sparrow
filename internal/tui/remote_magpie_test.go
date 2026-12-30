@@ -112,7 +112,7 @@ func TestTUIAddListSaysRemoteMagpieIsAnotherComputers(t *testing.T) {
 		if o.Value != provider.RemoteMagpiePreset {
 			continue
 		}
-		if o.Note != "Remote magpie · another computer's magpie, shared on its network" {
+		if o.Note != "Remote magpie · another computer's sparrow, shared on its network" {
 			t.Fatalf("Remote magpie is listed as %q", o.Note)
 		}
 		return

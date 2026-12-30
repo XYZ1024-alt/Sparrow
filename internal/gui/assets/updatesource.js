@@ -4,7 +4,7 @@
 // core. "" is automatic; site never goes to GitHub, github never to
 // usemagpie.ai.
 window.updateSourcePick = function updateSourcePick(s, keep) {
-  const names = { "": "Automatic", site: "usemagpie.ai only", github: "GitHub only" };
+  const names = { "": "Automatic", site: "Update feed only", github: "GitHub only" };
   const b = $("#updateSourcePick");
   const chosen = s.updateSource in names ? s.updateSource : "";
   b.dataset.value = chosen;
@@ -39,17 +39,13 @@ window.renderUpdateMirror = function (r, s) {
   who.append(sub);
   const m = s.updateMirror || "", from = s.updateSource;
   // as Update source says: site never asks GitHub, so no mirror is used
-  sub.textContent = mirrorErr || (from === "site" ? t("Update source is usemagpie.ai only: updates never come from GitHub, so no mirror is used")
+  sub.textContent = mirrorErr || (from === "site" ? t("Update source is update feed only: updates never come from GitHub, so no mirror is used")
     : from === "github" ? (m ? t("Update source is GitHub only: updates come through this mirror, each checked against the release's signed checksums") : t("Update source is GitHub only: updates come from GitHub; a mirror can stand in for it where it is slow"))
-    : m ? t("Updates are downloaded from usemagpie.ai, and through this mirror when that fails, each checked against usemagpie.ai's checksum")
-    : t("Updates are downloaded from usemagpie.ai, and from GitHub when that fails; a mirror can stand in for GitHub where it is slow"));
-  // the docs' Mirrors page says which mirror and how (WeltAn_X on X)
-  const more = el("button", "sub-more", t("How mirrors work"));
-  more.onclick = () => api("open", { url: "https://usemagpie.ai/docs/" + ({ zh: "zh/", "zh-TW": "zh/", ja: "ja/" }[locale] || "") + "mirrors#settings" }).catch(() => {});
-  sub.append(" ", more);
+    : m ? t("Updates are downloaded from the update feed, and through this mirror when that fails, each checked against the feed's checksum")
+    : t("Updates are downloaded from the update feed, and from GitHub when that fails; a mirror can stand in for GitHub where it is slow"));
   sub.classList.toggle("err", !!mirrorErr);
   sub.title = from === "github" ? t("The checksums come signed with the release; a file from the mirror that doesn't match them is not installed.")
-    : t("The update and its checksum always come from usemagpie.ai; a file from the mirror that doesn't match it is not installed.");
+    : t("The update and its checksum always come from the update feed; a file from the mirror that doesn't match it is not installed.");
   if (mirrorEditing) return mirrorEdit(r, s, sub, val);
   if (m) {
     const official = el("button", "text", t("Remove mirror"));
@@ -60,7 +56,7 @@ window.renderUpdateMirror = function (r, s) {
   } else {
     const add = el("button", "text", t("Use a mirror…"));
     add.onclick = () => editMirror(r, s, "");
-    val.append(el("code", "", from === "github" ? "github.com" : "usemagpie.ai"), add);
+    val.append(el("code", "", from === "github" ? "github.com" : "update feed"), add);
   }
 };
 

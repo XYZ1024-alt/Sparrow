@@ -138,12 +138,12 @@
   // kindChip says what a plugin is, as KINDS' words say
   const KINDS = {
     pv: [PLUG, "Provider", "Signs in to a subscription and serves its models"],
-    mw: [PIPE, "Middleware", "Runs in magpie's gateway on the requests your agents send and on the replies"],
-    pm: [SHIELD, "Privacy", "Runs in magpie's privacy filter on the prompts and replies it masks"],
-    ag: [TERM, "Agent", "Adds an agent magpie has no setup of its own for: pick its model on the Agents page and it goes through magpie"],
-    tl: [TOOL, "Tools", "Gives every agent tools of its own, through magpie's MCP server"],
-    pg: [PAGE, "Page", "Adds a page of its own to the sidebar. It runs shut off from the rest of magpie and can read only what its row lists"],
-    pn: [PAGE, "Panels", "Adds panels to magpie's own pages. They run shut off from the rest of magpie and can read only what its row lists"],
+    mw: [PIPE, "Middleware", "Runs in sparrow's gateway on the requests your agents send and on the replies"],
+    pm: [SHIELD, "Privacy", "Runs in sparrow's privacy filter on the prompts and replies it masks"],
+    ag: [TERM, "Agent", "Adds an agent sparrow has no setup of its own for: pick its model on the Agents page and it goes through sparrow"],
+    tl: [TOOL, "Tools", "Gives every agent tools of its own, through sparrow's MCP server"],
+    pg: [PAGE, "Page", "Adds a page of its own to the sidebar. It runs shut off from the rest of sparrow and can read only what its row lists"],
+    pn: [PAGE, "Panels", "Adds panels to sparrow's own pages. They run shut off from the rest of sparrow and can read only what its row lists"],
   };
   // "" for a package npm found whose package.json couldn't be read: its
   // kind nobody knows, so it is called none, never a provider
@@ -632,7 +632,7 @@
       b.title = t("Update to {v}", { v: "v" + e.latest });
       // one magpie updates by itself would come within the hour: Update
       // brings it now
-      if (e.auto) b.title += "\n" + t("magpie updates it by itself within the hour; Update does it now");
+      if (e.auto) b.title += "\n" + t("sparrow updates it by itself within the hour; Update does it now");
     } else b.title = t("Fetches it from {repo} again", { repo: e.spec }) + "\n" + t("{have} installed, {repo} is at {head}", { have: e.commit, repo: e.spec, head: e.head });
     b.onclick = (ev) => {
       ev.stopPropagation();
@@ -781,7 +781,7 @@
     else if (e?.off) meta.append(el("span", "pm-chip", t("Off")));
     if (l.replaces) {
       const b = el("span", "pm-chip soft", t("Replaces built-in"));
-      b.title = t("magpie's own sign-in to this subscription is deprecated: this plugin takes its place, and accounts signed in there move to it");
+      b.title = t("sparrow's own sign-in to this subscription is deprecated: this plugin takes its place, and accounts signed in there move to it");
       meta.append(b);
     }
     c.append(top);
@@ -856,7 +856,7 @@
   const SHELVES = { pv: "Subscriptions", mw: "Gateway middleware", pm: "Privacy", ag: "Agents", tl: "Tools for agents", pg: "Pages" };
   const SHORT = { pv: "Subscriptions", mw: "Middleware", pm: "Privacy", ag: "Agents", tl: "Tools", pg: "Pages" };
   const SHELF_N = { pv: 6 };
-  const SOURCES = [["", "All sources"], ["ours", "magpie community"], ["third", "Other authors"], ["gh", "Unofficial, on GitHub"]];
+  const SOURCES = [["", "All sources"], ["ours", "sparrow community"], ["third", "Other authors"], ["gh", "Unofficial, on GitHub"]];
   const SORTS = [["hot", "Most popular"], ["liked", "Most liked"], ["name", "Name"]];
   let kindPick = "", srcPick = "", onlyNew = false, sortPick = "hot";
   const srcOf = (l) => l.github ? "gh" : l.community ? "ours" : "third";
@@ -906,11 +906,11 @@
   function byline(l) {
     const by = el("div", "pm-by");
     asPublished(by, l);
-    if (l.builtin) by.append(el("span", "", "magpie"));
+    if (l.builtin) by.append(el("span", "", "sparrow"));
     else if (l.community) {
       const v = el("span", "pm-verified");
-      v.append(glyph(SHIELD, 11, 1.5), el("span", "", t("magpie community")));
-      v.title = t("Written for magpie by its community, in github.com/magpie-community/plugins");
+      v.append(glyph(SHIELD, 11, 1.5), el("span", "", t("sparrow community")));
+      v.title = t("Written for sparrow by its community, in github.com/magpie-community/plugins");
       by.append(v);
     }
     if (l.community) return by;
@@ -919,7 +919,7 @@
     if (l.github) {
       const u = el("span", "pm-chip warn");
       u.append(el("span", "dot"), el("span", "", t("Unreviewed")));
-      u.title = t("repositories their authors tagged {topic} — magpie doesn't review them; read the code before you install one", { topic });
+      u.title = t("repositories their authors tagged {topic} — sparrow doesn't review them; read the code before you install one", { topic });
       by.append(u);
     }
     return by;
@@ -1426,7 +1426,7 @@
     if (tab === "builtin" || own().length) drawBody();
   }
   function drawBuiltin() {
-    const say = el("p", "feat-say", t("Parts of magpie not everyone needs. Switched off, a part leaves the sidebar, its pages and Settings; magpie works the same either way."));
+    const say = el("p", "feat-say", t("Parts of sparrow not everyone needs. Switched off, a part leaves the sidebar, its pages and Settings; sparrow works the same either way."));
     const list = el("div", "list prefs");
     list.id = "builtinList";
     body.append(say, list);
@@ -1498,7 +1498,7 @@
     } else if (e.autoUpdated && e.autoUpdated.to === e.version) {
       // magpie updated it by itself lately: the row says so, quietly
       const c = el("span", "pm-chip soft", t("Auto-updated"));
-      c.title = t("magpie updated it from v{from} to v{to} on {date}", { from: e.autoUpdated.from, to: e.autoUpdated.to, date: new Date(e.autoUpdated.at).toLocaleDateString(intlLang(), { month: "short", day: "numeric" }) });
+      c.title = t("sparrow updated it from v{from} to v{to} on {date}", { from: e.autoUpdated.from, to: e.autoUpdated.to, date: new Date(e.autoUpdated.at).toLocaleDateString(intlLang(), { month: "short", day: "numeric" }) });
       nm.append(c);
     } else if ((ck?.status === "current" || ck?.status === "update") && e.version) {
       const c = el("span", "pm-chip soft", t("Up to date"));
@@ -1554,7 +1554,7 @@
     } else if (ask) {
       sub.textContent = t("{names} stops working while the plugin is off. Its accounts are kept.", { names });
       sub.classList.add("ask");
-    } else if (e.malware) { sub.textContent = t("v{v} is flagged as malware, so magpie switched it off", { v: e.version }); sub.classList.add("bad"); }
+    } else if (e.malware) { sub.textContent = t("v{v} is flagged as malware, so sparrow switched it off", { v: e.version }); sub.classList.add("bad"); }
     else if (e.off) sub.textContent = t("Off");
     // what it says, in the page's language: pluginended.js
     else if (e.error) { sub.textContent = e.error; import("./pluginended.js").then(() => pmErrorLine(e, sub), () => {}); }
@@ -1565,8 +1565,8 @@
         // its built-in runs it, with its accounts: nothing to fix here
         const builtin = !x.signedIn && cands.some((c) => c.id === x.pid);
         const nx = subName(x);
-        s.append(el("span", "dot"), el("span", "", x.signedIn ? t("{name}: signed in", { name: nx }) : builtin ? t("{name}: on magpie's built-in", { name: nx }) : t("{name}: not signed in", { name: nx })));
-        if (builtin) s.title = t("{name} runs on magpie's built-in, with your accounts; Move {name} here runs it on this plugin", { name: nx });
+        s.append(el("span", "dot"), el("span", "", x.signedIn ? t("{name}: signed in", { name: nx }) : builtin ? t("{name}: on sparrow's built-in", { name: nx }) : t("{name}: not signed in", { name: nx })));
+        if (builtin) s.title = t("{name} runs on sparrow's built-in, with your accounts; Move {name} here runs it on this plugin", { name: nx });
         else if (!x.signedIn && subs.some((y) => y.signedIn)) s.title = t("{name} is a subscription of its own; {other} works without it", { name: nx, other: subName(subs.find((y) => y.signedIn)) });
         sub.append(s);
       }
@@ -1579,7 +1579,7 @@
     // plugin installed a moment ago has no names yet, and the page says
     // nothing rather than claiming here that it signs in to nothing magpie
     // can use, which isn't known until the answer comes (#1112)
-    else if (e.named) sub.textContent = t("Signs in to nothing magpie can use");
+    else if (e.named) sub.textContent = t("Signs in to nothing sparrow can use");
     if (sub.textContent) who.append(sub);
     if (!ask) for (const g of clashGroups(e, clashes)) window.pmClashLine ? who.append(pmClashLine(e, g, nameOfSpec, shownName)) : kload();
     if (mw && !e.off && !ask) who.append(mwLine(mw));
@@ -1763,7 +1763,7 @@
     const names = tools.map((x) => x.mcp || x.name).join(t(", "));
     d.append(el("span", "", t(!sv ? "Tools for every agent: {names}" : sv.on ? "Tools for agents: {names}" : "Tools, hidden from agents: {names}", { names })));
     d.title = tools.map((x) => (x.mcp || x.name) + (x.description ? " — " + x.description : "")).join("\n");
-    const url = mcpAddress(state.settings || {}, "/mcp/magpie/tools");
+    const url = mcpAddress(state.settings || {}, "/mcp/sparrow/tools");
     const b = copyBtn(url, t("MCP server address"));
     b.title = t("Copy the MCP server's address ({url}): add it to an agent as an MCP server (Streamable HTTP)", { url });
     d.append(b);
@@ -1797,10 +1797,10 @@
     const base = page
       ? reads.length
         ? t("Takes the place of the {page} page, and can read {reads}", { page, reads: reads.join(t(", ")) })
-        : hosted ? t("Takes the place of the {page} page", { page }) : t("Takes the place of the {page} page, and reads nothing of magpie's", { page })
+        : hosted ? t("Takes the place of the {page} page", { page }) : t("Takes the place of the {page} page, and reads nothing of sparrow's", { page })
       : reads.length
         ? t("Adds a page to the sidebar, which can read {reads}", { reads: reads.join(t(", ")) })
-        : t(hosted ? "Adds a page to the sidebar" : "Adds a page to the sidebar, which reads nothing of magpie's");
+        : t(hosted ? "Adds a page to the sidebar" : "Adds a page to the sidebar, which reads nothing of sparrow's");
     const access = hosted && t(p.hooks && p.service ? "runs hooks and a local service that can read local files, including your agents' sessions"
       : p.hooks ? "runs hooks that can read local files, including your agents' sessions" : "runs a local service that can read local files, including your agents' sessions");
     if (hosted) d.classList.add("wraps");
@@ -1823,7 +1823,7 @@
     const reads = (panelReads || []).map((r) => t(READS[r] || r)).join(t(", "));
     return whereLine(panels, "slot", SLOTS, (where) => reads
       ? t("Adds panels to {where}, which can read {reads}", { where, reads })
-      : t("Adds panels to {where}, which read nothing of magpie's", { where }));
+      : t("Adds panels to {where}, which read nothing of sparrow's", { where }));
   }
   function actionsLine(actions) {
     return whereLine(actions, "menu", MENUS, (where) => t("Adds items to {where}, which open its page", { where }));
@@ -1905,7 +1905,7 @@
     nm.append(el("b", "", l.name));
     window.pluginRisk?.(nm, l);
     const by = el("div", "pm-by"); // the words in a span of their own, or a flex row cuts them without the ellipsis
-    by.append(el("span", "", l.community ? t("magpie community") + " · " + l.package : [l.npm?.publisher, l.package].filter(Boolean).join(" · ")));
+    by.append(el("span", "", l.community ? t("sparrow community") + " · " + l.package : [l.npm?.publisher, l.package].filter(Boolean).join(" · ")));
     who.append(nm, asPublished(by, l));
     waitLine(nm, l.package);
     const actBox = el("div", "pm-dact");
@@ -1966,7 +1966,7 @@
     // pluginlink.js's: a package someone tagged on GitHub, one the
     // market doesn't list
     main.append(l.github && pl?.unofficial(l, isGit(l.package), topic) || "", l.note || "");
-    if (l.replaces) main.append(el("p", "pm-note", t("magpie's own sign-in to this subscription is deprecated: this plugin takes its place, and accounts signed in there move to it.")));
+    if (l.replaces) main.append(el("p", "pm-note", t("sparrow's own sign-in to this subscription is deprecated: this plugin takes its place, and accounts signed in there move to it.")));
     const readme = asPublished(el("div", "pm-readme"), l);
     const pageKey = l.package + "\n" + (document.documentElement.lang || "en");
     const had = pages.get(pageKey);

@@ -30,8 +30,8 @@ func TestImportCmdPluginLink(t *testing.T) {
 		link string
 		want string
 	}{
-		{"magpie://plugin?name=@magpie-community/opencode-zed-auth", "magpie plugin add @magpie-community/opencode-zed-auth"},
-		{"magpie://plugin?name=github%3Amiaocell%2Fmagpie-doubao-work-auth", "magpie plugin add github:miaocell/magpie-doubao-work-auth"},
+		{"magpie://plugin?name=@magpie-community/opencode-zed-auth", "sparrow plugin add @magpie-community/opencode-zed-auth"},
+		{"magpie://plugin?name=github%3Amiaocell%2Fmagpie-doubao-work-auth", "sparrow plugin add github:miaocell/magpie-doubao-work-auth"},
 	} {
 		out, err := captureStdout(t, func() error { return importCmd([]string{tc.link}) })
 		if err != nil {

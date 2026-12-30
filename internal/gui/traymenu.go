@@ -12,12 +12,12 @@ import (
 // (i18n.js), and these few are all the menu and the icon's tooltip show
 // (#301).
 var trayZh = map[string]string{
-	"Restart magpie":                       "重启 magpie",
-	"Open magpie":                          "打开 magpie",
+	"Restart sparrow":                      "重启 sparrow",
+	"Open sparrow":                         "打开 sparrow",
 	"Version %s":                           "版本 %s",
 	"Restart to Update":                    "重启以更新",
 	"Restart to Update to %s":              "重启以更新到 %s",
-	"Quit magpie":                          "退出 magpie",
+	"Quit sparrow":                         "退出 sparrow",
 	"Restart Now to Update":                "立即重启以更新",
 	"Restart Now to Update (%d in flight)": "立即重启以更新（%d 个进行中）",
 	// the gateway paused from the menu (gatewaypause.go)
@@ -35,8 +35,8 @@ var trayZh = map[string]string{
 	"%dm":                                 "%d 分钟",
 	"as of %s, couldn't be read just now": "截至 %s，暂时无法获取最新额度",
 	"Jan 2 15:04":                         "1月2日 15:04",
-	"Today in magpie":                     "magpie 今日",
-	"Last 7 days in magpie":               "magpie 近 7 天",
+	"Today in sparrow":                    "sparrow 今日",
+	"Last 7 days in sparrow":              "sparrow 近 7 天",
 	"%d requests":                         "%d 个请求",
 	"%d request":                          "%d 个请求",
 	", %d with no known price":            "，其中 %d 个没有已知价格",
@@ -50,19 +50,19 @@ var trayZh = map[string]string{
 	"Claude's way out to the internet is in %s, outside Anthropic's supported regions": "Claude 的网络出口在 %s，不在 Anthropic 支持的地区内",
 	"Claude's way out to the internet is %s, outside the ways out you allowed":         "Claude 的网络出口在 %s，不在你允许的出口内",
 
-	// a ticked card magpie reads no usage of (trayWithheld, plugins#1761)
-	"magpie doesn't read its usage: reading it can get the account suspended": "magpie 不读取它的额度：读取可能导致账号被封",
-	"magpie reads its usage only when you refresh it":                         "magpie 只在你刷新时读取它的额度",
+	// a ticked card sparrow reads no usage of (trayWithheld, plugins#1761)
+	"sparrow doesn't read its usage: reading it can get the account suspended": "sparrow 不读取它的额度：读取可能导致账号被封",
+	"sparrow reads its usage only when you refresh it":                         "sparrow 只在你刷新时读取它的额度",
 }
 
 // trayZhTW is the tray menu in Traditional Chinese, with Taiwan's words.
 var trayZhTW = map[string]string{
-	"Restart magpie":                       "重新啟動 magpie",
-	"Open magpie":                          "開啟 magpie",
+	"Restart sparrow":                      "重新啟動 sparrow",
+	"Open sparrow":                         "開啟 sparrow",
 	"Version %s":                           "版本 %s",
 	"Restart to Update":                    "重新啟動以更新",
 	"Restart to Update to %s":              "重新啟動以更新到 %s",
-	"Quit magpie":                          "結束 magpie",
+	"Quit sparrow":                         "結束 sparrow",
 	"Restart Now to Update":                "立即重新啟動以更新",
 	"Restart Now to Update (%d in flight)": "立即重新啟動以更新（%d 個進行中）",
 	// the gateway paused from the menu (gatewaypause.go)
@@ -80,8 +80,8 @@ var trayZhTW = map[string]string{
 	"%dm":                                 "%d 分鐘",
 	"as of %s, couldn't be read just now": "截至 %s，暫時無法取得最新額度",
 	"Jan 2 15:04":                         "1月2日 15:04",
-	"Today in magpie":                     "magpie 今日",
-	"Last 7 days in magpie":               "magpie 近 7 天",
+	"Today in sparrow":                    "sparrow 今日",
+	"Last 7 days in sparrow":              "sparrow 近 7 天",
 	"%d requests":                         "%d 個請求",
 	"%d request":                          "%d 個請求",
 	", %d with no known price":            "，其中 %d 個沒有已知價格",
@@ -95,19 +95,19 @@ var trayZhTW = map[string]string{
 	"Claude's way out to the internet is in %s, outside Anthropic's supported regions": "Claude 的網路出口在 %s，不在 Anthropic 支援的地區內",
 	"Claude's way out to the internet is %s, outside the ways out you allowed":         "Claude 的網路出口在 %s，不在你允許的出口內",
 
-	// a ticked card magpie reads no usage of (trayWithheld, plugins#1761)
-	"magpie doesn't read its usage: reading it can get the account suspended": "magpie 不讀取它的額度：讀取可能導致帳號被停權",
-	"magpie reads its usage only when you refresh it":                         "magpie 只在你重新整理時讀取它的額度",
+	// a ticked card sparrow reads no usage of (trayWithheld, plugins#1761)
+	"sparrow doesn't read its usage: reading it can get the account suspended": "sparrow 不讀取它的額度：讀取可能導致帳號被停權",
+	"sparrow reads its usage only when you refresh it":                         "sparrow 只在你重新整理時讀取它的額度",
 }
 
 // trayJa is the tray menu in Japanese.
 var trayJa = map[string]string{
-	"Restart magpie":                       "magpie を再起動",
-	"Open magpie":                          "magpie を開く",
+	"Restart sparrow":                      "sparrow を再起動",
+	"Open sparrow":                         "sparrow を開く",
 	"Version %s":                           "バージョン %s",
 	"Restart to Update":                    "再起動してアップデート",
 	"Restart to Update to %s":              "再起動して %s にアップデート",
-	"Quit magpie":                          "magpie を終了",
+	"Quit sparrow":                         "sparrow を終了",
 	"Restart Now to Update":                "今すぐ再起動してアップデート",
 	"Restart Now to Update (%d in flight)": "今すぐ再起動してアップデート（%d 件処理中）",
 	// the gateway paused from the menu (gatewaypause.go)
@@ -125,8 +125,8 @@ var trayJa = map[string]string{
 	"%dm":                                 "%d分",
 	"as of %s, couldn't be read just now": "%s 時点、現在は読み取れません",
 	"Jan 2 15:04":                         "1月2日 15:04",
-	"Today in magpie":                     "magpie の今日",
-	"Last 7 days in magpie":               "magpie の過去 7 日間",
+	"Today in sparrow":                    "sparrow の今日",
+	"Last 7 days in sparrow":              "sparrow の過去 7 日間",
 	"%d requests":                         "%d 件のリクエスト",
 	"%d request":                          "%d 件のリクエスト",
 	", %d with no known price":            "、うち %d 件は価格不明",
@@ -140,19 +140,19 @@ var trayJa = map[string]string{
 	"Claude's way out to the internet is in %s, outside Anthropic's supported regions": "Claude のネットワーク出口が %s にあり、Anthropic のサポート対象地域外です",
 	"Claude's way out to the internet is %s, outside the ways out you allowed":         "Claude のネットワーク出口が %s にあり、許可した出口に含まれていません",
 
-	// a ticked card magpie reads no usage of (trayWithheld, plugins#1761)
-	"magpie doesn't read its usage: reading it can get the account suspended": "magpie はこの利用枠を読み取りません：読み取るとアカウントが停止されるおそれがあります",
-	"magpie reads its usage only when you refresh it":                         "magpie はこの利用枠を更新したときだけ読み取ります",
+	// a ticked card sparrow reads no usage of (trayWithheld, plugins#1761)
+	"sparrow doesn't read its usage: reading it can get the account suspended": "sparrow はこの利用枠を読み取りません：読み取るとアカウントが停止されるおそれがあります",
+	"sparrow reads its usage only when you refresh it":                         "sparrow はこの利用枠を更新したときだけ読み取ります",
 }
 
 // trayDe is the tray menu in German.
 var trayDe = map[string]string{
-	"Restart magpie":                       "magpie neu starten",
-	"Open magpie":                          "magpie öffnen",
+	"Restart sparrow":                      "sparrow neu starten",
+	"Open sparrow":                         "sparrow öffnen",
 	"Version %s":                           "Version %s",
 	"Restart to Update":                    "Zum Aktualisieren neu starten",
 	"Restart to Update to %s":              "Zum Aktualisieren auf %s neu starten",
-	"Quit magpie":                          "magpie beenden",
+	"Quit sparrow":                         "sparrow beenden",
 	"Restart Now to Update":                "Jetzt neu starten und aktualisieren",
 	"Restart Now to Update (%d in flight)": "Jetzt neu starten und aktualisieren (%d laufend)",
 	// the gateway paused from the menu (gatewaypause.go)
@@ -170,8 +170,8 @@ var trayDe = map[string]string{
 	"%dm":                                 "%d min",
 	"as of %s, couldn't be read just now": "Stand %s, konnte gerade nicht gelesen werden",
 	"Jan 2 15:04":                         "2.1. 15:04",
-	"Today in magpie":                     "Heute in magpie",
-	"Last 7 days in magpie":               "Letzte 7 Tage in magpie",
+	"Today in sparrow":                    "Heute in sparrow",
+	"Last 7 days in sparrow":              "Letzte 7 Tage in sparrow",
 	"%d requests":                         "%d Anfragen",
 	"%d request":                          "%d Anfrage",
 	", %d with no known price":            ", %d ohne bekannten Preis",
@@ -185,19 +185,19 @@ var trayDe = map[string]string{
 	"Claude's way out to the internet is in %s, outside Anthropic's supported regions": "Claudes Weg ins Internet führt über %s, außerhalb der von Anthropic unterstützten Regionen",
 	"Claude's way out to the internet is %s, outside the ways out you allowed":         "Claudes Weg ins Internet führt über %s, keinen der von dir erlaubten Ausgänge",
 
-	// a ticked card magpie reads no usage of (trayWithheld, plugins#1761)
-	"magpie doesn't read its usage: reading it can get the account suspended": "magpie liest dieses Kontingent nicht: Das Lesen kann das Konto sperren lassen",
-	"magpie reads its usage only when you refresh it":                         "magpie liest dieses Kontingent nur, wenn du es aktualisierst",
+	// a ticked card sparrow reads no usage of (trayWithheld, plugins#1761)
+	"sparrow doesn't read its usage: reading it can get the account suspended": "sparrow liest dieses Kontingent nicht: Das Lesen kann das Konto sperren lassen",
+	"sparrow reads its usage only when you refresh it":                         "sparrow liest dieses Kontingent nur, wenn du es aktualisierst",
 }
 
 // trayKo is the tray menu in Korean.
 var trayKo = map[string]string{
-	"Restart magpie":                       "magpie 재시작",
-	"Open magpie":                          "magpie 열기",
+	"Restart sparrow":                      "sparrow 재시작",
+	"Open sparrow":                         "sparrow 열기",
 	"Version %s":                           "버전 %s",
 	"Restart to Update":                    "재시작하여 업데이트",
 	"Restart to Update to %s":              "재시작하여 %s 버전으로 업데이트",
-	"Quit magpie":                          "magpie 종료",
+	"Quit sparrow":                         "sparrow 종료",
 	"Restart Now to Update":                "지금 재시작하여 업데이트",
 	"Restart Now to Update (%d in flight)": "지금 재시작하여 업데이트 (%d개 진행 중)",
 	// the gateway paused from the menu (gatewaypause.go)
@@ -215,8 +215,8 @@ var trayKo = map[string]string{
 	"%dm":                                 "%d분",
 	"as of %s, couldn't be read just now": "%s 기준, 방금은 읽지 못했어요",
 	"Jan 2 15:04":                         "1월 2일 15:04",
-	"Today in magpie":                     "오늘 magpie 사용량",
-	"Last 7 days in magpie":               "최근 7일 magpie 사용량",
+	"Today in sparrow":                    "오늘 sparrow 사용량",
+	"Last 7 days in sparrow":              "최근 7일 sparrow 사용량",
 	"%d requests":                         "request %d개",
 	"%d request":                          "request %d개",
 	", %d with no known price":            ", 그중 %d개는 단가를 알 수 없음",
@@ -230,9 +230,9 @@ var trayKo = map[string]string{
 	"Claude's way out to the internet is in %s, outside Anthropic's supported regions": "Claude의 인터넷 출구가 %s에 있어 Anthropic 지원 지역 밖이에요",
 	"Claude's way out to the internet is %s, outside the ways out you allowed":         "Claude의 인터넷 출구가 허용한 출구 밖이에요: %s",
 
-	// a ticked card magpie reads no usage of (trayWithheld, plugins#1761)
-	"magpie doesn't read its usage: reading it can get the account suspended": "magpie는 이 사용량을 읽지 않아요: 읽으면 계정이 정지될 수 있어요",
-	"magpie reads its usage only when you refresh it":                         "magpie는 새로 고침할 때만 이 사용량을 읽어요",
+	// a ticked card sparrow reads no usage of (trayWithheld, plugins#1761)
+	"sparrow doesn't read its usage: reading it can get the account suspended": "sparrow는 이 사용량을 읽지 않아요: 읽으면 계정이 정지될 수 있어요",
+	"sparrow reads its usage only when you refresh it":                         "sparrow는 새로 고침할 때만 이 사용량을 읽어요",
 }
 
 // trayWords are the tray menu's and the tray icon's tooltip's
@@ -301,13 +301,13 @@ type trayLabels struct{ open, light, pause, version, restart, quit string }
 // waiting for a restart, if there is one; paused, the gateway is.
 func trayMenuLabels(lang, version, update string, paused bool) trayLabels {
 	l := trayLabels{
-		open:    trayText(lang, "Open magpie"),
+		open:    trayText(lang, "Open sparrow"),
 		light:   trayText(lang, "Lightweight mode"),
 		pause:   trayText(lang, "Pause Gateway"),
 		version: trayText(lang, "Version %s", version),
-		// no update waiting: magpie restarts as it is (restart.go)
-		restart: trayText(lang, "Restart magpie"),
-		quit:    trayText(lang, "Quit magpie"),
+		// no update waiting: sparrow restarts as it is (restart.go)
+		restart: trayText(lang, "Restart sparrow"),
+		quit:    trayText(lang, "Quit sparrow"),
 	}
 	if update != "" {
 		l.restart = trayText(lang, "Restart to Update to %s", update)

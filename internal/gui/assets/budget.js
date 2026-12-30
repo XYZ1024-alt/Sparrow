@@ -54,10 +54,10 @@ function budgetText(b) {
   return b.held ? t(back, { ...f, in: b.reset ? untilText(new Date(b.reset)) : "…" }) : t(left, f);
 }
 const budgetNote = (b) => b?.tokens
-  ? t(b.cacheReads ? "Counted from magpie's usage: every call to this provider, from any agent or key, its uncached input, output, cache writes and cache reads" : "Counted from magpie's usage: every call to this provider, from any agent or key, its uncached input, output and cache writes")
+  ? t(b.cacheReads ? "Counted from sparrow's usage: every call to this provider, from any agent or key, its uncached input, output, cache writes and cache reads" : "Counted from sparrow's usage: every call to this provider, from any agent or key, its uncached input, output and cache writes")
   : t("A local estimate: what this computer sent the provider, at the Usage page's prices. The vendor's bill may differ");
 function budgetTip(b) {
-  const lines = [b.unknown ? t("magpie's usage can't be read right now, so the provider is held rather than spend past its budget") : b.held ? t(b.tokens ? "Used up: magpie passes this provider over, to a group's other providers and the fallbacks, until the budget renews" : "Spent: magpie passes this provider over, to a group's other providers and the fallbacks, until the budget renews") : ""];
+  const lines = [b.unknown ? t("sparrow's usage can't be read right now, so the provider is held rather than spend past its budget") : b.held ? t(b.tokens ? "Used up: sparrow passes this provider over, to a group's other providers and the fallbacks, until the budget renews" : "Spent: sparrow passes this provider over, to a group's other providers and the fallbacks, until the budget renews") : ""];
   if (b.unreadFile) lines.push(logUnreadTip(b.unreadFile));
   if (b.reset && !b.unknown) lines.push(resetTip(new Date(b.reset)));
   return lines.filter(Boolean).concat(budgetNote(b)).join("\n");
@@ -137,7 +137,7 @@ window.budgetFill = function (p, box) {
   if (free.length || freeTokens.length) {
     const add = el("button", "rt-cond budget-add", t(bs.length ? "Add" : "No budget"));
     add.type = "button";
-    add.title = bs.length ? "" : t("No budget: magpie sends this provider requests whatever they cost. Click to set how much it may spend, or how many tokens it may use, a day, a week or a month, every key and model of it together");
+    add.title = bs.length ? "" : t("No budget: sparrow sends this provider requests whatever they cost. Click to set how much it may spend, or how many tokens it may use, a day, a week or a month, every key and model of it together");
     add.setAttribute("aria-haspopup", "menu");
     add.setAttribute("aria-expanded", "false");
     const NAMES = { day: ["Per day…", "Counts again each day"], week: ["Per week…", "Counts again each Monday"], month: ["Per month…", "Counts again each month"] };

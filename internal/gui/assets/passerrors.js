@@ -9,7 +9,7 @@
 // back to a Chat server magpie doesn't know to want it. app.js imports this
 // when the editor draws the rows, so it weighs nothing on the core.
 window.passErrorsRows = function rows(at, d, p) {
-  const ERR = [["", "magpie handles"], ["pass", "Pass through"]];
+  const ERR = [["", "sparrow handles"], ["pass", "Pass through"]];
   const now = () => ERR[d.passErrors ? 1 : 0];
   const b = el("button", "sess-pick pass-errors");
   b.type = "button";

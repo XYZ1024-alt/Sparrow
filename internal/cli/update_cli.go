@@ -49,7 +49,7 @@ func updateAutoCmd(args []string) error {
 		default:
 			m, ok := updateEveries[a]
 			if !ok {
-				return fmt.Errorf("magpie update auto takes on, off, download, notify or how often (30m, 1h, 6h or 24h), not %q", a)
+				return fmt.Errorf("sparrow update auto takes on, off, download, notify or how often (30m, 1h, 6h or 24h), not %q", a)
 			}
 			s.UpdateEvery = m
 		}
@@ -66,17 +66,17 @@ func updateAutoCmd(args []string) error {
 		}
 	}
 	if s.NoAutoUpdate {
-		fmt.Println("automatic updates are off", muted.Render("· magpie update or Settings' Check looks for one (every "+every+" when on)"))
+		fmt.Println("automatic updates are off", muted.Render("· sparrow update or Settings' Check looks for one (every "+every+" when on)"))
 		if s.NoAutoDownload {
-			fmt.Println(muted.Render("  a newer version found is only said to be out; Download update or magpie update downloads it"))
+			fmt.Println(muted.Render("  a newer version found is only said to be out; Download update or sparrow update downloads it"))
 		}
 		return nil
 	}
 	if s.NoAutoDownload {
-		fmt.Println("automatic updates are on", muted.Render("· magpie looks for a newer version every "+every+" and says it is out; Download update or magpie update downloads it (magpie update auto download: at once)"))
+		fmt.Println("automatic updates are on", muted.Render("· sparrow looks for a newer version every "+every+" and says it is out; Download update or sparrow update downloads it (sparrow update auto download: at once)"))
 		return nil
 	}
-	fmt.Println("automatic updates are on", muted.Render("· magpie looks for a newer version every "+every+" and downloads it (magpie update auto notify: only says it is out)"))
+	fmt.Println("automatic updates are on", muted.Render("· sparrow looks for a newer version every "+every+" and downloads it (sparrow update auto notify: only says it is out)"))
 	return nil
 }
 
@@ -86,7 +86,7 @@ func updateAutoCmd(args []string) error {
 func updateMirrorCmd(args []string) error {
 	s := settings.Load()
 	if len(args) > 1 {
-		return fmt.Errorf("magpie update mirror takes one prefix, or off")
+		return fmt.Errorf("sparrow update mirror takes one prefix, or off")
 	}
 	if len(args) == 1 {
 		switch m := strings.TrimSpace(args[0]); m {
@@ -105,21 +105,21 @@ func updateMirrorCmd(args []string) error {
 	// Settings' update source decides where the mirror is used at all
 	switch s.UpdateSource {
 	case settings.UpdateSourceSite:
-		fmt.Println("updates are read and downloaded from usemagpie.ai alone (update source: usemagpie.ai only), so no mirror is used")
+		fmt.Println("updates are read and downloaded from the update feed alone (update source: update feed only), so no mirror is used")
 		return nil
 	case settings.UpdateSourceGitHub:
 		if s.UpdateMirror == "" {
-			fmt.Println("updates are read and downloaded from GitHub alone (update source: GitHub only)", muted.Render("· magpie update mirror <prefix> has them come through a mirror; each file is checked against the release's signed checksums"))
+			fmt.Println("updates are read and downloaded from GitHub alone (update source: GitHub only)", muted.Render("· sparrow update mirror <prefix> has them come through a mirror; each file is checked against the release's signed checksums"))
 			return nil
 		}
-		fmt.Println("updates are read and downloaded from GitHub alone (update source: GitHub only), through", bold.Render(s.UpdateMirror), muted.Render("· each file is checked against the release's signed checksums · magpie update mirror off goes direct"))
+		fmt.Println("updates are read and downloaded from GitHub alone (update source: GitHub only), through", bold.Render(s.UpdateMirror), muted.Render("· each file is checked against the release's signed checksums · sparrow update mirror off goes direct"))
 		return nil
 	}
 	if s.UpdateMirror == "" {
-		fmt.Println("updates are downloaded from usemagpie.ai, and from GitHub when that fails", muted.Render("· magpie update mirror <prefix> has GitHub's come through a mirror; the checksum is still usemagpie.ai's"))
+		fmt.Println("updates are downloaded from the update feed, and from GitHub when that fails", muted.Render("· sparrow update mirror <prefix> has GitHub's come through a mirror; the checksum is still the feed's"))
 		return nil
 	}
-	fmt.Println("updates are downloaded from usemagpie.ai, and through", bold.Render(s.UpdateMirror), "when that fails", muted.Render("· each is checked against usemagpie.ai's checksum · magpie update mirror off goes back to GitHub"))
+	fmt.Println("updates are downloaded from the update feed, and through", bold.Render(s.UpdateMirror), "when that fails", muted.Render("· each is checked against the feed's checksum · sparrow update mirror off goes back to GitHub"))
 	return nil
 }
 
@@ -131,7 +131,7 @@ func updateMirrorCmd(args []string) error {
 func updateChannelCmd(args []string) error {
 	s := settings.Load()
 	if len(args) > 1 {
-		return fmt.Errorf("magpie update channel takes stable, daily or every")
+		return fmt.Errorf("sparrow update channel takes stable, daily or every")
 	}
 	if len(args) == 1 {
 		switch strings.ToLower(strings.TrimSpace(args[0])) {
@@ -142,7 +142,7 @@ func updateChannelCmd(args []string) error {
 		case "every", "all":
 			s.UpdateChannel = ""
 		default:
-			return fmt.Errorf("magpie update channel takes stable, daily or every, not %q", args[0])
+			return fmt.Errorf("sparrow update channel takes stable, daily or every, not %q", args[0])
 		}
 		if err := settings.Save(s); err != nil {
 			return err
@@ -150,13 +150,13 @@ func updateChannelCmd(args []string) error {
 	}
 	switch s.UpdateChannel {
 	case settings.UpdateStable:
-		fmt.Println("update channel: stable", muted.Render("· a version a week, the newest out three days as the week began, and an urgent one at once · magpie update channel daily: one a day · every: each one as it comes out"))
+		fmt.Println("update channel: stable", muted.Render("· a version a week, the newest out three days as the week began, and an urgent one at once · sparrow update channel daily: one a day · every: each one as it comes out"))
 		return nil
 	case settings.UpdateDaily:
-		fmt.Println("update channel: daily", muted.Render("· a version a day, the newest that passed its tests, and an urgent one at once · magpie update channel stable: one a week · every: each one as it comes out"))
+		fmt.Println("update channel: daily", muted.Render("· a version a day, the newest that passed its tests, and an urgent one at once · sparrow update channel stable: one a week · every: each one as it comes out"))
 		return nil
 	}
-	fmt.Println("update channel: every version", muted.Render("· each one as it comes out · magpie update channel daily: one a day · stable: one a week; an urgent one at once on both"))
+	fmt.Println("update channel: every version", muted.Render("· each one as it comes out · sparrow update channel daily: one a day · stable: one a week; an urgent one at once on both"))
 	return nil
 }
 
@@ -216,7 +216,7 @@ func updateCmd(args []string) error {
 	// or the gateway's own record says
 	args, addr, err := addrFlag(args)
 	if err != nil {
-		return fmt.Errorf("magpie update: %w", err)
+		return fmt.Errorf("sparrow update: %w", err)
 	}
 	base := updateBase(addr)
 	if len(args) > 1 && args[1] == "auto" {
@@ -229,7 +229,7 @@ func updateCmd(args []string) error {
 		return updateChannelCmd(args[2:])
 	}
 	if len(args) > 2 || len(args) == 2 && args[1] != "check" {
-		return fmt.Errorf("usage: magpie update [check] [--proxy <url>] [--mirror <prefix>] [--addr host:port] [--force]")
+		return fmt.Errorf("usage: sparrow update [check] [--proxy <url>] [--mirror <prefix>] [--addr host:port] [--force]")
 	}
 	// the check is bounded; the download after it is not: a slow one
 	// still moving goes on, and one that stops sending is ended by
@@ -246,23 +246,23 @@ func updateCmd(args []string) error {
 			if ch := update.Channel(); ch != "" && update.Newer(version, rel.Version) {
 				// newer than the channel's: nothing is installed until the
 				// channel passes it (realfxw on X), which "up to date" hid
-				fmt.Println("magpie", version, "is newer than the "+ch+" channel's "+rel.Version+muted.Render("; it updates once "+ch+" passes it, or now with `magpie update channel every`"))
+				fmt.Println("sparrow", version, "is newer than the "+ch+" channel's "+rel.Version+muted.Render("; it updates once "+ch+" passes it, or now with `sparrow update channel every`"))
 			} else if ch != "" {
-				fmt.Println(green.Render("✓"), "magpie", version, muted.Render("is up to date on the "+ch+" channel ("+ch+" is "+rel.Version+")"))
+				fmt.Println(green.Render("✓"), "sparrow", version, muted.Render("is up to date on the "+ch+" channel ("+ch+" is "+rel.Version+")"))
 			} else {
-				fmt.Println(green.Render("✓"), "magpie", version, muted.Render("is the latest"))
+				fmt.Println(green.Render("✓"), "sparrow", version, muted.Render("is the latest"))
 			}
 		} else {
-			fmt.Println("magpie", version, muted.Render("was built from source; the latest release is "+rel.Version))
+			fmt.Println("sparrow", version, muted.Render("was built from source; the latest release is "+rel.Version))
 		}
 		return nil
 	}
-	fmt.Println("magpie", bold.Render(rel.Version), "is out", muted.Render("(you have "+version+") · "+rel.URL))
+	fmt.Println("sparrow", bold.Render(rel.Version), "is out", muted.Render("(you have "+version+") · "+rel.URL))
 	if len(args) > 1 && args[1] == "check" {
 		return nil
 	}
 	if !update.Released(version) {
-		return fmt.Errorf("this magpie was built from source; update it the way you built it, or get the release from %s", update.Site)
+		return fmt.Errorf("this sparrow was built from source; update it the way you built it, or get the release from %s", update.Site)
 	}
 	// a package manager's copy (Homebrew's, pacman's magpie-bin from the
 	// AUR, a .deb's, an app or a binary in Nix's store): replaced under
@@ -275,7 +275,7 @@ func updateCmd(args []string) error {
 	}
 	if app := update.Bundle(); app != "" {
 		if update.Stuck(app) != "" {
-			return fmt.Errorf("%s can't be replaced where it is; move magpie to Applications, or download the new version from %s", tilde(app), update.Site)
+			return fmt.Errorf("%s can't be replaced where it is; move sparrow to Applications, or download the new version from %s", tilde(app), update.Site)
 		}
 		fmt.Println(muted.Render("  downloading " + update.AppAsset() + via(ctx) + " …"))
 		pctx, ended := withDownloadProgress(ctx)
@@ -297,8 +297,8 @@ func updateCmd(args []string) error {
 			// The copy won't follow the app; the fix is the link install.sh
 			// makes. `magpie update` run from the copy can't do it (it
 			// replaces the copy with another copy), so name the real step.
-			bin := filepath.Join(app, "Contents", "MacOS", "magpie")
-			fmt.Println(muted.Render("  the `magpie` command at " + tilde(stale) + " is a copy behind this app; re-run the installer, or link it: ln -sf " + tilde(bin) + " " + tilde(stale)))
+			bin := filepath.Join(app, "Contents", "MacOS", "sparrow")
+			fmt.Println(muted.Render("  the `sparrow` command at " + tilde(stale) + " is a copy behind this app; re-run the installer, or link it: ln -sf " + tilde(bin) + " " + tilde(stale)))
 		}
 		return nil
 	}
@@ -315,7 +315,7 @@ func updateCmd(args []string) error {
 			fmt.Println(green.Render("✓"), "the update webhook at", h.Host(), "took", rel.Version+"; it updates this container from", update.Image(rel.Version))
 			return nil
 		}
-		return fmt.Errorf("this magpie runs in a container and can't replace itself; pull the image of %s (docker pull %s) and recreate the container from it", rel.Version, update.Image(rel.Version))
+		return fmt.Errorf("this sparrow runs in a container and can't replace itself; pull the image of %s (docker pull %s) and recreate the container from it", rel.Version, update.Image(rel.Version))
 	}
 	fmt.Println(muted.Render("  downloading " + update.BinaryAsset() + via(ctx) + " …"))
 	pctx, ended := withDownloadProgress(ctx)
@@ -346,29 +346,29 @@ func restartAsk(base, version string, force bool) string {
 	c := gateway.SelfClient(10 * time.Second)
 	res, err := c.Post(base+gateway.RestartPath, "application/json", strings.NewReader(`{"version":`+strconv.Quote(version)+`,"force":`+strconv.FormatBool(force)+`}`))
 	if err != nil {
-		return "magpie isn't running; it starts as " + version + " next time"
+		return "sparrow isn't running; it starts as " + version + " next time"
 	}
 	defer res.Body.Close()
 	var r gateway.RestartReply
 	if res.StatusCode == http.StatusNotFound || res.StatusCode == http.StatusMethodNotAllowed {
-		return "the magpie running is too old to restart by itself: quit and reopen magpie to use it"
+		return "the sparrow running is too old to restart by itself: quit and reopen sparrow to use it"
 	}
 	if err := json.NewDecoder(io.LimitReader(res.Body, 1<<16)).Decode(&r); err != nil || res.StatusCode != http.StatusOK {
-		return fmt.Sprintf("the magpie running didn't restart (%s): quit and reopen magpie to use it", res.Status)
+		return fmt.Sprintf("the sparrow running didn't restart (%s): quit and reopen sparrow to use it", res.Status)
 	}
 	carried := ""
 	if r.Handover {
 		carried = ", handing its gateway over: nothing in flight is cut"
 	}
 	if force && !r.Forced && (r.State == "restarting" || r.State == "waiting") {
-		carried += "; this magpie is too old to know --force, so it restarts as it would have"
+		carried += "; this sparrow is too old to know --force, so it restarts as it would have"
 	}
 	switch r.State {
 	case "restarting":
 		if r.Forced {
-			return "magpie " + r.Version + " restarts into " + version + " now, whatever it has in flight (--force)"
+			return "sparrow " + r.Version + " restarts into " + version + " now, whatever it has in flight (--force)"
 		}
-		return "magpie " + r.Version + " restarts into " + version + " now" + carried
+		return "sparrow " + r.Version + " restarts into " + version + " now" + carried
 	case "waiting":
 		n := 0
 		if r.Busy != nil {
@@ -382,18 +382,18 @@ func restartAsk(base, version string, force bool) string {
 				why = "once its window has been left alone for a while"
 			}
 			if r.Drain > 0 {
-				return fmt.Sprintf("magpie %s restarts into %s %s, or in %d min at the latest (magpie update --force restarts now)%s", r.Version, version, why, (r.Drain+59)/60, carried)
+				return fmt.Sprintf("sparrow %s restarts into %s %s, or in %d min at the latest (sparrow update --force restarts now)%s", r.Version, version, why, (r.Drain+59)/60, carried)
 			}
-			return fmt.Sprintf("magpie %s restarts into %s %s%s", r.Version, version, why, carried)
+			return fmt.Sprintf("sparrow %s restarts into %s %s%s", r.Version, version, why, carried)
 		}
 		if r.Drain > 0 {
-			return fmt.Sprintf("magpie %s restarts into %s once the %d request(s) it would cut short are done, or in %d min at the latest, which cuts what is still running (magpie update --force restarts now)%s", r.Version, version, n, (r.Drain+59)/60, carried)
+			return fmt.Sprintf("sparrow %s restarts into %s once the %d request(s) it would cut short are done, or in %d min at the latest, which cuts what is still running (sparrow update --force restarts now)%s", r.Version, version, n, (r.Drain+59)/60, carried)
 		}
-		return fmt.Sprintf("magpie %s restarts into %s once the %d request(s) it would cut short are done%s", r.Version, version, n, carried)
+		return fmt.Sprintf("sparrow %s restarts into %s once the %d request(s) it would cut short are done%s", r.Version, version, n, carried)
 	case "unsupported":
-		return "the magpie serving the gateway (" + r.Version + ", magpie serve) doesn't restart by itself: restart it the way you started it to use " + version
+		return "the sparrow serving the gateway (" + r.Version + ", sparrow serve) doesn't restart by itself: restart it the way you started it to use " + version
 	}
-	return "the magpie serving the gateway (" + r.Version + ") runs from another copy, which wasn't updated: update that one, or restart it"
+	return "the sparrow serving the gateway (" + r.Version + ") runs from another copy, which wasn't updated: update that one, or restart it"
 }
 
 // via says the mirror a download goes through, if any.

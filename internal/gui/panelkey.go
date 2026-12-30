@@ -48,7 +48,7 @@ func panelKeysState() panelKeysJSON {
 	if !st.Can {
 		exe, err := os.Executable()
 		if err != nil || exe == "" {
-			exe = "magpie"
+			exe = "sparrow"
 		}
 		st.Command = shellWord(exe) + " panel"
 	}
@@ -144,6 +144,6 @@ func panelShortcut(s, goos string) (string, error) {
 
 // errNotShortcut is what the page is told of a combination it shouldn't
 // have sent: the page checks each press itself first.
-var errNotShortcut = errors.New("Not a shortcut magpie can use")
+var errNotShortcut = errors.New("Not a shortcut sparrow can use")
 
 var fKeys = []string{"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"}

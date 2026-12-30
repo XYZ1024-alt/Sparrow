@@ -22,14 +22,14 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const heapUsage = `usage: magpie heap [<file>]
-  a Go heap profile of the magpie serving the gateway on this computer (the app, the
-  menu bar, magpie serve or magpie web), for a report of magpie using too much memory.
-  It is written to <file>, else to magpie-heap-<date>-<time>.pb.gz in this folder, and
-  never over a file that is there. magpie then prints the file and the process's memory
+const heapUsage = `usage: sparrow heap [<file>]
+  a Go heap profile of the sparrow serving the gateway on this computer (the app, the
+  menu bar, sparrow serve or sparrow web), for a report of sparrow using too much memory.
+  It is written to <file>, else to sparrow-heap-<date>-<time>.pb.gz in this folder, and
+  never over a file that is there. sparrow then prints the file and the process's memory
   as Go counts it (its heap, what it took from the system, its goroutines): send both.
   The profile holds where memory was allocated (function names, source lines, sizes) and
-  the path of the magpie program, not keys or messages; go tool pprof <file> reads it.
+  the path of the sparrow program, not keys or messages; go tool pprof <file> reads it.
   It asks the gateway at the port in Settings' Gateway address (or SPARROW_ADDR) over loopback.`
 
 // heapWait bounds the ask: the profile runs a collection first, which on a
@@ -42,17 +42,17 @@ func heapCmd(args []string) error {
 	for _, a := range args {
 		switch {
 		case strings.HasPrefix(a, "-") && a != "-":
-			return fmt.Errorf("unknown flag %s: nothing was written (magpie heap [<file>])", a)
+			return fmt.Errorf("unknown flag %s: nothing was written (sparrow heap [<file>])", a)
 		case a == "-" || strings.TrimSpace(a) == "":
-			return fmt.Errorf("%q is not a file name: nothing was written (magpie heap [<file>])", a)
+			return fmt.Errorf("%q is not a file name: nothing was written (sparrow heap [<file>])", a)
 		case file != "":
-			return errors.New("magpie heap takes one file: nothing was written (magpie heap [<file>])")
+			return errors.New("sparrow heap takes one file: nothing was written (sparrow heap [<file>])")
 		default:
 			file = a
 		}
 	}
 	if file == "" {
-		file = "magpie-heap-" + time.Now().Format("20060102-150405") + ".pb.gz"
+		file = "sparrow-heap-" + time.Now().Format("20060102-150405") + ".pb.gz"
 	}
 	prof, stats, err := fetchHeap(gateway.ClientURL())
 	if err != nil {
@@ -60,7 +60,7 @@ func heapCmd(args []string) error {
 	}
 	if err := appdir.WriteNew(file, prof); err != nil {
 		if errors.Is(err, os.ErrExist) {
-			return fmt.Errorf("%s is there already: name another file (magpie heap <file>)", file)
+			return fmt.Errorf("%s is there already: name another file (sparrow heap <file>)", file)
 		}
 		return err
 	}
@@ -80,7 +80,7 @@ func fetchHeap(base string) ([]byte, gateway.HeapStats, error) {
 	c := gateway.SelfClient(heapWait)
 	res, err := c.Get(base + gateway.HeapPath)
 	if err != nil {
-		return nil, st, fmt.Errorf("no magpie answers at %s, so there is nothing to profile: is magpie running? (%v)", base, err)
+		return nil, st, fmt.Errorf("no sparrow answers at %s, so there is nothing to profile: is sparrow running? (%v)", base, err)
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(res.Body)
@@ -88,7 +88,7 @@ func fetchHeap(base string) ([]byte, gateway.HeapStats, error) {
 		return nil, st, fmt.Errorf("the profile from %s was cut off: %w", base, err)
 	}
 	if res.StatusCode == http.StatusNotFound {
-		return nil, st, fmt.Errorf("the magpie at %s is older than this one and has no heap profile: update it, then run magpie heap again", base)
+		return nil, st, fmt.Errorf("the sparrow at %s is older than this one and has no heap profile: update it, then run sparrow heap again", base)
 	}
 	if res.StatusCode != http.StatusOK {
 		var e struct {
@@ -100,13 +100,13 @@ func fetchHeap(base string) ([]byte, gateway.HeapStats, error) {
 		if json.Unmarshal(body, &e) == nil && e.Error.Message != "" {
 			msg = e.Error.Message
 		}
-		return nil, st, fmt.Errorf("the magpie at %s answered %s: %s", base, res.Status, msg)
+		return nil, st, fmt.Errorf("the sparrow at %s answered %s: %s", base, res.Status, msg)
 	}
 	if !bytes.HasPrefix(body, []byte{0x1f, 0x8b}) {
-		return nil, st, fmt.Errorf("what %s answered is not a heap profile (%d bytes): is it magpie?", base, len(body))
+		return nil, st, fmt.Errorf("what %s answered is not a heap profile (%d bytes): is it sparrow?", base, len(body))
 	}
 	if err := json.Unmarshal([]byte(res.Header.Get(gateway.HeapStatsHeader)), &st); err != nil {
-		return nil, st, fmt.Errorf("the magpie at %s sent no memory numbers with its profile: %v", base, err)
+		return nil, st, fmt.Errorf("the sparrow at %s sent no memory numbers with its profile: %v", base, err)
 	}
 	return body, st, nil
 }
@@ -118,7 +118,7 @@ func heapSummary(st gateway.HeapStats) string {
 	if st.Window {
 		who += ", with a window"
 	}
-	fmt.Fprintf(&b, "  process     %d (%s) magpie %s, up %s\n", st.PID, who, st.Version, st.Uptime)
+	fmt.Fprintf(&b, "  process     %d (%s) sparrow %s, up %s\n", st.PID, who, st.Version, st.Uptime)
 	fmt.Fprintf(&b, "  HeapAlloc   %s (live after a collection: %s)\n", bytesSize(st.HeapAlloc), bytesSize(st.LiveHeap))
 	fmt.Fprintf(&b, "  HeapInuse   %s\n", bytesSize(st.HeapInuse))
 	fmt.Fprintf(&b, "  HeapSys     %s (idle %s, of it returned to the system %s)\n", bytesSize(st.HeapSys), bytesSize(st.HeapIdle), bytesSize(st.HeapReleased))
@@ -135,7 +135,7 @@ func heapSummary(st gateway.HeapStats) string {
 			fmt.Fprintf(&b, "    %-18s %s\n", ramPartName(p), bytesSize(uint64(p.Bytes)))
 		}
 		if len(st.RAM.Uses) > 0 {
-			fmt.Fprintf(&b, "  Go heap     %s, by the part of magpie that allocated it:\n", bytesSize(uint64(st.RAM.Heap)))
+			fmt.Fprintf(&b, "  Go heap     %s, by the part of sparrow that allocated it:\n", bytesSize(uint64(st.RAM.Heap)))
 			for _, p := range st.RAM.Uses {
 				fmt.Fprintf(&b, "    %-18s %s\n", ramPartName(p), bytesSize(uint64(p.Bytes)))
 			}
@@ -149,7 +149,7 @@ func ramPartName(p ramuse.Part) string {
 	name := p.Name
 	switch p.Kind {
 	case "app":
-		name = "magpie"
+		name = "sparrow"
 	case "window":
 		name = "window"
 	case "plugins":

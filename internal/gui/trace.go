@@ -646,7 +646,7 @@ func traceRoutes(mux *http.ServeMux) {
 		}
 		p, err := provider.Find(q.Get("provider"))
 		if err != nil || p == nil || !p.IsRemoteMagpie() {
-			http.Error(rw, "no such remote magpie", http.StatusNotFound)
+			http.Error(rw, "no such remote sparrow", http.StatusNotFound)
 			return
 		}
 		var at time.Time
@@ -672,7 +672,7 @@ func traceRoutes(mux *http.ServeMux) {
 		}
 		p, err := provider.Find(q.Get("provider"))
 		if err != nil || p == nil || !p.IsRemoteMagpie() {
-			http.Error(rw, "no such remote magpie", http.StatusNotFound)
+			http.Error(rw, "no such remote sparrow", http.StatusNotFound)
 			return
 		}
 		plan, err := provider.RemotePlan(r.Context(), *p, q.Get("key"), model, q.Get("fresh") == "1")
@@ -766,7 +766,7 @@ func traceRoutes(mux *http.ServeMux) {
 		if err != nil {
 			rw.Header().Set("Content-Type", "application/json")
 			rw.WriteHeader(http.StatusNotFound)
-			_ = json.NewEncoder(rw).Encode(map[string]string{"error": "This report is no longer kept: magpie keeps the last 5."})
+			_ = json.NewEncoder(rw).Encode(map[string]string{"error": "This report is no longer kept: sparrow keeps the last 5."})
 			return
 		}
 		writeJSON(rw, map[string]string{"text": text})

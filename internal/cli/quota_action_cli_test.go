@@ -72,7 +72,7 @@ func TestQuotaActionCmd(t *testing.T) {
 			t.Fatalf("%q ran", args)
 		}
 	}
-	if out, err = cmd("", "--help"); err != nil || !strings.Contains(out, "magpie quota action") {
+	if out, err = cmd("", "--help"); err != nil || !strings.Contains(out, "sparrow quota action") {
 		t.Fatalf("--help: %v\n%s", err, out)
 	}
 	if len(ran) != 0 {

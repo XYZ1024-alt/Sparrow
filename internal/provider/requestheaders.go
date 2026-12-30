@@ -61,7 +61,7 @@ func RequestHeadersOK(names []string) string {
 			return "\"" + n + "\" isn't a header name"
 		}
 		if !RequestHeaderPassable(n) {
-			return n + " is never passed on: it carries a key, or magpie or the connection writes it"
+			return n + " is never passed on: it carries a key, or sparrow or the connection writes it"
 		}
 	}
 	return ""

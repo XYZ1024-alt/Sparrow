@@ -1,6 +1,6 @@
 {
-  "name": "magpie",
-  "short_name": "magpie",
+  "name": "sparrow",
+  "short_name": "sparrow",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

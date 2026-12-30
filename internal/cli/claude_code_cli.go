@@ -17,12 +17,12 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const claudeCodeUsage = "usage: magpie claude-code                  which Claude Code the Claude subscription runs\n" +
-	"       magpie claude-code install [--yes]  download Anthropic's own build of Claude Code for magpie (a server or container without one)\n" +
-	"       magpie claude-code remove           delete the Claude Code magpie downloaded\n" +
-	"       magpie claude-code auto [on|off]    whether magpie downloads Claude Code by itself when there is none (on by default)\n" +
-	"       magpie claude-code runs [N|auto]    the Claude Code processes running for Claude subscriptions, and how many may run at once (auto: what this machine's memory holds)\n" +
-	"       magpie claude-code screen [pid]     what each hidden Claude Code shows on its screen now, to see where a run is stuck"
+const claudeCodeUsage = "usage: sparrow claude-code                  which Claude Code the Claude subscription runs\n" +
+	"       sparrow claude-code install [--yes]  download Anthropic's own build of Claude Code for sparrow (a server or container without one)\n" +
+	"       sparrow claude-code remove           delete the Claude Code sparrow downloaded\n" +
+	"       sparrow claude-code auto [on|off]    whether sparrow downloads Claude Code by itself when there is none (on by default)\n" +
+	"       sparrow claude-code runs [N|auto]    the Claude Code processes running for Claude subscriptions, and how many may run at once (auto: what this machine's memory holds)\n" +
+	"       sparrow claude-code screen [pid]     what each hidden Claude Code shows on its screen now, to see where a run is stuck"
 
 // claudeCodeCmd: magpie claude-code [install [--yes]|remove]. A Claude
 // subscription is answered by Claude Code, and signed in to through it; a
@@ -40,14 +40,14 @@ func claudeCodeCmd(args []string) error {
 			case "--yes", "-y":
 				yes = true
 			default:
-				return fmt.Errorf("magpie claude-code install: unknown %q\n%s", a, claudeCodeUsage)
+				return fmt.Errorf("sparrow claude-code install: unknown %q\n%s", a, claudeCodeUsage)
 			}
 		}
 		return installClaudeCode(yes)
 	case "remove", "rm":
 		path, v := claudeCode.downloaded()
 		if path == "" {
-			fmt.Println(muted.Render("magpie hasn't downloaded Claude Code"))
+			fmt.Println(muted.Render("sparrow hasn't downloaded Claude Code"))
 			return nil
 		}
 		if err := claudecode.Remove(); err != nil {
@@ -65,7 +65,7 @@ func claudeCodeCmd(args []string) error {
 		fmt.Println(claudeCodeUsage)
 		return nil
 	}
-	return fmt.Errorf("magpie claude-code: unknown %q\n%s", args[0], claudeCodeUsage)
+	return fmt.Errorf("sparrow claude-code: unknown %q\n%s", args[0], claudeCodeUsage)
 }
 
 // claudeCodeRuns: magpie claude-code runs [N|auto]. Each Claude
@@ -77,7 +77,7 @@ func claudeCodeRuns(args []string) error {
 	s := settings.Load()
 	switch {
 	case len(args) > 1:
-		return fmt.Errorf("magpie claude-code runs takes one value\n%s", claudeCodeUsage)
+		return fmt.Errorf("sparrow claude-code runs takes one value\n%s", claudeCodeUsage)
 	case len(args) == 1 && (args[0] == "-h" || args[0] == "--help"):
 		fmt.Println(claudeCodeUsage)
 		return nil
@@ -86,7 +86,7 @@ func claudeCodeRuns(args []string) error {
 		if args[0] != "auto" {
 			v, err := strconv.Atoi(args[0])
 			if err != nil || v < 1 {
-				return fmt.Errorf("magpie claude-code runs takes a number from 1, or auto, not %q", args[0])
+				return fmt.Errorf("sparrow claude-code runs takes a number from 1, or auto, not %q", args[0])
 			}
 			n = v
 		}
@@ -96,20 +96,20 @@ func claudeCodeRuns(args []string) error {
 		}
 	}
 	auto, why := gateway.ClaudeMemRuns()
-	autoSaid := "no bound: this machine's memory isn't known to magpie"
+	autoSaid := "no bound: this machine's memory isn't known to sparrow"
 	if auto > 0 {
 		autoSaid = why
 	}
 	switch {
 	case s.ClaudeRunsMost > 0:
 		fmt.Println(green.Render("●"), s.ClaudeRunsMost, "Claude Code processes may run at once", muted.Render("· your setting"))
-		fmt.Println(muted.Render("  auto would be " + autoSaid + " · magpie claude-code runs auto"))
+		fmt.Println(muted.Render("  auto would be " + autoSaid + " · sparrow claude-code runs auto"))
 	case auto > 0:
 		fmt.Println(green.Render("●"), auto, "Claude Code processes may run at once", muted.Render("· "+why))
-		fmt.Println(muted.Render("  magpie claude-code runs N sets how many"))
+		fmt.Println(muted.Render("  sparrow claude-code runs N sets how many"))
 	default:
 		fmt.Println(green.Render("●"), "any number of Claude Code processes may run", muted.Render("· "+autoSaid))
-		fmt.Println(muted.Render("  magpie claude-code runs N sets how many"))
+		fmt.Println(muted.Render("  sparrow claude-code runs N sets how many"))
 	}
 	printClaudeRuns()
 	return nil
@@ -145,9 +145,9 @@ func printClaudeRuns() {
 	}
 	for _, l := range []string{
 		"Each conversation on a Claude account (each subagent too) is answered by Claude Code, which a task",
-		"manager names by its version (2.1.x), with a \"magpie claude-mcp-helper\" beside it for your agent's tools.",
+		"manager names by its version (2.1.x), with a \"sparrow claude-mcp-helper\" beside it for your agent's tools.",
 		fmt.Sprintf("One whose turn is over is kept up to %s for its next (%d at most), so that turn reads the prompt", runSpan(runs.IdleFor), runs.IdleMost),
-		"cache instead of writing it again. magpie ends each by itself; quitting magpie ends them all.",
+		"cache instead of writing it again. sparrow ends each by itself; quitting sparrow ends them all.",
 	} {
 		fmt.Println(muted.Render("  " + l))
 	}
@@ -187,14 +187,14 @@ func claudeCodeScreen(args []string) error {
 	pid := 0
 	switch {
 	case len(args) > 1:
-		return fmt.Errorf("magpie claude-code screen takes one pid\n%s", claudeCodeUsage)
+		return fmt.Errorf("sparrow claude-code screen takes one pid\n%s", claudeCodeUsage)
 	case len(args) == 1 && (args[0] == "-h" || args[0] == "--help"):
 		fmt.Println(claudeCodeUsage)
 		return nil
 	case len(args) == 1:
 		v, err := strconv.Atoi(args[0])
 		if err != nil || v < 1 {
-			return fmt.Errorf("magpie claude-code screen takes a pid from magpie claude-code runs, not %q", args[0])
+			return fmt.Errorf("sparrow claude-code screen takes a pid from sparrow claude-code runs, not %q", args[0])
 		}
 		pid = v
 	}
@@ -221,12 +221,12 @@ func claudeCodeScreen(args []string) error {
 		case r.ScreenWhy != "":
 			fmt.Println(muted.Render("    " + r.ScreenWhy))
 		default:
-			return fmt.Errorf("the magpie at %s is older than this one and doesn't show Claude Code's screen: update it", base)
+			return fmt.Errorf("the sparrow at %s is older than this one and doesn't show Claude Code's screen: update it", base)
 		}
 	}
 	switch {
 	case pid != 0 && shown == 0:
-		return fmt.Errorf("no Claude Code of magpie's has pid %d: magpie claude-code runs lists them", pid)
+		return fmt.Errorf("no Claude Code of sparrow's has pid %d: sparrow claude-code runs lists them", pid)
 	case shown == 0:
 		fmt.Println(muted.Render("no Claude Code running for Claude subscription conversations"))
 	}
@@ -257,7 +257,7 @@ func fetchClaudeRuns(base, query string) (gateway.ClaudeRuns, error) {
 	c := gateway.SelfClient(10 * time.Second)
 	res, err := c.Get(base + gateway.ClaudeRunsPath + query)
 	if err != nil {
-		return out, fmt.Errorf("no magpie answers at %s, so none of its Claude Code is running", base)
+		return out, fmt.Errorf("no sparrow answers at %s, so none of its Claude Code is running", base)
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(res.Body, 4<<20))
@@ -265,12 +265,12 @@ func fetchClaudeRuns(base, query string) (gateway.ClaudeRuns, error) {
 	case err != nil:
 		return out, fmt.Errorf("the list of Claude Code processes from %s was cut off: %v", base, err)
 	case res.StatusCode == http.StatusNotFound:
-		return out, fmt.Errorf("the magpie at %s is older than this one and doesn't list its Claude Code processes: update it", base)
+		return out, fmt.Errorf("the sparrow at %s is older than this one and doesn't list its Claude Code processes: update it", base)
 	case res.StatusCode != http.StatusOK:
-		return out, fmt.Errorf("the magpie at %s answered %s: %s", base, res.Status, strings.TrimSpace(string(body)))
+		return out, fmt.Errorf("the sparrow at %s answered %s: %s", base, res.Status, strings.TrimSpace(string(body)))
 	}
 	if json.Unmarshal(body, &out) != nil || out.Object != "claude-runs" {
-		return out, fmt.Errorf("what %s answered is not a list of Claude Code processes: is it magpie?", base)
+		return out, fmt.Errorf("what %s answered is not a list of Claude Code processes: is it sparrow?", base)
 	}
 	return out, nil
 }
@@ -298,32 +298,32 @@ func claudeCodeStatus() error {
 	switch {
 	case own != "" && path != "" && claudeCode.runs() == path:
 		// the machine's own loads no tap (claudecode.ForRuns)
-		fmt.Println(green.Render("●"), "Claude Code", v, muted.Render(path), muted.Render("· downloaded by magpie, which the Claude subscription runs"))
-		fmt.Println(muted.Render("  this machine's own (" + own + ") loads no tap for magpie (#9445): replies would come whole, and auto mode's review wouldn't come back"))
+		fmt.Println(green.Render("●"), "Claude Code", v, muted.Render(path), muted.Render("· downloaded by sparrow, which the Claude subscription runs"))
+		fmt.Println(muted.Render("  this machine's own (" + own + ") loads no tap for sparrow (#9445): replies would come whole, and auto mode's review wouldn't come back"))
 	case own != "":
 		fmt.Println(green.Render("●"), "Claude Code", muted.Render(own), muted.Render("· this machine's own, which the Claude subscription runs"))
 		if path != "" {
-			fmt.Println(muted.Render("  magpie's download (" + v + ", " + path + ") isn't used while it is here · magpie claude-code remove deletes it"))
+			fmt.Println(muted.Render("  sparrow's download (" + v + ", " + path + ") isn't used while it is here · sparrow claude-code remove deletes it"))
 		}
 	case path != "" && claudecode.DownloadOff():
-		fmt.Println(amber.Render("○"), "no Claude Code of yours here: magpie's download ("+v+") isn't run while downloading it is off")
-		fmt.Println(muted.Render("  install it with `" + claudecode.InstallCommand() + "` · magpie claude-code remove deletes the download"))
+		fmt.Println(amber.Render("○"), "no Claude Code of yours here: sparrow's download ("+v+") isn't run while downloading it is off")
+		fmt.Println(muted.Render("  install it with `" + claudecode.InstallCommand() + "` · sparrow claude-code remove deletes the download"))
 	case path != "":
-		fmt.Println(green.Render("●"), "Claude Code", v, muted.Render(path), muted.Render("· downloaded by magpie"))
+		fmt.Println(green.Render("●"), "Claude Code", v, muted.Render(path), muted.Render("· downloaded by sparrow"))
 		if held := claudecode.HeldBack(v); held != "" {
 			// held back from newer releases (#9445), said so a version
 			// older than Claude Code's newest isn't read as magpie not
 			// keeping it current (wallance on Discord)
-			fmt.Println(muted.Render("  magpie keeps it at " + v + ": newer releases, up to " + held + ", load no tap for magpie (#9445), so replies would come whole · magpie claude-code remove deletes it"))
+			fmt.Println(muted.Render("  sparrow keeps it at " + v + ": newer releases, up to " + held + ", load no tap for sparrow (#9445), so replies would come whole · sparrow claude-code remove deletes it"))
 		} else {
-			fmt.Println(muted.Render("  magpie keeps it at the newest release while it runs (DISABLE_AUTOUPDATER=1 holds it) · magpie claude-code remove deletes it"))
+			fmt.Println(muted.Render("  sparrow keeps it at the newest release while it runs (DISABLE_AUTOUPDATER=1 holds it) · sparrow claude-code remove deletes it"))
 		}
 	case claudecode.DownloadOff():
 		fmt.Println(amber.Render("○"), "no Claude Code here: a Claude subscription can't be signed in to or answered")
-		fmt.Println(muted.Render("  install it with `" + claudecode.InstallCommand() + "` (magpie downloads none: magpie claude-code auto on)"))
+		fmt.Println(muted.Render("  install it with `" + claudecode.InstallCommand() + "` (sparrow downloads none: sparrow claude-code auto on)"))
 	default:
 		fmt.Println(amber.Render("○"), "no Claude Code here: a Claude subscription can't be signed in to or answered")
-		fmt.Println(muted.Render("  install it (https://code.claude.com/docs), or magpie claude-code install downloads Anthropic's own build for magpie"))
+		fmt.Println(muted.Render("  install it (https://code.claude.com/docs), or sparrow claude-code install downloads Anthropic's own build for sparrow"))
 	}
 	return nil
 }
@@ -335,7 +335,7 @@ func claudeCodeStatus() error {
 // claude-code remove` deletes it.
 func claudeCodeAuto(args []string) error {
 	if len(args) > 1 {
-		return fmt.Errorf("magpie claude-code auto: one of on or off\n%s", claudeCodeUsage)
+		return fmt.Errorf("sparrow claude-code auto: one of on or off\n%s", claudeCodeUsage)
 	}
 	if len(args) == 1 {
 		var off bool
@@ -344,7 +344,7 @@ func claudeCodeAuto(args []string) error {
 		case "off":
 			off = true
 		default:
-			return fmt.Errorf("magpie claude-code auto: unknown %q, on or off\n%s", args[0], claudeCodeUsage)
+			return fmt.Errorf("sparrow claude-code auto: unknown %q, on or off\n%s", args[0], claudeCodeUsage)
 		}
 		s, err := settings.LoadChecked()
 		if err != nil {
@@ -356,12 +356,12 @@ func claudeCodeAuto(args []string) error {
 		}
 	}
 	if !claudecode.DownloadOff() {
-		fmt.Println(green.Render("●"), "magpie downloads Claude Code by itself when this computer has none")
+		fmt.Println(green.Render("●"), "sparrow downloads Claude Code by itself when this computer has none")
 		return nil
 	}
-	fmt.Println(amber.Render("○"), "magpie downloads no Claude Code: it runs one you installed,", "`"+claudecode.InstallCommand()+"`")
+	fmt.Println(amber.Render("○"), "sparrow downloads no Claude Code: it runs one you installed,", "`"+claudecode.InstallCommand()+"`")
 	if path, v := claudeCode.downloaded(); path != "" {
-		fmt.Println(muted.Render("  its download (" + v + ", " + path + ") isn't run · magpie claude-code remove deletes it"))
+		fmt.Println(muted.Render("  its download (" + v + ", " + path + ") isn't run · sparrow claude-code remove deletes it"))
 	}
 	return nil
 }
@@ -370,7 +370,7 @@ func claudeCodeAuto(args []string) error {
 // from where and to where, and asking (unless yes).
 func installClaudeCode(yes bool) error {
 	if claudecode.DownloadOff() {
-		return fmt.Errorf("%w; install Claude Code with `%s`, or turn it on with `magpie claude-code auto on`", claudecode.ErrDownloadOff, claudecode.InstallCommand())
+		return fmt.Errorf("%w; install Claude Code with `%s`, or turn it on with `sparrow claude-code auto on`", claudecode.ErrDownloadOff, claudecode.InstallCommand())
 	}
 	ctx, stop := interruptContext()
 	defer stop()
@@ -388,9 +388,9 @@ func installClaudeCode(yes bool) error {
 	fmt.Println(muted.Render("  from  " + r.URL))
 	fmt.Println(muted.Render("  to    " + claudecode.Root()))
 	fmt.Println(muted.Render("  Anthropic's own build, as its installer downloads it; its SHA-256 is checked against Anthropic's manifest"))
-	fmt.Println(muted.Render("  it is Anthropic's software, under Anthropic's terms; magpie runs it for the Claude subscription only"))
+	fmt.Println(muted.Render("  it is Anthropic's software, under Anthropic's terms; sparrow runs it for the Claude subscription only"))
 	if own := claudeCode.own(); own != "" {
-		fmt.Println(amber.Render("!"), "this machine has a Claude Code of its own,", own+": it is the one run while it is there, unless it loads no tap for magpie (#9445)")
+		fmt.Println(amber.Render("!"), "this machine has a Claude Code of its own,", own+": it is the one run while it is there, unless it loads no tap for sparrow (#9445)")
 	}
 	if !yes {
 		fmt.Print("Download it? [y/N] ")
@@ -418,11 +418,11 @@ func installClaudeCode(yes bool) error {
 	if got := filepath.Base(filepath.Dir(path)); got != r.Version {
 		// it doesn't load magpie's tap, so its replies would come whole
 		// (claudecode's preload.go): the release before it is kept
-		fmt.Println(amber.Render("!"), "Claude Code", r.Version, "doesn't load magpie's tap, so its replies would come whole and safeguards wouldn't be set (#9445): kept", got, "in its place")
+		fmt.Println(amber.Render("!"), "Claude Code", r.Version, "doesn't load sparrow's tap, so its replies would come whole and safeguards wouldn't be set (#9445): kept", got, "in its place")
 		r.Version = got
 	}
 	fmt.Println(green.Render("✓"), "Claude Code", r.Version, "downloaded and checked", muted.Render("("+path+")"))
-	fmt.Println(muted.Render("  add a Claude account: magpie accounts add claude"))
+	fmt.Println(muted.Render("  add a Claude account: sparrow accounts add claude"))
 	return nil
 }
 

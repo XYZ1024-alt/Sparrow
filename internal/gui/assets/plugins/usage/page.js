@@ -6,7 +6,7 @@ let usageHidOpen = false; // the hidden agents shown under their line
 // the Codexes here before 0.163 or of no known version, said on the Context
 // tab (context.js) and over an agent's compacting (agentcompact.js): here,
 // as the tray panel has the second without the first's script
-window.codexHeld = (held) => t("{who}: the share needs Codex 0.163 or later; until it's updated magpie writes only async_compaction = true, at 65%", { who: held.map((r) => t({ app: "Codex app", ide: "Codex editor extension", wsl: "Codex in WSL" }[r.kind] || "Codex CLI") + (r.version ? " " + r.version : "")).join(", ") });
+window.codexHeld = (held) => t("{who}: the share needs Codex 0.163 or later; until it's updated sparrow writes only async_compaction = true, at 65%", { who: held.map((r) => t({ app: "Codex app", ide: "Codex editor extension", wsl: "Codex in WSL" }[r.kind] || "Codex CLI") + (r.version ? " " + r.version : "")).join(", ") });
 
 // What was read back from the archive, by "<date>/<id>": the archive's
 // copy, or {busy} while it is read, or {error}.
@@ -63,7 +63,7 @@ function wireHeadersGrid(h, withClient) {
     );
   }
   if (h.more) grid.append(el("p", "call-wire-note", t("{n} more requests upstream, not kept", { n: h.more })));
-  if (plugin) grid.append(el("p", "call-wire-note", t("A plugin sends a request on to its vendor with headers of its own, which magpie doesn't see.")));
+  if (plugin) grid.append(el("p", "call-wire-note", t("A plugin sends a request on to its vendor with headers of its own, which sparrow doesn't see.")));
   return grid;
 }
 
@@ -195,7 +195,7 @@ function usageZone() {
 const usageZoneQ = () => (usageZone() ? "&tz=" + encodeURIComponent(usageZone()) : "");
 // Whether the Overview counts local agents' own session-file calls (not through
 // magpie) beside gateway calls, aligning with the Requests tab (ming_li52905 on X).
-const USAGE_VIAS = [["all", "All"], ["through", "Through magpie"]];
+const USAGE_VIAS = [["all", "All"], ["through", "Through sparrow"]];
 let usageVia = "all";
 try { const v = localStorage.getItem("magpie.usageVia"); if (v === "all" || v === "through") usageVia = v; } catch {}
 const usageViaQ = () => (usageVia === "all" ? "&via=all" : "");
@@ -475,7 +475,7 @@ async function readsNote(host) {
   if (!r || r.asked || r.gateway || !r.found?.length || !host.isConnected) return;
   const box = el("div", "reads-note");
   const names = r.found.map((x) => x.name).join(t(", "));
-  box.append(el("p", "", t("magpie reads no agent's session files until you allow it, so {names} calls aren't counted yet.", { names })));
+  box.append(el("p", "", t("sparrow reads no agent's session files until you allow it, so {names} calls aren't counted yet.", { names })));
   const go = el("button", "text primary", t("Count {names}", { names }));
   go.type = "button";
   go.onclick = async () => {
@@ -514,7 +514,7 @@ async function readsLater() {
   box.hidden = !found.length;
   if (!found.length) { box.replaceChildren(); return; }
   const names = found.map((x) => x.name).join(t(", "));
-  const p = el("p", "", t("magpie doesn't read the session files of {names}, so their calls that didn't go through magpie aren't counted here.", { names }));
+  const p = el("p", "", t("sparrow doesn't read the session files of {names}, so their calls that didn't go through sparrow aren't counted here.", { names }));
   p.id = "ledReadsWhy";
   box.setAttribute("aria-labelledby", p.id);
   const acts = el("div", "reads-later-acts");
@@ -553,7 +553,7 @@ function noCallsIn(p) {
 // end (another program holds the file, #11204): calls may be missing, not
 // that there were none.
 function logUnread(file) {
-  return t("Couldn't read {file}, so calls may be missing here. magpie keeps trying.", { file });
+  return t("Couldn't read {file}, so calls may be missing here. sparrow keeps trying.", { file });
 }
 
 // openRangeMenu is the app's own menu for picking days (#1492): a few
@@ -771,7 +771,7 @@ function costUnread(file) {
   $("#usageCost span").remove();
 }
 // a request magpie sent a provider by itself to test it (SourceProbe)
-const probeWhy = () => t("magpie sent this itself to test the provider (Test, Detect APIs or a model list), not for an agent. It is not counted in any total.");
+const probeWhy = () => t("sparrow sent this itself to test the provider (Test, Detect APIs or a model list), not for an agent. It is not counted in any total.");
 const unpricedCalls = (n) => t(n === 1 ? "{n} call unpriced" : "{n} calls unpriced", { n: ledNum(n) });
 const unpricedCallsWhy = (n) => n ? t(n === 1 ? "{n} call had no known price and is not counted" : "{n} calls had no known price and are not counted", { n }) : t("Estimated at effective model prices. A model's price at one provider is set in that provider's Model settings and counts over its list price");
 // renderCosts redraws whatever on the Usage page shows a cost, once the
@@ -999,7 +999,7 @@ function quotaWarm(q) {
 }
 
 function ownCalls(n) {
-  return t("{n} by magpie itself", { n: fmtN(n) });
+  return t("{n} by sparrow itself", { n: fmtN(n) });
 }
 // quotaReadings: a line's last eight readings, newest first, each what was
 // left and when it was read (#802), a line each, ↻ where the window
@@ -1243,8 +1243,8 @@ function holdsLine(h, prov) {
       t("≈ {cost} at base rates, without long-context premiums: for comparing cycles", { cost: cost(h.baseCost) }),
       t("Neither is an official dollar allowance or a fixed quota; click the figure to switch"),
     ] : []),
-    t("Reckoned from what magpie routed through this account in this window: {tokens} tokens in {calls} calls, {cache} cache reads, over the {used} the vendor says is used", { tokens: fmtN(r.tokens || 0), calls: r.calls || 0, cache: fmtN(r.cacheRead || 0), used: Math.round(h.used) + "%" }),
-    t("Only magpie's calls are counted: if this account is also used elsewhere, this reads low"),
+    t("Reckoned from what sparrow routed through this account in this window: {tokens} tokens in {calls} calls, {cache} cache reads, over the {used} the vendor says is used", { tokens: fmtN(r.tokens || 0), calls: r.calls || 0, cache: fmtN(r.cacheRead || 0), used: Math.round(h.used) + "%" }),
+    t("Only sparrow's calls are counted: if this account is also used elsewhere, this reads low"),
     t("A heavier model fills a window sooner: this holds for the models used so far"),
   ].join("\n");
   return line;
@@ -1255,8 +1255,8 @@ const holdsWhy = {
   low: () => t("Under {n}% of it is used: a rounded share that small is too coarse to scale up", { n: 5 }),
   clock: () => t("Its reset time isn't known, so neither is when it began"),
   span: () => t("How long it runs isn't known, so neither is when it began"),
-  log: () => t("It began before magpie's request log, so some of its calls weren't seen"),
-  none: () => t("magpie hasn't routed a call through this account in it yet"),
+  log: () => t("It began before sparrow's request log, so some of its calls weren't seen"),
+  none: () => t("sparrow hasn't routed a call through this account in it yet"),
   credits: () => t("A call in it may have been paid from credits or extra usage, not from the window"),
 };
 // holdsUnknownLine: a window whose whole the server couldn't reckon
@@ -1264,7 +1264,7 @@ const holdsWhy = {
 // nothing before and a reader couldn't tell a gap from a fault.
 function holdsUnknownLine(why) {
   const line = el("span", "quota-holds-why", t("Whole: not enough data"));
-  line.title = t("The whole window can't be estimated from magpie's calls yet") + "\n" + holdsWhy[why]();
+  line.title = t("The whole window can't be estimated from sparrow's calls yet") + "\n" + holdsWhy[why]();
   return line;
 }
 
@@ -1276,7 +1276,7 @@ function holdsUnknownLine(why) {
 // says them (here and ownline.js), and this file is loaded beside app.js in
 // every window, so they live with it, out of the core's budget.
 function ownWhy() {
-  return t("Requests magpie made by itself, not an agent: a routing group's classifier, a web search, an image description, or the Plugins page's and the Library's listings translated. They count against the key or account like any other request.");
+  return t("Requests sparrow made by itself, not an agent: a routing group's classifier, a web search, an image description, or the Plugins page's and the Library's listings translated. They count against the key or account like any other request.");
 }
 // ownAsk: what one of magpie's own requests was for, and the setting that
 // picks its model or turns it off, null for an agent's. freefcw on X saw a
@@ -1331,7 +1331,7 @@ window.ownAsk = ownAsk;
 window.ownAskLink = ownAskLink;
 window.ownFoot = ownFoot;
 function ownBadge() {
-  const b = el("span", "own-badge", t("magpie's own"));
+  const b = el("span", "own-badge", t("sparrow's own"));
   b.title = ownWhy();
   return b;
 }
@@ -1412,8 +1412,8 @@ function renderUsage() {
     stats.classList.add("empty");
     const none = noCallsIn(period);
     const why = usageVia === "all"
-      ? t("Calls through magpie and agents' own session files are counted here.")
-      : t("Calls through magpie are counted here. Agents' own calls are under Requests › not through magpie.");
+      ? t("Calls through sparrow and agents' own session files are counted here.")
+      : t("Calls through sparrow are counted here. Agents' own calls are under Requests › not through sparrow.");
     stats.append(el("div", "none", u.unread ? logUnread(u.unread) : t(none, { n: periodHours(period) }) + " " + why));
     if (!u.unread) readsNote(stats);
     $("#usageNote").textContent = "";
@@ -2079,7 +2079,7 @@ const withSpendCards = (list) => list && [...list, ...spendCards(list)];
 function spendRow(sub) {
   const g = sub.spend, cost = fmtCost(g, sub.provider), tokens = usageTokens(g);
   const b = el("div", "quota-balance quota-spend");
-  b.title = t("Calls through magpie in this period: the provider tells no balance magpie can read");
+  b.title = t("Calls through sparrow in this period: the provider tells no balance sparrow can read");
   b.append(el("span", "", t(cost ? "Cost" : "Requests")), el("b", "", cost || (!g.calls && usage?.unread ? "—" : fmtN(g.calls))));
   const line = [cost && spendCalls(g), tokens && t("{n} tokens", { n: fmtN(tokens) })].filter(Boolean);
   if (line.length) b.append(el("div", "quota-read", line.join(" · ")));
@@ -2220,7 +2220,7 @@ function drawBound(card, first, part) {
   if (!usage || first.remote) return;
   card.querySelector(".quota-spend")?.remove();
   const row = spendRow({ provider: first.provider, spend: usage.providers?.find((g) => g.id === first.provider) || { calls: 0 } });
-  row.title = t("Calls through magpie in this period");
+  row.title = t("Calls through sparrow in this period");
   card.append(row);
 }
 // remoteUsageHandle: a provider's logo on a remote's card is its handle,
@@ -2568,7 +2568,7 @@ function renderQuotaOff() {
   if (!offCards.length) return;
   const line = hb.querySelector(".us-hidline"), hl = hb.querySelector(".list");
   line.replaceChildren(el("span", "", t("Switched off · {n}", { n: offCards.length })), svg(CHEV, 11, 1.6));
-  line.title = t("Providers you switched off: magpie doesn't check them in by itself. Checking in here leaves them off.");
+  line.title = t("Providers you switched off: sparrow doesn't check them in by itself. Checking in here leaves them off.");
   line.setAttribute("aria-expanded", String(offOpen));
   line.onclick = () => { offOpen = !offOpen; renderQuotaOff(); };
   hl.hidden = !offOpen;
@@ -3350,7 +3350,7 @@ function ledDetail(r) {
     // of magpie's own, what went on masking it (Settings → Privacy & Security)
     const masking = split && r.masking_ms > 0 ? Math.min(r.masking_ms, r.own_ms) : 0;
     if (masking) add("Masking", ledTook(masking));
-    add("In magpie", ledTook((split ? r.own_ms : r.sent_ms) - masking));
+    add("In sparrow", ledTook((split ? r.own_ms : r.sent_ms) - masking));
     // and of it, what a group's classifier kept it waiting, which only its
     // route has (the ledger keeps no field for it): asked for a group's
     // call that spent long enough in magpie to have asked one
@@ -3380,7 +3380,7 @@ function ledDetail(r) {
   // with the archive on, a request it has no copy of says so: from before
   // it was on, or not through the gateway
   if (!r.archive && !r.computer && (providers?.gateway?.archive?.on ?? state.settings?.requestArchive)) add("Request archive", t("Not archived"), "muted");
-  if (r.source === "log") add("Data source", t(r.signed_in ? "Read from the agent's session file. The account is the one magpie had signed agy in to when the call was made; the call went straight to Google, not through magpie." : "Read from the agent's session file. The account is shown only when local metadata identifies it; no service provider is inferred."), "muted");
+  if (r.source === "log") add("Data source", t(r.signed_in ? "Read from the agent's session file. The account is the one sparrow had signed agy in to when the call was made; the call went straight to Google, not through sparrow." : "Read from the agent's session file. The account is shown only when local metadata identifies it; no service provider is inferred."), "muted");
   const detail = el("div", "led-detail");
   const box = el("div", "led-box");
   box.append(dl.childElementCount ? dl : el("span", "faint", t("Nothing more was kept of this request")));
@@ -3445,7 +3445,7 @@ function ledLoadContent(r) {
 const LED_WHY = {
   session: "No session was named with this request, so its session file can't be found",
   // the agents whose files say what was said in each request, as the server names them
-  agent: "magpie reads what was said in a request from the session files of {agents}",
+  agent: "sparrow reads what was said in a request from the session files of {agents}",
   off: "Reading this agent's session files is turned off in Settings › Privacy & Security",
   missing: "This request isn't in the agent's session files: they may be deleted, moved, or not written yet",
   read: "The session file couldn't be read",
@@ -3467,7 +3467,7 @@ function ledContentBox(c) {
     box.append(sec);
   }
   if (c.cut) box.append(el("p", "cx-none", t("There was more than is shown here")));
-  box.append(el("p", "cx-src", t("Read from the agent's session file; magpie keeps no copy")));
+  box.append(el("p", "cx-src", t("Read from the agent's session file; sparrow keeps no copy")));
   return box;
 }
 
@@ -3745,7 +3745,7 @@ function drawLedTools(l) {
   for (const x of list) {
     const tr = el("tr");
     const name = el("td", "nm", x.tool || "—");
-    const server = el("div", "led-spd-prov", x.server || "magpie");
+    const server = el("div", "led-spd-prov", x.server || "sparrow");
     name.append(server);
     name.title = (x.tool || "—") + " · " + server.textContent;
     const fail = el("td", "n" + (x.failed ? " off" : " faint"), ledNum(x.failed || 0));
@@ -3814,7 +3814,7 @@ function drawLedUp(l, entering) {
     const dot = el("i", "dot");
     if (c) dot.style.background = "var(--" + c + ")";
     item.append(dot, el("span", "", t(label)), el("b", "", fmtBytes(n)), el("span", "pc", (100 * share < 1 ? "<1" : Math.round(100 * share)) + "%"));
-    if (key === "rest") item.title = t("Requests whose body magpie didn't read: a Responses WebSocket's turns, and bodies it couldn't take apart");
+    if (key === "rest") item.title = t("Requests whose body sparrow didn't read: a Responses WebSocket's turns, and bodies it couldn't take apart");
     legend.append(item);
     said.push(t(label) + " " + fmtBytes(n));
   }
@@ -5034,8 +5034,8 @@ function renderLedger() {
     }
     via.style.setProperty("--vias", String(n));
     tile(cells[0], "all requests", thru.calls + dir.calls + rep.calls, all, "");
-    tile(cells[1], "through magpie", thru.calls, thru, "through");
-    tile(cells[2], "not through magpie", dir.calls, dir, "direct");
+    tile(cells[1], "through sparrow", thru.calls, thru, "through");
+    tile(cells[2], "not through sparrow", dir.calls, dir, "direct");
     if (n === 4) tile(cells[3], "reported by apps", rep.calls, rep, "reported");
     via.hidden = false;
   } else {
@@ -5159,16 +5159,16 @@ function renderLedger() {
     // that: a row whose name already says it has nothing to add
     if (local && (r.session_account || r.session_provider)) {
       const k = el("span", "src local", t("Local session"));
-      k.title = r.signed_in ? t("Read from the agent's session file. The account is the one magpie had signed agy in to when the call was made; the call went straight to Google, not through magpie.")
+      k.title = r.signed_in ? t("Read from the agent's session file. The account is the one sparrow had signed agy in to when the call was made; the call went straight to Google, not through sparrow.")
         : r.session_provider
-        ? t("Read from the agent's session file, which names the provider it was set up to call. The name shown is that record, not a route magpie saw.")
+        ? t("Read from the agent's session file, which names the provider it was set up to call. The name shown is that record, not a route sparrow saw.")
         : t("Read from the agent's session file. The account is shown only when local metadata identifies it; no service provider is inferred.");
       badges.append(k);
     }
     // a call an app reported itself (#1874): it went straight to its vendor
     if (r.source === "reported") {
       const k = el("span", "src reported", t("Reported"));
-      k.title = t("Reported by the app that made it, through POST /v1/magpie/usage/requests: the call went straight to its vendor, not through magpie.");
+      k.title = t("Reported by the app that made it, through POST /v1/magpie/usage/requests: the call went straight to its vendor, not through sparrow.");
       badges.append(k);
     }
     if (probe) {
@@ -5178,13 +5178,13 @@ function renderLedger() {
     }
     if (mcp) {
       const k = el("span", "src mcp", "MCP");
-      k.title = t("{agent} called the tool {tool} of magpie's MCP server {server}. Its arguments are not kept, and it is not counted in any total: the model requests it made are rows of their own.", { agent: name, tool: r.req || "—", server: r.host || "magpie" });
+      k.title = t("{agent} called the tool {tool} of sparrow's MCP server {server}. Its arguments are not kept, and it is not counted in any total: the model requests it made are rows of their own.", { agent: name, tool: r.req || "—", server: r.host || "magpie" });
       badges.append(k);
     }
     if (search) {
       // a search API's, or a plan's own search service's (r.provider)
       const k = el("span", "src search", t(r.provider ? "Web search" : "Search API"));
-      k.title = t("magpie asked {api} to search the web for {agent}. The query is not kept, and it is not counted in any total.", { api: r.req || "—", agent: name });
+      k.title = t("sparrow asked {api} to search the web for {agent}. The query is not kept, and it is not counted in any total.", { api: r.req || "—", agent: name });
       badges.append(k);
     }
     // a badge too long for the capped cell ends in an ellipsis inside it
@@ -5627,10 +5627,10 @@ const sessFull = new Map(); // a top session's key → the session read whole, o
 function renderUsageScope() {
   const scope = $("#usageScope");
   if (usageVia === "all") {
-    scope.textContent = t("Calls through magpie or not; local rejections excluded from totals.");
+    scope.textContent = t("Calls through sparrow or not; local rejections excluded from totals.");
   } else {
-    const [pre, post] = t("Calls through magpie, and those reported by apps. Agents' own calls are under {link}. Local rejections are excluded from totals.").split("{link}");
-    const go = el("button", "link", t("Requests") + " › " + t("not through magpie"));
+    const [pre, post] = t("Calls through sparrow, and those reported by apps. Agents' own calls are under {link}. Local rejections are excluded from totals.").split("{link}");
+    const go = el("button", "link", t("Requests") + " › " + t("not through sparrow"));
     go.type = "button";
     go.onclick = openNotThrough;
     scope.replaceChildren(pre, go, post || "");
@@ -6686,7 +6686,7 @@ function renderSessTop() {
     // unless gateway conversations are recorded: say so, not "(no prompt)"
     who.append(el("div", "name", s.title || t(s.gateway ? "(prompt not recorded)" : "(no prompt)")));
     const sub = el("div", "sub", [s.cwd ? baseName(s.cwd) : s.gateway ? t("Gateway session") : "", names[s.agent] || s.agent, s.models?.[0], ago(s.last)].filter(Boolean).join(" · "));
-    sub.title = s.cwd || (s.gateway ? t("Seen only through the gateway: the agent kept no session file magpie can read. Turn on Record gateway conversations in Sessions to keep its prompts.") : "");
+    sub.title = s.cwd || (s.gateway ? t("Seen only through the gateway: the agent kept no session file sparrow can read. Turn on Record gateway conversations in Sessions to keep its prompts.") : "");
     who.append(sub);
     r.append(who);
     const fc = fmtCost({ cost: s.cost, unpriced: !s.priced });
@@ -7553,7 +7553,7 @@ function creditDays(daily, named) {
   const sum = list.reduce((a, d) => a + d.used, 0);
   const head = el("div", "cd-head");
   const name = el("span", "", t(unit ? "Spent per day" : "Credits used per day") + (named && pool ? " · " + t(pool) : ""));
-  name.title = t("Counted from magpie's readings of the vendor's meter, since {date}: what is used while magpie isn't reading it is counted on the day it next does", { date: dayName(new Date(since + "T12:00:00")) });
+  name.title = t("Counted from sparrow's readings of the vendor's meter, since {date}: what is used while sparrow isn't reading it is counted on the day it next does", { date: dayName(new Date(since + "T12:00:00")) });
   head.append(name, el("b", "", n > 1 ? t("{n} in {days} days", { n: num(sum), days: n }) : range && range.to !== key(today) ? t("{n} on {date}", { n: num(sum), date: dayName(last) }) : t("{n} today", { n: num(sum) })));
   box.append(head);
   if (n > 1) {
@@ -7564,7 +7564,7 @@ function creditDays(daily, named) {
       const fill = el("i");
       fill.style.height = d.known && peak ? Math.max(d.used ? 6 : 0, 100 * d.used / peak).toFixed(1) + "%" : "0%";
       b.append(fill);
-      b.title = d.known ? t(unit ? "{date}: {n} spent" : "{date}: {n} credits", { date: dayName(d.date), n: num(d.used) }) : t("{date}: not counted — magpie began counting on {since}", { date: dayName(d.date), since: dayName(new Date(since + "T12:00:00")) });
+      b.title = d.known ? t(unit ? "{date}: {n} spent" : "{date}: {n} credits", { date: dayName(d.date), n: num(d.used) }) : t("{date}: not counted — sparrow began counting on {since}", { date: dayName(d.date), since: dayName(new Date(since + "T12:00:00")) });
       bars.append(b);
     }
     box.append(bars);
@@ -7734,7 +7734,7 @@ function quotaGapWhy(gap, misses) {
   for (const [f, to] of over.sort((a, b) => a[0] - b[0])) {
     if (to > end) { seen += to - Math.max(f, end); end = to; }
   }
-  if (gap.to - gap.from - seen >= QUOTA_GAP) out.push(t("magpie made no reading: it wasn't running, the computer slept, or nothing asked for one (Background refresh off)"));
+  if (gap.to - gap.from - seen >= QUOTA_GAP) out.push(t("sparrow made no reading: it wasn't running, the computer slept, or nothing asked for one (Background refresh off)"));
   return out.length > 4 ? [...out.slice(0, 3), out[out.length - 1]] : out;
 }
 // quotaGapBands: shades a quota curve's stretches with no readings on g,

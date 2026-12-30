@@ -51,7 +51,7 @@ func awaitGatewayFree(every time.Duration) {
 		o := gateway.ServedBy()
 		if !o.Running && !gateway.Taken() {
 			if said {
-				fmt.Println(green.Render("●"), "the gateway's port is free: this magpie serves it now")
+				fmt.Println(green.Render("●"), "the gateway's port is free: this sparrow serves it now")
 			}
 			return
 		}
@@ -73,7 +73,7 @@ func awaitGatewayFree(every time.Duration) {
 func standbyLine(o gateway.Served) string {
 	who := "another program has " + gateway.URL()
 	if o.Running {
-		who = "another magpie serves the gateway on " + gateway.URL()
+		who = "another sparrow serves the gateway on " + gateway.URL()
 		var about []string
 		if o.Serves != "" {
 			about = append(about, o.Serves)

@@ -9,7 +9,7 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const keysUsage = "magpie provider keys <id> [add [key… | -]]"
+const keysUsage = "sparrow provider keys <id> [add [key… | -]]"
 
 // keysCmd prints every key a provider holds, one a line and nothing else,
 // or adds keys: given as words, or one a line on stdin (-, or none given).

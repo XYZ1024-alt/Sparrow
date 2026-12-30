@@ -48,7 +48,7 @@ function keptAgentNote(k) {
   const li = el("li", "kept kept-agent");
   li.append(icon(k.icon || "generic"));
   const words = el("span", "kept-words");
-  words.append(el("b", "", k.provider), el("span", "", t("Only switches {agent}'s sign-in, so its models don't go through magpie. To use them here, untick Only switch {agent}'s sign-in under its accounts.", { agent: k.agent })));
+  words.append(el("b", "", k.provider), el("span", "", t("Only switches {agent}'s sign-in, so its models don't go through sparrow. To use them here, untick Only switch {agent}'s sign-in under its accounts.", { agent: k.agent })));
   const act = el("button", "text action", t("Open {name} in Providers", { name: k.provider }));
   act.onclick = (ev) => {
     ev.stopPropagation();

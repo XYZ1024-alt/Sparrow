@@ -25,7 +25,7 @@ window.pmClashLine = function (e, g, nameOfSpec, shownName) {
   }
   d.append(el("span", "dot"), el("span", "", text));
   d.title = g.names.map((name) => g.here
-    ? t("Two plugins sign in to {name}; magpie runs it on one. Use for {name} on the other one's row switches it", { name })
-    : t("Two plugins sign in to {name}; magpie runs it on one. Use for {name} switches it to this one, or remove the one you don't want", { name })).join("\n");
+    ? t("Two plugins sign in to {name}; sparrow runs it on one. Use for {name} on the other one's row switches it", { name })
+    : t("Two plugins sign in to {name}; sparrow runs it on one. Use for {name} switches it to this one, or remove the one you don't want", { name })).join("\n");
   return d;
 };

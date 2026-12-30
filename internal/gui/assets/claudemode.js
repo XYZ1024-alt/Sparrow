@@ -34,7 +34,7 @@ function ccTip(anchor, tui) {
   };
   tip.append(
     mode(tui, t("Interactive mode (TUI)"),
-      t("magpie opens Claude Code as a person does, in a terminal of its own that you don't see, types each request in and reads the reply from its transcript."),
+      t("sparrow opens Claude Code as a person does, in a terminal of its own that you don't see, types each request in and reads the reply from its transcript."),
       t("Your plan counts these requests as Claude Code's own use, at about half of the 5-hour allowance that -p uses for the same work.")),
     mode(!tui, "claude -p",
       t("Claude Code's print mode, the one scripts and the Agent SDK use: a request in, its reply out."),
@@ -62,8 +62,8 @@ function ccNotes(m, models) {
     // the lowest is true of all of them
     const version = newer.map((n) => n.needs).sort((a, b) => a.localeCompare(b, "en", { numeric: true }))[0];
     notes.push(names.length === 1
-      ? t("Replies from {model} arrive all at once: Anthropic serves it only to Claude Code {version} and later, and magpie can't read those versions' replies as they are written.", { model: names[0], version })
-      : t("Replies from {models} arrive all at once: Anthropic serves them only to Claude Code {version} and later, and magpie can't read those versions' replies as they are written.", { models: listNames(names), version }));
+      ? t("Replies from {model} arrive all at once: Anthropic serves it only to Claude Code {version} and later, and sparrow can't read those versions' replies as they are written.", { model: names[0], version })
+      : t("Replies from {models} arrive all at once: Anthropic serves them only to Claude Code {version} and later, and sparrow can't read those versions' replies as they are written.", { models: listNames(names), version }));
   }
   if (m.guard) notes.push(t("Auto mode requests run as claude -p, so your agent gets Anthropic's check.") + (/^(zh|ja)/.test(locale) ? "" : " ") + t("The plan counts a -p request at about twice the interactive mode's."));
   return notes.map((said) => el("div", "hint cc-note", said));

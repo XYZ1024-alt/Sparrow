@@ -21,11 +21,11 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const routeUsage = `usage: magpie route <route id> [--json] [--accounts]
+const routeUsage = `usage: sparrow route <route id> [--json] [--accounts]
   why a request went where it did: the model and effort asked for and sent, every
   account, key or provider it could go to in the order they were to be tried, those left
   out or resting and why, each try, and where the time went.
-  The id is the route_id of magpie usage --csv, of GET /v1/magpie/usage/requests and of
+  The id is the route_id of sparrow usage --csv, of GET /v1/magpie/usage/requests and of
   usage.jsonl. Requests are found as long as Routing's history keeps them.
   --accounts  name each account and key, and give a vendor's error as it came. Without it
               an account is told by its id, and emails, phone numbers, keys, public IP
@@ -36,7 +36,7 @@ const routeUsage = `usage: magpie route <route id> [--json] [--accounts]
 // olderGateway is why the magpie that serves can't answer a command it
 // doesn't know yet: magpie was updated and the one running wasn't started
 // again.
-const olderGateway = "the running gateway is older than this command: restart magpie, or update it if it still says so"
+const olderGateway = "the running gateway is older than this command: restart sparrow, or update it if it still says so"
 
 func routeCmd(args []string) error {
 	return routeTo(os.Stdout, args, time.Now())
@@ -63,7 +63,7 @@ func routeTo(out io.Writer, args []string, now time.Time) error {
 	}
 	id, err := strconv.ParseInt(word, 10, 64)
 	if err != nil || id <= 0 {
-		return fmt.Errorf("%q is not a route id: it is a number, the route_id of magpie usage --csv", word)
+		return fmt.Errorf("%q is not a route id: it is a number, the route_id of sparrow usage --csv", word)
 	}
 	base := gateway.ClientURL()
 	u := base + "/v1/magpie/route?id=" + strconv.FormatInt(id, 10)
@@ -72,7 +72,7 @@ func routeTo(out io.Writer, args []string, now time.Time) error {
 	}
 	res, err := gateway.SelfClient(30 * time.Second).Get(u)
 	if err != nil {
-		return fmt.Errorf("no magpie answers on %s: open magpie, or run magpie serve", base)
+		return fmt.Errorf("no sparrow answers on %s: open sparrow, or run sparrow serve", base)
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(res.Body)
@@ -84,7 +84,7 @@ func routeTo(out io.Writer, args []string, now time.Time) error {
 		// older magpie says masks nothing: neither is printed
 		switch {
 		case !gateway.ServedAt(base).Running:
-			return fmt.Errorf("can't tell: what answers on %s doesn't answer as magpie does. Open magpie, or run magpie serve", base)
+			return fmt.Errorf("can't tell: what answers on %s doesn't answer as sparrow does. Open sparrow, or run sparrow serve", base)
 		case res.StatusCode == http.StatusOK || res.StatusCode == http.StatusNotFound:
 			return errors.New(base + ": " + olderGateway)
 		}
@@ -97,7 +97,7 @@ func routeTo(out io.Writer, args []string, now time.Time) error {
 	}
 	var r gateway.SessionRoute
 	if err := json.Unmarshal(body, &got); err != nil || json.Unmarshal(got.Route, &r) != nil || r.ID != id {
-		return fmt.Errorf("the magpie on %s gave no route in its answer", base)
+		return fmt.Errorf("the sparrow on %s gave no route in its answer", base)
 	}
 	if asJSON {
 		b, err := json.MarshalIndent(got.Route, "", "  ")
@@ -175,7 +175,7 @@ func routeText(r gateway.SessionRoute, now time.Time) string {
 	for _, p := range []struct {
 		ms   int64
 		word string
-	}{{r.Queued, "waiting for a slot"}, {r.Retried, "in tries that failed"}, {r.Own, "magpie's own"}, {r.Masking, "of it masking"}, {r.Sent, "until it was sent"}, {r.TTFT, "to the first token"}, {r.Millis, "in all"}} {
+	}{{r.Queued, "waiting for a slot"}, {r.Retried, "in tries that failed"}, {r.Own, "sparrow's own"}, {r.Masking, "of it masking"}, {r.Sent, "until it was sent"}, {r.TTFT, "to the first token"}, {r.Millis, "in all"}} {
 		if p.ms > 0 {
 			spent = append(spent, secs(p.ms)+" "+p.word)
 		}

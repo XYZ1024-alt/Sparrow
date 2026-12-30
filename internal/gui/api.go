@@ -788,7 +788,6 @@ type searchFailedJSON struct {
 // it. A var for the tests: the real one asks the user's own system.
 var loginState = autostart.Enabled
 
-
 func settingsState() settingsJSON {
 	s := settingsJSON{Settings: settings.Load(), Version: Version, Dir: tilde(settings.Dir()), Portable: settings.Portable() != "", Gateway: gateway.URL()}
 	s.AddrEnv = os.Getenv("SPARROW_ADDR")
@@ -1336,7 +1335,7 @@ func Handler(w Windows, gw *gateway.Server) http.Handler {
 		// here so app.js's core carries no code for it (applyPrefs keeps
 		// it current); the app's windows keep "magpie"
 		if n, ok := boot["name"].(string); ok && isWeb(w) {
-			t, _ := json.Marshal(n + " · magpie")
+			t, _ := json.Marshal(n + " · sparrow")
 			out = append(append(append(out, "document.title = "...), t...), ";\n"...)
 		}
 		// and the icons and window colours in the accent (webappmark.go)
@@ -2908,7 +2907,7 @@ func Handler(w Windows, gw *gateway.Server) http.Handler {
 			return
 		}
 		if in.On && gateway.LocalKey() == "" {
-			fail(rw, errors.New("magpie couldn't make the key for this computer's apps in its folder"))
+			fail(rw, errors.New("sparrow couldn't make the key for this computer's apps in its folder"))
 			return
 		}
 		if err := settings.SetLocalKey(in.On); err != nil {
@@ -3305,7 +3304,7 @@ func Handler(w Windows, gw *gateway.Server) http.Handler {
 	mux.HandleFunc("POST /api/settings/log/reveal", func(rw http.ResponseWriter, r *http.Request) {
 		path := applog.Current()
 		if path == "" {
-			fail(rw, errors.New("this magpie writes no log file"))
+			fail(rw, errors.New("this sparrow writes no log file"))
 			return
 		}
 		if err := w.OpenFolder(filepath.Dir(path)); err != nil {
@@ -3410,7 +3409,7 @@ func Handler(w Windows, gw *gateway.Server) http.Handler {
 func noFramedAPI(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
 		if apiFramed(r) {
-			http.Error(rw, "magpie's API answers magpie's own window only", http.StatusForbidden)
+			http.Error(rw, "sparrow's API answers sparrow's own window only", http.StatusForbidden)
 			return
 		}
 		h.ServeHTTP(rw, r)
@@ -3556,7 +3555,7 @@ func handleRelayCheck(rw http.ResponseWriter, r *http.Request) {
 	}
 	gw := served.Load()
 	if gw == nil {
-		fail(rw, errors.New("Another magpie serves the gateway: check there"))
+		fail(rw, errors.New("Another sparrow serves the gateway: check there"))
 		return
 	}
 	writeJSON(rw, gw.CheckRelay(r.Context(), in.Provider, in.Model))
@@ -3848,11 +3847,11 @@ func joinPIDs(pids []int) string {
 
 // agyUnlistedSaid is a refused agy switch when the processes couldn't be
 // listed, in an i18n.js key.
-const agyUnlistedSaid = "magpie couldn't tell whether agy or the Antigravity app is running, so nothing was changed. Try again"
+const agyUnlistedSaid = "sparrow couldn't tell whether agy or the Antigravity app is running, so nothing was changed. Try again"
 
 // leftSaid is a change to an agent's files that didn't finish
 // (edit.LeftError), in an i18n.js key.
-const leftSaid = "The change didn't finish ({detail}): another app saved {file} meanwhile, so magpie left it as it is. Try again"
+const leftSaid = "The change didn't finish ({detail}): another app saved {file} meanwhile, so sparrow left it as it is. Try again"
 
 // agyTurnSaid is a refused agy switch while a turn is under way, in an
 // i18n.js key.
@@ -3995,7 +3994,7 @@ func fail(rw http.ResponseWriter, err error) {
 	// a proxy's web page inside the text: its title, said in the reader's
 	// language, never the markup
 	if what, ok := webPageSaid(out["error"]); ok && out["said"] == "" {
-		out["error"], out["said"], out["what"] = "A proxy in front of magpie answered, not magpie ("+what+")", "A proxy in front of magpie answered, not magpie ({what})", what
+		out["error"], out["said"], out["what"] = "A proxy in front of sparrow answered, not sparrow ("+what+")", "A proxy in front of sparrow answered, not sparrow ({what})", what
 	}
 	_ = json.NewEncoder(rw).Encode(out)
 }
@@ -4072,7 +4071,7 @@ func countClient(m map[string]string, client, as string) (map[string]string, err
 		return nil, fmt.Errorf("%s is counted on its own", client)
 	}
 	if !usage.IsAgent(as) || as == "magpie" {
-		return nil, fmt.Errorf("%s is not an agent magpie knows", as)
+		return nil, fmt.Errorf("%s is not an agent sparrow knows", as)
 	}
 	out[strings.ToLower(client)] = as
 	return out, nil
@@ -4092,7 +4091,7 @@ func lookClient(m map[string]settings.ClientLook, client, name, icon string) (ma
 		return nil, fmt.Errorf("no client to name")
 	}
 	if usage.IsAgent(client) || usage.IsAgent(strings.ToLower(client)) || usage.AgentOf(client) == "magpie" || strings.HasPrefix(strings.ToLower(client), "magpie") {
-		return nil, fmt.Errorf("%s is named by magpie", client)
+		return nil, fmt.Errorf("%s is named by sparrow", client)
 	}
 	out := maps.Clone(m)
 	if out == nil {
@@ -4111,7 +4110,7 @@ func lookClient(m map[string]settings.ClientLook, client, name, icon string) (ma
 			f = provider.IconFile(name)
 		}
 		if _, err := os.Stat(f); f == "" || err != nil {
-			return nil, fmt.Errorf("not an icon magpie keeps: %s", icon)
+			return nil, fmt.Errorf("not an icon sparrow keeps: %s", icon)
 		}
 	}
 	out[client] = settings.ClientLook{Name: name, Icon: icon}
@@ -4123,7 +4122,7 @@ func lookClient(m map[string]settings.ClientLook, client, name, icon string) (ma
 // carries one line for it, not both sentences
 var bunSaid = map[string]string{
 	"windows": "Bun, which runs plugins, can't start on this version of Windows: it needs Windows 10 version 1809 or later, or Windows Server 2019 or later. Update Windows to use plugins, or set SPARROW_BUN to a bun that runs here.",
-	"cpu":     "Bun, which runs plugins, can't start on this computer's processor: it needs an x64 processor with SSE4.2 (Intel or AMD from 2008 on; in a virtual machine, a CPU type that passes it through). Run magpie on such a processor to use plugins, or set SPARROW_BUN to a bun that runs here.",
+	"cpu":     "Bun, which runs plugins, can't start on this computer's processor: it needs an x64 processor with SSE4.2 (Intel or AMD from 2008 on; in a virtual machine, a CPU type that passes it through). Run sparrow on such a processor to use plugins, or set SPARROW_BUN to a bun that runs here.",
 }
 
 // unreachableSaid is what the page says for a remote MCP server magpie
@@ -4131,34 +4130,34 @@ var bunSaid = map[string]string{
 // went through a proxy: an i18n.js key like bunSaid's, with {host},
 // {proxy} and {detail} filled from the reply
 var unreachableSaid = map[bool]string{
-	false: "magpie got no answer from {host}, going direct with no proxy, so the sign-in couldn't start. The server's sign-in isn't the problem: the network between this computer and {host} is. Give magpie a proxy in Settings › Network and sharing, or try another network, then click Sign in again ({detail})",
-	true:  "magpie got no answer from {host} through the proxy {proxy}, so the sign-in couldn't start. The server's sign-in isn't the problem: the way to {host} is. Check that the proxy reaches {host}, or pick another in Settings › Network and sharing, then click Sign in again ({detail})",
+	false: "sparrow got no answer from {host}, going direct with no proxy, so the sign-in couldn't start. The server's sign-in isn't the problem: the network between this computer and {host} is. Give sparrow a proxy in Settings › Network and sharing, or try another network, then click Sign in again ({detail})",
+	true:  "sparrow got no answer from {host} through the proxy {proxy}, so the sign-in couldn't start. The server's sign-in isn't the problem: the way to {host} is. Check that the proxy reaches {host}, or pick another in Settings › Network and sharing, then click Sign in again ({detail})",
 }
 
 // otherResourceSaid is what the page says for mcpauth.OtherResourceError:
 // an i18n.js key like bunSaid's, with {host} and {resource} from the reply
-const otherResourceSaid = "{host} says its sign-in is for another server, {resource}. Signing in would give {host} the access meant for that server, so magpie doesn't. Check the address with the server's vendor"
+const otherResourceSaid = "{host} says its sign-in is for another server, {resource}. Signing in would give {host} the access meant for that server, so sparrow doesn't. Check the address with the server's vendor"
 
 // optionsTooLargeSaid and tooLargeSaid are what the page says for a
 // plugin's options over plugin.MaxOptions and for a request over its
 // route's limit: i18n.js keys like bunSaid's, with {limit} from the reply
 const (
 	optionsTooLargeSaid = "A plugin's options can be at most {limit}, and these are more"
-	tooLargeSaid        = "This is more than magpie takes at once ({limit} at most)"
+	tooLargeSaid        = "This is more than sparrow takes at once ({limit} at most)"
 )
 
 // malwareSaid and advisoryUnknownSaid are what the page says for a plugin
 // version refused as malware and for one the advisories couldn't be read
 // for: i18n.js keys, with {name}, {v} and {detail} from the reply
 const (
-	malwareSaid         = "{name} v{v} is flagged as malware, so magpie won't install it or switch it on. Treat a computer that installed or ran it as compromised: change its keys and passwords from another computer"
+	malwareSaid         = "{name} v{v} is flagged as malware, so sparrow won't install it or switch it on. Treat a computer that installed or ran it as compromised: change its keys and passwords from another computer"
 	advisoryUnknownSaid = "Couldn't check {name} v{v} against the malware advisories, so it wasn't installed. Try again when npm or GitHub can be reached ({detail})"
 )
 
 // npmUnreachedSaid is what the page says for a plugin not installed
 // because npm didn't answer: an i18n.js key, a failed move's too
 // (provider.installFailed)
-const npmUnreachedSaid = "magpie couldn't reach npm to install the plugin. Check the network or proxy, then try again."
+const npmUnreachedSaid = "sparrow couldn't reach npm to install the plugin. Check the network or proxy, then try again."
 
 // noAnswerSaid is what the page says for plugins not installed or updated
 // because the host they come from sent nothing, by whether that is a git
@@ -4210,7 +4209,6 @@ func sizeName(n int64) string {
 // here opens, by whether it names a program that is gone: an i18n.js key
 // like bunSaid's, with {app} and {exe} filled from the reply
 var linkSaid = map[bool]string{
-	false: "Nothing on this computer opens {app}'s links, so {app} didn't open: open {app} once or install it again, then click Add magpie again",
-	true:  "Nothing on this computer opens {app}'s links, so {app} didn't open: open {app} once or install it again, then click Add magpie again ({exe})",
+	false: "Nothing on this computer opens {app}'s links, so {app} didn't open: open {app} once or install it again, then click Add sparrow again",
+	true:  "Nothing on this computer opens {app}'s links, so {app} didn't open: open {app} once or install it again, then click Add sparrow again ({exe})",
 }
-

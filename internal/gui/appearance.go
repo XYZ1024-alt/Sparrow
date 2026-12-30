@@ -633,7 +633,7 @@ func appearanceRoutes(mux *http.ServeMux, w Windows) {
 		}
 		if in.ChooseFolder {
 			if w == nil {
-				fail(rw, errors.New("in the browser magpie can't show a folder picker: type the folder's path"))
+				fail(rw, errors.New("in the browser sparrow can't show a folder picker: type the folder's path"))
 				return
 			}
 			dir, err := w.ChooseFolder("Choose a background image folder")

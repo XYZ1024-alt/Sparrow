@@ -41,7 +41,7 @@ func TestHeapHelpAndBadArgsWriteNothing(t *testing.T) {
 	before := tree(t, root)
 	for _, args := range [][]string{{"heap", "--help"}, {"heap", "-h"}, {"heap", "help"}, {"heap", "out.pb.gz", "--help"}} {
 		out, err := runOut(t, args...)
-		if err != nil || !strings.Contains(out, "usage: magpie heap [<file>]") {
+		if err != nil || !strings.Contains(out, "usage: sparrow heap [<file>]") {
 			t.Errorf("magpie %s: %v %q", strings.Join(args, " "), err, out)
 		}
 	}
@@ -88,7 +88,7 @@ func TestHeapWritesTheRunningGatewaysProfile(t *testing.T) {
 	}
 	// and where the memory is, as Settings › About shows it: this
 	// process's footprint and its heap by package
-	for _, want := range []string{"mem.pb.gz", "HeapAlloc", "HeapInuse", "HeapSys", "Sys ", "NumGC", "goroutines", "process", "footprint", "    magpie ", "Go heap"} {
+	for _, want := range []string{"mem.pb.gz", "HeapAlloc", "HeapInuse", "HeapSys", "Sys ", "NumGC", "goroutines", "process", "footprint", "    sparrow ", "Go heap"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("printed no %s: %q", want, out)
 		}
@@ -106,7 +106,7 @@ func TestHeapWritesTheRunningGatewaysProfile(t *testing.T) {
 	if _, err := runOut(t, "heap"); err != nil {
 		t.Fatal(err)
 	}
-	if m, _ := filepath.Glob(filepath.Join(dir, "magpie-heap-*.pb.gz")); len(m) != 1 {
+	if m, _ := filepath.Glob(filepath.Join(dir, "sparrow-heap-*.pb.gz")); len(m) != 1 {
 		t.Fatalf("no default file: %v", m)
 	}
 }
@@ -131,7 +131,7 @@ func TestHeapWithNoGateway(t *testing.T) {
 		}
 	}()
 	t.Setenv("SPARROW_ADDR", ln.Addr().String())
-	if _, err := runOut(t, "heap", "x.pb.gz"); err == nil || !strings.Contains(err.Error(), "is magpie running") {
+	if _, err := runOut(t, "heap", "x.pb.gz"); err == nil || !strings.Contains(err.Error(), "is sparrow running") {
 		t.Fatalf("%v", err)
 	}
 	if ents, _ := os.ReadDir(dir); len(ents) != 0 {

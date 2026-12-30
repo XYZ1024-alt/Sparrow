@@ -23,14 +23,14 @@ import (
 	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
-const goroutinesUsage = `usage: magpie goroutines [<file>]
-  every goroutine of the magpie serving the gateway on this computer (the app, the menu
-  bar, magpie serve or magpie web), with its stack and how long it has waited, for a
-  report of magpie stuck at something while it runs. magpie keeps running; nothing is
-  stopped. It is written to <file>, else to magpie-goroutines-<date>-<time>.txt in this
-  folder, and never over a file that is there. magpie then prints the file and which
+const goroutinesUsage = `usage: sparrow goroutines [<file>]
+  every goroutine of the sparrow serving the gateway on this computer (the app, the menu
+  bar, sparrow serve or sparrow web), with its stack and how long it has waited, for a
+  report of sparrow stuck at something while it runs. sparrow keeps running; nothing is
+  stopped. It is written to <file>, else to sparrow-goroutines-<date>-<time>.txt in this
+  folder, and never over a file that is there. sparrow then prints the file and which
   process it is of: send both. The dump holds function names, source lines and the path of
-  the magpie program, with arguments as numbers only, not keys or messages.
+  the sparrow program, with arguments as numbers only, not keys or messages.
   It asks the gateway at the port in Settings' Gateway address (or SPARROW_ADDR) over loopback.`
 
 // goroutinesWait bounds the ask: a dump of thousands of goroutines is
@@ -44,17 +44,17 @@ func goroutinesCmd(args []string) error {
 	for _, a := range args {
 		switch {
 		case strings.HasPrefix(a, "-") && a != "-":
-			return fmt.Errorf("unknown flag %s: nothing was written (magpie goroutines [<file>])", a)
+			return fmt.Errorf("unknown flag %s: nothing was written (sparrow goroutines [<file>])", a)
 		case a == "-" || strings.TrimSpace(a) == "":
-			return fmt.Errorf("%q is not a file name: nothing was written (magpie goroutines [<file>])", a)
+			return fmt.Errorf("%q is not a file name: nothing was written (sparrow goroutines [<file>])", a)
 		case file != "":
-			return errors.New("magpie goroutines takes one file: nothing was written (magpie goroutines [<file>])")
+			return errors.New("sparrow goroutines takes one file: nothing was written (sparrow goroutines [<file>])")
 		default:
 			file = a
 		}
 	}
 	if file == "" {
-		file = "magpie-goroutines-" + time.Now().Format("20060102-150405") + ".txt"
+		file = "sparrow-goroutines-" + time.Now().Format("20060102-150405") + ".txt"
 	}
 	dump, stats, err := fetchGoroutines(gateway.ClientURL())
 	if err != nil {
@@ -62,7 +62,7 @@ func goroutinesCmd(args []string) error {
 	}
 	if err := appdir.WriteNew(file, dump); err != nil {
 		if errors.Is(err, os.ErrExist) {
-			return fmt.Errorf("%s is there already: name another file (magpie goroutines <file>)", file)
+			return fmt.Errorf("%s is there already: name another file (sparrow goroutines <file>)", file)
 		}
 		return err
 	}
@@ -92,7 +92,7 @@ func fetchGoroutines(base string) ([]byte, gateway.GoroutineStats, error) {
 	}
 	res, err := c.Do(req)
 	if err != nil {
-		return nil, st, fmt.Errorf("no magpie answers at %s, so there is nothing to dump: is magpie running? (%v)", base, err)
+		return nil, st, fmt.Errorf("no sparrow answers at %s, so there is nothing to dump: is sparrow running? (%v)", base, err)
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(res.Body)
@@ -100,7 +100,7 @@ func fetchGoroutines(base string) ([]byte, gateway.GoroutineStats, error) {
 		return nil, st, fmt.Errorf("the dump from %s was cut off: %w", base, err)
 	}
 	if res.StatusCode == http.StatusNotFound {
-		return nil, st, fmt.Errorf("the magpie at %s is older than this one and has no goroutine dump: update it, then run magpie goroutines again", base)
+		return nil, st, fmt.Errorf("the sparrow at %s is older than this one and has no goroutine dump: update it, then run sparrow goroutines again", base)
 	}
 	if res.StatusCode != http.StatusOK {
 		var e struct {
@@ -112,13 +112,13 @@ func fetchGoroutines(base string) ([]byte, gateway.GoroutineStats, error) {
 		if json.Unmarshal(body, &e) == nil && e.Error.Message != "" {
 			msg = e.Error.Message
 		}
-		return nil, st, fmt.Errorf("the magpie at %s answered %s: %s", base, res.Status, msg)
+		return nil, st, fmt.Errorf("the sparrow at %s answered %s: %s", base, res.Status, msg)
 	}
 	if !bytes.HasPrefix(body, []byte("goroutine ")) {
-		return nil, st, fmt.Errorf("what %s answered is not a goroutine dump (%d bytes): is it magpie?", base, len(body))
+		return nil, st, fmt.Errorf("what %s answered is not a goroutine dump (%d bytes): is it sparrow?", base, len(body))
 	}
 	if err := json.Unmarshal([]byte(res.Header.Get(gateway.GoroutineStatsHeader)), &st); err != nil {
-		return nil, st, fmt.Errorf("the magpie at %s sent no process numbers with its dump: %v", base, err)
+		return nil, st, fmt.Errorf("the sparrow at %s sent no process numbers with its dump: %v", base, err)
 	}
 	return body, st, nil
 }
@@ -130,7 +130,7 @@ func goroutinesSummary(st gateway.GoroutineStats) string {
 	if st.Window {
 		who += ", with a window"
 	}
-	fmt.Fprintf(&b, "  process     %d (%s) magpie %s, up %s\n", st.PID, who, st.Version, st.Uptime)
+	fmt.Fprintf(&b, "  process     %d (%s) sparrow %s, up %s\n", st.PID, who, st.Version, st.Uptime)
 	fmt.Fprintf(&b, "  goroutines  %d\n", st.Goroutines)
 	return b.String()
 }

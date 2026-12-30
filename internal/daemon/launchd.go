@@ -40,7 +40,7 @@ func plist(exe string, args, env []string) string {
 	var b strings.Builder
 	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Written by magpie daemon install; magpie daemon uninstall removes it. -->
+<!-- Written by sparrow daemon install; sparrow daemon uninstall removes it. -->
 <plist version="1.0">
 <dict>
 	<key>Label</key>` + s(Label) + `

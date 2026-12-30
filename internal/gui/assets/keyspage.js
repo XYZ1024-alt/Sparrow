@@ -37,7 +37,7 @@ function ask(u) {
   const host = el("span", "link-host", u.host);
   const what = document.createDocumentFragment();
   // the page is the vendor's, not magpie's: magpie vouches for nothing on it
-  what.append(host, el("span", "link-url", u.href), el("span", "link-note", t("This page isn't magpie's. Check what it says for yourself.")));
+  what.append(host, el("span", "link-url", u.href), el("span", "link-note", t("This page isn't sparrow's. Check what it says for yourself.")));
   const asked = confirmAction(t("Open this page in your browser?"), what, t("Open"));
   // opening a page is no removal: its Open isn't red. The dialog is the
   // one holding this host, never another dialog already up

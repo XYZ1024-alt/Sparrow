@@ -42,7 +42,7 @@ window.importAppRow = function importAppRow(ia, s, it, recount, boxes) {
       sg.onclick = (e) => e.preventDefault(); // a click on a choice is not a click on the checkbox
       return sg;
     };
-    who.append(el("div", "sub", t(it.reserved ? "{name} is a subscription in magpie; this one comes in beside it as a provider of its own" : "magpie has {name} already", { name: it.existing })));
+    who.append(el("div", "sub", t(it.reserved ? "{name} is a subscription in sparrow; this one comes in beside it as a provider of its own" : "sparrow has {name} already", { name: it.existing })));
     let sg = choices();
     if (it.status === "taken") {
       // a name that collides can be changed right here (#1487)
@@ -64,7 +64,7 @@ window.importAppRow = function importAppRow(ia, s, it, recount, boxes) {
   }
   let tag = null;
   // which provider holds it, so the user can find it (#1486)
-  if (it.status === "same" && it.existing) who.append(el("div", "sub", t("magpie has {name} already", { name: it.existing })));
+  if (it.status === "same" && it.existing) who.append(el("div", "sub", t("sparrow has {name} already", { name: it.existing })));
   if (it.status === "same") tag = el("span", "apptag", t("Already added"));
   else if (it.skip) tag = el("span", "apptag", t("Can't import"));
   else if (it.status === "taken") tag = el("span", "apptag", t("Name in use"));
@@ -106,7 +106,7 @@ window.renderImportApps = function renderImportApps(ia) {
     go.disabled = true;
     return ed;
   }
-  ed.append(el("div", "appnote", t("magpie reads these apps' settings and changes nothing in them. Pick the providers to bring over.")));
+  ed.append(el("div", "appnote", t("sparrow reads these apps' settings and changes nothing in them. Pick the providers to bring over.")));
   // one tab per app magpie can import from, so which ones it can is plain
   // at a glance; each shows how many providers it has to bring over
   const tabs = el("div", "apptabs");

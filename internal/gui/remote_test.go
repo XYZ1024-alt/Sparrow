@@ -212,7 +212,7 @@ func TestRemoteOpensTheOtherMagpie(t *testing.T) {
 		t.Fatalf("a refused key was kept: %v", err)
 	}
 	// no key at all
-	if code, body := remotePost(t, w, "/api/remote", `{"url":`+jsonStr(other.URL)+`}`); code != http.StatusBadRequest || !strings.Contains(body, "type that magpie's key") {
+	if code, body := remotePost(t, w, "/api/remote", `{"url":`+jsonStr(other.URL)+`}`); code != http.StatusBadRequest || !strings.Contains(body, "type that sparrow's key") {
 		t.Fatalf("no key: %d %s", code, body)
 	}
 
@@ -275,7 +275,7 @@ func TestRemoteNotMagpie(t *testing.T) {
 	}))
 	defer plain.Close()
 	w := &remoteWin{}
-	if code, body := remotePost(t, w, "/api/remote", `{"url":`+jsonStr(plain.URL)+`,"key":"0123456789abcdef-key"}`); code != http.StatusBadRequest || !strings.Contains(body, "not as a magpie page") || len(w.opened) != 0 {
+	if code, body := remotePost(t, w, "/api/remote", `{"url":`+jsonStr(plain.URL)+`,"key":"0123456789abcdef-key"}`); code != http.StatusBadRequest || !strings.Contains(body, "not as a sparrow page") || len(w.opened) != 0 {
 		t.Fatalf("not magpie: %d %s", code, body)
 	}
 	plain.Close()

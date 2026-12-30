@@ -11,7 +11,7 @@
 // (recent); one not fetched yet, magpie's catalog, has none to see.
 const KEY = "modelsSeen";
 function modelsSeen() { return modelsSeen.v ||= kept(KEY, {}); }
-addEventListener("storage", (e) => { if (e.key === "magpie." + KEY) modelsSeen.v = null; }); // another window's
+addEventListener("storage", (e) => { if (e.key === "sparrow." + KEY) modelsSeen.v = null; }); // another window's
 
 // seeModels: a record for each fetched provider of ps that has none, or
 // for every one when saved (a Save sees them all)

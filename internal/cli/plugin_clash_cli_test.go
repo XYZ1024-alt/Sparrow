@@ -40,7 +40,7 @@ func TestPluginListSaysClash(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out, "served by "+theirs+", which signs in to it too · magpie plugin use "+mine+" fakeco") {
+	if !strings.Contains(out, "served by "+theirs+", which signs in to it too · sparrow plugin use "+mine+" fakeco") {
 		t.Errorf("mine's row doesn't say theirs serves fakeco:\n%s", out)
 	}
 	if !strings.Contains(out, "also signed in to by "+mine+"; this one serves it") {
@@ -50,7 +50,7 @@ func TestPluginListSaysClash(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(out, "served by "+mine+", which signs in to it too · magpie plugin use "+theirs+" fakeco") {
+	if !strings.Contains(out, "served by "+mine+", which signs in to it too · sparrow plugin use "+theirs+" fakeco") {
 		t.Errorf("after use, theirs' row doesn't say mine serves fakeco:\n%s", out)
 	}
 	if _, err := stdoutOf(t, func() error { return pluginCmd([]string{"plugin", "use", "nosuch", "fakeco"}) }); err == nil {

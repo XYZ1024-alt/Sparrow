@@ -168,7 +168,7 @@ func TestModelCompactNamesAgentsOwn(t *testing.T) {
 		if err != nil {
 			t.Fatal(args, err)
 		}
-		if !strings.Contains(out, "claude has its own: compacts at 272K") || !strings.Contains(out, "magpie model compact claude every") {
+		if !strings.Contains(out, "claude has its own: compacts at 272K") || !strings.Contains(out, "sparrow model compact claude every") {
 			t.Errorf("%v doesn't name Claude Code's own:\n%s", args, out)
 		}
 		if strings.Contains(out, "codex has its own") {

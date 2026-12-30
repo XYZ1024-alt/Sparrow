@@ -182,9 +182,9 @@ func addCLI(shell string) (*CLI, error) {
 	}
 	switch cliStuck() {
 	case "translocated":
-		return nil, errors.New("macOS runs magpie from a temporary copy until it is moved to Applications: move it there, open it again, then add the command")
+		return nil, errors.New("macOS runs sparrow from a temporary copy until it is moved to Applications: move it there, open it again, then add the command")
 	case "read-only":
-		return nil, errors.New("magpie is running from its disk image: copy it to Applications, open it from there, then add the command")
+		return nil, errors.New("sparrow is running from its disk image: copy it to Applications, open it from there, then add the command")
 	}
 	if shell == "" {
 		v := ReadCLI()
@@ -192,20 +192,20 @@ func addCLI(shell string) (*CLI, error) {
 			return v, nil
 		}
 		if v.Dir == "" && v.Windows && !downloadFolder(filepath.Dir(exe)) {
-			return nil, fmt.Errorf("every account on this computer can put programs in the folder magpie runs from (%s), so it isn't put on your PATH: move magpie to a folder of its own under your user folder, open it from there, then add the command", filepath.Dir(exe))
+			return nil, fmt.Errorf("every account on this computer can put programs in the folder sparrow runs from (%s), so it isn't put on your PATH: move sparrow to a folder of its own under your user folder, open it from there, then add the command", filepath.Dir(exe))
 		}
 		if v.Dir == "" && v.Windows {
-			return nil, fmt.Errorf("downloads land in the folder magpie runs from (%s), so it isn't put on your PATH: move magpie to a folder of its own, open it from there, then add the command", filepath.Dir(exe))
+			return nil, fmt.Errorf("downloads land in the folder sparrow runs from (%s), so it isn't put on your PATH: move sparrow to a folder of its own, open it from there, then add the command", filepath.Dir(exe))
 		}
 		if v.Dir == "" {
-			return nil, errors.New("no folder on your PATH can take the magpie command: add ~/.local/bin to a shell's profile below")
+			return nil, errors.New("no folder on your PATH can take the sparrow command: add ~/.local/bin to a shell's profile below")
 		}
 		if err := cliPlace(exe, v.Dir); err != nil {
 			return nil, err
 		}
 		v = ReadCLI()
 		if !v.Ours && v.Command != "" {
-			return v, fmt.Errorf("magpie is in %s now, but a terminal still runs %s first", v.Dir, v.Command)
+			return v, fmt.Errorf("sparrow is in %s now, but a terminal still runs %s first", v.Dir, v.Command)
 		}
 		return v, nil
 	}
@@ -221,7 +221,7 @@ func addCLI(shell string) (*CLI, error) {
 	}
 	prof := cliProfile(shell)
 	if sh == nil || prof == "" {
-		return nil, fmt.Errorf("%s isn't a shell magpie can add the command to", shell)
+		return nil, fmt.Errorf("%s isn't a shell sparrow can add the command to", shell)
 	}
 	dir := filepath.Join(os.Getenv("HOME"), ".local", "bin")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -443,7 +443,7 @@ func writeShim(exe string) (string, error) {
 		return p, nil
 	}
 	if err := writeScript(p, shimText(exe)); err != nil {
-		return "", fmt.Errorf("writing %s, which runs %s as magpie: %w", p, filepath.Base(exe), err)
+		return "", fmt.Errorf("writing %s, which runs %s as sparrow: %w", p, filepath.Base(exe), err)
 	}
 	return p, nil
 }

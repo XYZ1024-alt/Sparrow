@@ -301,7 +301,7 @@ func wallpaperDirRoutes(mux *http.ServeMux, w Windows) {
 		switch {
 		case in.Choose:
 			if w == nil {
-				err = errors.New("in the browser magpie can't show a folder picker: type the folder's path")
+				err = errors.New("in the browser sparrow can't show a folder picker: type the folder's path")
 				break
 			}
 			var dir string

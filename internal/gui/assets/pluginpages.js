@@ -421,7 +421,7 @@
     again.onclick = () => panelFrame(p.entry, p.context, p.body);
     card.append(again);
     p.body.replaceChildren(card);
-    console.error(`[magpie] ${p.entry.name}: panel ${p.entry.key}: ${why}`);
+    console.error(`[sparrow] ${p.entry.name}: panel ${p.entry.key}: ${why}`);
   }
 
   // The address a frame loads: a browser's page names its own origin in

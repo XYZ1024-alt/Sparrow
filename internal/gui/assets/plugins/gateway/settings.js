@@ -34,7 +34,7 @@ function portSays(m) {
   let x;
   if ((x = /^port (\d+) is in use by another program/.exec(m))) return t("Port {p} is in use by another program: pick another one", { p: x[1] });
   if ((x = /^port (\d+) is reserved by Windows/.exec(m))) return t("Windows reserves port {p} for Hyper-V, WSL or Docker: pick another one", { p: x[1] });
-  if ((x = /^another magpie serves the gateway at (\S+):/.exec(m))) return t("Another magpie serves the gateway at {url}: set its port there, or quit it first", { url: x[1] });
+  if ((x = /^another magpie serves the gateway at (\S+):/.exec(m))) return t("Another sparrow serves the gateway at {url}: set its port there, or quit it first", { url: x[1] });
   if (/from 1024 to 65535/.test(m)) return t("A port is a number from 1024 to 65535");
   return t(m);
 }
@@ -62,7 +62,7 @@ function renderPort(s) {
   } else if (d.err) {
     sub.textContent = d.err;
     sub.classList.add("err");
-  } else sub.textContent = t("Only the port is set here, 1024 to 65535; SPARROW_ADDR=host:port sets the whole address instead. Agents magpie connected move with it. Now {url}", { url: s.gateway || "" });
+  } else sub.textContent = t("Only the port is set here, 1024 to 65535; SPARROW_ADDR=host:port sets the whole address instead. Agents sparrow connected move with it. Now {url}", { url: s.gateway || "" });
   who.append(sub);
   save.onclick = () => {
     const p = Number(field.value.trim());
@@ -206,7 +206,7 @@ let corsDraft = { value: "", err: "" };
 // corsSays is the gateway's word on an origin it didn't take, in the
 // page's language
 function corsSays(m) {
-  if (/wildcard/.test(m)) return t("Name each origin: a wildcard would let every web page use magpie");
+  if (/wildcard/.test(m)) return t("Name each origin: a wildcard would let every web page use sparrow");
   if (/is not an (extension's )?origin/.test(m)) return t("Write an origin as http://localhost:3000 or https://app.example.com, or a browser extension's as chrome-extension://, moz-extension:// or safari-web-extension:// followed by its ID");
   return t(m);
 }
@@ -235,7 +235,7 @@ function renderCORS(s) {
   field.onkeydown = (e) => { e.stopPropagation(); if (e.key === "Enter") add.onclick(); };
   const r = el("div", "row pref rule-row");
   const who = el("div", "who");
-  who.append(el("div", "name", t("Web pages that may call magpie")),
+  who.append(el("div", "name", t("Web pages that may call sparrow")),
     el("div", "sub" + (d.err ? " err" : ""), d.err || t("Scripts on these origins can call the gateway from a browser, each request with a gateway key from Gateway. A page from any other site is refused; pages on this computer are not")));
   // where those keys are: the Gateway page shows them once a page is listed
   const nav = $('#nav [data-view="gateway"]');
@@ -278,7 +278,7 @@ let allowDraft = { value: "", err: "", addr: "", tried: null };
 function allowSays(m) {
   if (/is not an IP address/.test(m)) return t("Write an address as 203.0.113.7, or a range as 10.0.0.0/8 or 2001:db8::/32");
   const out = /shut out (\S+), the address/.exec(m);
-  if (out) return t("That list leaves out {addr}, the address magpie sees this page open from: add it first, or this page can’t reach magpie", { addr: out[1] });
+  if (out) return t("That list leaves out {addr}, the address sparrow sees this page open from: add it first, or this page can’t reach sparrow", { addr: out[1] });
   if (/SPARROW_ALLOW_IPS/.test(m)) return t("SPARROW_ALLOW_IPS sets this list; change it there");
   return t(m);
 }
@@ -299,8 +299,8 @@ function renderAllow(s) {
     });
   const r = el("div", "row pref rule-row");
   const who = el("div", "who");
-  const sub = d.err || (env ? t("Set by SPARROW_ALLOW_IPS. Other computers reach magpie only from these addresses, even with a gateway key; this computer always can")
-    : t("Other computers reach magpie only from these addresses or ranges (CIDR), even with a gateway key; this computer always can. None listed lets every address in"));
+  const sub = d.err || (env ? t("Set by SPARROW_ALLOW_IPS. Other computers reach sparrow only from these addresses, even with a gateway key; this computer always can")
+    : t("Other computers reach sparrow only from these addresses or ranges (CIDR), even with a gateway key; this computer always can. None listed lets every address in"));
   who.append(el("div", "name", t("Allowed addresses")), el("div", "sub" + (d.err ? " err" : ""), sub));
   // the address the refusal named, added to the list that was refused in
   // one click
@@ -354,8 +354,8 @@ function renderAllow(s) {
 // Downloads (client.pem, client-key.pem, ca.pem), one row each to revoke.
 let mtlsDraft = { value: "", err: "" };
 function mtlsSays(m) {
-  if (/^this page is open from another computer/.test(m)) return t("This page is open from another computer without a certificate, so turning this on would shut it out: turn it on from the computer magpie runs on");
-  if (/^this page came with that certificate/.test(m)) return t("This page uses that certificate, so it would be shut out: do this from another device, or from the computer magpie runs on");
+  if (/^this page is open from another computer/.test(m)) return t("This page is open from another computer without a certificate, so turning this on would shut it out: turn it on from the computer sparrow runs on");
+  if (/^this page came with that certificate/.test(m)) return t("This page uses that certificate, so it would be shut out: do this from another device, or from the computer sparrow runs on");
   if (/a name can.t hold/.test(m)) return t("A name can’t hold / \\ : * ? \" < > |");
   return t(m);
 }
@@ -383,7 +383,7 @@ function renderMTLS(s) {
     return r;
   };
   row("mtls-row", t("Require a client certificate"),
-    d.err ? el("div", "sub err", d.err) : t("Other computers reach magpie over HTTPS only with a certificate issued here, even with a gateway key; this computer always can"),
+    d.err ? el("div", "sub err", d.err) : t("Other computers reach sparrow over HTTPS only with a certificate issued here, even with a gateway key; this computer always can"),
     segs([["off", t("Off")], ["on", t("On")]], s.mtls ? "on" : "off", (v) => post("", { on: v === "on" })));
   const field = input(d.value, t("Device name"));
   field.className = "words rule-match mtls-name";
@@ -402,7 +402,7 @@ function renderMTLS(s) {
   const add = el("div", "val rule-add");
   add.append(field, issue);
   const r = row("rule-row mtls-issue", t("Client certificates"),
-    s.mtlsError ? el("div", "sub err", t(s.mtlsError)) : t("Saved to Downloads for the device: the certificate, its key and magpie’s CA"));
+    s.mtlsError ? el("div", "sub err", t(s.mtlsError)) : t("Saved to Downloads for the device: the certificate, its key and sparrow’s CA"));
   r.querySelector(".val").replaceWith(add);
   for (const c of s.mtlsCerts || []) {
     const until = new Date(c.expires).toLocaleDateString(intlLang(), { year: "numeric", month: "short", day: "numeric" });
@@ -427,13 +427,13 @@ let httpsState = null, httpsAsking = false;
 // the Network part shown, however it came to show (a tab, a key, a link
 // to one of its rows), asks for the rows it holds
 function httpsSays(m) {
-  if (/^this page is open from another computer: trust/.test(m)) return t("This page is open from another computer: trust magpie from the computer it runs on");
-  if (/^this page is open from another computer/.test(m)) return t("This page is open from another computer: turn HTTPS on or off from the computer magpie runs on");
+  if (/^this page is open from another computer: trust/.test(m)) return t("This page is open from another computer: trust sparrow from the computer it runs on");
+  if (/^this page is open from another computer/.test(m)) return t("This page is open from another computer: turn HTTPS on or off from the computer sparrow runs on");
   let k = /^macOS can't ask for your password in this session: run this in Terminal on the Mac itself: (.*)$/s.exec(m);
   if (k) return t("macOS can’t ask for your password here: run this in Terminal on the Mac: {command}", { command: k[1] });
   k = /^run this in a terminal, then try again: (.*)$/s.exec(m);
   if (k) return t("Run this in a terminal, then try again: {command}", { command: k[1] });
-  if (/^magpie doesn't know where this system keeps/.test(m)) return t("magpie doesn’t know where this system keeps its trusted certificates");
+  if (/^magpie doesn't know where this system keeps/.test(m)) return t("sparrow doesn’t know where this system keeps its trusted certificates");
   if (/^a certificate but no private key/.test(m)) return t("A certificate but no private key: choose the key’s file too");
   if (/^a private key but no certificate/.test(m)) return t("A private key but no certificate: choose the certificate’s file too");
   if (/^the private key belongs to none/.test(m)) return t("The private key belongs to none of the certificates");
@@ -472,7 +472,7 @@ function lanShown(urls, container, bridge, lazy = {}, shared = urls.length > 0 |
   if (lazy.url && !lazy.box) {
     const port = lazyPort();
     return { urls, others: [], head: t("LazyCat"),
-      sub: t("Only devices with the LazyCat client reach this address. For other devices to use the box’s LAN IP on port {port}, forward port {port} to Magpie in LazyCat’s LAN port forwarding app", { port }) };
+      sub: t("Only devices with the LazyCat client reach this address. For other devices to use the box’s LAN IP on port {port}, forward port {port} to Sparrow in LazyCat’s LAN port forwarding app", { port }) };
   }
   const others = bridge ? [bridge] : [];
   // shared (an address to offer, or shared with no network address listed:
@@ -613,8 +613,8 @@ function mcpRows(s, box) {
     r.id = id;
     box.append(r);
   };
-  mcpRow("visionMcpRow", "/mcp/magpie/vision", t("Image recognition MCP server"), t("Agents can add image recognition as an MCP server (Streamable HTTP). Its analyze_image tool reads an image with the Image recognition model from a file path, a URL or a data URL; read_video gives an agent on this computer a video file as frames and sound. From another computer, send a gateway key as Authorization: Bearer <key> and the image as a URL or data URL."));
-  mcpRow("imageMcpRow", "/mcp/magpie/image", t("Image generation MCP server"), t("Agents can add image generation as an MCP server (Streamable HTTP) with generate_image, generate_video and generation_result tools, which draw with the Image generation model. An image comes back in the answer and at a URL kept for an hour, a video at a URL; nothing is saved in the agent's project. From another computer, send a gateway key as Authorization: Bearer <key>."));
+  mcpRow("visionMcpRow", "/mcp/sparrow/vision", t("Image recognition MCP server"), t("Agents can add image recognition as an MCP server (Streamable HTTP). Its analyze_image tool reads an image with the Image recognition model from a file path, a URL or a data URL; read_video gives an agent on this computer a video file as frames and sound. From another computer, send a gateway key as Authorization: Bearer <key> and the image as a URL or data URL."));
+  mcpRow("imageMcpRow", "/mcp/sparrow/image", t("Image generation MCP server"), t("Agents can add image generation as an MCP server (Streamable HTTP) with generate_image, generate_video and generation_result tools, which draw with the Image generation model. An image comes back in the answer and at a URL kept for an hour, a video at a URL; nothing is saved in the agent's project. From another computer, send a gateway key as Authorization: Bearer <key>."));
 }
 // the line was drawn from boot.js before this script came
 if (sideGwAt) renderSideGw();
@@ -703,7 +703,7 @@ function lanHeld(s, choice) {
   const port = (s.addrEnv || "").split(":").pop() || String(s.port || 3425);
   return s.inContainer
     ? t("SPARROW_ADDR={addr} listens on every address in this container: publish the port as -p 127.0.0.1:{port}:{port} to keep the gateway on this computer", { addr: s.addrEnv, port })
-    : t("SPARROW_ADDR={addr} has the gateway listen on the network whatever is set here: set it to 127.0.0.1:{port}, or unset it, and restart magpie to keep the gateway on this computer", { addr: s.addrEnv, port });
+    : t("SPARROW_ADDR={addr} has the gateway listen on the network whatever is set here: set it to 127.0.0.1:{port}, or unset it, and restart sparrow to keep the gateway on this computer", { addr: s.addrEnv, port });
 }
 
 function renderLAN(s) {
@@ -738,7 +738,7 @@ function renderLAN(s) {
   if (s.onNetwork && !s.lan) {
     const on = segs([["off", t("Off")], ["on", t("On")]], "on", () => {});
     row(t("Share on local network"), lanHeld(s, on), "", on);
-  } else row(t("Share on local network"), t("Agents on other computers on this network, or through a tunnel to this one such as Cloudflare Tunnel, can use magpie’s models with a gateway key from Gateway"), "",
+  } else row(t("Share on local network"), t("Agents on other computers on this network, or through a tunnel to this one such as Cloudflare Tunnel, can use sparrow’s models with a gateway key from Gateway"), "",
     segs([["off", t("Off")], ["on", t("On")]], s.lan ? "on" : "off", (v) => set({ on: v === "on" })));
   if (!s.lan && !s.onNetwork) return;
   const lan = lanShown(s.lanURLs || [], s.lanContainer, s.lanContainerHost,
@@ -787,7 +787,7 @@ function renderLAN(s) {
       who.querySelector(".sub")?.remove();
       if (far.has(lanSelectedURL)) who.append(el("div", "sub", listed
         ? t("An internet address: only the addresses under Allowed addresses get in")
-        : t("An internet address: anyone online can reach magpie here with a gateway key. To keep it to this network, list its range under Allowed addresses")));
+        : t("An internet address: anyone online can reach sparrow here with a gateway key. To keep it to this network, list its range under Allowed addresses")));
     };
     controls.append(segs([["openai", "OpenAI"], ["anthropic", "Anthropic"]], lanProtocol,
       (v) => { lanProtocol = v; update(); }), address, copyControl);
@@ -893,12 +893,12 @@ function renderWebPage(asked) {
     rows.push(r);
     return r;
   };
-  row(t("Open magpie in a browser"),
-    t("The app serves this window’s page with a key in its link, as magpie web does, while it runs. For a tunnel such as Cloudflare Tunnel, point it at http://127.0.0.1:{port}", { port: s.port }),
+  row(t("Open sparrow in a browser"),
+    t("The app serves this window’s page with a key in its link, as sparrow web does, while it runs. For a tunnel such as Cloudflare Tunnel, point it at http://127.0.0.1:{port}", { port: s.port }),
     segs([["", t("Off")], ["local", t("This computer")], ["lan", t("Local network")]], s.mode || "", (mode) => set({ mode }))).classList.add("web-page-mode");
   if (s.mode) {
     const why = s.error ? el("div", "sub err", /^port \d+ is reserved by Windows/.test(s.error) ? portSays(s.error)
-      : s.error.startsWith("port ") ? t("Port {p} is taken by another program, magpie web perhaps: magpie tries again every few seconds", { p: s.port }) : t(s.error))
+      : s.error.startsWith("port ") ? t("Port {p} is taken by another program, sparrow web perhaps: sparrow tries again every few seconds", { p: s.port }) : t(s.error))
       : el("div", "sub say", s.serving ? t("Served; anyone with this link can change every setting") : t("Starting…"));
     const links = [s.link, ...(s.mode === "lan" ? s.network || [] : [])].filter(Boolean);
     const box2 = el("div", "web-page-links");
@@ -941,16 +941,16 @@ function renderWebPage(asked) {
 let remoteState = null, remoteDraft = { url: null, key: "" };
 function remoteSays(m) {
   let x;
-  if (/^type the other magpie's address/.test(m)) return t("Type the other magpie’s address");
-  if (/^type that magpie's key/.test(m)) return t("Type that magpie’s key: the k= in the link it printed, or its SPARROW_WEB_KEY");
-  if (/turned the key away/.test(m)) return t("That magpie turned the key away: use the key in the link it printed");
-  if (/doesn't let this computer in/.test(m)) return t("That magpie doesn’t let this computer in: add this computer’s address to its allowed addresses");
+  if (/^type the other magpie's address/.test(m)) return t("Type the other sparrow’s address");
+  if (/^type that magpie's key/.test(m)) return t("Type that sparrow’s key: the k= in the link it printed, or its SPARROW_WEB_KEY");
+  if (/turned the key away/.test(m)) return t("That sparrow turned the key away: use the key in the link it printed");
+  if (/doesn't let this computer in/.test(m)) return t("That sparrow doesn’t let this computer in: add this computer’s address to its allowed addresses");
   if ((x = /^(\S+) is a name on the internet/.exec(m))) return t("{host} is a name on the internet: open it over https://, or the key crosses the network unencrypted", { host: x[1] });
   if ((x = /^(\S+) isn't reached through Tailscale/.exec(m))) return t("{host} isn’t reached through Tailscale from this computer: turn Tailscale on, or open it over https://", { host: x[1] });
   if ((x = /^(\S+) is a Tailscale address, which a Mac opens over https:\/\/ only/.exec(m))) return t("{host} is a Tailscale address, which a Mac opens over https:// only: type the machine’s .ts.net name, or open it over https://", { host: x[1] });
   if ((x = /^(\S+)'s certificate isn't trusted/.exec(m))) return t("{host}’s certificate isn’t trusted by this computer", { host: x[1] });
   if ((x = /^(\S+) doesn't answer/.exec(m))) return t("{host} doesn’t answer", { host: x[1] });
-  if ((x = /^(\S+) answered .*not as a magpie page/.exec(m))) return t("{host} doesn’t answer as a magpie page: check the address and port (magpie web’s is 3430)", { host: x[1] });
+  if ((x = /^(\S+) answered .*not as a magpie page/.exec(m))) return t("{host} doesn’t answer as a sparrow page: check the address and port (sparrow web’s is 3430)", { host: x[1] });
   if (/^the key is \d+ characters/.test(m)) return t("The key is too short");
   if (/^the key takes letters/.test(m)) return t("The key takes letters, digits and - . _ ~ only");
   return t(m);
@@ -972,7 +972,7 @@ function renderRemote(asked) {
     r.append(who, val);
     return r;
   };
-  const addr = input(remoteDraft.url ?? s.url, "https://magpie.example.com");
+  const addr = input(remoteDraft.url ?? s.url, "https://sparrow.example.com");
   addr.className = "words remote-url";
   addr.setAttribute("aria-label", t("Address"));
   addr.oninput = () => { remoteDraft.url = addr.value; };

@@ -34,7 +34,7 @@ function swapWhy(tr) {
 }
 
 function routedWhy(tr) {
-  return t("{sent} is a routing group of the remote magpie, and it routed the request to {served}: the group picking one of its models, not the vendor swapping the model.", { sent: tr.model, served: tr.served });
+  return t("{sent} is a routing group of the remote sparrow, and it routed the request to {served}: the group picking one of its models, not the vendor swapping the model.", { sent: tr.model, served: tr.served });
 }
 
 // decidingMs: the ms a request waited on its group's classifier, and on

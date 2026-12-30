@@ -212,9 +212,9 @@ func Warning(ms []Mount) string {
 	for i, m := range ms {
 		dirs[i] = m.Dir
 	}
-	which := "magpie's folder " + dirs[0] + " is"
+	which := "sparrow's folder " + dirs[0] + " is"
 	if len(dirs) > 1 {
-		which = "magpie's folders " + strings.Join(dirs, " and ") + " are"
+		which = "sparrow's folders " + strings.Join(dirs, " and ") + " are"
 	}
-	return which + " on " + ms[0].FS + ", a network filesystem, whose locks SQLite can't rely on: the databases magpie keeps there (Artifacts' data, the Sessions search index) can be corrupted. Keep magpie's folder on a local disk or block storage (a cloud disk, a ReadWriteOnce volume), not NFS or SMB · https://usemagpie.ai/docs/docker#block-storage"
+	return which + " on " + ms[0].FS + ", a network filesystem, whose locks SQLite can't rely on: the databases sparrow keeps there (Artifacts' data, the Sessions search index) can be corrupted. Keep sparrow's folder on a local disk or block storage (a cloud disk, a ReadWriteOnce volume), not NFS or SMB"
 }

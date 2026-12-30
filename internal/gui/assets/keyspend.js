@@ -32,10 +32,10 @@ function keySpendPill(p, k) {
     : sc.unknown ? t(sc.period === "month" ? "{cap} a month · spend unknown" : sc.period === "total" ? "{cap} in all · spend unknown" : "{cap} a day · spend unknown", v)
     : t(sc.period === "month" ? "{spent} of {cap} this month" : sc.period === "total" ? "{spent} of {cap} in all" : "{spent} of {cap} today", v);
   const schedule = sc?.monthly ? "\n" + t("Renews on day {day} at {time} ({zone}). Next reset: {next}", {
-    day: sc.monthly.day, time: spendClock(sc.monthly), zone: sc.monthly.zone || t("the magpie time zone"), next: spendNext(sc) || "…",
+    day: sc.monthly.day, time: spendClock(sc.monthly), zone: sc.monthly.zone || t("the sparrow time zone"), next: spendNext(sc) || "…",
   }) : "";
-  pill.title = sc ? t("Stops at {cap} {period}, counted at the prices the Usage page shows for the calls magpie sends on this key. Past it, magpie goes on to the provider's other keys and its fallbacks. Requests under way still finish, so it can go a little past the cap, and a model with no known price counts nothing. Click to change", { cap: v.cap, period: t(SPEND_PERIODS[sc.period] || "a day") }) + schedule
-    : t("No spend cap: magpie sends this key requests whatever they cost. Click to set how much it may spend, a day, a month or in all; past it, magpie goes on to the provider's other keys and its fallbacks");
+  pill.title = sc ? t("Stops at {cap} {period}, counted at the prices the Usage page shows for the calls sparrow sends on this key. Past it, sparrow goes on to the provider's other keys and its fallbacks. Requests under way still finish, so it can go a little past the cap, and a model with no known price counts nothing. Click to change", { cap: v.cap, period: t(SPEND_PERIODS[sc.period] || "a day") }) + schedule
+    : t("No spend cap: sparrow sends this key requests whatever they cost. Click to set how much it may spend, a day, a month or in all; past it, sparrow goes on to the provider's other keys and its fallbacks");
   pill.setAttribute("aria-haspopup", "menu");
   pill.setAttribute("aria-expanded", "false");
   // a bare number is in the currency the button beside the field shows: the
@@ -59,7 +59,7 @@ function keySpendPill(p, k) {
     const money = spendMoney(n, unit === "cny");
     accountAction("provider/keyspendcap", { id: p.id, account: k.id, spend },
       !n ? t("{who} has no spend cap", { who: name })
-        : monthly ? t("{who} stops at {usd} each month, renewing on day {day} at {time} ({zone})", { who: name, usd: money, day: monthly.day, time: spendClock(monthly), zone: monthly.zone || t("the magpie time zone") })
+        : monthly ? t("{who} stops at {usd} each month, renewing on day {day} at {time} ({zone})", { who: name, usd: money, day: monthly.day, time: spendClock(monthly), zone: monthly.zone || t("the sparrow time zone") })
           : t(per === "month" ? "{who} stops at {usd} a month" : per === "total" ? "{who} stops at {usd} in all" : "{who} stops at {usd} a day", { who: name, usd: money }));
   };
   // the amount typed in place, with the currency button beside it
@@ -154,7 +154,7 @@ function keySpendPill(p, k) {
     const bar = el("div", "abal-f-bar");
     bar.append(save);
     box.append(el("div", "abal-f-h", head), field(t("Amount"), money), field(t("Day"), day), field(t("Time"), clock),
-      field(t("Time zone"), zone), el("p", "spend-reset-note", t("Days 29–31 use the month's last day. An empty time zone follows magpie's time zone")), bar);
+      field(t("Time zone"), zone), el("p", "spend-reset-note", t("Days 29–31 use the month's last day. An empty time zone follows sparrow's time zone")), bar);
     const validZone = (z) => {
       if (!z) return true;
       try { new Intl.DateTimeFormat("en", { timeZone: z }); return true; } catch { return false; }
@@ -210,11 +210,11 @@ function keySpendPill(p, k) {
 function keySpendLine(k) {
   const sc = k.spend;
   if (!sc?.held && !sc?.monthly) return null;
-  const next = spendNext(sc), zone = sc.monthly?.zone || t("the magpie time zone");
+  const next = spendNext(sc), zone = sc.monthly?.zone || t("the sparrow time zone");
   const s = el("span", "key-rest" + (sc.held ? "" : " key-spend-next"),
-    sc.unknown ? t("Held until magpie's usage can be read") : sc.held ? (sc.reset ? t("At its spend cap · back {in}", { in: untilText(new Date(sc.reset)) }) : t("At its spend cap · until it is raised"))
+    sc.unknown ? t("Held until sparrow's usage can be read") : sc.held ? (sc.reset ? t("At its spend cap · back {in}", { in: untilText(new Date(sc.reset)) }) : t("At its spend cap · until it is raised"))
       : t("Next reset {when} ({zone})", { when: next, zone }));
-  s.title = (sc.unknown ? t("magpie's usage can't be read right now, so the key is held rather than spend past its cap") : sc.held ? t("This key has spent its cap, so the gateway passes it over and tries the next key or a fallback. With none, requests are refused with a spend-cap error") : "")
+  s.title = (sc.unknown ? t("sparrow's usage can't be read right now, so the key is held rather than spend past its cap") : sc.held ? t("This key has spent its cap, so the gateway passes it over and tries the next key or a fallback. With none, requests are refused with a spend-cap error") : "")
     + (sc.unreadFile ? "\n" + logUnreadTip(sc.unreadFile) : "")
     + (sc.monthly ? "\n" + t("Renews on day {day} at {time} ({zone}). Next reset: {next}", { day: sc.monthly.day, time: spendClock(sc.monthly), zone, next: next || "…" }) : "")
     + (sc.reset ? "\n" + resetTip(new Date(sc.reset)) : "");
@@ -362,7 +362,7 @@ window.keySpendFill = function (row, p, k) {
       const n = h.pace ? capHeldNote({ pace: 1, name: winWord(h.window), used: h.used, cap: h.cap, back, all: !h.free?.length, some: [t("Paid models")] }, h.cap, p.keyList?.filter((x) => x.on).length > 1, "")
         : h.free?.length ? el("span", "using acap-held", back ? t("Paid models at its cap · back {in}", { in: untilText(back) }) : t("Paid models at its cap"))
         : capHeldNote({ used: h.used, cap: h.cap, back, all: true, some: [] }, h.cap, p.keyList?.filter((x) => x.on).length > 1, "");
-      if (h.free?.length && !h.pace) n.title = t("A usage window is at {n}%, past this key's {cap}% cap, so magpie sends its paid models' requests to the next key or a fallback until it renews. Its free models still use this key: {models}", { n: Math.round(h.used), cap: h.cap, models: h.free.join(", ") });
+      if (h.free?.length && !h.pace) n.title = t("A usage window is at {n}%, past this key's {cap}% cap, so sparrow sends its paid models' requests to the next key or a fallback until it renews. Its free models still use this key: {models}", { n: Math.round(h.used), cap: h.cap, models: h.free.join(", ") });
       const cl = el("div", "key-rest-line key-cap-line");
       cl.append(n);
       const at = afterMain();

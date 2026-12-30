@@ -26,7 +26,7 @@ func TestGoroutinesHelpAndBadArgsWriteNothing(t *testing.T) {
 	before := tree(t, root)
 	for _, args := range [][]string{{"goroutines", "--help"}, {"goroutines", "-h"}, {"goroutines", "help"}, {"goroutines", "out.txt", "--help"}} {
 		out, err := runOut(t, args...)
-		if err != nil || !strings.Contains(out, "usage: magpie goroutines [<file>]") {
+		if err != nil || !strings.Contains(out, "usage: sparrow goroutines [<file>]") {
 			t.Errorf("magpie %s: %v %q", strings.Join(args, " "), err, out)
 		}
 	}
@@ -86,7 +86,7 @@ func TestGoroutinesWritesTheRunningGatewaysDump(t *testing.T) {
 	if _, err := runOut(t, "goroutines"); err != nil {
 		t.Fatal(err)
 	}
-	if m, _ := filepath.Glob(filepath.Join(dir, "magpie-goroutines-*.txt")); len(m) != 1 {
+	if m, _ := filepath.Glob(filepath.Join(dir, "sparrow-goroutines-*.txt")); len(m) != 1 {
 		t.Fatalf("no default file: %v", m)
 	}
 }
@@ -119,7 +119,7 @@ func TestGoroutinesWithAnOlderOrNoGateway(t *testing.T) {
 		}
 	}()
 	t.Setenv("SPARROW_ADDR", ln.Addr().String())
-	if _, err := runOut(t, "goroutines", "x.txt"); err == nil || !strings.Contains(err.Error(), "is magpie running") {
+	if _, err := runOut(t, "goroutines", "x.txt"); err == nil || !strings.Contains(err.Error(), "is sparrow running") {
 		t.Fatalf("no magpie: %v", err)
 	}
 	if ents, _ := os.ReadDir(dir); len(ents) != 0 {
