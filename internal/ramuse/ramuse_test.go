@@ -70,7 +70,7 @@ func TestGroup(t *testing.T) {
 		{PID: root, PPID: 1, Name: "magpie", Bytes: 400},
 		{PID: 200, PPID: 1, Name: "com.apple.WebKit.WebContent", Bytes: 600},
 		{PID: 201, PPID: 1, Name: "com.apple.WebKit.Networking", Bytes: 10},
-		{PID: 300, PPID: root, Name: "magpie-bun", Bytes: 250},
+		{PID: 300, PPID: root, Name: "sparrow-bun", Bytes: 250},
 		{PID: 301, PPID: 300, Name: "node", Bytes: 50},      // a plugin's own child
 		{PID: 400, PPID: root, Name: "magpie", Bytes: 30},   // a helper magpie started
 		{PID: 401, PPID: 400, Name: "claude", Bytes: 70},    // what that helper runs

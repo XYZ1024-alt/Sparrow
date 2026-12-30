@@ -268,7 +268,7 @@ func bunFromPath(ctx context.Context) (string, bool) {
 		ok := bunVersionRe.MatchString(rv) && readBunState().usable(rv)
 		bunMu.Unlock()
 		if !ok {
-			log.Printf("plugins: the Bun at %s (%q) isn't one magpie runs: at least %s, not set aside", p, rv, BunVersion)
+			log.Printf("plugins: the Bun at %s (%q) isn't one sparrow runs: at least %s, not set aside", p, rv, BunVersion)
 			continue
 		}
 		if err := tryBun(ctx, p, rv); err != nil {

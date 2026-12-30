@@ -191,12 +191,12 @@ func heldWhy(target string) string {
 				{filepath.Join("Library", "Mobile Documents"), "iCloud Drive"},
 			} {
 				if within(filepath.Join(home, f.dir), target) {
-					return fmt.Sprintf("macOS hasn't let magpie read this plugin, which is in your %s folder: allow magpie in System Settings › Privacy & Security › Files & Folders (or Full Disk Access), or move the plugin out of %s", f.name, f.name)
+					return fmt.Sprintf("macOS hasn't let sparrow read this plugin, which is in your %s folder: allow sparrow in System Settings › Privacy & Security › Files & Folders (or Full Disk Access), or move the plugin out of %s", f.name, f.name)
 				}
 			}
 		}
 		if within("/Volumes", target) {
-			return "reading this plugin hasn't come back: allow magpie its volume in System Settings › Privacy & Security › Files & Folders, or check the disk is still there"
+			return "reading this plugin hasn't come back: allow sparrow its volume in System Settings › Privacy & Security › Files & Folders, or check the disk is still there"
 		}
 	}
 	return "reading this plugin hasn't come back: check its disk or share is still there, or move the plugin to a local folder"

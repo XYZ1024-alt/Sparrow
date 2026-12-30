@@ -234,7 +234,7 @@ var (
 	// another call within streamWait because all local call or stream slots are
 	// occupied (#10946). It is local host capacity, never an upstream provider
 	// failure or overload, and must not contain vendor-overload words.
-	ErrTooManyCalls    = errors.New("magpie local plugin host capacity reached: all plugin call slots are busy")
+	ErrTooManyCalls    = errors.New("sparrow local plugin host capacity reached: all plugin call slots are busy")
 	errTooManyCalls    = ErrTooManyCalls
 	errProtocolOverrun = errors.New("the plugin sent more of a reply than the host credited; that request was given up on")
 	errHostGone        = errors.New("the plugin host is gone")
@@ -618,7 +618,7 @@ var live = struct {
 }{hosts: map[*host]bool{}}
 
 // errHostsEnded is a host asked for once EndHosts has run.
-var errHostsEnded = errors.New("magpie is restarting; the plugins are back in a moment")
+var errHostsEnded = errors.New("sparrow is restarting; the plugins are back in a moment")
 
 // EndHosts stops every plugin host, waits until each has been waited for,
 // and starts none after: what magpie runs before it puts a new version in

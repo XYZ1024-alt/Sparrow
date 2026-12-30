@@ -74,7 +74,7 @@ func kindOf(name string) string {
 	// bytes); WebView2's msedgewebview2
 	case strings.HasPrefix(n, "com.apple.webkit."), strings.HasPrefix(n, "webkit"), n == "msedgewebview2":
 		return "window"
-	case n == "magpie-bun", n == "bun":
+	case n == "sparrow-bun", n == "magpie-bun", n == "bun":
 		return "plugins"
 	}
 	return ""

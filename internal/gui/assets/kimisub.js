@@ -51,7 +51,7 @@ window.kimiSubLine = function (a, line, fieldBtn) {
   // (piSubagentSynced)
   if (sub.gone) {
     m.classList.add("gone");
-    m.title += "\n" + t(SUB_GONE, { model: sub.gone.replace(/^magpie\//, "") });
+    m.title += "\n" + t(SUB_GONE, { model: sub.gone.replace(/^sparrow\//, "") });
   }
   m.setAttribute("aria-label", m.title);
   const l = line(kimiTag(m, "model"));

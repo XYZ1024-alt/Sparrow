@@ -5861,11 +5861,11 @@ function routingPage(part) {
     if (!r.tries?.length) out.push(el("li", "aside", t("Nothing was tried there")));
     return out;
   }
-  const thereErr = (e) => /^the remote magpie no longer has/.test(e) ? t("That sparrow no longer has this request's routing, or is too old to tell it")
+  const thereErr = (e) => /^the remote sparrow no longer has/.test(e) ? t("That sparrow no longer has this request's routing, or is too old to tell it")
     : /^the gateway key this request was sent with/.test(e) ? t("The gateway key this request went with is no longer in this provider")
-    : /^remote magpie isn't shared/.test(e) ? t("That computer's sparrow isn't shared — turn on Settings › Network and sharing › Share on local network there")
-    : /^remote magpie didn't take this key/.test(e) ? t("That computer's sparrow didn't take this key — use one of its gateway keys in this provider")
-    : /^couldn't reach the remote magpie/.test(e) ? t("Couldn't reach that computer's sparrow — check that it is running and its address")
+    : /^remote sparrow isn't shared/.test(e) ? t("That computer's sparrow isn't shared — turn on Settings › Network and sharing › Share on local network there")
+    : /^remote sparrow didn't take this key/.test(e) ? t("That computer's sparrow didn't take this key — use one of its gateway keys in this provider")
+    : /^couldn't reach the remote sparrow/.test(e) ? t("Couldn't reach that computer's sparrow — check that it is running and its address")
     : t("Couldn't read the routing there: {error}", { error: e });
 
   // fallbackWanted is the provider a request ended on, when it ended on
@@ -14702,7 +14702,7 @@ function routingPage(part) {
     // once while the editor is open; none when usage can't be read
     let heardFrom = null;
     const heard = () => heardFrom || (heardFrom = api("usage?period=30d")
-      .then((u) => (u?.agents || []).map((a) => uaName(a.id)).filter((id) => id && id !== "other" && id !== "magpie"))
+      .then((u) => (u?.agents || []).map((a) => uaName(a.id)).filter((id) => id && id !== "other" && id !== "sparrow"))
       .catch(() => []));
     const box = el("div", "fallback");
     const list = el("div", "fbl");

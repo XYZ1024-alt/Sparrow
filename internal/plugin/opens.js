@@ -158,7 +158,7 @@ const SCRIPT = /\.(m|c)?(j|t)sx?$/i
 export function withPreload(argv) {
   if (!Array.isArray(argv) || argv.length < 2 || !self) return argv
   const p = String(argv[0])
-  if (!/^(magpie-)?bun(-[\w.]+)?$/.test(base(p)) && path.resolve(p) !== process.execPath) return argv
+  if (!/^(sparrow-|magpie-)?bun(-[\w.]+)?$/.test(base(p)) && path.resolve(p) !== process.execPath) return argv
   if (argv.some((a) => a === "--preload" || String(a).startsWith("--preload=") || a === "-r")) return argv
   const a1 = String(argv[1])
   if (["-e", "--eval", "-p", "--print"].includes(a1) || SCRIPT.test(a1)) return [argv[0], "--preload", self, ...argv.slice(1)]
@@ -198,7 +198,7 @@ function checked(argv) {
 // and every call to another address or port, is sent as it was.
 const gwKey = /^local-[0-9a-f]{48}$/.test(String(process.env.SPARROW_LOCAL_KEY ?? "").trim()) ? String(process.env.SPARROW_LOCAL_KEY).trim() : ""
 const gwPort = String(process.env.SPARROW_ADDR ?? "").trim().match(/:(\d+)$/)?.[1] ?? ""
-const bareToken = /^magpie(-[\w.@:-]+)?$/
+const bareToken = /^(?:sparrow|magpie)(-[\w.@:-]+)?$/
 
 function loopbackName(h) {
   h = String(h ?? "").replace(/^\[|\]$/g, "").toLowerCase()

@@ -1301,7 +1301,7 @@ function ownAsk(r) {
   };
   // Magpie Memory's own: its name stands for the agent's id
   if (r?.agent === "memory") return { ...page("library", t("Memory"), () => magpie.call("library", "memory")), agent: true };
-  if (!r?.kind || !/^magpie($|-)/.test(r.agent || "")) return null;
+  if (!r?.kind || !/^sparrow($|-)/.test(r.agent || "")) return null;
   const name = Object.hasOwn(REQUEST_KINDS, r.kind) ? t(REQUEST_KINDS[r.kind].name) : r.kind;
   // a group's classifier and review are set in its editor
   if (r.kind === "routing" || r.kind === "group_review") return page("groups", name);
@@ -1520,7 +1520,7 @@ function renderUsage() {
     // magpie's own calls apart from the agents' (#1839): magpie's row
     // says it is, and a model's, a key's or an account's how many of
     // its calls were
-    if (id === "usageAgents" && g.id === "magpie") who.firstChild.append(ownBadge());
+    if (id === "usageAgents" && g.id === "sparrow") who.firstChild.append(ownBadge());
     else if (g.own?.calls) sub.push(ownCalls(g.own.calls));
     if (g.errors) sub.push(t("{n} failed", { n: g.errors }));
     // of those, the replies magpie ended stuck in a loop (#1858)
@@ -1882,7 +1882,7 @@ const COUNT_AS = "M3 3v3.5A3.5 3.5 0 0 0 6.5 10H13M10 7l3 3-3 3";
 // the same arrow turned back: a client counted as itself again
 const COUNT_BACK = "M13 13V9.5A3.5 3.5 0 0 0 9.5 6H3M6 9 3 6l3-3";
 function countable(id) {
-  return !!id && id !== "other" && !/^magpie/i.test(id) && !(state.clients || []).some((a) => a.id === id);
+  return !!id && id !== "other" && !/^sparrow/i.test(id) && !(state.clients || []).some((a) => a.id === id);
 }
 // nameable is whether a request's caller can be given a name and an icon
 // (settings.clientLooks): a client magpie doesn't know, "other" too (every
@@ -1975,7 +1975,7 @@ function lookEditor(r, done) {
 // pickCountAs opens the agents a client can be counted as, under its menu
 // button.
 function pickCountAs(anchor, g) {
-  const opts = (state.clients || []).filter((a) => a.id !== "magpie").map((a) => ({ v: a.id, name: a.name, literalName: true, note: "" }));
+  const opts = (state.clients || []).filter((a) => a.id !== "sparrow").map((a) => ({ v: a.id, name: a.name, literalName: true, note: "" }));
   openProtoMenu(anchor, opts, "", (v) => countClientAs(g.id, v), "Count this client's calls as", "", "left", false, opts.length > 8 ? "Search agents…" : "");
 }
 // countClientAs counts a client's calls as an agent's on the Usage and
@@ -2176,7 +2176,7 @@ function remoteGroups(list) {
   for (const q of list) {
     const r = rid(q);
     if (!r) { out.push(q); continue; }
-    if (!by.has(r)) by.set(r, out.push({ provider: r, name: q.from, icon: "magpie", windows: [], made: true, bare: true, remote: true, of: new Map() }) - 1);
+    if (!by.has(r)) by.set(r, out.push({ provider: r, name: q.from, icon: "sparrow", windows: [], made: true, bare: true, remote: true, of: new Map() }) - 1);
     const of = out[by.get(r)].of;
     of.set(q.provider, [...(of.get(q.provider) || []), q]);
   }
@@ -3231,7 +3231,7 @@ function ledDetail(r) {
   // address, and that it is the proxy's word under the pointer
   if (r.client_fwd && r.client_ip) add("Source IP", t("{client} via {proxy}", { client: r.client_fwd, proxy: ledSource(r.client_ip) }), "led-ip", t("{client}, as the proxy at {proxy} reported it", { client: r.client_fwd, proxy: r.client_ip }));
   else if (r.client_ip) add("Source IP", ledSource(r.client_ip), "led-ip");
-  else if (!r.source && !r.computer && !r.via && r.agent !== "magpie") add("Source IP", t("Not recorded"), "muted led-ip");
+  else if (!r.source && !r.computer && !r.via && r.agent !== "sparrow") add("Source IP", t("Not recorded"), "muted led-ip");
   add("Requested", r.req_name || r.req, "", r.req_name ? r.req : "");
   {
     const local = r.source === "log";
@@ -5112,7 +5112,7 @@ function renderLedger() {
     const mcp = r.source === "mcp";
     // magpie's ask of a search API, for a search an agent's model made (cybercaius on Discord)
     const search = r.source === "search";
-    if (r.agent === "magpie") {
+    if (r.agent === "sparrow") {
       const own = ownBadge();
       if (probe) own.title = probeWhy();
       who.append(own);
@@ -5178,7 +5178,7 @@ function renderLedger() {
     }
     if (mcp) {
       const k = el("span", "src mcp", "MCP");
-      k.title = t("{agent} called the tool {tool} of sparrow's MCP server {server}. Its arguments are not kept, and it is not counted in any total: the model requests it made are rows of their own.", { agent: name, tool: r.req || "—", server: r.host || "magpie" });
+      k.title = t("{agent} called the tool {tool} of sparrow's MCP server {server}. Its arguments are not kept, and it is not counted in any total: the model requests it made are rows of their own.", { agent: name, tool: r.req || "—", server: r.host || "sparrow" });
       badges.append(k);
     }
     if (search) {

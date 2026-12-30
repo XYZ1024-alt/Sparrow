@@ -78,7 +78,7 @@ func resolve(ctx context.Context, spec string) (string, error) {
 		return found[0] + version, nil
 	case len(found) > 1:
 		sort.Strings(found)
-		return "", fmt.Errorf("%q names more than one of magpie's community plugins: %s; give the one you mean", name, strings.Join(found, ", "))
+		return "", fmt.Errorf("%q names more than one of sparrow's community plugins: %s; give the one you mean", name, strings.Join(found, ", "))
 	}
 	valid := pkgName.MatchString(name)
 	if valid && lerr == nil {
@@ -94,7 +94,7 @@ func resolve(ctx context.Context, spec string) (string, error) {
 	if names := listNames(list); names != "" {
 		b.WriteString(". The community plugins")
 		if lerr != nil {
-			b.WriteString(" magpie knows of")
+			b.WriteString(" sparrow knows of")
 		}
 		b.WriteString(": " + names)
 	}

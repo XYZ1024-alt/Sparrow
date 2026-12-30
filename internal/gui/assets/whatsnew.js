@@ -28,7 +28,7 @@ function wnRange(last) {
 // protocol, a model family or a word of magpie's own, ties nothing. With
 // nothing of yours set up, or the lists not had in time, the notes are as
 // they were.
-const WN_LOOSE = new Set(["magpie", "memory", "library", "anthropic", "openai", "claude", "gemini", "google", "chat", "auto", "other", "custom", "global", "china", "relay", "router", "plan", "curl", "aside"]);
+const WN_LOOSE = new Set(["sparrow", "memory", "library", "anthropic", "openai", "claude", "gemini", "google", "chat", "auto", "other", "custom", "global", "china", "relay", "router", "plan", "curl", "aside"]);
 async function wnTies() {
   const within = (p) => Promise.race([p.catch(() => null), new Promise((r) => setTimeout(() => r(null), 1500))]);
   const [pv, pl] = await Promise.all([within(providers ? Promise.resolve(providers) : api("providers")), within(api("plugins"))]);

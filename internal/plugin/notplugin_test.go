@@ -20,7 +20,7 @@ func TestCommandOnlyPackageIsNoPlugin(t *testing.T) {
 	defer cancel()
 	abs, _ := filepath.Abs("testdata/notplugin/magpie-x-search")
 	_, err := Add(ctx, abs)
-	if err == nil || !strings.Contains(err.Error(), "magpie-x-search isn't an OpenCode or magpie plugin") || !strings.Contains(err.Error(), "Library › MCP servers") {
+	if err == nil || !strings.Contains(err.Error(), "magpie-x-search isn't an OpenCode or sparrow plugin") || !strings.Contains(err.Error(), "Library › MCP servers") {
 		t.Fatalf("Add = %v", err)
 	}
 	if l := Load().Plugins; len(l) != 0 {
@@ -36,7 +36,7 @@ func TestCommandOnlyPackageIsNoPlugin(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(ps) != 1 || !strings.Contains(ps[0].Error, "magpie-x-search isn't an OpenCode or magpie plugin") || !strings.Contains(ps[0].Error, "MCP servers") || strings.Contains(ps[0].Error, "    at ") {
+	if len(ps) != 1 || !strings.Contains(ps[0].Error, "magpie-x-search isn't an OpenCode or sparrow plugin") || !strings.Contains(ps[0].Error, "MCP servers") || strings.Contains(ps[0].Error, "    at ") {
 		t.Fatalf("loaded: %+v", ps)
 	}
 }
@@ -102,7 +102,7 @@ func TestCommandAsMainIsNoPlugin(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, err := Add(ctx, d)
-	if err == nil || !strings.Contains(err.Error(), "pictures isn't an OpenCode or magpie plugin: it is a command (bin)") || !strings.Contains(err.Error(), "Library › MCP servers") {
+	if err == nil || !strings.Contains(err.Error(), "pictures isn't an OpenCode or sparrow plugin: it is a command (bin)") || !strings.Contains(err.Error(), "Library › MCP servers") {
 		t.Fatalf("Add = %v", err)
 	}
 	if l := Load().Plugins; len(l) != 0 {

@@ -684,7 +684,7 @@ function bind(pi, r, mr, cwd, h, spec) {
         compact: nothing,
         getSystemPrompt: () => "",
         executeTool: async () => {
-          throw new Error("magpie runs no tools of pi's")
+          throw new Error("sparrow runs no tools of pi's")
         },
         getCallableTools: () => [],
       },

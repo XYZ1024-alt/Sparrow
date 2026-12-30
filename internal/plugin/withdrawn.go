@@ -129,7 +129,7 @@ func RefuseWithdrawn(ctx context.Context, spec string) error {
 		return nil
 	}
 	if held {
-		return fmt.Errorf("%s is no longer installed for anyone new: npm doesn't have it. Use %s instead: magpie plugin add %s", name, h.Instead, h.Package)
+		return fmt.Errorf("%s is no longer installed for anyone new: npm doesn't have it. Use %s instead: sparrow plugin add %s", name, h.Instead, h.Package)
 	}
-	return fmt.Errorf("%s is no longer installed: its vendor suspends accounts it sees used this way. Use %s instead: magpie plugin add %s", name, w.Instead, w.Package)
+	return fmt.Errorf("%s is no longer installed: its vendor suspends accounts it sees used this way. Use %s instead: sparrow plugin add %s", name, w.Instead, w.Package)
 }

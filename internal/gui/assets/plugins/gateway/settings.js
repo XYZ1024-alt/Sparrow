@@ -34,7 +34,7 @@ function portSays(m) {
   let x;
   if ((x = /^port (\d+) is in use by another program/.exec(m))) return t("Port {p} is in use by another program: pick another one", { p: x[1] });
   if ((x = /^port (\d+) is reserved by Windows/.exec(m))) return t("Windows reserves port {p} for Hyper-V, WSL or Docker: pick another one", { p: x[1] });
-  if ((x = /^another magpie serves the gateway at (\S+):/.exec(m))) return t("Another sparrow serves the gateway at {url}: set its port there, or quit it first", { url: x[1] });
+  if ((x = /^another sparrow serves the gateway at (\S+):/.exec(m))) return t("Another sparrow serves the gateway at {url}: set its port there, or quit it first", { url: x[1] });
   if (/from 1024 to 65535/.test(m)) return t("A port is a number from 1024 to 65535");
   return t(m);
 }
@@ -433,7 +433,7 @@ function httpsSays(m) {
   if (k) return t("macOS can’t ask for your password here: run this in Terminal on the Mac: {command}", { command: k[1] });
   k = /^run this in a terminal, then try again: (.*)$/s.exec(m);
   if (k) return t("Run this in a terminal, then try again: {command}", { command: k[1] });
-  if (/^magpie doesn't know where this system keeps/.test(m)) return t("sparrow doesn’t know where this system keeps its trusted certificates");
+  if (/^sparrow doesn't know where this system keeps/.test(m)) return t("sparrow doesn’t know where this system keeps its trusted certificates");
   if (/^a certificate but no private key/.test(m)) return t("A certificate but no private key: choose the key’s file too");
   if (/^a private key but no certificate/.test(m)) return t("A private key but no certificate: choose the certificate’s file too");
   if (/^the private key belongs to none/.test(m)) return t("The private key belongs to none of the certificates");
@@ -941,8 +941,8 @@ function renderWebPage(asked) {
 let remoteState = null, remoteDraft = { url: null, key: "" };
 function remoteSays(m) {
   let x;
-  if (/^type the other magpie's address/.test(m)) return t("Type the other sparrow’s address");
-  if (/^type that magpie's key/.test(m)) return t("Type that sparrow’s key: the k= in the link it printed, or its SPARROW_WEB_KEY");
+  if (/^type the other sparrow's address/.test(m)) return t("Type the other sparrow’s address");
+  if (/^type that sparrow's key/.test(m)) return t("Type that sparrow’s key: the k= in the link it printed, or its SPARROW_WEB_KEY");
   if (/turned the key away/.test(m)) return t("That sparrow turned the key away: use the key in the link it printed");
   if (/doesn't let this computer in/.test(m)) return t("That sparrow doesn’t let this computer in: add this computer’s address to its allowed addresses");
   if ((x = /^(\S+) is a name on the internet/.exec(m))) return t("{host} is a name on the internet: open it over https://, or the key crosses the network unencrypted", { host: x[1] });
@@ -950,7 +950,7 @@ function remoteSays(m) {
   if ((x = /^(\S+) is a Tailscale address, which a Mac opens over https:\/\/ only/.exec(m))) return t("{host} is a Tailscale address, which a Mac opens over https:// only: type the machine’s .ts.net name, or open it over https://", { host: x[1] });
   if ((x = /^(\S+)'s certificate isn't trusted/.exec(m))) return t("{host}’s certificate isn’t trusted by this computer", { host: x[1] });
   if ((x = /^(\S+) doesn't answer/.exec(m))) return t("{host} doesn’t answer", { host: x[1] });
-  if ((x = /^(\S+) answered .*not as a magpie page/.exec(m))) return t("{host} doesn’t answer as a sparrow page: check the address and port (sparrow web’s is 3430)", { host: x[1] });
+  if ((x = /^(\S+) answered .*not as a sparrow page/.exec(m))) return t("{host} doesn’t answer as a sparrow page: check the address and port (sparrow web’s is 3430)", { host: x[1] });
   if (/^the key is \d+ characters/.test(m)) return t("The key is too short");
   if (/^the key takes letters/.test(m)) return t("The key takes letters, digits and - . _ ~ only");
   return t(m);

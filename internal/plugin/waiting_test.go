@@ -53,7 +53,7 @@ func TestSilentInstallSaysWhom(t *testing.T) {
 	if !errors.As(err, &na) || na.Host != host || !slices.Equal(na.Plugins, []string{"quiet"}) || na.Git {
 		t.Fatalf("%v; want quiet not answered by %s", err, host)
 	}
-	if want := "quiet couldn't be downloaded: " + host + " didn't answer. Check the network or proxy, or set another npm registry (magpie plugin registry), then try again"; err.Error() != want {
+	if want := "quiet couldn't be downloaded: " + host + " didn't answer. Check the network or proxy, or set another npm registry (sparrow plugin registry), then try again"; err.Error() != want {
 		t.Errorf("says %q\nwant %q", err, want)
 	}
 	if l := said(); !strings.Contains(l, "Timeout downloading") {
@@ -103,7 +103,7 @@ func TestUpdatesSayTheSilentHostOnce(t *testing.T) {
 		return at("git.test")
 	}
 	err := Update(ctxOf(t, time.Minute))
-	want := "a, c couldn't be downloaded: npm.test didn't answer. Check the network or proxy, or set another npm registry (magpie plugin registry), then try again\n" +
+	want := "a, c couldn't be downloaded: npm.test didn't answer. Check the network or proxy, or set another npm registry (sparrow plugin registry), then try again\n" +
 		"b: no room\n" +
 		"git+http://git.test/o/d.git couldn't be downloaded: git.test didn't answer. Check the network or proxy, then try again"
 	if err == nil || err.Error() != want {

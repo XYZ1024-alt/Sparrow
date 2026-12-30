@@ -99,7 +99,7 @@ type NoAnswerError struct {
 func (e *NoAnswerError) Error() string {
 	s := strings.Join(e.Plugins, ", ") + " couldn't be downloaded: " + e.Host + " didn't answer. Check the network or proxy, "
 	if !e.Git {
-		s += "or set another npm registry (magpie plugin registry), "
+		s += "or set another npm registry (sparrow plugin registry), "
 	}
 	return s + "then try again"
 }

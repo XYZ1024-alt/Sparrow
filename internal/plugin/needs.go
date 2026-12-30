@@ -79,7 +79,7 @@ func (e *NeedsMagpieError) Error() string {
 	if v == "" {
 		v = "its newest version"
 	}
-	return fmt.Sprintf("%s %s needs magpie %s or newer, and this magpie is %s: update magpie first", e.Package, v, e.Needs, e.Have)
+	return fmt.Sprintf("%s %s needs sparrow %s or newer, and this sparrow is %s: update sparrow first", e.Package, v, e.Needs, e.Have)
 }
 
 // refuseTooNew is the error for installing pkg at version ("" for its

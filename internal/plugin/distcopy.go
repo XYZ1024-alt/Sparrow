@@ -71,7 +71,7 @@ func addDist(ctx context.Context, bun, name, file string, tgz []byte) error {
 	// Bun can't make the copy at all: magpie makes it from the tarball
 	// it verified, and Bun takes it as installed from then on
 	if uerr := distUnpack(name, tgz); uerr != nil {
-		log.Printf("plugins: %s: Bun's copy %s, and magpie's own can't be made: %v", name, bad2, uerr)
+		log.Printf("plugins: %s: Bun's copy %s, and sparrow's own can't be made: %v", name, bad2, uerr)
 	} else {
 		// Bun again, over magpie's copy: it writes the dependency and
 		// bun.lock, leaves the copy be, and says what else failed

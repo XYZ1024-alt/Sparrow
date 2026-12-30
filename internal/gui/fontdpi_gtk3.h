@@ -38,7 +38,7 @@ static int magpie_font_dpi(void) {
 
 static gboolean magpie_font_dpi_idle(gpointer data) {
 	if (magpie_font_dpi() == 1)
-		g_message("magpie: GTK has no font DPI set; using %g (#1371)",
+		g_message("sparrow: GTK has no font DPI set; using %g (#1371)",
 			gdk_screen_get_resolution(gdk_screen_get_default()));
 	return G_SOURCE_REMOVE;
 }

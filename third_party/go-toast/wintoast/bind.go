@@ -66,7 +66,7 @@ func Push(appID, xml string, op ...option) error {
 
 // errNoPowershell is magpie's change (MAGPIE.md): upstream wrote the
 // notification's words into a PowerShell script here, and ran them.
-var errNoPowershell = errors.New("magpie shows no notification through a PowerShell script")
+var errNoPowershell = errors.New("sparrow shows no notification through a PowerShell script")
 
 type options struct {
 	PowershellFallback  bool

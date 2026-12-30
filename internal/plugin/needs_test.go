@@ -174,7 +174,7 @@ func TestInstallRefusesAVersionThisMagpieCantRun(t *testing.T) {
 	if !errors.As(err, &need) || need.Version != "0.1.12" || need.Needs != "0.1.5217" || need.Have != "0.1.5100" {
 		t.Fatalf("Upgrade: %v", err)
 	}
-	if !strings.Contains(err.Error(), "needs magpie 0.1.5217 or newer") || !strings.Contains(err.Error(), "update magpie") {
+	if !strings.Contains(err.Error(), "needs sparrow 0.1.5217 or newer") || !strings.Contains(err.Error(), "update sparrow") {
 		t.Fatalf("Upgrade said %q", err)
 	}
 	if err := Update(ctx); err != nil {

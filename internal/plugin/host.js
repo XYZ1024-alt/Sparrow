@@ -2043,7 +2043,7 @@ function entries(target) {
     // a command alone (bin), an MCP server, is no plugin at all (#1327)
     const cmd = pkg?.bin ? ", only a command (bin). If it is an MCP server, add it under Library › MCP servers instead" : ""
     // said without a stack: there is no fault in the host to trace
-    throw Object.assign(new Error(`${pkg?.name || target} isn't an OpenCode or magpie plugin: its package names no file to load (no main or exports in package.json, no index file)${cmd}`), { plain: true })
+    throw Object.assign(new Error(`${pkg?.name || target} isn't an OpenCode or sparrow plugin: its package names no file to load (no main or exports in package.json, no index file)${cmd}`), { plain: true })
   }
   return [...new Set(out)]
 }
@@ -4354,7 +4354,7 @@ async function renewsNow(key, fn) {
   const unlock = await lockRenew(key)
   if (stopping()) {
     unlock()
-    throw new Error("magpie is stopping; the sign-in is not renewed now")
+    throw new Error("sparrow is stopping; the sign-in is not renewed now")
   }
   pending++
   renewsUnderWay++
@@ -4609,7 +4609,7 @@ async function lockRenew(key) {
       const over = held === undefined ? old || ticks >= LOCK_UNSURE : !held || ticks >= LOCK_HUNG
       if (over && takeOver(lock, raw)) continue
     }
-    if (performance.now() - start > lockWait) throw new RenewBusy("the sign-in is being renewed by another process of magpie's; not renewed a second time")
+    if (performance.now() - start > lockWait) throw new RenewBusy("the sign-in is being renewed by another process of sparrow's; not renewed a second time")
     await new Promise((ok) => setTimeout(ok, wait))
   }
 }
@@ -4723,7 +4723,7 @@ async function renewLocked(provider, key, a, was) {
     // the token was spent by a host that didn't wait for this one's lock
     // (a magpie from before it) and saved what it got: not signed out
     if (changed(readAuthState().all[key], was)) {
-      send({ event: "log", level: "info", message: `${renewedWhose(provider)}: ${e?.message ?? e}; renewed by another magpie meanwhile, nothing is lost` })
+      send({ event: "log", level: "info", message: `${renewedWhose(provider)}: ${e?.message ?? e}; renewed by another sparrow meanwhile, nothing is lost` })
       forgetAccount(key)
       return
     }

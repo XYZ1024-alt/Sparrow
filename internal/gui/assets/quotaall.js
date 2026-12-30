@@ -70,7 +70,7 @@ function mergeQuotas(subs, now = Date.now()) {
   const read = named.filter(told), blank = good.filter((q) => !told(q) && !q.modelsOffWindows?.length);
   // not asked yet isn't a reading that failed: magpie reads agy's usage
   // only when the user refreshes the account (agy_asked.go)
-  const unread = subs.filter((q) => /^not read yet: magpie reads allowances only when you ask/.test(q.error || "")).length;
+  const unread = subs.filter((q) => /^not read yet: sparrow reads allowances only when you ask/.test(q.error || "")).length;
   const unknown = subs.length - good.length - unread;
   const plans = new Set(read.map((q) => q.plan || ""));
   const by = new Map();

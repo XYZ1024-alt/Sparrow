@@ -31,7 +31,7 @@ type UnsafeError struct{ Package, Version, From string }
 const UnsafeWords = "can be made to run commands on this computer"
 
 func (e *UnsafeError) Error() string {
-	return fmt.Sprintf("%s %s "+UnsafeWords+" by a message sent to it, so magpie sends it nothing until it is %s or newer: update it on Plugins › Installed", e.Package, cmp.Or(e.Version, "(its version can't be read)"), e.From)
+	return fmt.Sprintf("%s %s "+UnsafeWords+" by a message sent to it, so sparrow sends it nothing until it is %s or newer: update it on Plugins › Installed", e.Package, cmp.Or(e.Version, "(its version can't be read)"), e.From)
 }
 
 // Unsafe is the *UnsafeError of e while the version of it installed is

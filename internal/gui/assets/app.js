@@ -1314,7 +1314,7 @@ const DISCONNECT_TIP = "Take sparrow's endpoint, key and models out of {agent}'s
 // an agent is connected with a switch (agent.Connect), off takes out what magpie wrote
 // the field magpie is picked in: the first, or Gemini CLI's model, its
 // first being how it signs in
-const connectField = (a) => a.fields.find((f) => f.options.some((o) => o.ref)) || a.fields.find((f) => f.options.some((o) => o.value === "magpie"));
+const connectField = (a) => a.fields.find((f) => f.options.some((o) => o.ref)) || a.fields.find((f) => f.options.some((o) => o.value === "sparrow"));
 // connectable: magpie has models for it — in its pickers, or every one
 // hidden from its lists, which leave its pickers but not the way back (#356)
 function connectable(a) {
@@ -2190,7 +2190,7 @@ const desktopIsolatedLine = (iso) => agSwitchLine("ag-isolated", !!iso.on, "Clau
 
 // isoLazy: Claude Magpie's twin button and its Advanced fold
 // (#6459), drawn by claudemagpie.js, imported the first time either shows
-const isoLazy = (f, x, at = el("span")) => (at.hidden = 1, import("./claudemagpie.js").then(() => at.replaceWith(window[f](x)), () => {}), at);
+const isoLazy = (f, x, at = el("span")) => (at.hidden = 1, import("./claudesparrow.js").then(() => at.replaceWith(window[f](x)), () => {}), at);
 
 const desktopLongestLine = () => agSwitchLine("ag-longest", !!state.settings?.desktopLongest, t("Only each model's largest window"), t("A model of 1M or more is listed once, as its 1M entry. Quit and reopen Claude Desktop after a change."), async (on) => {
   prefs = await writingPrefs(api("settings/desktop-longest", { on }));
@@ -5824,7 +5824,7 @@ function renderList() {
     let note = o.note && o.note !== (o.label || o.value) ? (own ? t(o.note) : asideAccount(pick.agent, pick.field) ? o.note.split(" · ").map((w) => t(w)).join(" · ") : o.note) : "";
     // which way the model goes, a tag the note's ellipsis can't cut (#726)
     const path = pathTag(o);
-    if (path) { words.append(path); note = note.replace(/(^| · )via magpie$/, ""); }
+    if (path) { words.append(path); note = note.replace(/(^| · )via sparrow$/, ""); }
     if (q && o.group && !note) note = o.group;
     if (o.whose && pick.groupFilter !== o.home && !note.split(" · ").includes(o.home)) note = note ? o.home + " · " + note : o.home;
     // a note cut off by its ellipsis reads whole on hover (#907)
@@ -13682,7 +13682,7 @@ function quotaWhy(err) {
   // an account whose sign-in its vendor revoked (signin_revoked.go, #1793)
   if (/'s sign-in was revoked; sign in again$/.test(err)) return t("The vendor revoked this sign-in; sign in again");
   if (/no longer supported for Gemini Code Assist for individuals/.test(err)) return t("Google no longer serves personal accounts to Gemini CLI — hover for more");
-  if (/magpie accounts project/.test(err)) return t("Needs a Google Cloud project — hover for how");
+  if (/sparrow accounts project/.test(err)) return t("Needs a Google Cloud project — hover for how");
   if (/^Antigravity (hasn't set|won't serve)/.test(err)) return t("Antigravity hasn't set this account up — hover for why");
   if (/violation of Terms of Service/i.test(err)) return t("Google has suspended this account — hover for details");
   if (/access token is invalid or expired|didn't take the access token/.test(err)) return t("AiHubMix didn't take the access token — paste a new one in the provider's settings");
@@ -13707,28 +13707,28 @@ function quotaWhy(err) {
   const glm = /^(Zhipu|Z\.ai) didn't take this key/.exec(err);
   if (glm) return t("{vendor} didn't take this key — it expired, was deleted or is mistyped; paste a current one in the provider's settings", { vendor: glm[1] });
   if (/^OpenCode Go's reply has no rolling/.test(err)) return t("OpenCode Go answered in a form sparrow doesn't read — hover for what it sent");
-  // a remote magpie's card (remote_quotas.go)
-  if (/^nothing read on that magpie yet/.test(err)) return t("Nothing read on that computer yet — refresh this card to have it read");
-  if (/^remote magpie doesn't share its quotas/.test(err)) return t("That computer's sparrow doesn't share its quotas yet — update sparrow there");
-  if (/^remote magpie isn't shared/.test(err)) return t("That computer's sparrow isn't shared — turn on Settings › Network and sharing › Share on local network there");
-  if (/^remote magpie tells this key none of its quotas/.test(err)) return t("That computer's sparrow tells this key no quotas: it holds the key to a budget, models or accounts — hover for what to change there");
-  if (/^remote magpie didn't take this key/.test(err)) return t("That computer's sparrow didn't take this key — use one of its gateway keys in this provider");
-  if (/^couldn't reach the remote magpie/.test(err)) return t("Couldn't reach that computer's sparrow — check that it is running and its address");
+  // a remote sparrow's card (remote_quotas.go)
+  if (/^nothing read on that sparrow yet/.test(err)) return t("Nothing read on that computer yet — refresh this card to have it read");
+  if (/^remote sparrow doesn't share its quotas/.test(err)) return t("That computer's sparrow doesn't share its quotas yet — update sparrow there");
+  if (/^remote sparrow isn't shared/.test(err)) return t("That computer's sparrow isn't shared — turn on Settings › Network and sharing › Share on local network there");
+  if (/^remote sparrow tells this key none of its quotas/.test(err)) return t("That computer's sparrow tells this key no quotas: it holds the key to a budget, models or accounts — hover for what to change there");
+  if (/^remote sparrow didn't take this key/.test(err)) return t("That computer's sparrow didn't take this key — use one of its gateway keys in this provider");
+  if (/^couldn't reach the remote sparrow/.test(err)) return t("Couldn't reach that computer's sparrow — check that it is running and its address");
   // cards left out as a ticked routing group there doesn't tell its providers
-  if (/^remote magpie doesn't tell w/.test(err)) return t("That sparrow doesn't say which providers its routing groups use — update it there");
-  // a remote magpie's gateway key card (#1547, remote_key_limits.go)
-  if (/^remote magpie is too old to tell this key's limit/.test(err)) return t("That computer's sparrow is too old to tell this key's limit — update sparrow there");
-  // a 404 or 405 from a magpie whose release serves the read: something in
-  // front of it answered, not an old magpie (remoteMissing; yunma1688 on X)
-  const unpassed = /^remote magpie runs ([^,\s]+), which serves this read, but \S+ answered (\d{3})/.exec(err);
+  if (/^remote sparrow doesn't tell w/.test(err)) return t("That sparrow doesn't say which providers its routing groups use — update it there");
+  // a remote sparrow's gateway key card (#1547, remote_key_limits.go)
+  if (/^remote sparrow is too old to tell this key's limit/.test(err)) return t("That computer's sparrow is too old to tell this key's limit — update sparrow there");
+  // a 404 or 405 from a sparrow whose release serves the read: something in
+  // front of it answered, not an old sparrow (remoteMissing; yunma1688 on X)
+  const unpassed = /^remote sparrow runs ([^,\s]+), which serves this read, but \S+ answered (\d{3})/.exec(err);
   if (unpassed) return t("That computer's sparrow runs {version} but answered HTTP {status} to this read — a proxy or tunnel in front of it may not pass it; hover for more", { version: unpassed[1], status: unpassed[2] });
-  const notMagpie = /^remote magpie's address answered (\d{3})/.exec(err);
+  const notMagpie = /^remote sparrow's address answered (\d{3})/.exec(err);
   if (notMagpie) return t("That address answered HTTP {status} and didn't say it is a sparrow — check the address and any proxy or tunnel in front of it; hover for more", { status: notMagpie[1] });
-  if (/answered its key's limit in a form magpie doesn't read$/.test(err)) return t("That computer answered this key's limit in a form sparrow doesn't read — hover for more");
+  if (/answered its key's limit in a form sparrow doesn't read$/.test(err)) return t("That computer answered this key's limit in a form sparrow doesn't read — hover for more");
   // a ClinePass card with its balance but not its limits (#79)
   if (/^ClinePass limits couldn't be read/.test(err)) return t("ClinePass limits couldn't be read — hover for why");
   // ChatGPT's and agy-cli's (errNotAsked, codex_usage_words.go, siwcNoUsage, errAgyNotAsked; hmy, danzi002 on Discord)
-  if (/not read yet: magpie reads allowances only when you ask/.test(err)) return t("Not read yet — sparrow reads allowances only when you ask; refresh this card to read it");
+  if (/not read yet: sparrow reads allowances only when you ask/.test(err)) return t("Not read yet — sparrow reads allowances only when you ask; refresh this card to read it");
   // a reading kept standing in for one still under way (errStillReading)
   if (/^still being read: this is the reading kept/.test(err)) return t("Still being read — this is the reading kept from before");
   // agy-cli's: with Only switch agy's sign-in on, an account agy has left
@@ -13738,7 +13738,7 @@ function quotaWhy(err) {
   const chatgpt = /^ChatGPT answered the usage read with HTTP (\d{3})/.exec(err);
   if (chatgpt) return t("ChatGPT answered HTTP {status} — hover for what it said", { status: chatgpt[1] });
   if (/^couldn't reach chatgpt\.com for the usage read/.test(err)) return t("Couldn't reach ChatGPT — check the network or the proxy");
-  if (/^ChatGPT's usage reply isn't one magpie reads/.test(err)) return t("ChatGPT answered in a form sparrow doesn't read — hover for what it sent");
+  if (/^ChatGPT's usage reply isn't one sparrow reads/.test(err)) return t("ChatGPT answered in a form sparrow doesn't read — hover for what it sent");
   if (/^a ChatGPT API account's usage isn't told through OpenAI's API/.test(err)) return t("OpenAI's API doesn't tell a ChatGPT API account's usage — see chatgpt.com/settings/usage. It shows here while Codex is signed in to the same ChatGPT account");
   // a switched-off subscription is not read (errLeftAlone, login_usage.go)
   if (/^not read yet: this subscription is switched off/.test(err)) return t("Switched off, so no allowance is read — switch it on and refresh");
@@ -13977,7 +13977,7 @@ const agentShown = (agent, user) => user && accountShownOf(provOfAgent(agent), u
 // as the agent "magpie" (gateway.OwnAgent): the Context page's card read
 // "magpie" beside the user's agents (eiyuuzaki2333 on X: 你也变成agent了吗).
 // "" for any other id.
-const ownAgentName = (id) => /^magpie($|-)/.test(id) ? t("Sparrow's own requests") : "";
+const ownAgentName = (id) => /^sparrow($|-)/.test(id) ? t("Sparrow's own requests") : "";
 // shownEl: the element naming it, .own-name when the name is the user's,
 // .acct-raw when it is the account itself, hidden though a provider goes
 // by the same name (#2462), and never a word of magpie's (tSaid, i18n.js)
@@ -23016,7 +23016,7 @@ const accountNames = new Set();
 // (and "(2)") name a plugin's nameless account (pluginLabels, outloudvi).
 // magpie's own name is on every page: an account, a sync or proxy user or a
 // provider called just that hides none of them (chen on Discord)
-const NOT_ACCOUNTS = new Set(["magpie", "default", "own", "desktop", "account", "main", "local", "unknown", "none", "free", "pro", "api key", "signed in"]);
+const NOT_ACCOUNTS = new Set(["sparrow", "default", "own", "desktop", "account", "main", "local", "unknown", "none", "free", "pro", "api key", "signed in"]);
 // one letter is a name past ASCII only: 他 (Shinji_Zl), never "a"
 const nameLike = (s) => [...s].length > 1 || /^(?!\p{ASCII})\p{L}$/u.test(s);
 function noteAccount(s) {
@@ -23125,7 +23125,7 @@ window.noteAccounts = noteAccounts;
   // own word, never an account's name (#3656); full is an account's own
   // spot's, its name hidden even when a provider goes by it too (#2462)
   function finder() {
-    const own = [...providerWords].filter(([w, name]) => low(w) !== "magpie" && (hideNames || !name)).map(([w]) => w);
+    const own = [...providerWords].filter(([w, name]) => low(w) !== "sparrow" && (hideNames || !name)).map(([w]) => w);
     const [some, more] = names(), ns = [...new Set([...some, ...own])].sort(byLength), key = own.length + "\n" + ns.join("\n") + "\n\n" + more.join("\n");
     if (key !== findKey) {
       findKey = key;

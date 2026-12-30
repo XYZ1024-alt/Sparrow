@@ -53,7 +53,7 @@ func (e *MalwareError) Error() string {
 	if link == "" {
 		link = e.ID
 	}
-	return fmt.Sprintf("%s %s is flagged as malware (%s), so magpie won't install or run it. A computer that installed or ran it should be treated as compromised: change its keys and passwords from another computer", e.Package, e.Version, link)
+	return fmt.Sprintf("%s %s is flagged as malware (%s), so sparrow won't install or run it. A computer that installed or ran it should be treated as compromised: change its keys and passwords from another computer", e.Package, e.Version, link)
 }
 
 // AdvisoryUnknownError is an install refused because neither advisory
@@ -541,7 +541,7 @@ func askBulk(ctx context.Context, u, token string, want map[string]string) (map[
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "magpie")
+	req.Header.Set("User-Agent", "sparrow")
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("Content-Type", "application/json")
 	if token != "" {
@@ -877,7 +877,7 @@ type NewestUnknownError struct {
 }
 
 func (e *NewestUnknownError) Error() string {
-	return fmt.Sprintf("magpie couldn't tell the newest version of %s, so it wasn't installed: %v", e.Package, e.Err)
+	return fmt.Sprintf("sparrow couldn't tell the newest version of %s, so it wasn't installed: %v", e.Package, e.Err)
 }
 
 func (e *NewestUnknownError) Unwrap() error { return e.Err }

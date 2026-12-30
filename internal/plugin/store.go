@@ -1032,11 +1032,11 @@ func notPlugin(target string) error {
 	}
 	if hasHostEntry(pkg.Main, pkg.Exports) {
 		if len(pkg.Bin) > 0 && string(pkg.Bin) != "null" && len(pkg.Exports) == 0 && pkg.Module == "" && commandAlone(target, b, pkg.Main) {
-			return fmt.Errorf("%s isn't an OpenCode or magpie plugin: it is a command (bin), and the file it names as main exports nothing. If it is an MCP server, add it under Library › MCP servers instead", name)
+			return fmt.Errorf("%s isn't an OpenCode or sparrow plugin: it is a command (bin), and the file it names as main exports nothing. If it is an MCP server, add it under Library › MCP servers instead", name)
 		}
 		return nil
 	}
-	why := fmt.Sprintf("%s isn't an OpenCode or magpie plugin: its package names no file to load (no main or exports in package.json, no index file)", name)
+	why := fmt.Sprintf("%s isn't an OpenCode or sparrow plugin: its package names no file to load (no main or exports in package.json, no index file)", name)
 	if len(pkg.Bin) > 0 && string(pkg.Bin) != "null" {
 		why += ", only a command (bin). If it is an MCP server, add it under Library › MCP servers instead"
 	}
@@ -1517,7 +1517,7 @@ func installOnce(ctx context.Context, spec string) error {
 	if _, err := os.Stat(pj); err != nil {
 		// through temp and rename, as every write of it: a write cut
 		// short would leave bun a package.json it can't read
-		if err := edit.WriteAtomic(pj, []byte("{\n  \"name\": \"magpie-plugins\",\n  \"private\": true\n}\n")); err != nil {
+		if err := edit.WriteAtomic(pj, []byte("{\n  \"name\": \"sparrow-plugins\",\n  \"private\": true\n}\n")); err != nil {
 			installMu.Unlock()
 			return err
 		}
@@ -1678,7 +1678,7 @@ func installAt(ctx context.Context, pkg, version string) error {
 		// what bun said comes first: the page's status line shows the
 		// start of a long message
 		if m := minAge.FindStringSubmatch(err.Error()); m != nil {
-			return fmt.Errorf("%s %s isn't installed yet: Bun's minimumReleaseAge (in a .bunfig.toml) holds back versions published less than %s ago, and magpie installs it once it is older (%w)", pkg, version, ageText(m[1]), err)
+			return fmt.Errorf("%s %s isn't installed yet: Bun's minimumReleaseAge (in a .bunfig.toml) holds back versions published less than %s ago, and sparrow installs it once it is older (%w)", pkg, version, ageText(m[1]), err)
 		}
 		var said []string
 		for _, l := range strings.Split(err.Error(), "\n") {

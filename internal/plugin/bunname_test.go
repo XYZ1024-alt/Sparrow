@@ -26,7 +26,7 @@ func TestBunDownloadedAsMagpieBun(t *testing.T) {
 		t.Fatalf("Bun = %s after %d downloads, want one named %s", exe, asked.Load(), magpieBun())
 	}
 	if _, err := os.Stat(filepath.Join(filepath.Dir(exe), bunExe())); !os.IsNotExist(err) {
-		t.Fatalf("a bun beside magpie-bun: %v", err)
+		t.Fatalf("a bun beside sparrow-bun: %v", err)
 	}
 }
 
@@ -98,7 +98,7 @@ func TestHostRunsAsMagpieBun(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := filepath.Base(strings.TrimSpace(string(out))); got != "magpie-bun" {
+	if got := filepath.Base(strings.TrimSpace(string(out))); got != "sparrow-bun" {
 		t.Fatalf("ps says the host is %q", got)
 	}
 }

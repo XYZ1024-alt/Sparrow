@@ -59,7 +59,7 @@ func userLeftOut(typed string, err error) error {
 	if err == nil || errors.Is(err, errSpecPassword) || WithoutUser(typed) == typed {
 		return err
 	}
-	return fmt.Errorf("%w (the user name or token in the address isn't used or kept: magpie keeps the plugin's address in plugins.json, which is shown and backed up, so bun's git signs in with its credential helper or an SSH key)", err)
+	return fmt.Errorf("%w (the user name or token in the address isn't used or kept: sparrow keeps the plugin's address in plugins.json, which is shown and backed up, so bun's git signs in with its credential helper or an SSH key)", err)
 }
 
 // EntriesWithoutUsers is es with each spec WithoutUser, one that becomes
