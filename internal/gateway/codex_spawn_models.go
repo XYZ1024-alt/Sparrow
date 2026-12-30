@@ -8,9 +8,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/codexcat"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexcat"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Codex's spawn_agent tool names only the first five models of its

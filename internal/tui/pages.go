@@ -21,10 +21,10 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/yetone/magpie/internal/fx"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/fx"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 type page int

@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // lanNetsForTest has the reach checks see this computer on nets, its

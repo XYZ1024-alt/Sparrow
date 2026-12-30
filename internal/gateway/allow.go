@@ -10,8 +10,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // The allow list (lc on Discord, magpie in Docker on a public host): the

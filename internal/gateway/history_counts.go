@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // How many requests a day over had is counted once and kept on disk

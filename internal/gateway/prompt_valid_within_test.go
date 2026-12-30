@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // longTurns is a request of many turns, each message's content well

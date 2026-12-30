@@ -18,7 +18,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // antigravityEffortWords are the effort words of Antigravity's ids and the

@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // agyPools is an agy-tui account's reading as its plugin (0.1.102) makes

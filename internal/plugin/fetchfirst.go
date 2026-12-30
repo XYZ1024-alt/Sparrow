@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // An install asks its registry before it takes installMu. Bun fetches and

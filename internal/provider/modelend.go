@@ -4,7 +4,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // A model its vendor has said the last day of. OpenAI ends every model of

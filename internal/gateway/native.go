@@ -53,10 +53,10 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // NativePath is where a provider's own API is reached.

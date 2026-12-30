@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/claudetui"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudetui"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // A turn's run waits on magpie's MCP calls for as long as the caller's tool

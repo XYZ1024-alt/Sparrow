@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/termsafe"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
 )
 
 // A routing group shared as text (laincatx on X): one group's routing,

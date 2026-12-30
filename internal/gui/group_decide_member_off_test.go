@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // #10483: memberJSON.Decides stays true for a decision member whose provider

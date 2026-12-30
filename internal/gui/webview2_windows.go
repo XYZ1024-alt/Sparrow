@@ -12,9 +12,9 @@ import (
 	"unsafe"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 	"golang.org/x/sys/windows"
 )
 

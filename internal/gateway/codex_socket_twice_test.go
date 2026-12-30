@@ -11,7 +11,7 @@ import (
 
 	"github.com/coder/websocket"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // silent is an upstream whose socket takes a turn and closes without a

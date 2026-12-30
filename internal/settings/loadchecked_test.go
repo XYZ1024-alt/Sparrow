@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/lastgood"
+	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
 )
 
 // LoadChecked tells settings that aren't there (no error) from settings

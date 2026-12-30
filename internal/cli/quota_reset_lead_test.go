@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // magpie quota auto-reset lead sets how long before a reset about to

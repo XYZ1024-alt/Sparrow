@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // Ollama's /v1/models lists no window. What a model runs with is in its

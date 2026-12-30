@@ -22,7 +22,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // The two times an account the user lets spend its resets by itself

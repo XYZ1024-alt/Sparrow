@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // Packaged is the package manager that installed a magpie binary, which

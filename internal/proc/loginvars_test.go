@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // LoginVars reads any variable the login shell exports, set-but-empty

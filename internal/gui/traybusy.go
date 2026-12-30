@@ -3,7 +3,7 @@ package gui
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // The Mac's menu bar bird shows whether the gateway has requests in flight

@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // The Providers page lists every relay's models, and the relays a user

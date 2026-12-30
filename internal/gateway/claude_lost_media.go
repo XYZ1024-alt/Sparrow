@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // A client may send its conversation back with the images and files of

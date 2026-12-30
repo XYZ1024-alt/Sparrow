@@ -4,8 +4,8 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
 // A provider's decision models are filled in with their vendor's facts in

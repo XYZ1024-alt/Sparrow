@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // jnetuuuuu on X: with Model ids without the provider on, Only, Cindy

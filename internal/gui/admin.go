@@ -12,9 +12,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // The management API (gateway.AdminPath, ljayic on X) serves the app's own

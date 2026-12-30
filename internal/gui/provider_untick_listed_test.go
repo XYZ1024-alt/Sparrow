@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Alex on Discord: "opencode go作为供应商时，没法取消选择免费模型". An

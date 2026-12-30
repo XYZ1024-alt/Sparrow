@@ -22,8 +22,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/jsonlay"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsonlay"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 const (

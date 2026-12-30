@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // wallInks are the colours app.css draws: the light theme's on :root, the

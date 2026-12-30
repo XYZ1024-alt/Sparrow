@@ -8,7 +8,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yetone/magpie/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
 )
 
 // The window's own lookups ask netguard.Hold.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/redirect"
+	"github.com/XYZ1024-alt/Sparrow/internal/redirect"
 )
 
 type listLimitKey struct{}

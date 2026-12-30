@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // unnamedClient names a request usage.AgentOf (as) can only call "other"

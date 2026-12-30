@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // What a call told to another computer's magpie says in its words is no

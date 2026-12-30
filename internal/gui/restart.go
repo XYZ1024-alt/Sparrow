@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // A restart of magpie as it is, asked for from the tray menu or Settings'

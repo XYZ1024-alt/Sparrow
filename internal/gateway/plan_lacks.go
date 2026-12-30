@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // byPlan is Rest.By for a model the account's plan doesn't have

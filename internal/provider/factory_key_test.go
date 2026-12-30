@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // A moved Factory's keys are the plugin's accounts: an imported key is kept

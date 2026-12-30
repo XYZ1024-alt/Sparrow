@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // magpie plugin lists both plugins that sign in to one provider (neiko on

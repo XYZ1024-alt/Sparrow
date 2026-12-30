@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/testenv"
-	"github.com/yetone/magpie/internal/tuitools"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuitools"
 )
 
 // fakeAgentEnv makes the test binary an agent with an MCP client: it

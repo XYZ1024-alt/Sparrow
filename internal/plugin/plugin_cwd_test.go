@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // jiakun_zhao on 𝕏 found page_<hash>.html and magpie_*.md files after

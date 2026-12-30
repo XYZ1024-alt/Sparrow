@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/access"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // JoinPagePath is the join page (EV_John_Liu on X): on a magpie shared on

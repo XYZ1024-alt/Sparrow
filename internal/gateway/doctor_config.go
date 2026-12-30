@@ -12,10 +12,10 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // DoctorAgents is what the Agents page says of each agent on magpie, and

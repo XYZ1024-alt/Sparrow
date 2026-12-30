@@ -23,11 +23,11 @@ import (
 	"github.com/klauspost/compress/gzhttp"
 	"github.com/klauspost/compress/gzip"
 
-	"github.com/yetone/magpie/internal/duplex"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/duplex"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // `magpie web` serves the window's page to a browser, for a computer that

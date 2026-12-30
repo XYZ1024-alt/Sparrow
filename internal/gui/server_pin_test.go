@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/netproxy"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Trust its certificate… asks the address in the form, whichever of the

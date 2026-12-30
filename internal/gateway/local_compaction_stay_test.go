@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/codexsummary"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexsummary"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // localPool stands in for the ChatGPT backend behind two of Codex's

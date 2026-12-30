@@ -15,8 +15,8 @@ import (
 
 	"github.com/MoeForge/moejs"
 
-	"github.com/yetone/magpie/internal/jsascii"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsascii"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // wordsFiles are the files of words the page loads, i18n.js first, as

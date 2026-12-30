@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/settingsapi"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settingsapi"
 )
 
 // settingsHome is a home of its own whose settings.json has the user's

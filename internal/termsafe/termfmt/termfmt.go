@@ -14,7 +14,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/yetone/magpie/internal/termsafe"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
 )
 
 func put(w io.Writer, s string) (int, error) { return io.WriteString(w, termsafe.Frame(s)) }

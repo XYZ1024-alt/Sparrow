@@ -10,8 +10,8 @@ import (
 
 	"golang.org/x/term"
 
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
-	"github.com/yetone/magpie/internal/update"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // updateProgressOut is where `magpie update` draws its download's

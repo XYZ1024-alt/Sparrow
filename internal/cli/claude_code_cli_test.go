@@ -17,10 +17,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudecode"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/libc"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudecode"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/libc"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // claudeCodeOut runs `magpie claude-code args…` and gives what it printed.

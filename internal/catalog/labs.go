@@ -22,7 +22,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/yetone/magpie/internal/lastgood"
+	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
 )
 
 // LabsPath is where Sync keeps models.dev's lab catalog (models.json),

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // What a write compares of an entry it wrote is the size, mtime and

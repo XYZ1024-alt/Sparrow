@@ -11,7 +11,7 @@ import (
 	"testing"
 
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Hermes Agent's tool_call bridge (tools/tool_search.py), as Hermes sends

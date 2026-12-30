@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // CrazyJal on X: Claude Desktop's Code tab writes the id the gateway listed

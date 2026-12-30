@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // toldChildEnv carries, to this test binary started again as a magpie

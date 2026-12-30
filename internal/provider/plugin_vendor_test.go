@@ -3,7 +3,7 @@ package provider
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
 // A plugin's provider is the vendor its `api` is on, for the gateway's

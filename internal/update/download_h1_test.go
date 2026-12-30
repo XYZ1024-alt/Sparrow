@@ -17,7 +17,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
 )
 
 // biubiu8802 on X: a proxy that cuts every HTTP/2 stream part way, while

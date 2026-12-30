@@ -12,8 +12,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudecode"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudecode"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // Anthropic serves some models to newer Claude Codes only, and refuses an

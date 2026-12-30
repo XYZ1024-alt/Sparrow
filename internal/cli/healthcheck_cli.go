@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 // healthcheck: magpie healthcheck [--addr host:port] — exits 0 when a

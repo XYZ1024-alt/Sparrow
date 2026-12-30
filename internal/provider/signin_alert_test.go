@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filelock"
+	"github.com/XYZ1024-alt/Sparrow/internal/filelock"
 )
 
 // signInAlertsOf is what a look at the accounts calls for now, the marks

@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // The Docker image runs /magpie as nonroot, in a folder it may not write

@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/claudecode"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudecode"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Download Claude Code automatically (Alex on Discord): the Claude

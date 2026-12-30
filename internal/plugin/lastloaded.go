@@ -9,8 +9,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/steady"
 )
 
 // loadedPath is where how each plugin fared the last time a host loaded

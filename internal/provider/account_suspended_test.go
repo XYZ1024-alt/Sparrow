@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
 // Who says an account is suspended, each in the vendor's own words from

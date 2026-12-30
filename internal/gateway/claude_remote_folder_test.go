@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // foreignComputer is another magpie's computer id (ViaIDHeader).

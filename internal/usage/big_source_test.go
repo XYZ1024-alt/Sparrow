@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // The first start after an upgrade that keys the requests cache anew reads

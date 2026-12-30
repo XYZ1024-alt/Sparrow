@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // `magpie update` said "downloading …" and then nothing until the file

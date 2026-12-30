@@ -5,7 +5,7 @@ package gui
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // TestNoInstallQuestionOnCI: started with CI set, as the release

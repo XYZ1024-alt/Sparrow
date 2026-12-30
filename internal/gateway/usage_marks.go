@@ -3,7 +3,7 @@ package gateway
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Two marks in a reply's usage say how to read its counts:

@@ -8,8 +8,8 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/proc"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 	"golang.org/x/term"
 )
 

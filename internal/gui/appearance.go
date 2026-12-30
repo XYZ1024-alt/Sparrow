@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Settings › General's Accent color and Background image

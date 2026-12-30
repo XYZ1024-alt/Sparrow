@@ -10,7 +10,7 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
 )
 
 // wv4kvKSQAWfm4Nq on X: Pi's google-interactions (pi-ai 1.9.0 on) sends

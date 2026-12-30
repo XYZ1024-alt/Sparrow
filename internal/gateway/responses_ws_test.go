@@ -16,8 +16,8 @@ import (
 	"github.com/coder/websocket"
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/codexcat"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexcat"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // respUp is a Responses provider that answers each turn with one message

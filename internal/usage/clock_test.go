@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // holdClock stops Clock at at for the test and gives at back, for the test

@@ -20,10 +20,10 @@ import (
 	"github.com/google/uuid"
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/codexcat"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexcat"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // A ChatGPT account's requests are made the way Codex CLI makes them, as

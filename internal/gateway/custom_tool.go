@@ -6,8 +6,8 @@ import (
 	"sync/atomic"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Codex offers custom tools on Responses (exec in code mode, apply_patch):

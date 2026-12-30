@@ -30,7 +30,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // failSuspended: an Azure key that answered before is refused 401, as a

@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // esir_tech on Discord: after Update, the pill said 17% and sat there.

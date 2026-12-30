@@ -3,7 +3,7 @@ package gateway
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // TestAllCompile compiles every pattern this package compiles on first

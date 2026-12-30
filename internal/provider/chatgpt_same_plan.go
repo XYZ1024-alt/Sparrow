@@ -7,7 +7,7 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // One ChatGPT plan, two ways in (jctaoo on Discord): an account signed in

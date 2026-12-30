@@ -10,7 +10,7 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // NoModels is the model list of a key held to no model at all, one for

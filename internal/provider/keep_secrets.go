@@ -3,7 +3,7 @@ package provider
 import (
 	"maps"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 var secretHeader = lazyre.New(`(?i)auth|key|token|secret|cookie|session|password`)

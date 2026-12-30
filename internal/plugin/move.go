@@ -40,7 +40,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // renewLockStale is host.js's RENEW_LOCK_STALE: a renewal lock whose holder

@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/codexsummary"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexsummary"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // canlee886 on X: Codex App on a ChatGPT Plus account, with a cap set in

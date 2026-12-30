@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 // A Cursor store with a live -wal is read from a copy (see openCursorStore).

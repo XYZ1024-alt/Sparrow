@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // A model can be listed at its provider by an id the user gives it

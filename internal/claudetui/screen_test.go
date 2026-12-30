@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuidrive"
 )
 
 // A /usage figure redrawn in place reads as redrawn, where the stream had

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
 )
 
 // A request whose User-Agent names only an HTTP library, a runtime or an

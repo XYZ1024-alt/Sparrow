@@ -15,7 +15,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // flagLiteral is a string a parser compares a word to: a flag, maybe with

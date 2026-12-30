@@ -3,7 +3,7 @@ package gateway
 import (
 	"slices"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // KimiFixesSampling says whether model at p is one of Kimi's whose server

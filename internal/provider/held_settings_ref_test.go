@@ -3,8 +3,8 @@ package provider
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Inside a request the settings are read in place, one copy for the

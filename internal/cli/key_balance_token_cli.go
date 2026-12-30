@@ -3,8 +3,8 @@ package cli
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 const keyBalanceTokenUsage = "magpie provider key-balance-token <id> <key> <token|-> [user-id] | <id> <key> off"

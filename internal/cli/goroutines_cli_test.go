@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
 )
 
 // --help and its other forms print magpie goroutines' usage, ask nothing

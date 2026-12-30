@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv/deafthread"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv/deafthread"
 )
 
 // #6244, #9087, #6379: magpie serve and magpie web hung for good on a Mac

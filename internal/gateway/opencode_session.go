@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // openCodeSeed names the conversation a request to OpenCode's gateway is a

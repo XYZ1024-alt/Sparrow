@@ -8,10 +8,10 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/provider"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 // Routing groups from the terminal: what the Routing view does, through

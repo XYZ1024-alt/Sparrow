@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // #1907 (foobra): Codex Desktop and the CLI on their own ChatGPT

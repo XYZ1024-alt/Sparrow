@@ -312,24 +312,22 @@ var presets = []PresetDef{
 		Chat: "https://api.meta.ai/v1", Responses: "https://api.meta.ai/v1",
 		Drawers: []string{"muse-image-1.0"},
 		Website: "https://dev.meta.ai/docs", KeysURL: "https://dev.meta.ai"},
-	// Kimi's key pages and sites carry its referral (aff=magpie), as its
-	// partner card's do: Kimi sponsors magpie
 	{ID: "moonshot", Name: "Kimi", Icon: "kimi", Kind: KindVendor, Catalog: "moonshotai",
 		Chat: "https://api.moonshot.ai/v1", Anthropic: "https://api.moonshot.ai/anthropic",
-		Website: "https://platform.kimi.ai?aff=magpie", KeysURL: "https://platform.kimi.ai/console/api-keys?aff=magpie"},
+		Website: "https://platform.kimi.ai", KeysURL: "https://platform.kimi.ai/console/api-keys"},
 	{ID: "moonshot-cn", Name: "Kimi (China)", Icon: "kimi", Kind: KindVendor, Catalog: "moonshotai",
 		Chat: "https://api.moonshot.cn/v1", Anthropic: "https://api.moonshot.cn/anthropic",
-		Website: "https://platform.kimi.com?aff=magpie", KeysURL: "https://platform.kimi.com/console/api-keys?aff=magpie"},
+		Website: "https://platform.kimi.com", KeysURL: "https://platform.kimi.com/console/api-keys"},
 	// a Kimi Code membership's own endpoints (k3, kimi-for-coding …): Kimi
 	// lets members use them from third-party tools, keyed at its console
 	{ID: "kimi-code", Name: "Kimi Code", Icon: "kimi", Kind: KindVendor, Catalog: "kimi-code-plan-global",
 		Chat: "https://api.kimi.ai/coding/v1", Anthropic: "https://api.kimi.ai/coding",
 		Note:    "Membership",
-		Website: "https://www.kimi.ai/code?aff=magpie", KeysURL: "https://www.kimi.ai/code/console?aff=magpie"},
+		Website: "https://www.kimi.ai/code", KeysURL: "https://www.kimi.ai/code/console"},
 	{ID: "kimi-code-cn", Name: "Kimi Code (China)", Icon: "kimi", Kind: KindVendor, Catalog: "kimi-code-plan-cn",
 		Chat: "https://api.kimi.com/coding/v1", Anthropic: "https://api.kimi.com/coding",
 		Note:    "Membership",
-		Website: "https://www.kimi.com/code?aff=magpie", KeysURL: "https://www.kimi.com/code/console?aff=magpie"},
+		Website: "https://www.kimi.com/code", KeysURL: "https://www.kimi.com/code/console"},
 	{ID: "zhipu", Name: "Zhipu GLM", Icon: "zhipu-color", Kind: KindVendor, Catalog: "zhipuai",
 		Chat: "https://open.bigmodel.cn/api/paas/v4", Anthropic: "https://open.bigmodel.cn/api/anthropic",
 		Website: "https://open.bigmodel.cn", KeysURL: "https://open.bigmodel.cn/usercenter/proj-mgmt/apikeys",
@@ -914,11 +912,10 @@ var presets = []PresetDef{
 	// protocol, as its docs/api page gives it, Chat and Responses at /v1
 	// and Messages at the root; a key serves its group's models alone,
 	// which /v1/models lists, and its balance is sub2api's /v1/usage
-	// (balance_probe.go). Its site carries the invite AIGoCode sponsors
-	// magpie with, as Kimi's do.
+	// (balance_probe.go).
 	{ID: "aigocode", Name: "AIGoCode", Icon: "aigocode", Kind: KindRelay,
 		Chat: "https://api.aigocode.dev/v1", Responses: "https://api.aigocode.dev/v1", Anthropic: "https://api.aigocode.dev",
-		Website: "https://www.aigocode.net/invite/MAGPIE?utm_source=magpie&utm_medium=app", KeysURL: "https://www.aigocode.net/dashboard/keys"},
+		Website: "https://www.aigocode.net", KeysURL: "https://www.aigocode.net/dashboard/keys"},
 	// a new-api relay, also called PackyCode (the owner's ask, 12-22): one
 	// root for every protocol, docs.packyapi.ai's Global Endpoint, Chat
 	// and Responses at /v1 (its Codex page sets wire_api responses) and

@@ -15,7 +15,7 @@ import (
 
 	"github.com/klauspost/compress/s2"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // The log's full blocks are kept on disk between runs (log-v1.bin). A

@@ -6,8 +6,8 @@ import (
 	"sync/atomic"
 
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Codex puts its own bookkeeping on each input item it sends OpenAI, in

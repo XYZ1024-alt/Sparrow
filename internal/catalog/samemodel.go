@@ -8,7 +8,7 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // SameModel is a model's name as vendors agree on it: lowercase, without

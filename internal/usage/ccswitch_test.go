@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	_ "github.com/yetone/magpie/internal/sqlitedb"
+	_ "github.com/XYZ1024-alt/Sparrow/internal/sqlitedb"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // CC Switch's tables as its schema makes them (cc-switch

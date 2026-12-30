@@ -33,8 +33,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/dirent"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/dirent"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // claudeLookEvery is how often Claude's sign-in is looked at between

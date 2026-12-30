@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudetui"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudetui"
 )
 
 // writeProfile writes the account's Claude Code profile (CLAUDE_CONFIG_DIR's

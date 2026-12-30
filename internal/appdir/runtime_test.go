@@ -79,7 +79,7 @@ func checkRuntimeMigration(t *testing.T, goos string) {
 		t.Setenv("HOME", home)
 		t.Setenv("USERPROFILE", home)
 		t.Setenv("XDG_CONFIG_HOME", "relative")
-		if got := Runtimes(); got != filepath.Join(home, ".config", "magpie", "runtimes") {
+		if got := Runtimes(); got != filepath.Join(home, ".config", "sparrow", "runtimes") {
 			t.Fatalf("relative config used: %s", got)
 		}
 	})

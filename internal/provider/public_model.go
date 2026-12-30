@@ -3,8 +3,8 @@ package provider
 import (
 	"slices"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
 // The subscriptions and official plugins, by id, whose saved model list is

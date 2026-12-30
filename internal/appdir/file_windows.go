@@ -7,7 +7,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/XYZ1024-alt/Sparrow/internal/steady"
 )
 
 func init() { steady.TempsBy(CreateBeside) }

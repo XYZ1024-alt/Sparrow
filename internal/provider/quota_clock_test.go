@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/agentenv"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/agentenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // oneOpenCodeGo saves one OpenCode Go key, whose plan's window the vendor

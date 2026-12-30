@@ -4,7 +4,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
 )
 
 // Handover (socket transfer across live updates) has been removed in the slim

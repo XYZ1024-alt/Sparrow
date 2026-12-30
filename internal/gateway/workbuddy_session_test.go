@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/sessions"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // WorkBuddy 5.8.2's bundled ModelProvider sends the session as

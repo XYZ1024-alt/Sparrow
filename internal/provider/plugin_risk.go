@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"strings"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
 // TeleAgentRisk is what magpie says itself of a plugin that signs in to

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
 // A request asks some eight times whether the plugins changed. plugins.json

@@ -22,7 +22,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // slowLink is a way to a vendor whose upload goes at rate bytes a second and

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/agentenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/agentenv"
 )
 
 // the signature is fixed by the algorithm: this one was made by hand with

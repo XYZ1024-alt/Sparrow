@@ -5,9 +5,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Codex's list's tag is asked for on every GET of its models and every

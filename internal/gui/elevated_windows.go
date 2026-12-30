@@ -8,7 +8,7 @@ import (
 	"os"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 	"golang.org/x/sys/windows"
 )
 

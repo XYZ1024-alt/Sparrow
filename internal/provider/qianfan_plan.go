@@ -74,9 +74,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/lastgood"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // qianfanConsole is Baidu Cloud's console, a var for tests.

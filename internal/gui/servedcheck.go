@@ -5,8 +5,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // handleServedStats is what the calls already made say of each of a

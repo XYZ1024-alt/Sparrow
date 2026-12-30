@@ -33,14 +33,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/netproxy"
-	"github.com/yetone/magpie/internal/proc"
-	"github.com/yetone/magpie/internal/rosetta"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/source"
-	"github.com/yetone/magpie/internal/winarm"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/rosetta"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/source"
+	"github.com/XYZ1024-alt/Sparrow/internal/winarm"
 )
 
 // Site is empty by default so builds do not phone home to upstream magpie's update host.

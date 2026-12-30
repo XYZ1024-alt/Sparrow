@@ -8,12 +8,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/termsafe"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 const quotaUsage = `usage: magpie quota [<provider>…] [--json]

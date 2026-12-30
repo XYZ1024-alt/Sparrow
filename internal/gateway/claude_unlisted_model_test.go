@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
 )
 
 // DD on Discord: a setup-token account's Claude Code could run

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // claude-magpie (baranwang on X) is a command of its own beside magpie's:

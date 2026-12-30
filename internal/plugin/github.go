@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // Plugins on GitHub that nobody listed: a repository its author tagged

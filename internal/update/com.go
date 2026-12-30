@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 // The Windows app is linked as a GUI program, so a double click opens no

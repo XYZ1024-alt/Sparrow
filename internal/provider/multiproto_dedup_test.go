@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agentenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/agentenv"
 )
 
 // isolateFetchHome keeps a fetch's fixtures out of the user's own magpie

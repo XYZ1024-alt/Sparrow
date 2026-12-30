@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/claudetui"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudetui"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // appendHarness is a script harness whose Claude Code keeps the file it is

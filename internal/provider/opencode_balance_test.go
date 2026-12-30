@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agentenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/agentenv"
 )
 
 // noVendor answers no request and keeps what was asked: OpenCode tells

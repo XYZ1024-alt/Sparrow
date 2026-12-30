@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // turnDoneText is the notification that an agent's turn is done (itieniu

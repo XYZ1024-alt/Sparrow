@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
 )
 
 // AdminPath is the management API: add, change and remove the providers,

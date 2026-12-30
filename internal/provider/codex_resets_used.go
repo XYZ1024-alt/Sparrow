@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/filelock"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/filelock"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Why a reset was used: by itself as the account's week was used up and no

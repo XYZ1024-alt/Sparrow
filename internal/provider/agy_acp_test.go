@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // orcaAcp is the command line Orca starts agy's ACP server with on

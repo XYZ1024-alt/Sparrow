@@ -12,7 +12,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // ListChange is how a fetched list differs from the one before it.

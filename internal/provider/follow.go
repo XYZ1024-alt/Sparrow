@@ -7,10 +7,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/beat"
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/XYZ1024-alt/Sparrow/internal/beat"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/steady"
 )
 
 type storedWrite struct {

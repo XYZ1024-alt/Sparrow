@@ -8,7 +8,7 @@ import (
 	"golang.org/x/text/unicode/norm"
 	"golang.org/x/text/width"
 
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuidrive"
 )
 
 // promptCells is how many cells of a row Claude Code 2.1.332 draws a

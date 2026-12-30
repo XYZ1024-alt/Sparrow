@@ -22,8 +22,8 @@ import (
 	"unicode/utf16"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/testenv"
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuidrive"
 	"golang.org/x/text/unicode/norm"
 )
 

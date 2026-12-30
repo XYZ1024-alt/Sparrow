@@ -14,7 +14,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/fileid"
+	"github.com/XYZ1024-alt/Sparrow/internal/fileid"
 )
 
 // TitleApplication is an actual name write, not just a chat's current name.

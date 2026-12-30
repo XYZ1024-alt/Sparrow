@@ -8,7 +8,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 // installPath is %LOCALAPPDATA%\Programs\magpie\magpie.exe: the user's own

@@ -16,7 +16,7 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/dirent"
+	"github.com/XYZ1024-alt/Sparrow/internal/dirent"
 )
 
 // Antigravity CLI's (agy's) conversations, on the Sessions page (RickyWei on

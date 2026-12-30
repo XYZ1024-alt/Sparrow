@@ -16,10 +16,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/cssslim"
-	"github.com/yetone/magpie/internal/jsascii"
-	"github.com/yetone/magpie/internal/jsslim"
-	"github.com/yetone/magpie/internal/zipzstd"
+	"github.com/XYZ1024-alt/Sparrow/internal/cssslim"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsascii"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsslim"
+	"github.com/XYZ1024-alt/Sparrow/internal/zipzstd"
 )
 
 // The packed UI must be the tree's: every file, byte for byte but for the

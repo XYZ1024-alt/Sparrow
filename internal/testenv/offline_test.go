@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
 )
 
 func TestLocal(t *testing.T) {

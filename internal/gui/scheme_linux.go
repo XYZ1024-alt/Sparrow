@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/deskentry"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/deskentry"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // desktopIcon is the entry's Icon=magpie, put in the user's icon theme: the

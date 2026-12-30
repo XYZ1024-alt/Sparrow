@@ -8,8 +8,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/claudetui"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudetui"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // Six conversations asked at once each started a full Claude Code, and on

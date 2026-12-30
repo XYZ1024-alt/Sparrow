@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agentenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/agentenv"
 )
 
 // A remote magpie that offers fewer models, one of its providers renamed:

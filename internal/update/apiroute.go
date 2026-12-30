@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yetone/magpie/internal/source"
+	"github.com/XYZ1024-alt/Sparrow/internal/source"
 )
 
 // GitHub's API route to a release's file. github.com's download address

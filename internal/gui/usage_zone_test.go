@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/usage"
-	"github.com/yetone/magpie/internal/usageapi"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/usageapi"
 )
 
 // The Usage page's routes read days and hours in the zone the page names

@@ -12,7 +12,7 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 // T3 Code (pingdotgg/t3code) names a thread by an id of its own, the one

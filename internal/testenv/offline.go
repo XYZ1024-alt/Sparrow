@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
 )
 
 // Offline keeps a test binary off the network: http.DefaultTransport

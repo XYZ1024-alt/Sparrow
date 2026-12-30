@@ -3,7 +3,7 @@ package provider
 import (
 	"encoding/json"
 
-	"github.com/yetone/magpie/internal/jsonread"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsonread"
 )
 
 // decodeObject reads a request body's top-level object into the value

@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // Ending a Claude Code run lets it clean up first: one holding its OAuth

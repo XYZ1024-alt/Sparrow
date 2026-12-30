@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // The Usage page and Requests, opened while the usage log can't be read,

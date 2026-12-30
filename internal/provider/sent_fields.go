@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/yetone/magpie/internal/jsonread"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsonread"
 )
 
 // What signing a request reads off its body: the model, the last message's

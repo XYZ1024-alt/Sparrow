@@ -26,7 +26,7 @@ package provider
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // ClaudeExtraUsage says whether magpie sends a Claude account requests

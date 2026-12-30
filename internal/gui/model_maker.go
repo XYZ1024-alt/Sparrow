@@ -3,7 +3,7 @@ package gui
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 var makerByFamily = []struct{ prefix, icon string }{

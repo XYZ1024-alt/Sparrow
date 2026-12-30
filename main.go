@@ -6,16 +6,16 @@ import (
 	_ "embed"
 
 	// before the window toolkit asks Windows for a DLL
-	_ "github.com/yetone/magpie/internal/dllguard"
+	_ "github.com/XYZ1024-alt/Sparrow/internal/dllguard"
 	// the heap is sampled once in 1 MB from the first inits on
-	_ "github.com/yetone/magpie/internal/heaprate"
+	_ "github.com/XYZ1024-alt/Sparrow/internal/heaprate"
 	// the helpers agents start go on one P before the other inits
-	_ "github.com/yetone/magpie/internal/onep"
+	_ "github.com/XYZ1024-alt/Sparrow/internal/onep"
 
-	"github.com/yetone/magpie/internal/cli"
-	"github.com/yetone/magpie/internal/notices"
+	"github.com/XYZ1024-alt/Sparrow/internal/cli"
+	"github.com/XYZ1024-alt/Sparrow/internal/notices"
 	// the built-in plugins, registered with the runtime (internal/pluginrt)
-	_ "github.com/yetone/magpie/plugins/all"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/all"
 )
 
 // version is set at build time: -ldflags "-X main.version=…" (Makefile,

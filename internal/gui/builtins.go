@@ -6,7 +6,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/pluginrt"
+	"github.com/XYZ1024-alt/Sparrow/internal/pluginrt"
 )
 
 // Plugins › Built-in (Lxxyx on X: "功能太多了"): magpie's built-in plugins

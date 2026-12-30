@@ -3,7 +3,7 @@ package gateway
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // TestCodexSideKindsNamed: every side turn of the Codex app the gateway

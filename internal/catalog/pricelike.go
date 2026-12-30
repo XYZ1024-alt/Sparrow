@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // MadeModels are the models their makers sell at a list price, by the

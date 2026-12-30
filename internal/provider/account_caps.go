@@ -75,7 +75,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // TakesUsageCap says whether p has usage windows a cap can hold it at: a

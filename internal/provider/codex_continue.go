@@ -55,7 +55,7 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/yetone/magpie/internal/lastgood"
+	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
 )
 
 // CodexContinueWord is what magpie sends when the CLI turns the option on

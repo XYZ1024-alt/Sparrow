@@ -17,8 +17,8 @@ import (
 	"runtime/pprof"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/ramuse"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/ramuse"
 )
 
 // HeapPath is where the gateway answers a heap profile.

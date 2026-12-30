@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
 )
 
 // A Disconnect that stopped part way, over a file its agent saved

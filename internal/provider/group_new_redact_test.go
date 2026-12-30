@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // newRedactHome is a magpie where a and b both serve x, so magpie finds a
@@ -241,7 +241,7 @@ func TestTemplateGroupStartsMasked(t *testing.T) {
 func TestNewGroupNeedsSettingsItCanRead(t *testing.T) {
 	newRedactHome(t)
 	saveOf(t, Group{ID: "there", Members: []string{"a/y"}})
-	file := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "magpie", "settings.json")
+	file := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "sparrow", "settings.json")
 	if err := os.WriteFile(file, []byte(`{"redactNewGroups": tru`), 0o600); err != nil {
 		t.Fatal(err)
 	}

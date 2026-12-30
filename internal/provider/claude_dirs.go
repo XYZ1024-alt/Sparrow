@@ -23,9 +23,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudelock"
-	"github.com/yetone/magpie/internal/filelock"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudelock"
+	"github.com/XYZ1024-alt/Sparrow/internal/filelock"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 	"golang.org/x/text/unicode/norm"
 )
 

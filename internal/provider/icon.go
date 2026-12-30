@@ -22,11 +22,11 @@ import (
 	"golang.org/x/net/idna"
 	"golang.org/x/net/publicsuffix"
 
-	"github.com/yetone/magpie/internal/clientapp"
-	"github.com/yetone/magpie/internal/iconproxy"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/netguard"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/clientapp"
+	"github.com/XYZ1024-alt/Sparrow/internal/iconproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // A provider's own picture lives in the icons folder beside providers.json,

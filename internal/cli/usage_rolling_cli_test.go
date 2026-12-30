@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/access"
-	stats "github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
+	stats "github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // magpie usage --last and --days read a rolling window ending now (#2075):

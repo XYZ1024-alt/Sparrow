@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/provider"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 // the cards read and the action pressed (a test's stand-ins say them)

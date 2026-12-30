@@ -3,8 +3,8 @@ package gateway
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // holdCatalog has a request hold the catalog it built first, and the files it

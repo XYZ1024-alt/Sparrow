@@ -15,10 +15,10 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/beat"
-	"github.com/yetone/magpie/internal/filelock"
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/beat"
+	"github.com/XYZ1024-alt/Sparrow/internal/filelock"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
 // plugins.yml says which built-in plugins are on, and each one's config:

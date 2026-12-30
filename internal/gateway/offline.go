@@ -25,9 +25,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/netguard"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // connFailed is the error Go (and Bun, for a plugin's fetch) gives when no

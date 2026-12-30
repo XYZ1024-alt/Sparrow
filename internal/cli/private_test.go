@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 // Every start takes magpie's own folder from the other accounts on the

@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
 )
 
 // A plugin's page shares a picture it drew (magpie.image.copy and

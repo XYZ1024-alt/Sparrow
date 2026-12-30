@@ -1,8 +1,8 @@
 package usage
 
 import (
-	"github.com/yetone/magpie/internal/plugin"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // KindKeepalive is the Kind of a cache keepalive ping a plugin sent on its

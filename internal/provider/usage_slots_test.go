@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
 )
 
 // zaizai on Discord (12-18): with 400+ ChatGPT accounts, a refresh of

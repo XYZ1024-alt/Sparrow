@@ -15,10 +15,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	pr "github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/termsafe"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	pr "github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 const routeUsage = `usage: magpie route <route id> [--json] [--accounts]

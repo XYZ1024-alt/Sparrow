@@ -19,7 +19,7 @@ import (
 	"time"
 
 	"github.com/klauspost/compress/zstd"
-	"github.com/yetone/magpie/internal/update/delta"
+	"github.com/XYZ1024-alt/Sparrow/internal/update/delta"
 )
 
 // noise is n bytes that don't compress, the same each run.

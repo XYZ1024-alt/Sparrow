@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // A Part is memory held in one place. Kind is "app" (magpie's own
@@ -170,7 +170,7 @@ func heapObjects() int64 {
 }
 
 // modulePrefix is where magpie's own packages are.
-const modulePrefix = "github.com/yetone/magpie/internal/"
+const modulePrefix = "github.com/XYZ1024-alt/Sparrow/internal/"
 
 // helpers are magpie's packages that do a small job for the others: an
 // allocation made in one counts for the package that called it.

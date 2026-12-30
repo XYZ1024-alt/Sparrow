@@ -21,12 +21,12 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/redirect"
-	"github.com/yetone/magpie/internal/termsafe"
-	"github.com/yetone/magpie/internal/urlmemo"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/redirect"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
+	"github.com/XYZ1024-alt/Sparrow/internal/urlmemo"
 )
 
 // A vendor's own /models endpoint is the truth about what it serves today;

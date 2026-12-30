@@ -1,6 +1,6 @@
 package gateway
 
-import "github.com/yetone/magpie/internal/provider"
+import "github.com/XYZ1024-alt/Sparrow/internal/provider"
 
 // ThinksByDefault is thinksByDefault for the agents: a small reply limit
 // asked of model at p with no reasoning named is raised to leave it room to

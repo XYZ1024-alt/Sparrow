@@ -69,7 +69,7 @@ func RunsMagpie(pid int, path string) bool {
 
 // magpieMain is magpie's main package, as a build of it names itself; a
 // var for the tests, whose own binary is another package's.
-var magpieMain = "github.com/yetone/magpie"
+var magpieMain = "github.com/XYZ1024-alt/Sparrow"
 
 // IsMagpie says whether the program at path is a magpie: magpie, its
 // magpie-* builds or dial, its name before; with .exe, and Windows' .old
@@ -90,7 +90,7 @@ func IsMagpie(path string) bool {
 	n = strings.TrimSuffix(n, ".new")
 	n = strings.TrimSuffix(n, ".exe")
 	n = strings.TrimSuffix(n, ".real")
-	for _, name := range []string{"magpie", "dial"} {
+	for _, name := range []string{"sparrow", "magpie", "dial"} {
 		if n == name || strings.HasPrefix(n, name+"-") || strings.HasPrefix(n, name+"_") {
 			return true
 		}

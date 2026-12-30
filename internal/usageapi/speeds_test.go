@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // TestLedgerSendsTheModelSpeedRanking: the Requests tab's ranking reads each

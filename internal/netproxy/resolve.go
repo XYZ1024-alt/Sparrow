@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
 )
 
 type resolveKey struct{}

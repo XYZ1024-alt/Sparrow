@@ -3,6 +3,7 @@
 .github
 dist
 build
+sparrow.app
 magpie.app
 /*.md
 .DS_Store

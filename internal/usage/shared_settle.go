@@ -36,7 +36,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
 )
 
 // keptDay is another computer's day as it is kept here: its calls, less

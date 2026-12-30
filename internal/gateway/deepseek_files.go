@@ -24,9 +24,9 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/steady"
 )
 
 // DeepSeek's official API is stateless, so an agent sends its whole

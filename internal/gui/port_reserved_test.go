@@ -9,8 +9,8 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // reservedErr is net.Listen's error on Windows for a port in a range it

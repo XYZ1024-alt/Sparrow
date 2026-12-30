@@ -3,7 +3,7 @@ package gui
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/ramuse"
+	"github.com/XYZ1024-alt/Sparrow/internal/ramuse"
 )
 
 // GET /api/ram: what this magpie holds in RAM, for Settings › About

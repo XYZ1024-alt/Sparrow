@@ -3,7 +3,7 @@ package provider
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
 // How a provider bills (EV_John_Liu on X: mark pay as you go apart from a

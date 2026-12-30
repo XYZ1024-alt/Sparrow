@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
 // An unchanged save leaves logins.json alone (#6289): its mtime stays and

@@ -1,6 +1,6 @@
 package gateway
 
-import "github.com/yetone/magpie/internal/provider"
+import "github.com/XYZ1024-alt/Sparrow/internal/provider"
 
 // weigh, restingOf and resting are weighAs, candidate.resting and
 // candidate.rests by value, as the tests give them what they make on the

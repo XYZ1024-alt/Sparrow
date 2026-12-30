@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // magpie healthcheck, a container's HEALTHCHECK, passes only while a
@@ -73,7 +73,7 @@ func TestMakeDirs(t *testing.T) {
 // (gateway.ListeningFile), for a command run in another shell.
 func writeListening(t *testing.T, addr string, pid int) {
 	t.Helper()
-	dir := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "magpie")
+	dir := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "sparrow")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}

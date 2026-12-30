@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/duplex"
-	"github.com/yetone/magpie/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/duplex"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
 )
 
 // A plugin's page can be the way into a local service its host part runs

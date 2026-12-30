@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gwmw"
+	"github.com/XYZ1024-alt/Sparrow/internal/gwmw"
 )
 
 // Integers beyond Number.MAX_SAFE_INTEGER (±9007199254740991) survive JS

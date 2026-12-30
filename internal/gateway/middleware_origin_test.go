@@ -11,8 +11,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gwmw"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/gwmw"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // originVendor is an Anthropic upstream that keeps the first message's

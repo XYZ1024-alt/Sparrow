@@ -27,7 +27,7 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // noReplyErr is net/http's error for a request that got no reply, as

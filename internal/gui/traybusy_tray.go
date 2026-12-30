@@ -7,8 +7,8 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // trayActiveBird is the bird held while requests are in flight under

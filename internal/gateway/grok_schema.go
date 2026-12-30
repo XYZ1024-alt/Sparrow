@@ -3,7 +3,7 @@ package gateway
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // grokToolPatterns is body with each "pattern" in its tools' schemas

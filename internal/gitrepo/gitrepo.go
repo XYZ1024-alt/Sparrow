@@ -11,7 +11,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Root is the folder holding the .git git finds from dir, and the folder

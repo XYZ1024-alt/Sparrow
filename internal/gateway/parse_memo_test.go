@@ -16,7 +16,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // parseMemoBody is a Claude Code conversation in a folder, long enough to

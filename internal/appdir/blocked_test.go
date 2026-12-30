@@ -32,8 +32,8 @@ func TestBlockedNamesTheFolderInTheWay(t *testing.T) {
 	if !Mine(cfg) {
 		t.Fatal("Mine = false for the user's own folder")
 	}
-	if Own(cfg) || !Own(filepath.Join(cfg, "magpie")) || !Own(filepath.Join(cfg, "magpie", "x")) {
-		t.Fatal("Own: only magpie's own folder and what is in it")
+	if Own(cfg) || !Own(filepath.Join(cfg, "sparrow")) || !Own(filepath.Join(cfg, "sparrow", "x")) {
+		t.Fatal("Own: only sparrow's own folder and what is in it")
 	}
 	os.Chmod(cfg, 0o755)
 	if b := Blocked(); b != "" {

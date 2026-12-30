@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // End ends process pid as its own clean exit would look to its parent:

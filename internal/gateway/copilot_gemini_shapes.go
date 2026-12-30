@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Copilot's Gemini answers 400 to tool schemas of six shapes that other

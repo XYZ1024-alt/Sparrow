@@ -3,7 +3,7 @@ package gui
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // sessionsSaved is sessions.Saved, and quitSave how long a quit waits for

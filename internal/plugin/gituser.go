@@ -11,10 +11,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/edit"
-	"github.com/yetone/magpie/internal/gitaddr"
-	"github.com/yetone/magpie/internal/lastgood"
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/gitaddr"
+	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
+	"github.com/XYZ1024-alt/Sparrow/internal/steady"
 )
 
 // WithoutUser is spec as plugins.json and bun keep it: a git+https:// (or

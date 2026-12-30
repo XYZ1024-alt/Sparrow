@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Devin CLI's calls (aohan0905 on X: Usage counted none of them). Devin's

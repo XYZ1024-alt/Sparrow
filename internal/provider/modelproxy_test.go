@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/yetone/magpie/internal/netproxy"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // A model's proxy is read as the user wrote it, saved from the editor's

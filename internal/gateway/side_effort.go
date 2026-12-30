@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // The reasoning level picked in Settings for a model magpie asks on its

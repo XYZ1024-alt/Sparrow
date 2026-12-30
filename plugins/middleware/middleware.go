@@ -13,10 +13,10 @@
 package middleware
 
 import (
-	"github.com/yetone/magpie/internal/gwmw"
-	"github.com/yetone/magpie/internal/middleware"
-	"github.com/yetone/magpie/internal/pluginrt"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/gwmw"
+	"github.com/XYZ1024-alt/Sparrow/internal/middleware"
+	"github.com/XYZ1024-alt/Sparrow/internal/pluginrt"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 func init() {

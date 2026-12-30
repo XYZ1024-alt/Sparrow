@@ -3,7 +3,7 @@ package usageapi
 import (
 	"context"
 
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // LedgerPageOf is LedgerPageContext over the calls of the sessions in is

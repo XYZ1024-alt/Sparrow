@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc/bare"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc/bare"
 	"golang.org/x/sys/unix"
 )
 

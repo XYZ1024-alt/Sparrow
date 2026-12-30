@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // movedCodexCompact is the reason Codex's compaction went on the model

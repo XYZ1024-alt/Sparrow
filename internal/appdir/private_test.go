@@ -13,7 +13,7 @@ import (
 func TestKeepPrivate(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", home)
-	dir := filepath.Join(home, "magpie")
+	dir := filepath.Join(home, "sparrow")
 
 	KeepPrivate()
 	if _, err := os.Stat(dir); !os.IsNotExist(err) {

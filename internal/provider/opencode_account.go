@@ -58,9 +58,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filememo"
-	"github.com/yetone/magpie/internal/lastgood"
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
+	"github.com/XYZ1024-alt/Sparrow/internal/redact"
 )
 
 // openCodeClientID is the client OpenCode signs in as.

@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/testenv/deafthread"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv/deafthread"
 )
 
 // execChild is what the test binary does with MAGPIE_PROC_EXEC set

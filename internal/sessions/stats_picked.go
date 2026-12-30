@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // StatsPicked is StatsFor over the sessions has is true of alone (the ones

@@ -19,7 +19,7 @@ package gateway
 import (
 	"sync/atomic"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // InGatewayMode says whether this magpie's page is in gateway mode; set

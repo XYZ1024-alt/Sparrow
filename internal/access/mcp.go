@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/capre"
+	"github.com/XYZ1024-alt/Sparrow/internal/capre"
 )
 
 // A key's MCP list (Key.MCP, wakaka on Discord) holds it to some of the

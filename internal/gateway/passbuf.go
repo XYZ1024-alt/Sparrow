@@ -3,7 +3,7 @@ package gateway
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/shelf"
+	"github.com/XYZ1024-alt/Sparrow/internal/shelf"
 )
 
 // passBufs are the buffers passthrough reads a reply into, 32 KB each:

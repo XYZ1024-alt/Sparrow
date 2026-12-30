@@ -32,7 +32,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/update/delta"
+	"github.com/XYZ1024-alt/Sparrow/internal/update/delta"
 )
 
 // errNoPatch is a release with no patch from the file this magpie has.

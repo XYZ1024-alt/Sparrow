@@ -49,7 +49,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 func (k zcodeKey) team() bool { return k.Org != "" && k.Project != "" }

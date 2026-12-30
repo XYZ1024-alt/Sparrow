@@ -10,7 +10,7 @@ import (
 	"time"
 	"unique"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // caller is who a logged call went out as: its provider, by the id the log

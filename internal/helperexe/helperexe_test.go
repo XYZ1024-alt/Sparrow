@@ -184,17 +184,17 @@ func TestSmallProgramLinksNoApp(t *testing.T) {
 		if l == "crypto/rand" || l == "math/big" {
 			t.Errorf("the small program links %s", l)
 		}
-		if !strings.HasPrefix(l, "github.com/yetone/magpie") {
+		if !strings.HasPrefix(l, "github.com/XYZ1024-alt/Sparrow") {
 			continue
 		}
 		ours++
 		for _, lib := range []string{"/internal/proc", "/internal/settings", "/internal/catalog", "/internal/redact"} {
-			if l == "github.com/yetone/magpie"+lib {
+			if l == "github.com/XYZ1024-alt/Sparrow"+lib {
 				t.Errorf("the small program links %s", l)
 			}
 		}
 		for _, app := range []string{"/internal/cli", "/internal/gui", "/internal/gateway", "/internal/provider", "/internal/agent", "/internal/plugin", "/internal/usage", "/internal/sessions"} {
-			if l == "github.com/yetone/magpie"+app || strings.HasPrefix(l, "github.com/yetone/magpie"+app+"/") {
+			if l == "github.com/XYZ1024-alt/Sparrow"+app || strings.HasPrefix(l, "github.com/XYZ1024-alt/Sparrow"+app+"/") {
 				t.Errorf("the small program links %s", l)
 			}
 		}

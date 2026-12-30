@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"io"
 
-	"github.com/yetone/magpie/internal/shelf"
+	"github.com/XYZ1024-alt/Sparrow/internal/shelf"
 )
 
 // An upstream's event stream can end with its error written as a JSON

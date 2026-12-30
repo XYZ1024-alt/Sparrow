@@ -10,7 +10,7 @@ import (
 	"time"
 	"weak"
 
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
 // A file's whole parse is let go once nothing has needed it for

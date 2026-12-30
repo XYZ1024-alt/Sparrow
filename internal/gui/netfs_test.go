@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/yetone/magpie/internal/netfs"
+	"github.com/XYZ1024-alt/Sparrow/internal/netfs"
 )
 
 // kitemoon_X on X: /config on an NFS-backed Kubernetes volume, its SQLite

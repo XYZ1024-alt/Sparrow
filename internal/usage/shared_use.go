@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/gitrepo"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/gitrepo"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // What the other computers spent in each repository, for the Sessions tab's

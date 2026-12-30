@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
 )
 
 // adminCall sends one request to the gateway as lanGuard serves it.

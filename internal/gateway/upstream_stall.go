@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
 )
 
 // bodyStall is how long the sending of a request body may make no

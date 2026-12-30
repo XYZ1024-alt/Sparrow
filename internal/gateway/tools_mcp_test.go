@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gwtool"
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/gwtool"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
 // fakePluginTools has the gateway's plugin tools be pts and record the

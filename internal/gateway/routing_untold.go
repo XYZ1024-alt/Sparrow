@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
 )
 
 // A reply tells the agent on this computer how magpie routed it: which of

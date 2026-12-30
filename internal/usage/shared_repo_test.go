@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gitrepo"
-	"github.com/yetone/magpie/internal/gitrepo/repotest"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/gitrepo"
+	"github.com/XYZ1024-alt/Sparrow/internal/gitrepo/repotest"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // claudeIn writes a Claude Code session of one call, made in the folder cwd.

@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/pluginrt"
-	_ "github.com/yetone/magpie/plugins/all"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/pluginrt"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/all"
 )
 
 func builtinHome(t *testing.T) http.Handler {

@@ -4,9 +4,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/codexrelay"
-	"github.com/yetone/magpie/internal/gateway"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexrelay"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 // gatewayFreeEvery is how often magpie serve, waiting for the gateway's

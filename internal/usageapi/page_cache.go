@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/sessions"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // usagePageSummaryTTL is how long the page's summary may stand while the

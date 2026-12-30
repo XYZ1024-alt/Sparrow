@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 func roomOf(room int64) *bodyRoomT { return &bodyRoomT{room: room, why: "test", sized: true} }

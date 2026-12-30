@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/libc"
+	"github.com/XYZ1024-alt/Sparrow/internal/libc"
 )
 
 // Anthropic serves some models to newer Claude Codes only: an older one is

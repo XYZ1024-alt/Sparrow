@@ -6,7 +6,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/shelf"
+	"github.com/XYZ1024-alt/Sparrow/internal/shelf"
 )
 
 type sentBodyKey struct{}

@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/stall"
-	"github.com/yetone/magpie/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/stall"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
 )
 
 // bunReleases serves Bun's releases as GitHub does: each version's zip for

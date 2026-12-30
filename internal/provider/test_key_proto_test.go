@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/agentenv"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/agentenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // #10474: when a multi-protocol provider's only enabled key is pinned to

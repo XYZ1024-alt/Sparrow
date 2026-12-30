@@ -18,7 +18,7 @@ import (
 
 	"golang.org/x/text/unicode/norm"
 
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuidrive"
 )
 
 // A message is checked whole once Claude Code has it: the words its

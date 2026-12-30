@@ -13,7 +13,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/jsonlay"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsonlay"
 )
 
 // Part is one thing said in a call.

@@ -6,7 +6,7 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Hide accounts (app.js) hides a provider's own words beside its accounts:

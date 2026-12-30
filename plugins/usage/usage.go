@@ -4,7 +4,7 @@
 // passes on, and the tray panel's Usage tab still shows the allowances.
 package usage
 
-import "github.com/yetone/magpie/internal/pluginrt"
+import "github.com/XYZ1024-alt/Sparrow/internal/pluginrt"
 
 func init() {
 	pluginrt.Register(pluginrt.Manifest{

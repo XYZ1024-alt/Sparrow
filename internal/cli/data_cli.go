@@ -6,11 +6,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/codexrelay"
-	"github.com/yetone/magpie/internal/gateway"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexrelay"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // magpie data: where magpie keeps its files, and moving them to another

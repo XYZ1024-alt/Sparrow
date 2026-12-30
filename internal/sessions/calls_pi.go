@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/tidwall/jsonc"
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
 // Pi's and omp's calls (#1951, Elenoxe: Pi in WSL on its own provider

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 var modelIDHooks []func(from, to string) error

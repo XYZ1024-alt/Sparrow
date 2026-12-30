@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yetone/magpie/internal/lastgood"
+	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
 )
 
 // unreadSandbox gives the test its own magpie folders and a plugins.json

@@ -26,7 +26,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // GoroutinesPath is where the gateway answers a goroutine dump.

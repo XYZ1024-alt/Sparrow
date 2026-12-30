@@ -15,8 +15,8 @@ package provider
 import (
 	"bytes"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
 // XAIDeniedHint is what magpie adds to xAI's refusal of an account at its

@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // cloudflareUp is Workers AI as Cloudflare documents it: the account's

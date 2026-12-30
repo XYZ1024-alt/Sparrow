@@ -9,7 +9,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // presetsAnswer is the Providers page's answer as a user with a few

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yetone/magpie/internal/netproxy"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Allowances read only when asked (#1518, RooobinYe): with Settings →

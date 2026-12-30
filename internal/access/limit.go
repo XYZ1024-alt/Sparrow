@@ -1,9 +1,9 @@
 package access
 
 import (
-	"github.com/yetone/magpie/internal/dayzone"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/dayzone"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 
 	"errors"
 	"fmt"

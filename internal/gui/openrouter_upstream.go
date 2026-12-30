@@ -3,7 +3,7 @@ package gui
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // openRouterUpstreamRoutes serves the providers OpenRouter serves a model

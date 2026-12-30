@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 // Migrate carries the files of an install that predates the name over:
@@ -24,7 +24,7 @@ func Migrate() {
 		home, _ := os.UserHomeDir()
 		cache = filepath.Join(home, ".cache")
 	}
-	copyTree(filepath.Join(cache, "dial"), filepath.Join(cache, "magpie"))
+	copyTree(filepath.Join(cache, "dial"), filepath.Join(cache, "sparrow"))
 }
 
 // copyTree copies src into dst, files and modes alike, when src exists and

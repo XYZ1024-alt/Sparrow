@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // Settings › Sync's Data folder (CHENGJIAHEGOXIS on X: magpie's files on

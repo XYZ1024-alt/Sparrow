@@ -3,7 +3,7 @@ package provider
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // CodexTranscriber is the speech-to-text model a ChatGPT (Codex) account

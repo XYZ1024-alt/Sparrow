@@ -13,8 +13,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // logBreaks are the ways the log is there and can't be read whole: each
@@ -336,7 +336,7 @@ func TestLogFaultIsSaidOnce(t *testing.T) {
 func TestLogFaultNamesTheFile(t *testing.T) {
 	spendHome(t)
 	f := logFaultOf(Path(), &os.PathError{Op: "open", Path: Path(), Err: errors.New("held by another program")})
-	want := "the usage log ~" + filepath.FromSlash("/.config/magpie/usage.jsonl") + " can't be read (held by another program)"
+	want := "the usage log ~" + filepath.FromSlash("/.config/sparrow/usage.jsonl") + " can't be read (held by another program)"
 	if f.Error() != want {
 		t.Errorf("%q, want %q", f, want)
 	}

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/uncpath"
+	"github.com/XYZ1024-alt/Sparrow/internal/uncpath"
 )
 
 // gitCase is a folder and what git finds from there: whether it is in a

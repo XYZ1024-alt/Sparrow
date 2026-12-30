@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/fx"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/fx"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // magpie provider spend-cap gives a key a spend cap in USD (by its name or

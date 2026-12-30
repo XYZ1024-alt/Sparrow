@@ -5,9 +5,9 @@ package cli
 import (
 	"log"
 
-	"github.com/yetone/magpie/internal/applog"
-	"github.com/yetone/magpie/internal/gui"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/applog"
+	"github.com/XYZ1024-alt/Sparrow/internal/gui"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 const hasGUI = true

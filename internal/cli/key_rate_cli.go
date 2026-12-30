@@ -4,8 +4,8 @@ import (
 	"math"
 	"strconv"
 
-	"github.com/yetone/magpie/internal/provider"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 const keyRateUsage = "magpie provider key-rate <id> [key [rate|default | factor <f>|default]]"

@@ -29,7 +29,7 @@ import (
 
 	_ "golang.org/x/image/webp" // of a WebP
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // imageTokensOf is what an inline image takes of the context: src as the

@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
 // RaiseUnsafe updates each plugin whose installed version has a hole

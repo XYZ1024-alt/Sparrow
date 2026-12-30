@@ -3,12 +3,12 @@
 package all
 
 import (
-	_ "github.com/yetone/magpie/plugins/gateway"
-	_ "github.com/yetone/magpie/plugins/groups"
-	_ "github.com/yetone/magpie/plugins/middleware"
-	_ "github.com/yetone/magpie/plugins/rotation"
-	_ "github.com/yetone/magpie/plugins/routing"
-	_ "github.com/yetone/magpie/plugins/tools"
-	_ "github.com/yetone/magpie/plugins/usage"
-	_ "github.com/yetone/magpie/plugins/warmups"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/gateway"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/groups"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/middleware"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/rotation"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/routing"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/tools"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/usage"
+	_ "github.com/XYZ1024-alt/Sparrow/plugins/warmups"
 )

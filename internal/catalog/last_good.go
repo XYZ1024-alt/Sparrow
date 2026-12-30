@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/yetone/magpie/internal/lastgood"
-	"github.com/yetone/magpie/internal/steady"
+	"github.com/XYZ1024-alt/Sparrow/internal/lastgood"
+	"github.com/XYZ1024-alt/Sparrow/internal/steady"
 )
 
 // Beside each file models.dev's catalogs are kept in is a copy of it

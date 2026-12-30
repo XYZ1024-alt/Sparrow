@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gateway"
-	"github.com/yetone/magpie/internal/sessions"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 func TestUsageRequestAPIsReturnCodexCompactionStates(t *testing.T) {

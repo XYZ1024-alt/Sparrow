@@ -13,8 +13,8 @@ import (
 	"net/http/httptest"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/netproxy"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 const volcFakeTeamKey = "ark-team-test-key"

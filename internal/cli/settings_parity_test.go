@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settingsapi"
+	"github.com/XYZ1024-alt/Sparrow/internal/settingsapi"
 )
 
 // The window and the CLI do the same things (#4745). These tests hold the

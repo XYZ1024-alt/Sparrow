@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
 // PrivacyLauncher is the command a plugin declares in magpie.privacyModels.

@@ -69,6 +69,8 @@ func evalPath(p string) string {
 func TestIsMagpie(t *testing.T) {
 	for path, want := range map[string]bool{
 		"/Applications/Magpie.app/Contents/MacOS/magpie": true,
+		"/usr/local/bin/sparrow":                         true,
+		"/opt/sparrow-dev":                               true,
 		"/usr/local/bin/magpie":                          true,
 		`C:\Users\u\AppData\Local\magpie\magpie.exe`:     true,
 		`C:\Users\u\AppData\Local\magpie\magpie.exe.old`: true,
@@ -163,7 +165,7 @@ func TestRunsMagpieByItsBuild(t *testing.T) {
 	if !RunsMagpie(pid, bin) {
 		t.Fatalf("%s, built from %s, not told as magpie", bin, bi.Path)
 	}
-	magpieMain = "github.com/yetone/magpie"
+	magpieMain = "github.com/XYZ1024-alt/Sparrow"
 	if RunsMagpie(pid, bin) {
 		t.Fatal("another program's build told as magpie")
 	}

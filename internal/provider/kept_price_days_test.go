@@ -10,7 +10,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // The catalog of the machine's home while DeepSeek's V4.1 Flash is

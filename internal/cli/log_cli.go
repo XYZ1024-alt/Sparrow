@@ -18,11 +18,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/applog"
-	"github.com/yetone/magpie/internal/daemon"
-	"github.com/yetone/magpie/internal/termsafe"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
-	"github.com/yetone/magpie/internal/tui"
+	"github.com/XYZ1024-alt/Sparrow/internal/applog"
+	"github.com/XYZ1024-alt/Sparrow/internal/daemon"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/tui"
 )
 
 const logUsage = `usage: magpie log [--path] [-n N] [-f]

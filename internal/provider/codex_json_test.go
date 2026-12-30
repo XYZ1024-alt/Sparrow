@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/jsonread"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsonread"
 )
 
 // beforeDecode is how codexBody read a body before decodeObject.

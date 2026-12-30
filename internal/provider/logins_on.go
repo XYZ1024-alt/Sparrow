@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/filelock"
+	"github.com/XYZ1024-alt/Sparrow/internal/filelock"
 )
 
 // savedTokenMu keeps two requests from refreshing one saved account at

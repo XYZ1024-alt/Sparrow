@@ -14,7 +14,7 @@ package provider
 import (
 	"fmt"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // FastOffered reports whether the user said provider p serves model at

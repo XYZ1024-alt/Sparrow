@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/urlmemo"
+	"github.com/XYZ1024-alt/Sparrow/internal/urlmemo"
 )
 
 // A relay added by hand, with no Balance URL, is asked where relays tell a

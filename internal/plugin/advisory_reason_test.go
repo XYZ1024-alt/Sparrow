@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/ghtoken"
+	"github.com/XYZ1024-alt/Sparrow/internal/ghtoken"
 )
 
 // Why a source couldn't say is told in a word the page has in every

@@ -3,7 +3,7 @@ package provider
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/urlmemo"
+	"github.com/XYZ1024-alt/Sparrow/internal/urlmemo"
 )
 
 // ArkFlexTier is the service tier of Volcengine Ark's 在线推理（低优）,

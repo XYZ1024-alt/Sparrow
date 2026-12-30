@@ -8,7 +8,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/yetone/magpie/internal/termsafe"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
 )
 
 // Import links let a vendor or a relay hand its users a ready-made provider:

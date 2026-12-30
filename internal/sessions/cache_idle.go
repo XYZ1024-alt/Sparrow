@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/dirent"
+	"github.com/XYZ1024-alt/Sparrow/internal/dirent"
 )
 
 // cacheIdle is how long the parses of every session file stay in memory

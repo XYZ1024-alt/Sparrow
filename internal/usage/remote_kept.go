@@ -29,7 +29,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
 )
 
 // RemoteDir is where the days read through Remote magpies are kept: one

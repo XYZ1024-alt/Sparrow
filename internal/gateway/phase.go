@@ -10,7 +10,7 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/shelf"
+	"github.com/XYZ1024-alt/Sparrow/internal/shelf"
 )
 
 // An assistant message in a Responses reply says its phase, as OpenAI's

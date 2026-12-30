@@ -22,7 +22,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // askedWhole is the path and body that ask to for the reply the request

@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/access"
+	"github.com/XYZ1024-alt/Sparrow/internal/access"
 )
 
 // Shared Streamable HTTP MCP transport helpers (retained from search_mcp.go/memory_mcp.go/image_mcp.go/browser.go

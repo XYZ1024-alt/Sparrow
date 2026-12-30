@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/redirect"
+	"github.com/XYZ1024-alt/Sparrow/internal/redirect"
 )
 
 // FetchGemini lists the models at a Gemini API's base (…/v1beta), as

@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/dirent"
+	"github.com/XYZ1024-alt/Sparrow/internal/dirent"
 )
 
 // statsWorld is session files a test changes as agents do: written to,

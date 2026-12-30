@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 // ternOmp is the folder the Tern terminal keeps the omp it installs in

@@ -6,7 +6,7 @@ package usage
 
 import (
 	"encoding/csv"
-	"github.com/yetone/magpie/internal/dayzone"
+	"github.com/XYZ1024-alt/Sparrow/internal/dayzone"
 	"io"
 	"slices"
 	"sort"
@@ -14,10 +14,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/sessions"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Row is one call as the ledger lists it.

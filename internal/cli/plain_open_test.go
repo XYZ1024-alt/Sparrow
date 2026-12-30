@@ -5,8 +5,8 @@ package cli
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/applog"
-	"github.com/yetone/magpie/internal/gui"
+	"github.com/XYZ1024-alt/Sparrow/internal/applog"
+	"github.com/XYZ1024-alt/Sparrow/internal/gui"
 )
 
 // magpie opened with no arguments (the Finder, the Dock, the Start menu,

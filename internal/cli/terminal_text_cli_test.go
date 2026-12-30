@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/termsafe"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
 )
 
 // Every command prints through termsafe/termfmt, imported as fmt: a file
@@ -33,8 +33,8 @@ func TestCommandsPrintThroughTermfmt(t *testing.T) {
 		for _, i := range a.Imports {
 			switch i.Path.Value {
 			case `"fmt"`:
-				t.Errorf(`%s imports fmt: import fmt "github.com/yetone/magpie/internal/termsafe/termfmt" instead`, f)
-			case `"github.com/yetone/magpie/internal/termsafe/termfmt"`:
+				t.Errorf(`%s imports fmt: import fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt" instead`, f)
+			case `"github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"`:
 				n++
 			}
 		}

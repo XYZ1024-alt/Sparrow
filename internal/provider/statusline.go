@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/termsafe"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
 )
 
 // StatuslineText is the whole line: "→ model" when the session has one,

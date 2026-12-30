@@ -34,7 +34,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // keepAliveEvery is how long a saved sign-in goes before it is renewed:

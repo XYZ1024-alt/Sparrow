@@ -4,8 +4,8 @@ import (
 	"sort"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // sumSavings is groupSaving of each group in dearest for its calls from

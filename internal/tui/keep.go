@@ -6,10 +6,10 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/autostart"
-	"github.com/yetone/magpie/internal/daemon"
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/autostart"
+	"github.com/XYZ1024-alt/Sparrow/internal/daemon"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 // On Linux with no desktop session (a WSL distro, a server over SSH)

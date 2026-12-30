@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/ghtoken"
+	"github.com/XYZ1024-alt/Sparrow/internal/ghtoken"
 )
 
 // GitHub's search gives one query 1000 results at most, whatever its

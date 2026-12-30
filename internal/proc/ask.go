@@ -3,7 +3,7 @@ package proc
 import (
 	"context"
 
-	"github.com/yetone/magpie/internal/proc/bare"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc/bare"
 )
 
 // Ask runs a system tool (ps, lsof, pgrep) for what it prints, and returns

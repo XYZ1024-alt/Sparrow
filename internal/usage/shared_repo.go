@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/gitrepo"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/gitrepo"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // The repository a shared call was made in (SharedCall.Repo; cheez_ai on

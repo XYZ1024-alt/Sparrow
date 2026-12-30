@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/redirect"
+	"github.com/XYZ1024-alt/Sparrow/internal/redirect"
 )
 
 // ErrNoDashScopeList is a host with no native model list: a Token Plan's

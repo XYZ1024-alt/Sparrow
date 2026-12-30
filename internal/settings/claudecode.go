@@ -3,7 +3,7 @@ package settings
 import (
 	"os"
 
-	"github.com/yetone/magpie/internal/filememo"
+	"github.com/XYZ1024-alt/Sparrow/internal/filememo"
 )
 
 // ClaudeCodeDownloadOff is whether magpie leaves Claude Code undownloaded

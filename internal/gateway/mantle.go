@@ -6,8 +6,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Amazon Bedrock's Mantle endpoint (@marktoown on X) serves its OpenAI APIs

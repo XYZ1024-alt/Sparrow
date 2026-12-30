@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/yetone/magpie/internal/pluginrt"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/pluginrt"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // What the user does with magpie (the onboarding sheet, usefor.js):

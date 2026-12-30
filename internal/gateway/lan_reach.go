@@ -30,8 +30,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/netguard"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // reachWait is how long the dial that tells whether a Remote magpie is

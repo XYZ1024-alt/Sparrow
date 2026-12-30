@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gui"
-	"github.com/yetone/magpie/internal/netfs"
+	"github.com/XYZ1024-alt/Sparrow/internal/gui"
+	"github.com/XYZ1024-alt/Sparrow/internal/netfs"
 )
 
 // kitemoon_X on X ran the container in Kubernetes with /config on an

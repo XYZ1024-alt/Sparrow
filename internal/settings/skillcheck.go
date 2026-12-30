@@ -1,6 +1,6 @@
 package settings
 
-import "github.com/yetone/magpie/internal/filememo"
+import "github.com/XYZ1024-alt/Sparrow/internal/filememo"
 
 // SkillCheckOff is whether the user turned the skill check off
 // (Settings.SkillCheckOff), read for each check made: only once more

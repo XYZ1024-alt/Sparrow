@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/netguard"
-	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
 )
 
 // Settings › Proxy's Test (#2076, c4ex): whether the proxy in force is the

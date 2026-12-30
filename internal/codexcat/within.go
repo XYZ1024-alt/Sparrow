@@ -1,6 +1,6 @@
 package codexcat
 
-import "github.com/yetone/magpie/internal/catalog"
+import "github.com/XYZ1024-alt/Sparrow/internal/catalog"
 
 // Within leaves entries, Codex's own and magpie's, the levels a gateway key's
 // range lets it use (access.Key.EffortMax): the ones Codex's picker offers,

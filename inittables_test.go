@@ -39,7 +39,7 @@ func TestInitLeavesLazyTables(t *testing.T) {
 		if len(f) < 9 || f[0] != "init" {
 			continue
 		}
-		pkg, ok := strings.CutPrefix(f[1], "github.com/yetone/magpie/internal/")
+		pkg, ok := strings.CutPrefix(f[1], "github.com/XYZ1024-alt/Sparrow/internal/")
 		max, want := budget[pkg]
 		if !ok || !want {
 			continue

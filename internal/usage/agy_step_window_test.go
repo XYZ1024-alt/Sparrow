@@ -3,7 +3,7 @@ package usage
 import (
 	"testing"
 
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // Usage → Requests reads what was said in an agy gateway request from the

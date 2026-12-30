@@ -19,7 +19,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/events"
 	"golang.org/x/sys/unix"
 
-	"github.com/yetone/magpie/internal/gui/windowshape"
+	"github.com/XYZ1024-alt/Sparrow/internal/gui/windowshape"
 )
 
 // titlebarRun is what the separate process measured: the main window, one

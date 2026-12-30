@@ -1,6 +1,6 @@
 package cli
 
-import "github.com/yetone/magpie/internal/netfs"
+import "github.com/XYZ1024-alt/Sparrow/internal/netfs"
 
 // onNetworkFS is magpie's folders on a network filesystem (netfs.Magpie),
 // a variable so a test can name some.

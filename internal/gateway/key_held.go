@@ -3,7 +3,7 @@ package gateway
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 func init() { provider.KeyHeld = keyHeldOf }

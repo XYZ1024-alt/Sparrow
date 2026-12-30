@@ -16,7 +16,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/yetone/magpie/internal/shelf"
+	"github.com/XYZ1024-alt/Sparrow/internal/shelf"
 )
 
 // work is what one picture takes.

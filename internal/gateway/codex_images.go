@@ -24,8 +24,8 @@ import (
 
 	"github.com/tidwall/gjson"
 
-	"github.com/yetone/magpie/internal/pixroom"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/pixroom"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Codex's own client sizes every inline image it sends to ChatGPT before

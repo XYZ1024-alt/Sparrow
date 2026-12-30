@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/gitrepo/repotest"
+	"github.com/XYZ1024-alt/Sparrow/internal/gitrepo/repotest"
 )
 
 // home makes a folder of its own this test's home, with an ~/.ssh/config

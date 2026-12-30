@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"slices"
 
-	"github.com/yetone/magpie/internal/catalog"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // DeepTutor (v1.7.7 read) has a page for each kind of model it uses: chat,

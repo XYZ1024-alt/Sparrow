@@ -14,7 +14,7 @@ func useShipped(b testing.TB) {
 	dir := b.TempDir()
 	b.Setenv("XDG_CACHE_HOME", dir)
 	b.Setenv("XDG_CONFIG_HOME", b.TempDir())
-	if err := os.MkdirAll(filepath.Join(dir, "magpie"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(dir, "sparrow"), 0o755); err != nil {
 		b.Fatal(err)
 	}
 	if err := os.WriteFile(CachePath(), bundledForTest(b), 0o644); err != nil {

@@ -23,7 +23,7 @@ import (
 	"errors"
 	"os"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 var errAccountDiscoveryOff = errors.New("subscription accounts are off in magpie (Settings › Privacy & Security, or `magpie accounts discovery on`)")

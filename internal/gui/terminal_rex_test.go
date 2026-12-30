@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 var machO = []byte{0xcf, 0xfa, 0xed, 0xfe, 0, 0, 0, 0}

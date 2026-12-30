@@ -5,7 +5,7 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // The main window's pin keeps it above other apps' windows, for Usage or

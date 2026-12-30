@@ -20,7 +20,7 @@ import (
 	"unsafe"
 
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/desktopdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/desktopdir"
 )
 
 // Call is one model call as an agent's own session file records it.

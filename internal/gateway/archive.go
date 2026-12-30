@@ -32,8 +32,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/redact"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/redact"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Putter is a bucket the archive is written to.

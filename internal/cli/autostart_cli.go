@@ -3,8 +3,8 @@ package cli
 import (
 	"runtime"
 
-	"github.com/yetone/magpie/internal/autostart"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/autostart"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 // magpie autostart [on|off]: whether magpie opens at login, in the tray.

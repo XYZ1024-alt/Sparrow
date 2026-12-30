@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/fx"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/fx"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // The Settings page's currency row, and any cost shown before it's ever

@@ -7,10 +7,10 @@ import (
 	"os"
 	"unsafe"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/redact"
-	"github.com/yetone/magpie/internal/shelf"
-	"github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/redact"
+	"github.com/XYZ1024-alt/Sparrow/internal/shelf"
+	"github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 // Recent-call bodies are diagnostics, not an unbounded traffic log. Keeping the

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/tuidrive"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuidrive"
 )
 
 // The caller's deadline passes while Claude Code shows the message pasted

@@ -13,7 +13,7 @@ import (
 	"testing"
 
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // modelsDevZenFree writes models.dev's opencode-go and opencode (Zen)

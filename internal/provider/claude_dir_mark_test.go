@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudelock"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudelock"
 )
 
 // claudeTokens is a fake Claude sign-in named name, good until in from now.

@@ -1,6 +1,6 @@
 package gui
 
-import "github.com/yetone/magpie/internal/proc"
+import "github.com/XYZ1024-alt/Sparrow/internal/proc"
 
 func readHourCycle() string {
 	read := func(key string) string {

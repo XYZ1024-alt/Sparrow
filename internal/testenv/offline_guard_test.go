@@ -53,7 +53,7 @@ func TestEveryPackageStaysOffTheNetwork(t *testing.T) {
 // The guard sees each way a package can come without the hold, and none
 // where there is one.
 func TestUnheldPackages(t *testing.T) {
-	const imp = "package x\n\nimport (\n\t\"os\"\n\t\"testing\"\n\n\t\"github.com/yetone/magpie/internal/testenv\"\n)\n\n"
+	const imp = "package x\n\nimport (\n\t\"os\"\n\t\"testing\"\n\n\t\"github.com/XYZ1024-alt/Sparrow/internal/testenv\"\n)\n\n"
 	const a = "package x\n\nimport \"testing\"\n\nfunc TestA(t *testing.T) {}\n"
 	for name, c := range map[string]struct {
 		files map[string]string

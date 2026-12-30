@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yetone/magpie/internal/probelog"
+	"github.com/XYZ1024-alt/Sparrow/internal/probelog"
 )
 
 // probeRows catches what probelog writes down while the test runs, through

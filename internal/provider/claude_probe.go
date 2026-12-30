@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yetone/magpie/internal/probelog"
+	"github.com/XYZ1024-alt/Sparrow/internal/probelog"
 )
 
 // errClaudeViaCLI is what a request straight to Anthropic's API on a

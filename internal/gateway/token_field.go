@@ -7,7 +7,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // tokenFieldRefused is the unfit entry for a provider whose Chat

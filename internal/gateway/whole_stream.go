@@ -6,7 +6,7 @@ import (
 	"maps"
 	"net/http"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // wholeAsStream writes a reply its vendor gave whole, in proto's own shape,

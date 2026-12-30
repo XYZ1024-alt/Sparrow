@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/yetone/magpie/internal/jsonread"
-	"github.com/yetone/magpie/internal/sessions"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsonread"
+	"github.com/XYZ1024-alt/Sparrow/internal/sessions"
 )
 
 // Codex's effort before the last few days is kept as the heatmap's days

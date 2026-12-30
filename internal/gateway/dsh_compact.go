@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // movedDshCompact is the reason DSH's compaction went on the model set for

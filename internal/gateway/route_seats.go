@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/XYZ1024-alt/Sparrow/internal/redact"
 )
 
 // RouteSeat is one account, key or provider a request could have gone to,

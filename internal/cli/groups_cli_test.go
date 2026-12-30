@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // groupsHome is a machine of its own with two providers: a serves m and
@@ -440,7 +440,7 @@ func TestGroupsMemberInAnotherCaseIsServed(t *testing.T) {
 		t.Fatal(err)
 	}
 	// the reporter's spelling, as the file kept it
-	path := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "magpie", "providers.json")
+	path := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "sparrow", "providers.json")
 	b, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)

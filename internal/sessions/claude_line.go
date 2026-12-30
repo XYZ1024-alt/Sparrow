@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/yetone/magpie/internal/jsonread"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsonread"
 )
 
 // ccSaidLine is what claudeContentOf reads of a user's or an assistant's

@@ -8,9 +8,9 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/yetone/magpie/internal/gui"
-	"github.com/yetone/magpie/internal/pluginrt"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/gui"
+	"github.com/XYZ1024-alt/Sparrow/internal/pluginrt"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 // builtinCmd: `magpie plugin builtin [on|off <id>]` — magpie's built-in

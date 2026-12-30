@@ -38,7 +38,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/urlmemo"
+	"github.com/XYZ1024-alt/Sparrow/internal/urlmemo"
 )
 
 const (

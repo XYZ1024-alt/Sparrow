@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/netproxy/sshtest"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy/sshtest"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // sshVia gets target with the proxy choice, as a vendor request takes it.

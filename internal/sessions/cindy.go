@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/yetone/magpie/internal/dirent"
+	"github.com/XYZ1024-alt/Sparrow/internal/dirent"
 )
 
 // Cindy (a desktop app that runs Claude Code, Codex and Pi) starts Pi with

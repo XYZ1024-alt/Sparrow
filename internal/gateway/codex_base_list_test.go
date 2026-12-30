@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // Codex Desktop's "custom model provider" writes a model_providers entry

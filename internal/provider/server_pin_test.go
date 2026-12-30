@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/netproxy"
+	"github.com/XYZ1024-alt/Sparrow/internal/netproxy"
 )
 
 // Zhangzhangi on X: a Remote magpie on a domain of its own with a

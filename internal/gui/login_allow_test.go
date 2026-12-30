@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/autostart"
+	"github.com/XYZ1024-alt/Sparrow/internal/autostart"
 )
 
 // Open at login switched off in System Settings, its launch agent still

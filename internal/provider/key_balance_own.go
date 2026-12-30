@@ -40,7 +40,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/fx"
+	"github.com/XYZ1024-alt/Sparrow/internal/fx"
 )
 
 // OwnBalance is a key's balance as the user typed it: USD left at At, or,

@@ -3,7 +3,7 @@ package gui
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // Quitting magpie ends the gateway, and every agent connected to it fails

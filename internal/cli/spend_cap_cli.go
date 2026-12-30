@@ -3,9 +3,9 @@ package cli
 import (
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
-	stats "github.com/yetone/magpie/internal/usage"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
+	stats "github.com/XYZ1024-alt/Sparrow/internal/usage"
 )
 
 const spendCapUsage = "magpie provider spend-cap <id> [key [amount [day|month|total]|off]]"

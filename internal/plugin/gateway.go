@@ -13,7 +13,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yetone/magpie/internal/gwmw"
+	"github.com/XYZ1024-alt/Sparrow/internal/gwmw"
 )
 
 // Gateway is the asynchronous request-hook entry a package runs in Bun:

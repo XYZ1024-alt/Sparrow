@@ -1,6 +1,6 @@
 package gui
 
-import "github.com/yetone/magpie/internal/settings"
+import "github.com/XYZ1024-alt/Sparrow/internal/settings"
 
 // On Before updating (Settings' When to show what's new) an update the
 // user chose to restart into shows what changed first, in the window,

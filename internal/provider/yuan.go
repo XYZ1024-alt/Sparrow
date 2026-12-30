@@ -5,7 +5,7 @@ import (
 	"net"
 	"strings"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // yuanPresets are the presets that sell in China's yuan whose id doesn't

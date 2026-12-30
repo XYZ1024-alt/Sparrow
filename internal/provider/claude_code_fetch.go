@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/claudecode"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudecode"
 )
 
 // Claude Code for an account that never ran its sign-in.

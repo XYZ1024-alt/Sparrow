@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/bridgesid"
+	"github.com/XYZ1024-alt/Sparrow/internal/bridgesid"
 )
 
 // A session the Claude subscription bridge's Claude Code saved, in the

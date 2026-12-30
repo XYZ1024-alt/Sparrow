@@ -23,7 +23,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
 )
 
 // v3 persists Codex cumulative counters explicitly; v2 shards can contain

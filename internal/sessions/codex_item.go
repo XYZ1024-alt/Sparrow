@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/yetone/magpie/internal/jsonread"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsonread"
 )
 
 // cxItemLine is what codexContentOf reads of a response_item line.

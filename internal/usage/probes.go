@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/probelog"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/probelog"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // SourceProbe is Record.Source for a request magpie sent a provider on its

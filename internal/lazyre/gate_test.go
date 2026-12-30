@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/lazyre/lazyretest"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre/lazyretest"
 )
 
 // the words a pattern is looked for by, read from the pattern

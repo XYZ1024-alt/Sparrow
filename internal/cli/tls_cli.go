@@ -3,8 +3,8 @@ package cli
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/gateway"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/gateway"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 // tlsFlags takes --tls-cert <file> and --tls-key <file> (or =<file>) out

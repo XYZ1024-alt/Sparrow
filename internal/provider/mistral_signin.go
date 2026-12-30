@@ -41,7 +41,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/XYZ1024-alt/Sparrow/internal/redact"
 )
 
 // mistralConsoleAPI is where the sign-in is asked; a test's fake console

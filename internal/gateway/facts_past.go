@@ -6,7 +6,7 @@ import (
 	"hash/maphash"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // readFacts parsed the whole of a long conversation on every request for a

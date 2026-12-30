@@ -10,9 +10,9 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/deskentry"
-	"github.com/yetone/magpie/internal/edit"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/deskentry"
+	"github.com/XYZ1024-alt/Sparrow/internal/edit"
 )
 
 // record is the user's own autostart entry, the one magpie writes.

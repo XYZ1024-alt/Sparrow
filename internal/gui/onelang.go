@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/jsascii"
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/uilang"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsascii"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/uilang"
 )
 
 // The page is given its own language's words only. i18n.js and the built-in

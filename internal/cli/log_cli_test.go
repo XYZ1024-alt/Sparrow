@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/applog"
+	"github.com/XYZ1024-alt/Sparrow/internal/applog"
 )
 
 // logOut runs `magpie log` with args and returns what it printed.

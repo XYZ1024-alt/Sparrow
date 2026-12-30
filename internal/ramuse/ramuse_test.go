@@ -5,24 +5,24 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/yetone/magpie/internal/proc"
+	"github.com/XYZ1024-alt/Sparrow/internal/proc"
 )
 
 func TestPkgOfFunc(t *testing.T) {
 	for fn, want := range map[string]string{
-		"github.com/yetone/magpie/internal/sessions.(*reader).state":         "sessions",
-		"github.com/yetone/magpie/internal/gateway.(*Server).serve.func3":    "gateway",
-		"github.com/yetone/magpie/internal/plugin/host.start":                "plugin/host",
-		"github.com/yetone/magpie/internal/usage.read[go.shape.struct {}]":   "usage",
-		"github.com/yetone/magpie/cmd/magpie.main":                           "",
+		"github.com/XYZ1024-alt/Sparrow/internal/sessions.(*reader).state":         "sessions",
+		"github.com/XYZ1024-alt/Sparrow/internal/gateway.(*Server).serve.func3":    "gateway",
+		"github.com/XYZ1024-alt/Sparrow/internal/plugin/host.start":                "plugin/host",
+		"github.com/XYZ1024-alt/Sparrow/internal/usage.read[go.shape.struct {}]":   "usage",
+		"github.com/XYZ1024-alt/Sparrow/cmd/magpie.main":                           "",
 		"net/http.(*conn).serve":                                             "",
 		"runtime.malg":                                                       "",
-		"github.com/yetone/magpie/internal/dirent.Read":                      "dirent",
-		"github.com/yetone/magpie/internalx.f":                               "",
+		"github.com/XYZ1024-alt/Sparrow/internal/dirent.Read":                      "dirent",
+		"github.com/XYZ1024-alt/Sparrow/internalx.f":                               "",
 		"github.com/other/thing/internal/sessions.(*reader).state":           "",
-		"github.com/yetone/magpie/internal/provider.init.0.func1":            "provider",
-		"github.com/yetone/magpie/internal/gui.Handler.func12.1":             "gui",
-		"github.com/yetone/magpie/internal/redact.(*masker[...]).mask.func2": "redact",
+		"github.com/XYZ1024-alt/Sparrow/internal/provider.init.0.func1":            "provider",
+		"github.com/XYZ1024-alt/Sparrow/internal/gui.Handler.func12.1":             "gui",
+		"github.com/XYZ1024-alt/Sparrow/internal/redact.(*masker[...]).mask.func2": "redact",
 	} {
 		if got := pkgOfFunc(fn); got != want {
 			t.Errorf("pkgOfFunc(%q) = %q, want %q", fn, got, want)

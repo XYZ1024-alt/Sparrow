@@ -4,8 +4,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/dayzone"
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/dayzone"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // The Usage page buckets its calls by the reader's days and hours, not the

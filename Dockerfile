@@ -11,7 +11,7 @@ COPY . .
 ARG VERSION=dev
 # grpcnotrace: as LEAN in the Makefile; godebugDefault: as HEAPDEPTH.
 RUN CGO_ENABLED=0 go build -tags nogui,grpcnotrace -trimpath \
-      -ldflags "-s -w -X runtime.godebugDefault=profstackdepth=20 -X main.version=${VERSION}" -o /out/magpie . \
+      -ldflags "-s -w -X runtime.godebugDefault=profstackdepth=20 -X main.version=${VERSION}" -o /out/sparrow . \
     && mkdir -p /config/home /config/cache /config/data /config/state
 
 # The runtimes the Library's MCP servers start with: npx (most of them,
@@ -61,17 +61,17 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && chmod 755 /usr/local/bin/python3 \
     && ln -s python3 /usr/local/bin/python
 
-COPY --link --from=build /out/magpie /magpie
-# magpie on PATH, so `magpie accounts add …` works in that terminal
-RUN ln -s /magpie /usr/local/bin/magpie
+COPY --link --from=build /out/sparrow /sparrow
+# sparrow on PATH, so `sparrow accounts add …` works in that terminal
+RUN ln -s /sparrow /usr/local/bin/sparrow
 USER nonroot
 COPY --link --from=build --chown=65532:65532 /config /config
 
-# Everything magpie and the sign-ins it manages write goes into the volume:
-# its own files (/config/magpie, with the Bun plugins run on in
+# Everything sparrow and the sign-ins it manages write goes into the volume:
+# its own files (/config/sparrow, with the Bun plugins run on in
 # runtimes/bun), sign-ins kept where an agent keeps them (~/.codex,
 # ~/.claude…, under HOME), and the cache holding the model catalog.
-# magpie makes the folders a volume from an older image lacks.
+# sparrow makes the folders a volume from an older image lacks.
 ENV HOME=/config/home \
     XDG_CONFIG_HOME=/config \
     XDG_CACHE_HOME=/config/cache \
@@ -85,9 +85,9 @@ ENV HOME=/config/home \
 VOLUME /config
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD ["/magpie", "healthcheck"]
+    CMD ["/sparrow", "healthcheck"]
 
 EXPOSE 3425 3430
 
-ENTRYPOINT ["/magpie"]
+ENTRYPOINT ["/sparrow"]
 CMD ["serve"]

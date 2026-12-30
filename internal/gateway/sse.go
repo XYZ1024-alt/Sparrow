@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yetone/magpie/internal/shelf"
+	"github.com/XYZ1024-alt/Sparrow/internal/shelf"
 )
 
 // readSSE walks a server-sent event stream, calling fn with each event's

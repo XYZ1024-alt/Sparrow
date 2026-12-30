@@ -8,11 +8,11 @@ import (
 	"os"
 
 	// on one P before the other inits, as in magpie
-	_ "github.com/yetone/magpie/internal/onep"
+	_ "github.com/XYZ1024-alt/Sparrow/internal/onep"
 
-	"github.com/yetone/magpie/internal/termsafe"
-	"github.com/yetone/magpie/internal/tuihelper"
-	"github.com/yetone/magpie/internal/tuitools"
+	"github.com/XYZ1024-alt/Sparrow/internal/termsafe"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuihelper"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuitools"
 )
 
 func main() {

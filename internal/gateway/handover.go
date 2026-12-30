@@ -16,8 +16,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yetone/magpie/internal/duplex"
-	"github.com/yetone/magpie/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/duplex"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
 )
 
 // A restart to update hands the gateway over rather than ending it

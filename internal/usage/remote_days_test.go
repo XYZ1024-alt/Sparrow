@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/gitrepo/repotest"
+	"github.com/XYZ1024-alt/Sparrow/internal/gitrepo/repotest"
 )
 
 // fieldWord says which field a string was.

@@ -5,8 +5,8 @@ import (
 	"sync/atomic"
 
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/textlang"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/textlang"
 )
 
 // A text the gateway answers with itself, as the tool loop's notice, is

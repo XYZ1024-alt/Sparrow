@@ -7,8 +7,8 @@ package gateway
 // shows no value the prompt's own text would have masked.
 
 import (
-	"github.com/yetone/magpie/internal/provider"
-	"github.com/yetone/magpie/internal/redact"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/redact"
 )
 
 // PromptReply is a request's reply, piece by piece: the answer's text, its

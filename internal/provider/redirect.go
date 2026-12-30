@@ -3,7 +3,7 @@ package provider
 import (
 	"net/http"
 
-	"github.com/yetone/magpie/internal/redirect"
+	"github.com/XYZ1024-alt/Sparrow/internal/redirect"
 )
 
 // A request that carries a vendor's credential is followed through a

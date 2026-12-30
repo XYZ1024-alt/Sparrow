@@ -4,7 +4,7 @@ import (
 	"maps"
 	"testing"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // A Max output or Compact at the user set on a model the provider has

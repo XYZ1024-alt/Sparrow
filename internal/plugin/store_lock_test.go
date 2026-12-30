@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/filelock"
+	"github.com/XYZ1024-alt/Sparrow/internal/filelock"
 )
 
 // Two magpies — the gateway that runs all day, and one run from a

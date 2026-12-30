@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/yetone/magpie/internal/heaprate"
+	"github.com/XYZ1024-alt/Sparrow/internal/heaprate"
 )
 
 func TestRateIsSetAtInit(t *testing.T) {
@@ -36,7 +36,7 @@ func TestRunsFirstInTheBinary(t *testing.T) {
 	if got := imports("heaprate.go"); len(got) != 1 || !got["runtime"] {
 		t.Errorf("heaprate imports %v: its init would wait for theirs", got)
 	}
-	if !imports("../../main.go")["github.com/yetone/magpie/internal/heaprate"] {
+	if !imports("../../main.go")["github.com/XYZ1024-alt/Sparrow/internal/heaprate"] {
 		t.Error("main.go doesn't import internal/heaprate: the heap is sampled once in 512 KB")
 	}
 }

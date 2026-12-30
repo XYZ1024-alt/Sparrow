@@ -33,7 +33,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yetone/magpie/internal/plugin"
+	"github.com/XYZ1024-alt/Sparrow/internal/plugin"
 )
 
 // ParkedSignIns are one computer's sign-ins of Stay's kind, kept in a

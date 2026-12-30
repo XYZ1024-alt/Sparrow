@@ -13,9 +13,9 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yetone/magpie/internal/settings"
-	"github.com/yetone/magpie/internal/steady"
-	"github.com/yetone/magpie/internal/update"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/steady"
+	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
 // whatsNew shows what changed once magpie runs a newer release than it last

@@ -1,11 +1,12 @@
-/magpie
-/magpie.exe
+/sparrow
+/sparrow.exe
+/sparrow.app/
 /magpie.app/
 /dist/
-/magpie-dev
+/sparrow-dev
 /rsrc_windows_*.syso
-/magpie-dev-backend
-/magpie-dev.new
+/sparrow-dev-backend
+/sparrow-dev.new
 /internal/update/launcher-*.com
 /internal/gui/assets.zip
 /internal/*/*.json.gz

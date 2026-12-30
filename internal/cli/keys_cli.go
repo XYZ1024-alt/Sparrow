@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
-	fmt "github.com/yetone/magpie/internal/termsafe/termfmt"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
+	fmt "github.com/XYZ1024-alt/Sparrow/internal/termsafe/termfmt"
 )
 
 const keysUsage = "magpie provider keys <id> [add [key… | -]]"

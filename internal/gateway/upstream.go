@@ -11,7 +11,7 @@ import (
 	"unsafe"
 
 	"github.com/tidwall/gjson"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // quotaModel is the model a reply's usage.quota says the request was

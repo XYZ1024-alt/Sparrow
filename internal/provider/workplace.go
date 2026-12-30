@@ -11,8 +11,8 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/yetone/magpie/internal/lazyre"
-	"github.com/yetone/magpie/internal/uncpath"
+	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
+	"github.com/XYZ1024-alt/Sparrow/internal/uncpath"
 )
 
 // gitSaidRe is whether the agent's folder is in a git repository, as the

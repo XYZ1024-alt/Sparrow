@@ -222,7 +222,7 @@ func TestCatalogLoadAllocatesLittle(t *testing.T) {
 	dir := t.TempDir()
 	t.Setenv("XDG_CACHE_HOME", dir)
 	t.Setenv("HOME", dir)
-	if err := os.MkdirAll(filepath.Join(dir, "magpie"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(dir, "sparrow"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(CachePath(), bundledForTest(t), 0o644); err != nil {

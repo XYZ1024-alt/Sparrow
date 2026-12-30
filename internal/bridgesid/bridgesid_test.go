@@ -17,7 +17,7 @@ func sandbox(t *testing.T) string {
 	t.Setenv("HOME", dir)
 	t.Setenv("USERPROFILE", dir)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(dir, "config"))
-	return filepath.Join(dir, "config", "magpie")
+	return filepath.Join(dir, "config", "sparrow")
 }
 
 // An id New makes is a version 4 UUID Claude Code takes, and Is knows it;

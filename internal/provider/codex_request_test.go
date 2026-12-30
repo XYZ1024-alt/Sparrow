@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/codexcat"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexcat"
 )
 
 // The conversation goes in the session headers Codex CLI 0.162 sends,

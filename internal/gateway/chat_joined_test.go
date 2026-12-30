@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/codexsummary"
+	"github.com/XYZ1024-alt/Sparrow/internal/codexsummary"
 )
 
 // Codex's request after a compaction, as Codex 0.179 sent it in a sandbox:

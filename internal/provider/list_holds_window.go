@@ -28,7 +28,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yetone/magpie/internal/catalog"
+	"github.com/XYZ1024-alt/Sparrow/internal/catalog"
 )
 
 // HeldListEvery is how often, as RefreshEvery writes it, the gateway

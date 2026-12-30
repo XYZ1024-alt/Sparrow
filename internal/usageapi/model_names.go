@@ -3,7 +3,7 @@ package usageapi
 import (
 	"strings"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // modelNames names a model of the usage log as the Providers page shows

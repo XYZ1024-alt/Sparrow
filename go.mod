@@ -1,4 +1,4 @@
-module github.com/yetone/magpie
+module github.com/XYZ1024-alt/Sparrow
 
 go 1.26.12
 

@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yetone/magpie/internal/gitrepo"
+	"github.com/XYZ1024-alt/Sparrow/internal/gitrepo"
 )
 
 // repositoriesFor is how long Repositories' answer is kept: Codex writes

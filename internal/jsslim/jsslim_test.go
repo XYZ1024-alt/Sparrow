@@ -9,7 +9,7 @@ import (
 
 	"github.com/MoeForge/moejs"
 
-	"github.com/yetone/magpie/internal/jsascii"
+	"github.com/XYZ1024-alt/Sparrow/internal/jsascii"
 )
 
 func TestSlim(t *testing.T) {

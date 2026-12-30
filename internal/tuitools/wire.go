@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/netguard"
+	"github.com/XYZ1024-alt/Sparrow/internal/netguard"
 )
 
 // bodyMost is the most of a body either end reads.

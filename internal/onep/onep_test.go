@@ -11,11 +11,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yetone/magpie/internal/claudetui"
-	"github.com/yetone/magpie/internal/onep"
-	"github.com/yetone/magpie/internal/testenv"
-	"github.com/yetone/magpie/internal/tuihelper"
-	"github.com/yetone/magpie/internal/tuitools"
+	"github.com/XYZ1024-alt/Sparrow/internal/claudetui"
+	"github.com/XYZ1024-alt/Sparrow/internal/onep"
+	"github.com/XYZ1024-alt/Sparrow/internal/testenv"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuihelper"
+	"github.com/XYZ1024-alt/Sparrow/internal/tuitools"
 )
 
 // The child: the test binary started with a command as its first
@@ -88,7 +88,7 @@ func TestMainImportsIt(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, imp := range f.Imports {
-		if p, _ := strconv.Unquote(imp.Path.Value); p == "github.com/yetone/magpie/internal/onep" {
+		if p, _ := strconv.Unquote(imp.Path.Value); p == "github.com/XYZ1024-alt/Sparrow/internal/onep" {
 			return
 		}
 	}

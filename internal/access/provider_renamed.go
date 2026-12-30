@@ -3,7 +3,7 @@ package access
 import (
 	"errors"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // A key held to a provider's models or accounts is held to them under the

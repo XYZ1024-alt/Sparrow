@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 const kiroInvalidModel404 = `{"type":"error","error":{"type":"not_found_error","message":"Invalid model ID: claude-opus-4.7 (INVALID_MODEL_ID)"}}`

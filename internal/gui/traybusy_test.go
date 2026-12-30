@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 var busyT0 = time.Date(2026, 12, 21, 9, 0, 0, 0, time.UTC)

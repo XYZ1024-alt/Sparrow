@@ -15,7 +15,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yetone/magpie/internal/settings"
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // KeyPriceRate is the price rate the key keyID bills at: its own when the

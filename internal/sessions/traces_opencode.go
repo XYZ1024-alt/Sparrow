@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yetone/magpie/internal/fileid"
+	"github.com/XYZ1024-alt/Sparrow/internal/fileid"
 )
 
 // traceOpenCodeWindow keeps the latest main sessions, newest first.

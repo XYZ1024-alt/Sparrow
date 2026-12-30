@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/yetone/magpie/internal/appdir"
-	"github.com/yetone/magpie/internal/provider"
+	"github.com/XYZ1024-alt/Sparrow/internal/appdir"
+	"github.com/XYZ1024-alt/Sparrow/internal/provider"
 )
 
 // ZCode's desktop app names its sessions in an index of its own,
