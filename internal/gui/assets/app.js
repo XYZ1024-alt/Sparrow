@@ -22847,7 +22847,10 @@ if (mode === "window") {
   let queued = false;
   const again = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; navSubs(); }); };
   const mo = new MutationObserver(() => { again(); if (document.body.classList.contains("side-nav")) tools(); });
-  for (const v of Object.keys(NAV_SUBS)) mo.observe($("#view-" + v), { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+  for (const v of Object.keys(NAV_SUBS)) {
+    const target = $("#view-" + v);
+    if (target) mo.observe(target, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+  }
   // a page whose head is only its tools (Library, Plugins, Settings) has them
   // in the title bar beside the sidebar (app.css): between where the reader
   // is and the window's own buttons, so no row of its own stands empty

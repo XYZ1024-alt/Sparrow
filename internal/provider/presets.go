@@ -1133,16 +1133,53 @@ func mantleRegions(ids ...string) []Region {
 	return out
 }
 
-// Presets lists every preset, sponsored ones first within their kind.
+// catalogPresets are the presets listed in the Add-provider catalog:
+// mainstream official vendors, OpenRouter and SiliconFlow among relays,
+// local servers, and Remote sparrow. Unlisted presets remain resolvable
+// via Preset(id) for existing saved providers.
+var catalogPresets = map[string]bool{
+	"anthropic":        true,
+	"openai":           true,
+	"google":           true,
+	VertexPreset:       true,
+	"deepseek":         true,
+	"xai":              true,
+	"moonshot":         true,
+	"moonshot-cn":      true,
+	"zhipu":            true,
+	"zai":              true,
+	"minimax":          true,
+	"minimax-cn":       true,
+	"qwen":             true,
+	"qwen-cn":          true,
+	"volcengine":       true,
+	"tencent-cloud":    true,
+	"mistral":          true,
+	"bedrock":          true,
+	AzurePreset:        true,
+	"openrouter":       true,
+	"siliconflow":      true,
+	"ollama":           true,
+	"lmstudio":         true,
+	OMLXPreset:         true,
+	GPUStackPreset:     true,
+	MLXServePreset:     true,
+	LlamaCppPreset:     true,
+	StrataPreset:       true,
+	MagnitudePreset:    true,
+	RemoteMagpiePreset: true,
+}
+
+// Presets lists the curated add-provider catalog, sponsored ones first within their kind.
 func Presets() []PresetDef {
-	out := make([]PresetDef, 0, len(presets))
+	out := make([]PresetDef, 0, len(catalogPresets))
 	for _, p := range presets {
-		if p.Sponsored {
+		if p.Sponsored && catalogPresets[p.ID] {
 			out = append(out, p)
 		}
 	}
 	for _, p := range presets {
-		if !p.Sponsored {
+		if !p.Sponsored && catalogPresets[p.ID] {
 			out = append(out, p)
 		}
 	}

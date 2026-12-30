@@ -342,13 +342,16 @@ window.catalogTools = function () {
 };
 
 // The catalog under the list folds by its head (chen on Discord), and stays
-// so from run to run; it starts open. The partners aren't part of the fold:
-// they pay to be seen, and the owner put the catalog there for them. Nor are
-// the head's two tools, which dockTools measures. A search, and a sign-in
-// under way, show what is folded for as long as they last, and Add provider,
-// which glides here, until the page is left; none of them changes the choice.
-let belowFolded = false, belowAsked = false;
-try { belowFolded = localStorage.getItem("sparrow.addBelowFolded") === "1"; } catch {}
+// so from run to run; it starts folded by default. The partners aren't part
+// of the fold, nor are the head's two tools, which dockTools measures. A
+// search, and a sign-in under way, show what is folded for as long as they
+// last, and Add provider, which glides here, until the page is left; none of
+// them changes the choice.
+let belowFolded = true, belowAsked = false;
+try {
+  const saved = localStorage.getItem("sparrow.addBelowFolded");
+  if (saved !== null) belowFolded = saved === "1";
+} catch {}
 function foldBelow() {
   const fold = $("#foldBelow"), more = $("#pvMore");
   if (!fold) return;

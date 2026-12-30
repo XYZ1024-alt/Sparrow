@@ -1,6 +1,6 @@
 // Run with Node's test runner and Playwright on the module path; see README.md.
 // The catalog under the Providers page's list folds by its own head (chen on
-// Discord: 点击「添加供应商」可以折叠下面的内容). It starts open, and the choice
+// Discord: 点击「添加供应商」可以折叠下面的内容). It starts folded, and the choice
 // is kept from run to run. The partners stay in sight whatever it says, and so
 // do Custom provider and Import… at the end of the head's line: only what
 // comes after the partners folds. A search shows its finds in what is folded,
@@ -86,16 +86,20 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
 
     for (const lang of Object.keys(L)) for (const width of [1280, 900, 420]) await t.test(lang + " " + width, async () => {
       const { page, done } = await open({ lang, width, n: 10 });
+      const shut = await state(page);
+      assert.deepEqual([shut.open, shut.says, shut.controls, shut.partners, shut.tools, shut.others, shut.sections], ["false", L[lang], true, 2, 2, 0, 1], "starts folded");
+
+      await wheelTo(page, page.locator(FOLD), 420);
+      await page.locator(FOLD).click();
       const was = await state(page);
       assert.deepEqual([was.open, was.says, was.controls, was.partners, was.tools], ["true", L[lang], true, 2, 2]);
-      assert(was.others >= presets.length, "starts open");
+      assert(was.others >= presets.length, "expands on click");
 
       await wheelTo(page, page.locator(FOLD), 420);
       const at = await top(page, FOLD);
       assert(await page.locator("#view-providers").evaluate((v) => v.scrollTop) > 50, "the page is scrolled down");
       await page.locator(FOLD).click();
-      const shut = await state(page);
-      assert.deepEqual([shut.open, shut.partners, shut.tools, shut.others, shut.sections], ["false", 2, 2, 0, 1], "only what comes after the partners folds");
+      assert.deepEqual(await state(page), shut, "only what comes after the partners folds");
       await settled(page);
       assert(Math.abs(await top(page, FOLD) - at) <= 1, "folding moved the pressed head");
       // nothing sticks out to the side, or lies over the head
@@ -113,11 +117,16 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       await wheelTo(page, page.locator(FOLD));
       await page.locator(FOLD).click();
       assert.deepEqual(await state(page), was);
+      await page.reload();
+      await drawn(page);
+      assert.deepEqual(await state(page), was, "expanded choice is kept");
       await done();
     });
 
     await t.test("folded at the top of the window, the page shows its end", async () => {
       const { page, done } = await open({ n: 24 });
+      await wheelTo(page, page.locator(FOLD), 90);
+      await page.locator(FOLD).click();
       await wheelTo(page, page.locator(FOLD), 90);
       assert(await top(page, FOLD) < 140, "the head is at the top of the window");
       await page.locator(FOLD).click();
@@ -132,8 +141,11 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
 
     await t.test("by the keyboard, and drawn again", async () => {
       const { page, done } = await open();
+      assert.equal((await state(page)).open, "false");
       await page.locator(FOLD).focus();
       await page.keyboard.press("Enter");
+      assert.equal((await state(page)).open, "true");
+      await page.keyboard.press("Space");
       assert.equal((await state(page)).open, "false");
       // the page's answers coming in draw the block again: still folded, the
       // chevron doesn't turn anew, and the focus is on the head
@@ -152,9 +164,8 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
 
     await t.test("a search shows its finds, and leaves the choice", async () => {
       const { page, done } = await open();
-      await wheelTo(page, page.locator(FOLD));
-      await page.locator(FOLD).click();
       const shut = await state(page);
+      assert.equal(shut.open, "false");
       const q = page.locator("#pvQ");
       if (!await q.isVisible()) await page.locator("#pvHead .find").first().click();
       await q.fill("Vendor 12");
@@ -169,13 +180,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
 
     await t.test("Add provider opens it on the way, until the page is left", async () => {
       const { page, done } = await open({ n: 24 });
-      await page.locator(FOLD).focus();
-      await page.keyboard.press("Enter");
       assert.equal((await state(page)).open, "false");
-      await page.evaluate(() => { document.querySelector("#view-providers").scrollTop = 0; });
-      await page.mouse.move(400, 300);
-      await page.mouse.wheel(0, -20000);
-      await page.waitForFunction(() => document.querySelector("#view-providers").scrollTop === 0);
       await page.locator("#addProvider").click();
       await page.waitForFunction(() => document.activeElement.id === "pvBelow");
       const got = await state(page);
@@ -195,9 +200,6 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
 
     await t.test("a sign-in under way in it stays in sight", async () => {
       const { page, done } = await open();
-      await page.evaluate(() => { localStorage.setItem("magpie.addBelowFolded", "1"); });
-      await page.reload();
-      await drawn(page);
       assert.equal((await state(page)).open, "false");
       await page.locator("#addProvider").click();
       const tile = page.locator('#pvBelow .tile[data-pick="Claude"]');
@@ -210,14 +212,12 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       const got = await state(page);
       assert.deepEqual([got.open, got.disabled], ["true", true]);
       assert(await page.locator("#pvBelow .signing").isVisible());
-      assert.equal(await page.evaluate(() => localStorage.getItem("magpie.addBelowFolded")), "1", "the choice is the reader's");
+      assert.equal(await page.evaluate(() => localStorage.getItem("sparrow.addBelowFolded")), null, "the choice is the reader's");
       await done();
     });
 
     await t.test("with no partner to show, the head stays with its tools", async () => {
       const { page, done } = await open({ some: [] });
-      await wheelTo(page, page.locator(FOLD));
-      await page.locator(FOLD).click();
       const shut = await state(page);
       assert.deepEqual([shut.open, shut.partners, shut.others, shut.tools, shut.sections], ["false", 0, 0, 2, 0]);
       await page.locator(FOLD).click();
