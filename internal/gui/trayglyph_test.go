@@ -104,15 +104,15 @@ func TestTrayBellyRingSolid(t *testing.T) {
 	}
 }
 
-// bellyRing counts the columns of the bird's right half in which the
-// lowest run of the bird has a hole above it and the bird again above
-// that (the belly's ring under the hole), and that run has a pixel of 0.9
-// alpha or more.
+// bellyRing counts the columns of the bird's belly half (left half for the
+// left-facing sparrow) in which the lowest run of the bird has a hole above
+// it and the bird again above that (the belly's ring under the hole), and
+// that run has a pixel of 0.9 alpha or more.
 func bellyRing(img image.Image) int {
 	b := img.Bounds()
 	alpha := func(x, y int) uint8 { return color.NRGBAModel.Convert(img.At(x, y)).(color.NRGBA).A }
 	solid := 0
-	for x := b.Min.X + b.Dx()/2; x < b.Max.X; x++ {
+	for x := b.Min.X; x < b.Min.X+b.Dx()/2; x++ {
 		y := b.Max.Y - 1
 		for y >= b.Min.Y && alpha(x, y) == 0 {
 			y--

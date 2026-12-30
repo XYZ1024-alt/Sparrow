@@ -7,7 +7,7 @@ window.skelFly = async function (release) {
   b.innerHTML = BIRD;
   document.body.append(b);
   let x = 0, y = 0, f = 1, r = 0, sx = 1, sy = 1;
-  const put = (o) => { ({ x = x, y = y, f = f, r = r, sx = sx, sy = sy } = o); b.style.transform = `translate(${x}px,${y}px) rotate(${r * f}deg) scale(${f * sx},${sy})`; };
+  const put = (o) => { ({ x = x, y = y, f = f, r = r, sx = sx, sy = sy } = o); b.style.transform = `translate(${x}px,${y}px) rotate(${r * f}deg) scale(${-f * sx},${sy})`; };
   // on: the bar it is about; with that gone, its content in, it ends early
   const tween = (ms, fn, ease = (t) => t, on = document) => new Promise((ok) => {
     const t0 = performance.now();

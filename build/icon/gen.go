@@ -1,20 +1,21 @@
 //go:build ignore
 
-// Icon generator. Everything magpie shows is drawn from one bird: a round
-// little magpie in profile, tail cocked, black and white, on a 44-unit grid.
-// magpie.svg is the full drawing, its belly, shoulder and the slits in its
-// tail cut out of the black; the app tile uses it from 64px up.
-// magpie-small.svg drops the eye, which would only be a speck; the tray and
-// the smaller tiles use it, and so does the header in
-// internal/gui/assets/index.html.
+// Icon generator. Everything sparrow shows is drawn from one bird: a round
+// little sparrow in profile facing left, black and white, on a 44-unit grid.
+// sparrow.svg is the full drawing; the app tile uses it from 64px up.
+// sparrow-small.svg simplifies the eye, cheek, feet and wing bar for small
+// sizes; the tray, smaller tiles, and the header in
+// internal/gui/assets/index.html use it.
 //
 //	go run build/icon/gen.go tray internal/gui/tray.png     # 44px black template icon (macOS menu bar)
 //	go run build/icon/gen.go tray-flap internal/gui/trayflap # its frames when clicked (a size after the folder for a bigger look)
 //	go run build/icon/gen.go tray-loop internal/gui/trayloop # its wingbeat, looped while requests are in flight
 //	go run build/icon/gen.go tray-linux internal/gui/traylinux # the Linux tray's bird, one PNG for each size a bar asks for
 //	go run build/icon/gen.go app 64 internal/gui/icon.png   # app icon at a given size
+//	go run build/icon/gen.go web 512 internal/gui/assets/icons/icon-512.png # opaque web/PWA home screen icon
 //	go run build/icon/gen.go win 256 build/windows/icon-256.png # the Windows tile, filling its square
 //	go run build/icon/gen.go win-ico internal/gui/icon-windows.ico # it at the tray's sizes, one .ico
+//	go run build/icon/gen.go icns build/darwin/magpie.icns  # macOS .icns bundle icon
 //	make icons                                              # regenerates all of them plus magpie.icns
 package main
 
@@ -34,9 +35,9 @@ import (
 )
 
 var (
-	//go:embed magpie.svg
+	//go:embed sparrow.svg
 	fullSVG string
-	//go:embed magpie-small.svg
+	//go:embed sparrow-small.svg
 	smallSVG string
 )
 
@@ -76,6 +77,9 @@ func main() {
 	case len(os.Args) == 4 && (os.Args[1] == "app" || os.Args[1] == "app-dark"):
 		n, _ := strconv.Atoi(os.Args[2])
 		img = app(n, os.Args[1] == "app-dark")
+	case len(os.Args) == 4 && os.Args[1] == "web":
+		n, _ := strconv.Atoi(os.Args[2])
+		img = web(n)
 	case len(os.Args) == 4 && os.Args[1] == "win":
 		n, _ := strconv.Atoi(os.Args[2])
 		img = win(n)
@@ -85,8 +89,14 @@ func main() {
 			os.Exit(1)
 		}
 		return
+	case len(os.Args) == 3 && os.Args[1] == "icns":
+		if err := macICNS(os.Args[2]); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
 	default:
-		fmt.Fprintln(os.Stderr, "usage: gen.go tray <out.png> | gen.go app|app-dark|win <size> <out.png> | gen.go win-ico <out.ico>")
+		fmt.Fprintln(os.Stderr, "usage: gen.go tray <out.png> | gen.go app|app-dark|web|win <size> <out.png> | gen.go win-ico <out.ico> | gen.go icns <out.icns>")
 		os.Exit(2)
 	}
 	f, err := os.Create(os.Args[len(os.Args)-1])
@@ -228,17 +238,17 @@ func hinted(n int, k, ox, oy float64, h hint) []float64 {
 }
 
 // snapped moves the bird, scaled by k and drawn at (ox, oy), by under half
-// a pixel each way so that its bottom and the right of its belly, the ring
+// a pixel each way so that its bottom and the left of its belly, the ring
 // the eye follows, lie on pixel edges.
 func snapped(bird [][][2]float64, k, ox, oy float64) (float64, float64) {
-	bottom, right := 0.0, 0.0
+	bottom, left := 0.0, 44.0
 	for _, p := range bird[0] {
 		bottom = math.Max(bottom, p[1])
 		if p[1] > 20 && p[1] < 34 { // the belly's height
-			right = math.Max(right, p[0])
+			left = math.Min(left, p[0])
 		}
 	}
-	return ox + math.Round(ox+right*k) - (ox + right*k), oy + math.Round(oy+bottom*k) - (oy + bottom*k)
+	return ox + math.Round(ox+left*k) - (ox + left*k), oy + math.Round(oy+bottom*k) - (oy + bottom*k)
 }
 
 // moved is rings shifted by (dx, dy).
@@ -354,29 +364,29 @@ const (
 	// the clip paths of index.html's #bird-body (even-odd: the wing is cut
 	// out of it), #bird-tail and #bird-wing, their H and V written as L for
 	// parse
-	clipBody = "M16 0L44 0L44 44L0 44L0 26.4L10.6 26.4L13 24.2L16 19Z M29.8 18.3L26 19L22 21L17 23.5L14.6 24.7L10.6 26.4L6 29V32L9 31.5L12.5 32L16.4 31.8L19 31.4L24 28.8L28.5 24L30.6 21.4Z"
-	clipTail = "M0 0L17 0L17.2 19.6L14 25L10.6 26.4L0 26.4Z"
-	clipWing = "M29.8 18.3L26 19L22 21L17 23.5L14.6 24.7L10.6 26.4L6 29V32L9 31.5L12.5 32L16.4 31.8L19 31.4L24 28.8L28.5 24L30.6 21.4Z"
+	clipBody = "M0 0L44 0L44 25.2L35.8 25.2L33.4 28.4L31.2 31.4L29 34L29 44L0 44Z M18.6 18.8L21 18L25.5 18.8L30.5 22.8L33.2 26.8L31 30.4L28 31.8L23 30.8L18.5 27.8L16.2 23.5L16.8 20Z"
+	clipTail = "M34 23.5L44 23.5L44 44L28.8 44L27.6 35L27.6 32.5L29.8 29.4L32.2 26.2Z"
+	clipWing = "M17 17.8L20.5 17.5L25.5 18.8L30.5 22.8L33.2 26.8L31 30.4L28 31.8L23 30.8L18.5 27.8L16.2 23.5L16.5 19.6Z"
 )
 
 // A keyframe: at is the fraction of the animation, deg the rotation.
 type key struct{ at, deg float64 }
 
 var (
-	wingKeys = []key{{0, 0}, {.12, 10}, {.26, -3}, {.40, 8}, {.56, -2}, {.72, 3}, {1, 0}}
-	tailKeys = []key{{0, 0}, {.18, 16}, {.36, -7}, {.54, 9}, {.72, -3}, {.86, 2}, {1, 0}}
-	bobKeys  = []key{{0, 0}, {.18, -4}, {.40, 2}, {.62, -1}, {1, 0}}
+	wingKeys = []key{{0, 0}, {.12, -10}, {.26, 3}, {.40, -8}, {.56, 2}, {.72, -3}, {1, 0}}
+	tailKeys = []key{{0, 0}, {.18, -14}, {.36, 7}, {.54, -9}, {.72, 3}, {.86, -2}, {1, 0}}
+	bobKeys  = []key{{0, 0}, {.18, 4}, {.40, -2}, {.62, 1}, {1, 0}}
 	// The wingbeat looped while requests are in flight (internal/gui's
 	// traybusy.go): one even beat, wing up and back a little past rest,
 	// tail and body following, that ends where it starts, so it repeats
 	// with no seam. loopFrames frames, loop-00.png (the still bird's pose)
 	// to loop-11.png; the GUI plays them faster or slower as the gateway's
 	// output goes, so the drawing sets no time of its own.
-	loopWing = []key{{0, 0}, {.32, 18}, {.68, -6}, {1, 0}}
-	loopTail = []key{{0, 0}, {.38, 10}, {.74, -4}, {1, 0}}
-	loopBob  = []key{{0, 0}, {.32, -3}, {.72, 1}, {1, 0}}
+	loopWing = []key{{0, 0}, {.32, -18}, {.68, 6}, {1, 0}}
+	loopTail = []key{{0, 0}, {.38, -10}, {.74, 4}, {1, 0}}
+	loopBob  = []key{{0, 0}, {.32, 3}, {.72, -1}, {1, 0}}
 	// transform-origin, in the viewBox
-	wingAt, tailAt, bobAt = [2]float64{30, 19.8}, [2]float64{14, 22}, [2]float64{26, 38}
+	wingAt, tailAt, bobAt = [2]float64{18.5, 19.5}, [2]float64{30.5, 30.5}, [2]float64{18, 39}
 )
 
 const loopFrames = 12
@@ -549,6 +559,66 @@ func app(n int, dark bool) image.Image {
 	S := float64(n)
 	inset := S * 0.1
 	return tile(n, inset, (S-2*inset)*0.225, dark)
+}
+
+// web draws an opaque square home-screen / PWA icon: soft pale vertical
+// gradient ground (253→238), pure white bird interior cutouts, and pure black
+// bird ink so webappmark.markPNG tints the bird cleanly to any accent color.
+func web(n int) image.Image {
+	S := float64(n)
+	k := S * 0.8 / 44
+	o := S/2 - 22*k
+	rings := parse(fullSVG)
+	bird := coverage(rings, n, 4, k, o, o)
+	outer := coverage(rings[:1], n, 4, k, o, o)
+	img := image.NewRGBA(image.Rect(0, 0, n, n))
+	for y := range n {
+		t := float64(y) / math.Max(1, S-1)
+		bg := 253*(1-t) + 238*t
+		for x := range n {
+			out := outer[y*n+x]
+			ink := bird[y*n+x]
+			base := bg*(1-out) + 255*out
+			g := uint8(math.Round(base * (1 - ink)))
+			img.SetRGBA(x, y, color.RGBA{g, g, g, 255})
+		}
+	}
+	return img
+}
+
+// macICNS writes a macOS .icns archive with PNG-encoded chunks for all standard
+// 1x/2x sizes (16..1024px) so icons can be regenerated on Linux or macOS alike.
+func macICNS(out string) error {
+	chunks := []struct {
+		tag  string
+		size int
+	}{
+		{"icp4", 16}, {"icp5", 32}, {"ic11", 32}, {"ic12", 64},
+		{"ic07", 128}, {"ic13", 256}, {"ic08", 256},
+		{"ic14", 512}, {"ic09", 512}, {"ic10", 1024},
+	}
+	cache := map[int][]byte{}
+	var body bytes.Buffer
+	be := binary.BigEndian
+	for _, ch := range chunks {
+		p, ok := cache[ch.size]
+		if !ok {
+			var b bytes.Buffer
+			if err := png.Encode(&b, app(ch.size, false)); err != nil {
+				return err
+			}
+			p = b.Bytes()
+			cache[ch.size] = p
+		}
+		body.WriteString(ch.tag)
+		body.Write(be.AppendUint32(nil, uint32(8+len(p))))
+		body.Write(p)
+	}
+	var icns bytes.Buffer
+	icns.WriteString("icns")
+	icns.Write(be.AppendUint32(nil, uint32(8+body.Len())))
+	icns.Write(body.Bytes())
+	return os.WriteFile(out, icns.Bytes(), 0o644)
 }
 
 // win is the same tile as Windows draws an app's icon: filling its square,

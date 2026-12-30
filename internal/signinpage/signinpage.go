@@ -13,9 +13,9 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
-// logo is magpie's mark (build/icon/magpie-small.svg), signing the page.
+// logo is sparrow's mark (build/icon/sparrow-small.svg), signing the page.
 //
-//go:embed magpie.svg
+//go:embed sparrow.svg
 var logo string
 
 // hyphened is a short word with a hyphen in it, such as sign-in, which a

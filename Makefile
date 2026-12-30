@@ -137,20 +137,30 @@ icons:
 	@go run build/icon/gen.go win-ico internal/gui/icon-windows.ico
 	@go run build/icon/gen.go app 1024 internal/gui/icon-1024.png
 	@go run build/icon/gen.go app 256 internal/gui/icon-256.png
-	@rm -rf build/darwin/magpie.iconset && mkdir -p build/darwin/magpie.iconset
-	@for s in 16 32 128 256 512; do \
-		go run build/icon/gen.go app $$s build/darwin/magpie.iconset/icon_$${s}x$${s}.png; \
-		go run build/icon/gen.go app $$((s*2)) build/darwin/magpie.iconset/icon_$${s}x$${s}@2x.png; \
-	done
-	@iconutil -c icns build/darwin/magpie.iconset -o build/darwin/magpie.icns && rm -rf build/darwin/magpie.iconset
+	@go run build/icon/gen.go web 180 internal/gui/assets/icons/apple-touch-icon.png
+	@go run build/icon/gen.go web 512 internal/gui/assets/icons/icon-512.png
+	@if command -v iconutil >/dev/null; then \
+		rm -rf build/darwin/magpie.iconset && mkdir -p build/darwin/magpie.iconset; \
+		for s in 16 32 128 256 512; do \
+			go run build/icon/gen.go app $$s build/darwin/magpie.iconset/icon_$${s}x$${s}.png; \
+			go run build/icon/gen.go app $$((s*2)) build/darwin/magpie.iconset/icon_$${s}x$${s}@2x.png; \
+		done; \
+		iconutil -c icns build/darwin/magpie.iconset -o build/darwin/magpie.icns && rm -rf build/darwin/magpie.iconset; \
+	else \
+		go run build/icon/gen.go icns build/darwin/magpie.icns; \
+	fi
 	@# macOS 26 draws the Dock icon from AppIcon.icon (Xcode 26's actool) in every icon
 	@# style: light, dark, and clear or tinted, where the bird's luminance takes the tint;
 	@# the compiled Assets.car is kept in the tree so a release needn't have it
 	@go run build/icon/gen.go glyph 1024 build/darwin/AppIcon.icon/Assets/magpie.png
-	@rm -rf build/darwin/actool && mkdir -p build/darwin/actool
-	@xcrun actool build/darwin/AppIcon.icon --compile build/darwin/actool --platform macosx \
-		--minimum-deployment-target 11.0 --app-icon AppIcon --output-partial-info-plist build/darwin/actool/partial.plist >/dev/null
-	@mv build/darwin/actool/Assets.car build/darwin/Assets.car && rm -rf build/darwin/actool
+	@if command -v xcrun >/dev/null; then \
+		rm -rf build/darwin/actool && mkdir -p build/darwin/actool; \
+		xcrun actool build/darwin/AppIcon.icon --compile build/darwin/actool --platform macosx \
+			--minimum-deployment-target 11.0 --app-icon AppIcon --output-partial-info-plist build/darwin/actool/partial.plist >/dev/null; \
+		mv build/darwin/actool/Assets.car build/darwin/Assets.car && rm -rf build/darwin/actool; \
+	else \
+		echo "  skipping build/darwin/Assets.car (requires macOS xcrun actool)"; \
+	fi
 
 release: clean build-release
 	@mkdir -p dist

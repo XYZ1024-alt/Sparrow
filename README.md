@@ -1,4 +1,4 @@
-# magpie (slim)
+# <img src="build/icon/sparrow-logo.svg" width="320" alt="Sparrow">
 
 Multi-protocol local LLM gateway with Desktop GUI (Wails), Web UI, TUI, and CLI.
 

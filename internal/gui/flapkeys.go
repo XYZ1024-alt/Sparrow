@@ -23,11 +23,11 @@ const (
 type flapKey struct{ at, deg float64 }
 
 var (
-	wingKeys = []flapKey{{0, 0}, {.12, 10}, {.26, -3}, {.40, 8}, {.56, -2}, {.72, 3}, {1, 0}}
-	tailKeys = []flapKey{{0, 0}, {.18, 16}, {.36, -7}, {.54, 9}, {.72, -3}, {.86, 2}, {1, 0}}
-	bobKeys  = []flapKey{{0, 0}, {.18, -4}, {.40, 2}, {.62, -1}, {1, 0}}
+	wingKeys = []flapKey{{0, 0}, {.12, -10}, {.26, 3}, {.40, -8}, {.56, 2}, {.72, -3}, {1, 0}}
+	tailKeys = []flapKey{{0, 0}, {.18, -14}, {.36, 7}, {.54, -9}, {.72, 3}, {.86, -2}, {1, 0}}
+	bobKeys  = []flapKey{{0, 0}, {.18, 4}, {.40, -2}, {.62, 1}, {1, 0}}
 	// transform-origin, in the 44-unit viewBox
-	wingAt, tailAt, bobAt = [2]float64{30, 19.8}, [2]float64{14, 22}, [2]float64{26, 38}
+	wingAt, tailAt, bobAt = [2]float64{18.5, 19.5}, [2]float64{30.5, 30.5}, [2]float64{18, 39}
 )
 
 // flapAt is the bob, tail and wing turns at t, 0..1 of the flap.
