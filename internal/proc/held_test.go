@@ -16,7 +16,7 @@ import (
 func startHolder(t *testing.T, mib string) *exec.Cmd {
 	t.Helper()
 	cmd := exec.Command(os.Args[0], "-test.run=^$")
-	cmd.Env = append(os.Environ(), "MAGPIE_PROC_HOLD="+mib)
+	cmd.Env = append(os.Environ(), "SPARROW_PROC_HOLD="+mib)
 	out, err := cmd.StdoutPipe()
 	if err != nil {
 		t.Fatal(err)

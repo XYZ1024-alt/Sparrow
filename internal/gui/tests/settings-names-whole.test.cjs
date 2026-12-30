@@ -6,7 +6,7 @@
 // folds under Advanced open. What doesn't fit beside a name goes on a line of
 // its own under it, at the row's end; a name longer than the row wraps.
 // Nothing runs past its row and no part scrolls sideways. The API is faked.
-// MAGPIE_ASSETS selects older assets to see it fail.
+// SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -14,7 +14,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn, openPart } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = (process.env.LANGS || "en,zh,zh-TW,ja,de,ko").split(",");
 const WIDTHS = [980, 560, 420, 390, 360];
 

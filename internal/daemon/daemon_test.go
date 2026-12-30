@@ -84,7 +84,7 @@ func TestSystemdInstallAndUninstall(t *testing.T) {
 	if err := Install(Options{}); err != nil {
 		t.Fatal(err)
 	}
-	file := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "systemd", "user", "magpie.service")
+	file := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "systemd", "user", "sparrow.service")
 	b, err := os.ReadFile(file)
 	if err != nil {
 		t.Fatal(err)
@@ -118,7 +118,7 @@ func TestSystemdInstallAndUninstall(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := strings.Join(calls(t, log), "\n")
-	want := "systemctl --user is-system-running\nsystemctl --user daemon-reload\nsystemctl --user enable magpie.service\nsystemctl --user restart magpie.service"
+	want := "systemctl --user is-system-running\nsystemctl --user daemon-reload\nsystemctl --user enable sparrow.service\nsystemctl --user restart sparrow.service"
 	if got != want {
 		t.Errorf("install ran\n%s\nwant\n%s", got, want)
 	}
@@ -131,7 +131,7 @@ func TestSystemdInstallAndUninstall(t *testing.T) {
 		t.Errorf("the unit is still there: %v", err)
 	}
 	got = strings.Join(calls(t, log), "\n")
-	want = "systemctl --user is-system-running\nsystemctl --user disable --now magpie.service\nsystemctl --user daemon-reload"
+	want = "systemctl --user is-system-running\nsystemctl --user disable --now sparrow.service\nsystemctl --user daemon-reload"
 	if got != want {
 		t.Errorf("uninstall ran\n%s\nwant\n%s", got, want)
 	}
@@ -186,7 +186,7 @@ func TestSystemdStatus(t *testing.T) {
 	if len(st.Advice) != 1 || !strings.Contains(st.Advice[0], "sudo loginctl enable-linger ") {
 		t.Errorf("advice %q, want enable-linger", st.Advice)
 	}
-	if !strings.HasPrefix(st.Logs, "journalctl --user -u magpie") {
+	if !strings.HasPrefix(st.Logs, "journalctl --user -u sparrow") {
 		t.Errorf("logs %q", st.Logs)
 	}
 	// stopped by hand: SIGTERM's 15 is no failure to show
@@ -248,14 +248,14 @@ func TestLaunchdInstall(t *testing.T) {
 	if err := Install(Options{}); err != nil {
 		t.Fatal(err)
 	}
-	file := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.yetone.magpie.serve.plist")
+	file := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.xyz1024.sparrow.serve.plist")
 	b, err := os.ReadFile(file)
 	if err != nil {
 		t.Fatal(err)
 	}
 	p := string(b)
 	for _, want := range []string{
-		"<key>Label</key><string>com.yetone.magpie.serve</string>",
+		"<key>Label</key><string>com.xyz1024.sparrow.serve</string>",
 		"<array><string>/opt/my magpie/magpie%1</string><string>serve</string></array>",
 		"<key>SuccessfulExit</key><false/>",
 		"<key>ProcessType</key><string>Standard</string>",
@@ -279,7 +279,7 @@ func TestLaunchdInstall(t *testing.T) {
 	}
 	uid := strconv.Itoa(os.Getuid())
 	got := strings.Join(calls(t, log), "\n")
-	want := "launchctl print gui/" + uid + "/com.yetone.magpie.serve\nlaunchctl bootstrap gui/" + uid + " " + file
+	want := "launchctl print gui/" + uid + "/com.xyz1024.sparrow.serve\nlaunchctl bootstrap gui/" + uid + " " + file
 	if got != want {
 		t.Errorf("install ran\n%s\nwant\n%s", got, want)
 	}
@@ -287,7 +287,7 @@ func TestLaunchdInstall(t *testing.T) {
 	// loaded: install again takes it out first; restart takes it out and
 	// loads it again (the fake still says loaded, so start kickstarts)
 	os.Remove(filepath.Join(dir, "launchctl.print.fail"))
-	write(t, filepath.Join(dir, "launchctl.print.out"), "gui/501/com.yetone.magpie.serve = {\n\tactive count = 1\n\tstate = running\n\tprogram = /opt/magpie\n\tpid = 777\n\tlast exit code = (never exited)\n\tendpoints = {\n\t\tstate = active\n\t}\n}\n")
+	write(t, filepath.Join(dir, "launchctl.print.out"), "gui/501/com.xyz1024.sparrow.serve = {\n\tactive count = 1\n\tstate = running\n\tprogram = /opt/sparrow\n\tpid = 777\n\tlast exit code = (never exited)\n\tendpoints = {\n\t\tstate = active\n\t}\n}\n")
 	os.Remove(log)
 	if err := Install(Options{}); err != nil {
 		t.Fatal(err)
@@ -296,7 +296,7 @@ func TestLaunchdInstall(t *testing.T) {
 		t.Fatal(err)
 	}
 	got = strings.Join(calls(t, log), "\n")
-	svc := "gui/" + uid + "/com.yetone.magpie.serve"
+	svc := "gui/" + uid + "/com.xyz1024.sparrow.serve"
 	want = "launchctl print " + svc + "\nlaunchctl bootout " + svc + "\nlaunchctl bootstrap gui/" + uid + " " + file + "\nlaunchctl print " + svc + "\nlaunchctl bootout " + svc + "\nlaunchctl print " + svc + "\nlaunchctl kickstart " + svc
 	if got != want {
 		t.Errorf("reinstall and restart ran\n%s\nwant\n%s", got, want)
@@ -305,7 +305,7 @@ func TestLaunchdInstall(t *testing.T) {
 	if err != nil || !st.Running || st.PID != 777 || st.State != "running" || st.LastExit != "" {
 		t.Errorf("status %+v, %v", st, err)
 	}
-	if !strings.Contains(st.Logs, filepath.Join("Library", "Logs", "magpie", "serve.log")) {
+	if !strings.Contains(st.Logs, filepath.Join("Library", "Logs", "sparrow", "serve.log")) {
 		t.Errorf("logs %q", st.Logs)
 	}
 
@@ -361,11 +361,11 @@ func TestPick(t *testing.T) {
 	os.Chmod(real, 0o755)
 	bin := filepath.Join(dir, "bin")
 	os.MkdirAll(bin, 0o755)
-	if err := os.Symlink(real, filepath.Join(bin, "magpie")); err != nil {
+	if err := os.Symlink(real, filepath.Join(bin, "sparrow")); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin)
-	if got, err := pick(real, real); err != nil || got != filepath.Join(bin, "magpie") {
+	if got, err := pick(real, real); err != nil || got != filepath.Join(bin, "sparrow") {
 		t.Errorf("got %q, %v; want the link on PATH", got, err)
 	}
 	// another magpie on PATH: this one
@@ -389,9 +389,9 @@ func TestPick(t *testing.T) {
 func TestEnviron(t *testing.T) {
 	t.Setenv("PATH", "/a:/b")
 	t.Setenv("no_proxy", "localhost")
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	got := strings.Join(environ(), "\n")
-	if !strings.Contains(got, "PATH=/a:/b") || !strings.Contains(got, "no_proxy=localhost") || strings.Contains(got, "MAGPIE_ADDR") {
+	if !strings.Contains(got, "PATH=/a:/b") || !strings.Contains(got, "no_proxy=localhost") || strings.Contains(got, "SPARROW_ADDR") {
 		t.Errorf("environ:\n%s", got)
 	}
 	if strings.Count(got, "PATH=/a:/b") != 1 {
@@ -451,7 +451,7 @@ var realWiden = widenPath
 // both back from the service's own file: the key stays the same across
 // restarts and is what `magpie daemon status` prints the link with
 // (HuanCheng on Discord). Installed again without, both are gone, and a
-// MAGPIE_WEB_KEY in the shell is never carried into a service with no page.
+// SPARROW_WEB_KEY in the shell is never carried into a service with no page.
 func TestInstallWithWeb(t *testing.T) {
 	const key = "0123456789abcdef0123456789abcdef"
 	for _, c := range []struct {
@@ -460,15 +460,15 @@ func TestInstallWithWeb(t *testing.T) {
 		arg, keyIn string
 	}{
 		{"linux", func() string {
-			return filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "systemd", "user", "magpie.service")
-		}, "ExecStart=\"/opt/my magpie/magpie%%1\" serve \"--web=0.0.0.0:3430\"\n", "Environment=\"MAGPIE_WEB_KEY=" + key + "\"\n"},
+			return filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "systemd", "user", "sparrow.service")
+		}, "ExecStart=\"/opt/my magpie/magpie%%1\" serve \"--web=0.0.0.0:3430\"\n", "Environment=\"SPARROW_WEB_KEY=" + key + "\"\n"},
 		{"darwin", func() string {
-			return filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.yetone.magpie.serve.plist")
-		}, "<array><string>/opt/my magpie/magpie%1</string><string>serve</string><string>--web=0.0.0.0:3430</string></array>", "<key>MAGPIE_WEB_KEY</key><string>" + key + "</string>"},
+			return filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.xyz1024.sparrow.serve.plist")
+		}, "<array><string>/opt/my magpie/magpie%1</string><string>serve</string><string>--web=0.0.0.0:3430</string></array>", "<key>SPARROW_WEB_KEY</key><string>" + key + "</string>"},
 	} {
 		t.Run(c.goos, func(t *testing.T) {
 			fakes(t, c.goos)
-			t.Setenv("MAGPIE_WEB_KEY", "from-the-shell-0123456789")
+			t.Setenv("SPARROW_WEB_KEY", "from-the-shell-0123456789")
 			if err := Install(Options{Web: "0.0.0.0:3430", Key: key}); err != nil {
 				t.Fatal(err)
 			}
@@ -496,7 +496,7 @@ func TestInstallWithWeb(t *testing.T) {
 				t.Fatal(err)
 			}
 			b, _ = os.ReadFile(c.file())
-			if strings.Contains(string(b), "--web") || strings.Contains(string(b), "MAGPIE_WEB_KEY") {
+			if strings.Contains(string(b), "--web") || strings.Contains(string(b), "SPARROW_WEB_KEY") {
 				t.Errorf("installed without the page, the service still has it:\n%s", b)
 			}
 			if a, k := Web(); a != "" || k != "" {
@@ -526,16 +526,16 @@ func TestInstallCarriesTLS(t *testing.T) {
 		goos string
 		in   string
 	}{
-		{"linux", `Environment="MAGPIE_TLS_CERT=/etc/my certs/full%%chain&\"1\".pem"`},
-		{"darwin", "<key>MAGPIE_TLS_CERT</key><string>/etc/my certs/full%chain&amp;&#34;1&#34;.pem</string>"},
+		{"linux", `Environment="SPARROW_TLS_CERT=/etc/my certs/full%%chain&\"1\".pem"`},
+		{"darwin", "<key>SPARROW_TLS_CERT</key><string>/etc/my certs/full%chain&amp;&#34;1&#34;.pem</string>"},
 	} {
 		t.Run(c.goos, func(t *testing.T) {
 			fakes(t, c.goos)
 			if a, b := TLS(); a != "" || b != "" {
 				t.Errorf("TLS with no service: %q %q", a, b)
 			}
-			t.Setenv("MAGPIE_TLS_CERT", cert)
-			t.Setenv("MAGPIE_TLS_KEY", key)
+			t.Setenv("SPARROW_TLS_CERT", cert)
+			t.Setenv("SPARROW_TLS_KEY", key)
 			if err := Install(Options{}); err != nil {
 				t.Fatal(err)
 			}
@@ -547,7 +547,7 @@ func TestInstallCarriesTLS(t *testing.T) {
 			if a, k := TLS(); a != cert || k != key {
 				t.Errorf("TLS: %q %q", a, k)
 			}
-			t.Setenv("MAGPIE_TLS_KEY", "")
+			t.Setenv("SPARROW_TLS_KEY", "")
 			if err := Install(Options{}); err != nil {
 				t.Fatal(err)
 			}
@@ -607,7 +607,7 @@ func TestLaunchdOldAgentMended(t *testing.T) {
 	if err := Install(Options{}); err != nil {
 		t.Fatal(err)
 	}
-	file := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.yetone.magpie.serve.plist")
+	file := filepath.Join(os.Getenv("HOME"), "Library", "LaunchAgents", "com.xyz1024.sparrow.serve.plist")
 	b, err := os.ReadFile(file)
 	if err != nil {
 		t.Fatal(err)
@@ -648,7 +648,7 @@ func TestLaunchdOldAgentMended(t *testing.T) {
 	}
 	mended("Restart")
 	uid := strconv.Itoa(os.Getuid())
-	svc := "gui/" + uid + "/com.yetone.magpie.serve"
+	svc := "gui/" + uid + "/com.xyz1024.sparrow.serve"
 	// the fake still says loaded after the bootout, so start kickstarts
 	// what bootstrap would load: what matters is the bootout first
 	got := strings.Join(calls(t, log), "\n")

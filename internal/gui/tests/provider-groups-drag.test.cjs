@@ -10,7 +10,7 @@
 // group; where it is let go is its place in the one order. The order of
 // the groups, Ungrouped's place and what is in each are saved by magpie,
 // so a reload has them. In all five languages at 1100px and 420px on Chromium and WebKit;
-// MAGPIE_ASSETS selects older assets to see it fail, BROWSER, LANGS and
+// SPARROW_ASSETS selects older assets to see it fail, BROWSER, LANGS and
 // WIDTHS narrow a run, and ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const ASSETS = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const ASSETS = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const prov = (id, name, extra = {}) => ({
   id, name, icon: "generic", host: id + ".example.com", chat: "https://" + id + ".example.com/v1", responses: "", anthropic: "", catalog: "",
   models: [{ id: id + "-chat", name: name + " Chat", on: true }], agents: [], fallback: [], headers: {},

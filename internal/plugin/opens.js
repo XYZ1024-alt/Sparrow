@@ -184,9 +184,9 @@ function checked(argv) {
 
 // While magpie asks a key of this computer's apps too (Settings ›
 // Network and sharing › Advanced › Require a key on this computer), the
-// host is told it (plugin.HostKey) as MAGPIE_LOCAL_KEY, and as MAGPIE_KEY
-// unless the user's env has one of its own, beside MAGPIE_ADDR, the
-// gateway's address. Most plugins read only MAGPIE_ADDR and call the
+// host is told it (plugin.HostKey) as SPARROW_LOCAL_KEY, and as SPARROW_KEY
+// unless the user's env has one of its own, beside SPARROW_ADDR, the
+// gateway's address. Most plugins read only SPARROW_ADDR and call the
 // gateway with no key, or with magpie's bare token as agents once were
 // (chat, fingerprint, window-warmup, agent-console), and every one of
 // those calls was refused (mrchi110108 on X, #10253). So this file, in
@@ -196,8 +196,8 @@ function checked(argv) {
 // bare token ("magpie", or "magpie-<agent>") gets the local key in its
 // place, with the agent after it. A call that carries a key of its own,
 // and every call to another address or port, is sent as it was.
-const gwKey = /^local-[0-9a-f]{48}$/.test(String(process.env.MAGPIE_LOCAL_KEY ?? "").trim()) ? String(process.env.MAGPIE_LOCAL_KEY).trim() : ""
-const gwPort = String(process.env.MAGPIE_ADDR ?? "").trim().match(/:(\d+)$/)?.[1] ?? ""
+const gwKey = /^local-[0-9a-f]{48}$/.test(String(process.env.SPARROW_LOCAL_KEY ?? "").trim()) ? String(process.env.SPARROW_LOCAL_KEY).trim() : ""
+const gwPort = String(process.env.SPARROW_ADDR ?? "").trim().match(/:(\d+)$/)?.[1] ?? ""
 const bareToken = /^magpie(-[\w.@:-]+)?$/
 
 function loopbackName(h) {

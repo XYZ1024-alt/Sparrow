@@ -29,7 +29,7 @@ var subqIDs = []string{"subq-savant-1.4", "subq-savant-latest", "subq-snap-1.1",
 // priced with no change; a price the user set stands over it.
 func TestSubQModelsPricedAtSubQsList(t *testing.T) {
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	b, err := os.ReadFile(filepath.Join("testdata", "modelsdev-subq-2026-12-23.json"))
 	if err != nil {
 		t.Fatal(err)

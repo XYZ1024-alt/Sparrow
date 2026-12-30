@@ -67,7 +67,7 @@ function serve(lang, opts = {}) {
     if (url.pathname === "/api/providers") return json({ providers: [], presets: [], excluded: [], gateway: { running: true, window: true }, plugins: [] });
     if (url.pathname.startsWith("/api/")) return json({});
     if (url.host !== "magpie.test") return route.fulfill({ status: 404, body: "" });
-    const file = path.join(process.env.MAGPIE_ASSETS ? path.resolve(process.env.MAGPIE_ASSETS) : assets, url.pathname === "/" ? "index.html" : url.pathname);
+    const file = path.join(process.env.SPARROW_ASSETS ? path.resolve(process.env.SPARROW_ASSETS) : assets, url.pathname === "/" ? "index.html" : url.pathname);
     const contentType = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png" }[path.extname(file)];
     try { await route.fulfill({ body: await fs.readFile(file), contentType }); } catch { await route.fulfill({ status: 404, body: "" }); }
   };

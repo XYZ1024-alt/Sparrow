@@ -11,16 +11,16 @@ import (
 // a Grok model list looked at again went over its budget on Windows
 // alone. Elsewhere os.Environ's one copy of the list stays.
 func TestEnvironSumAllocatesNothing(t *testing.T) {
-	t.Setenv("MAGPIE_ENVIRON_SUM_TEST", "a")
+	t.Setenv("SPARROW_ENVIRON_SUM_TEST", "a")
 	a := environSum()
 	if environSum() != a {
 		t.Fatal("the same environment summed two ways")
 	}
-	t.Setenv("MAGPIE_ENVIRON_SUM_TEST", "b")
+	t.Setenv("SPARROW_ENVIRON_SUM_TEST", "b")
 	if environSum() == a {
 		t.Fatal("a changed variable left the sum as it was")
 	}
-	t.Setenv("MAGPIE_ENVIRON_SUM_TEST", "a")
+	t.Setenv("SPARROW_ENVIRON_SUM_TEST", "a")
 	if environSum() != a {
 		t.Fatal("the variable put back gave another sum")
 	}

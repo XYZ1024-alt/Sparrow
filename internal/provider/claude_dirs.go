@@ -59,14 +59,14 @@ func claudeDirService(dir string) string {
 var errClaudeKeychainUnread = errors.New("the keychain holding this Claude account's sign-in couldn't be read (out of reach from this session, or locked); nothing was changed")
 
 // errClaudeKeychainLeft is errClaudeKeychainUnread for a keychain left
-// alone on purpose (MAGPIE_NO_KEYCHAIN): unknown the same way, said as
+// alone on purpose (SPARROW_NO_KEYCHAIN): unknown the same way, said as
 // what it is.
 var errClaudeKeychainLeft error = claudeKeychainLeft{}
 
 type claudeKeychainLeft struct{}
 
 func (claudeKeychainLeft) Error() string {
-	return "this Claude sign-in may be in the keychain, which magpie leaves alone while MAGPIE_NO_KEYCHAIN is set; nothing was changed"
+	return "this Claude sign-in may be in the keychain, which magpie leaves alone while SPARROW_NO_KEYCHAIN is set; nothing was changed"
 }
 
 func (claudeKeychainLeft) Is(target error) bool {
@@ -104,7 +104,7 @@ func readClaudeDirErr(dir string) (claudeCredentials, bool, error) {
 			// Code reads no file beside it
 			return c, ok, nil
 		} else if errors.Is(err, errKeychainOff) {
-			// the keychain left alone (MAGPIE_NO_KEYCHAIN): a sign-in in
+			// the keychain left alone (SPARROW_NO_KEYCHAIN): a sign-in in
 			// the file is the one there is, and none is unknown, as
 			// Claude Code may keep it in the item unread
 			b, _ := readAccountFile(filepath.Join(dir, ".credentials.json"))

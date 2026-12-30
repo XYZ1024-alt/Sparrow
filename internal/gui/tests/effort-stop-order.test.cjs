@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const models = [{ value: "magpie/v/glm", label: "GLM", ref: "v/glm" }, { value: "magpie/v/flash", label: "Flash", ref: "v/flash" }];
 const lv = (...v) => v.map((value) => ({ value }));
 const tiers = ["opus", "sonnet", "haiku", "fable"];

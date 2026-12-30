@@ -9,7 +9,7 @@
 // again, and no [data-t] label's text, [data-tt] tooltip or [data-tp]
 // placeholder is written. A language changed while hidden still reaches
 // every label. Chromium and WebKit, every language; the API is faked.
-// MAGPIE_ASSETS selects older assets to see it fail; BROWSER and LANGS
+// SPARROW_ASSETS selects older assets to see it fail; BROWSER and LANGS
 // narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const LANGS = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de"];
 const agents = ["codex", "claude", "gemini", "opencode"].map((id) => ({ id, name: id, icon: "generic", installed: true, fields: [] }));
 

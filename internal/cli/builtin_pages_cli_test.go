@@ -17,7 +17,7 @@ import (
 // its own, so the test registers two, in a process of its own: they would
 // stay for the tests after it.
 func TestBuiltinOnShowsItsPages(t *testing.T) {
-	const child = "MAGPIE_CLI_TEST_BUILTIN_PAGES"
+	const child = "SPARROW_CLI_TEST_BUILTIN_PAGES"
 	if os.Getenv(child) == "" {
 		cmd := exec.Command(os.Args[0], "-test.run=^TestBuiltinOnShowsItsPages$", "-test.v")
 		cmd.Env = append(os.Environ(), child+"=1")

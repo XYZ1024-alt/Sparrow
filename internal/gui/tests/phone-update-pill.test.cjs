@@ -7,7 +7,7 @@
 // a ring with the percent; the pill's whole words stay its name for a screen
 // reader. At 320 to 430px and at 768, in every language, light and dark, and
 // in light with phonetop.js not loaded. Its number stays inside the ring up to 100%, and
-// nothing moves as the speed goes from KB to MB. MAGPIE_ASSETS selects older
+// nothing moves as the speed goes from KB to MB. SPARROW_ASSETS selects older
 // assets to see it fail, BROWSER and LANGS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { loopNoticeCounts } = require("./page-loops.cjs");
 
-const assets = process.env.MAGPIE_ASSETS ? path.resolve(process.env.MAGPIE_ASSETS) : path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS ? path.resolve(process.env.SPARROW_ASSETS) : path.resolve(__dirname, "../assets");
 const LANGS = (process.env.LANGS || "en,zh,zh-TW,ja,de,ko").split(",");
 const WIDTHS = [320, 360, 390, 430, 768];
 

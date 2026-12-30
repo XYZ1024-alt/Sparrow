@@ -1,4 +1,4 @@
-// Run with Node's test runner; no browser. MAGPIE_ASSETS selects older
+// Run with Node's test runner; no browser. SPARROW_ASSETS selects older
 // assets to see it fail.
 // 0xMixiaoxiao on X: WorkBuddy AI's card said DeepSeek's window in Chinese
 // ("deepseek-v4.1-flash token（估算）") and Kimi's in English
@@ -12,7 +12,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { test } = require("node:test");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const i18n = fs.readFileSync(path.join(assets, "i18n.js"), "utf8");
 
 function sayer(lang) {

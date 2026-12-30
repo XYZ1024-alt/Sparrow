@@ -28,8 +28,8 @@ func TestWhatsNewSwitchOffKeepsItShut(t *testing.T) {
 		}})
 	}))
 	defer srv.Close()
-	t.Setenv("MAGPIE_NOTES_FEED", srv.URL)
-	t.Setenv("MAGPIE_UPDATE_FEED", "http://127.0.0.1:1/")
+	t.Setenv("SPARROW_NOTES_FEED", srv.URL)
+	t.Setenv("SPARROW_UPDATE_FEED", "http://127.0.0.1:1/")
 	oldV, oldNews := Version, news
 	t.Cleanup(func() { Version, news = oldV, oldNews })
 	save := func(body string) {
@@ -126,8 +126,8 @@ func TestWhatsNewWhenAfterARestartToUpdate(t *testing.T) {
 		}})
 	}))
 	defer srv.Close()
-	t.Setenv("MAGPIE_NOTES_FEED", srv.URL)
-	t.Setenv("MAGPIE_UPDATE_FEED", "http://127.0.0.1:1/")
+	t.Setenv("SPARROW_NOTES_FEED", srv.URL)
+	t.Setenv("SPARROW_UPDATE_FEED", "http://127.0.0.1:1/")
 	oldV, oldNews := Version, news
 	t.Cleanup(func() { Version, news = oldV, oldNews })
 	mux := http.NewServeMux()

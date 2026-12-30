@@ -144,11 +144,11 @@ func TestProgramNotInstalledInAnotherAccountsFolder(t *testing.T) {
 // user may change them. One another account wrote, magpie's own text in it
 // or not, is that account's to change after, and is written anew.
 func TestProgramScriptsOnAnotherDrive(t *testing.T) {
-	exe := filepath.Join(drive(t), "magpie-windows-amd64.exe")
+	exe := filepath.Join(drive(t), "sparrow-windows-amd64.exe")
 	if err := os.WriteFile(exe, []byte("MZ"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	launcher := filepath.Join(filepath.Dir(exe), LauncherFile("windows", "claude-magpie"))
+	launcher := filepath.Join(filepath.Dir(exe), LauncherFile("windows", "claude-sparrow"))
 	text := launcherText("windows", exe, "claude", "run")
 	for _, c := range []struct {
 		p     string
@@ -184,7 +184,7 @@ func TestProgramScriptsClosedAtTheNextStart(t *testing.T) {
 	if err := os.Mkdir(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	names := []string{"magpie.exe", comName, shimName}
+	names := []string{"sparrow.exe", comName, shimName}
 	for name := range Launchers {
 		names = append(names, LauncherFile("windows", name))
 	}

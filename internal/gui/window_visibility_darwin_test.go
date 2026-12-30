@@ -45,7 +45,7 @@ import (
 // magpie's signal says hidden counts now; without that signal the host
 // still waits in vain and the test fails.
 func TestClosingWindowMarksPageOutOfSight(t *testing.T) {
-	out, err := runAppKit(t, 2*time.Minute, []string{"MAGPIE_TEST_WINDOW_VISIBILITY=1"})
+	out, err := runAppKit(t, 2*time.Minute, []string{"SPARROW_TEST_WINDOW_VISIBILITY=1"})
 	if err != nil || !strings.Contains(string(out), "window visibility: ok") {
 		t.Fatalf("window visibility: %v\n%s", err, out)
 	}
@@ -57,14 +57,14 @@ func TestClosingWindowMarksPageOutOfSight(t *testing.T) {
 // told it is back and keeps what it was drawn with: Settings' currency and
 // number units never reached it (blrbrzkj on Discord).
 func TestPanelHiddenByWailsMarksPageOutOfSight(t *testing.T) {
-	out, err := runAppKit(t, 2*time.Minute, []string{"MAGPIE_TEST_WINDOW_VISIBILITY=panel"})
+	out, err := runAppKit(t, 2*time.Minute, []string{"SPARROW_TEST_WINDOW_VISIBILITY=panel"})
 	if err != nil || !strings.Contains(string(out), "window visibility: ok") {
 		t.Fatalf("panel visibility: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	which := os.Getenv("MAGPIE_TEST_WINDOW_VISIBILITY")
+	which := os.Getenv("SPARROW_TEST_WINDOW_VISIBILITY")
 	if which != "1" && which != "panel" {
 		return
 	}

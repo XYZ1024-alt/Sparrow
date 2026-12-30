@@ -89,7 +89,7 @@ func TestUnknownAdvisorySaysWhy(t *testing.T) {
 func TestDistPackageInstallsWithAdvisoriesUnknown(t *testing.T) {
 	depsSandbox(t, nil, `{"plugins":[]}`)
 	npmHasNothing(t)
-	t.Setenv("MAGPIE_FAKE_BUN_NPM404", distOnly)
+	t.Setenv("SPARROW_FAKE_BUN_NPM404", distOnly)
 	fakeDist(t, map[string][]string{distOnly: {"0.1.285", "0.1.286"}}, false)
 	f, _ := serveAdvisories(t)
 	f.down(true, true)
@@ -253,7 +253,7 @@ func TestUnknownPickOfBunIsReplacedOrTakenOut(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) {
 			depsSandbox(t, nil, `{"plugins":[]}`)
 			npmHasNothing(t)
-			t.Setenv("MAGPIE_FAKE_BUN_LATEST", "0.1.286")
+			t.Setenv("SPARROW_FAKE_BUN_LATEST", "0.1.286")
 			fakeDist(t, map[string][]string{distOnly: c.has}, false)
 			f, _ := serveAdvisories(t)
 			f.down(true, true)

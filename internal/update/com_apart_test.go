@@ -25,7 +25,7 @@ func TestCommandOfADownloadIsKeptApart(t *testing.T) {
 	if d := comDir(f.exe); d != own {
 		t.Fatalf("an app in Downloads has %q put on PATH, want %q", d, own)
 	}
-	elsewhere := filepath.Join(t.TempDir(), "magpie", "magpie.exe")
+	elsewhere := filepath.Join(t.TempDir(), "sparrow", "sparrow.exe")
 	if d := comDir(elsewhere); d != filepath.Dir(elsewhere) {
 		t.Errorf("an app in a folder of its own has %q put on PATH", d)
 	}
@@ -40,11 +40,11 @@ func TestCommandOfADownloadIsKeptApart(t *testing.T) {
 	if _, err := writeCom([]byte("MZ older launcher"), own, f.exe); err != nil {
 		t.Fatal(err)
 	}
-	if !comRuns(com, f.exe) || comRuns(com, f.to) || comRuns(com, filepath.Join(f.downloads, "magpie.exe")) {
-		t.Fatal("magpie.com not read as running the app in Downloads alone")
+	if !comRuns(com, f.exe) || comRuns(com, f.to) || comRuns(com, filepath.Join(f.downloads, "sparrow.exe")) {
+		t.Fatal("sparrow.com not read as running the app in Downloads alone")
 	}
-	// kept up to date by a start, beside another copy named magpie.exe too
-	if err := os.WriteFile(filepath.Join(f.downloads, "magpie.exe"), []byte("MZ"), 0o755); err != nil {
+	// kept up to date by a start, beside another copy named sparrow.exe too
+	if err := os.WriteFile(filepath.Join(f.downloads, "sparrow.exe"), []byte("MZ"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := EnsureCompanion(f.exe); err != nil {

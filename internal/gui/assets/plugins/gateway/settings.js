@@ -24,7 +24,7 @@ renderReplies = function (s, keep) {
 // 3425 taken by another program, or one easier to tell apart). Only its
 // port, 1024 up, is typed here; magpie moves its gateway there and every
 // agent it connected with it, or says why it can't (another program has
-// it). MAGPIE_ADDR, a whole host:port, comes first and the field shows it,
+// it). SPARROW_ADDR, a whole host:port, comes first and the field shows it,
 // off, the row titled an address then (Chicring on Discord: the row was
 // titled a port while it showed one).
 let portDraft = { value: null, err: "" };
@@ -42,7 +42,7 @@ function renderPort(s) {
   const box = $("#portList");
   const r = el("div", "row pref port-row");
   const who = el("div", "who");
-  // a port is all that is typed here, so it is called one; MAGPIE_ADDR's
+  // a port is all that is typed here, so it is called one; SPARROW_ADDR's
   // whole host:port is an address (the owner, 11-12: the row titled an
   // address over a field that takes 3425)
   const title = t(s.addrEnv ? "Gateway address" : "Gateway port");
@@ -58,11 +58,11 @@ function renderPort(s) {
   if (s.addrEnv) {
     field.value = s.addrEnv;
     field.disabled = save.disabled = true;
-    sub.textContent = t("MAGPIE_ADDR={addr} sets the gateway’s whole address, host:port: unset it to set the port here", { addr: s.addrEnv });
+    sub.textContent = t("SPARROW_ADDR={addr} sets the gateway’s whole address, host:port: unset it to set the port here", { addr: s.addrEnv });
   } else if (d.err) {
     sub.textContent = d.err;
     sub.classList.add("err");
-  } else sub.textContent = t("Only the port is set here, 1024 to 65535; MAGPIE_ADDR=host:port sets the whole address instead. Agents magpie connected move with it. Now {url}", { url: s.gateway || "" });
+  } else sub.textContent = t("Only the port is set here, 1024 to 65535; SPARROW_ADDR=host:port sets the whole address instead. Agents magpie connected move with it. Now {url}", { url: s.gateway || "" });
   who.append(sub);
   save.onclick = () => {
     const p = Number(field.value.trim());
@@ -268,7 +268,7 @@ function renderCORS(s) {
 // all (lc on Discord: magpie in Docker on a public host), as IPs and CIDR
 // ranges, under Share on local network — a row to add one, and one row
 // each to take it away. None listed lets every address in, with a gateway
-// key, as before; this computer is always let in. MAGPIE_ALLOW_IPS, where
+// key, as before; this computer is always let in. SPARROW_ALLOW_IPS, where
 // set, is the list, shown and not edited here.
 // A list that would shut out the page saving it names the address magpie
 // sees the page from (Mathresearcher on Discord: which address?), and
@@ -279,7 +279,7 @@ function allowSays(m) {
   if (/is not an IP address/.test(m)) return t("Write an address as 203.0.113.7, or a range as 10.0.0.0/8 or 2001:db8::/32");
   const out = /shut out (\S+), the address/.exec(m);
   if (out) return t("That list leaves out {addr}, the address magpie sees this page open from: add it first, or this page can’t reach magpie", { addr: out[1] });
-  if (/MAGPIE_ALLOW_IPS/.test(m)) return t("MAGPIE_ALLOW_IPS sets this list; change it there");
+  if (/SPARROW_ALLOW_IPS/.test(m)) return t("SPARROW_ALLOW_IPS sets this list; change it there");
   return t(m);
 }
 function renderAllow(s) {
@@ -299,7 +299,7 @@ function renderAllow(s) {
     });
   const r = el("div", "row pref rule-row");
   const who = el("div", "who");
-  const sub = d.err || (env ? t("Set by MAGPIE_ALLOW_IPS. Other computers reach magpie only from these addresses, even with a gateway key; this computer always can")
+  const sub = d.err || (env ? t("Set by SPARROW_ALLOW_IPS. Other computers reach magpie only from these addresses, even with a gateway key; this computer always can")
     : t("Other computers reach magpie only from these addresses or ranges (CIDR), even with a gateway key; this computer always can. None listed lets every address in"));
   who.append(el("div", "name", t("Allowed addresses")), el("div", "sub" + (d.err ? " err" : ""), sub));
   // the address the refusal named, added to the list that was refused in
@@ -484,11 +484,11 @@ function lanShown(urls, container, bridge, lazy = {}, shared = urls.length > 0 |
     return { urls: [...near, ...others.filter((u) => !near.includes(u))], others, sub: "", here };
   }
   if (here) return { urls: [here, ...others], others, here,
-    sub: others.length ? t("Other devices use the address this page was opened at, and other containers on this host the host’s Docker bridge address, on the gateway’s port; MAGPIE_PUBLIC_URL sets another")
-      : t("Where this page was opened; MAGPIE_PUBLIC_URL sets another") };
+    sub: others.length ? t("Other devices use the address this page was opened at, and other containers on this host the host’s Docker bridge address, on the gateway’s port; SPARROW_PUBLIC_URL sets another")
+      : t("Where this page was opened; SPARROW_PUBLIC_URL sets another") };
   if (others.length) return { urls: others, others,
-    sub: t("Other containers on this host use the host’s Docker bridge address, on the gateway’s port; other devices use the host’s own, which MAGPIE_PUBLIC_URL puts here") };
-  return { urls, others, sub: t("The container’s own addresses, which other devices can’t reach: set MAGPIE_PUBLIC_URL to the host’s") };
+    sub: t("Other containers on this host use the host’s Docker bridge address, on the gateway’s port; other devices use the host’s own, which SPARROW_PUBLIC_URL puts here") };
+  return { urls, others, sub: t("The container’s own addresses, which other devices can’t reach: set SPARROW_PUBLIC_URL to the host’s") };
 }
 // pageAt: where this page's browser reaches the gateway, when another
 // computer opened it (remotePage): the address of urls (the gateway's own)
@@ -503,13 +503,13 @@ function pageAt(urls) {
   return urls.find((u) => host(u) === location.hostname) || location.origin + location.pathname.replace(/\/[^/]*$/, "");
 }
 // gwShown: the gateway's address a page shows for clients to use:
-// MAGPIE_PUBLIC_URL to other machines' browsers, else the one this
+// SPARROW_PUBLIC_URL to other machines' browsers, else the one this
 // page's browser reaches it at (pageAt), else this computer's
 function gwShown(g) {
   return web && g.publicURL || gwLAN(g).here || g.url;
 }
 // setGw: Settings' read (/api/settings) as the gateway's (providers'),
-// whose lan is true too when MAGPIE_ADDR puts it on the network
+// whose lan is true too when SPARROW_ADDR puts it on the network
 function setGw(s) {
   return { ...s, lan: !!(s.lan || s.onNetwork), url: s.gateway, container: s.lanContainer, containerHost: s.lanContainerHost, lazyCat: s.lanLazyCat, lazyCatBox: s.lanLazyCatBox };
 }
@@ -533,7 +533,7 @@ function lazyPort() {
 // addrWho: the words every list of the gateway's addresses names one by,
 // for g (providers' gateway, or Settings' read as one): this computer's,
 // the one other containers on this host use, one on the internet, and
-// MAGPIE_PUBLIC_URL by its kind, a private address being the local
+// SPARROW_PUBLIC_URL by its kind, a private address being the local
 // network's like the rest. jiezhengj on Discord: Connect called the NAS's
 // 192.168.31.218 "Public address" (公网地址) and the Docker bridge's
 // 172.17.0.1 "Local network", while the list above it said otherwise.
@@ -546,7 +546,7 @@ function addrWho(g, u, others = []) {
   if (u === g.publicURL && g.publicKind !== "local") return t("Public address");
   return t("Local network");
 }
-// pubWho: About's MAGPIE_PUBLIC_URL row, from /api/settings, by addrWho
+// pubWho: About's SPARROW_PUBLIC_URL row, from /api/settings, by addrWho
 // (a private address is the local network's; jiezhengj on Discord)
 function pubWho(s) {
   return addrWho({ url: s.gateway, publicURL: s.publicURL, publicKind: s.publicKind, lanPublic: s.lanPublic, lazyCat: s.lanLazyCat }, s.publicURL,
@@ -567,11 +567,11 @@ function gwFar(g) {
   return far.length ? far : urls;
 }
 // sideLAN: where other machines reach the gateway while it is shared, for
-// the sidebar's line (coeo91 on Discord): MAGPIE_PUBLIC_URL, else the
+// the sidebar's line (coeo91 on Discord): SPARROW_PUBLIC_URL, else the
 // address picked here, else the first
 function sideLAN(g) {
   const u = gwFar(g);
-  // a LazyCat app's domain is MAGPIE_PUBLIC_URL's too, and the box's LAN
+  // a LazyCat app's domain is SPARROW_PUBLIC_URL's too, and the box's LAN
   // address before it is the one other devices use
   const pub = g.publicURL && !(g.lazyCatBox && g.publicURL === g.lazyCat) ? g.publicURL : "";
   return u[0] && (pub || (u.includes(lanWant) ? lanWant : u[0]));
@@ -633,7 +633,7 @@ function sideGwRead() {
 // the address shown from the start, not only once a page has read the
 // providers: read for the sidebar only while there is one
 if (mode === "window") setTimeout(() => { sideGwRead.due = true; sideGwRead(); }, 1500);
-// the gateway moved outside the page (MAGPIE_ADDR, settings.json's port):
+// the gateway moved outside the page (SPARROW_ADDR, settings.json's port):
 // each read of the state (app.js load) names gateway.URL(), and a line that
 // names another address, or the list read early for it, is read again as
 // at boot (#8856). The boot line's list still on its way is waited for: it
@@ -650,7 +650,7 @@ window.sideGwMoved = (gw) => {
 // computer (ZhenZhi on Discord: a cloud agent through a Cloudflare
 // Tunnel). On, a tunnel or proxy here (cloudflared, Tailscale Funnel) is
 // answered with a gateway key while sharing is off; the gateway stays on
-// loopback. Sharing on, or MAGPIE_ADDR on the network, answers tunnels
+// loopback. Sharing on, or SPARROW_ADDR on the network, answers tunnels
 // already, so the row isn't drawn then. Its own row in Advanced's list,
 // beside the name's (instancename.js).
 function renderTunnels(s) {
@@ -696,14 +696,14 @@ function renderKeyHere(s) {
   if (s.localKey) $("#netMore").open = true;
 }
 
-// lanHeld holds the share switch of a gateway MAGPIE_ADDR puts on the
+// lanHeld holds the share switch of a gateway SPARROW_ADDR puts on the
 // network, and is what turns it off instead.
 function lanHeld(s, choice) {
   for (const b of choice.querySelectorAll("button")) b.disabled = true;
   const port = (s.addrEnv || "").split(":").pop() || String(s.port || 3425);
   return s.inContainer
-    ? t("MAGPIE_ADDR={addr} listens on every address in this container: publish the port as -p 127.0.0.1:{port}:{port} to keep the gateway on this computer", { addr: s.addrEnv, port })
-    : t("MAGPIE_ADDR={addr} has the gateway listen on the network whatever is set here: set it to 127.0.0.1:{port}, or unset it, and restart magpie to keep the gateway on this computer", { addr: s.addrEnv, port });
+    ? t("SPARROW_ADDR={addr} listens on every address in this container: publish the port as -p 127.0.0.1:{port}:{port} to keep the gateway on this computer", { addr: s.addrEnv, port })
+    : t("SPARROW_ADDR={addr} has the gateway listen on the network whatever is set here: set it to 127.0.0.1:{port}, or unset it, and restart magpie to keep the gateway on this computer", { addr: s.addrEnv, port });
 }
 
 function renderLAN(s) {
@@ -730,7 +730,7 @@ function renderLAN(s) {
     if (ns.rekeyed) status(ns.rekeyed, "err");
   })
     .catch((e) => { status(t(e.message), "err"); renderSettings(); });
-  // MAGPIE_ADDR on the network (Docker's image, a service that carried
+  // SPARROW_ADDR on the network (Docker's image, a service that carried
   // it) listens there whatever the switch says: the row says it is on, and
   // what turns it off (rael_tao on X: Off, and still [::] after a restart).
   // The address and the join password follow as when it is shared: other
@@ -751,7 +751,7 @@ function renderLAN(s) {
   const joinAt = () => joinURLs.includes(lanSelectedURL) ? lanSelectedURL : joinURLs[0] || "";
   if (!urls.length) row(t("Address"), t("This computer has no local network address right now"), "");
   else {
-    // MAGPIE_PUBLIC_URL is the address given out until another is picked,
+    // SPARROW_PUBLIC_URL is the address given out until another is picked,
     // as in Connect
     lanSelectedURL = [lanWant, s.publicURL].find((u) => u && urls.includes(u)) || urls[0];
     // an interface can hold an internet address (an ISP's static one, a
@@ -856,7 +856,7 @@ function joinLink(s, box, url) {
     const lv = el("div", "val");
     lv.append(el("code", "", link), copyBtn(link, t("Join link")));
     lr.append(lv);
-  } else lw.append(el("div", "sub say", t("Other devices open it at the host’s own address, which MAGPIE_PUBLIC_URL puts here")));
+  } else lw.append(el("div", "sub say", t("Other devices open it at the host’s own address, which SPARROW_PUBLIC_URL puts here")));
   if (was) was.replaceWith(lr); else box.append(lr);
 }
 
@@ -942,7 +942,7 @@ let remoteState = null, remoteDraft = { url: null, key: "" };
 function remoteSays(m) {
   let x;
   if (/^type the other magpie's address/.test(m)) return t("Type the other magpie’s address");
-  if (/^type that magpie's key/.test(m)) return t("Type that magpie’s key: the k= in the link it printed, or its MAGPIE_WEB_KEY");
+  if (/^type that magpie's key/.test(m)) return t("Type that magpie’s key: the k= in the link it printed, or its SPARROW_WEB_KEY");
   if (/turned the key away/.test(m)) return t("That magpie turned the key away: use the key in the link it printed");
   if (/doesn't let this computer in/.test(m)) return t("That magpie doesn’t let this computer in: add this computer’s address to its allowed addresses");
   if ((x = /^(\S+) is a name on the internet/.exec(m))) return t("{host} is a name on the internet: open it over https://, or the key crosses the network unencrypted", { host: x[1] });

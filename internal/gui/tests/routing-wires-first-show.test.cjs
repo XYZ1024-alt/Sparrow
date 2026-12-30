@@ -10,7 +10,7 @@
 // the page back is now made with no transition (routing.css .settle), so
 // the wire is painted as it is. A wire that changes while the page is in
 // sight still glides, as it should. English, at 1100px; no backend, the API
-// is faked here. MAGPIE_ASSETS points the page at an older asset tree, to
+// is faked here. SPARROW_ASSETS points the page at an older asset tree, to
 // watch this go red there; BROWSER narrows a run to one engine.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const iso = (ms) => new Date(ms).toISOString();
 const now = Date.now();
 const M = "deepseek-v4.1-flash";

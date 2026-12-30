@@ -7,7 +7,7 @@
 // only seen timestamps moved still leaves the model rows in place. A language
 // changed elsewhere while the page is open draws it again in that language.
 // Chromium and WebKit, every language, wide (1100px) and narrow (420px);
-// BROWSER, LANGS and WIDTHS narrow a run, MAGPIE_ASSETS selects older assets.
+// BROWSER, LANGS and WIDTHS narrow a run, SPARROW_ASSETS selects older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -15,7 +15,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de", "ko"];
 const WIDTHS = process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [1100, 420];
 

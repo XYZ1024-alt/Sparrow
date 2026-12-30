@@ -198,8 +198,8 @@ func TestPackagedByWinget(t *testing.T) {
 	if p := packagedIn("/", "windows", `C:\Users\yeton\Downloads\magpie-windows-amd64.exe`); p != nil {
 		t.Fatalf("downloaded: got %+v", p)
 	}
-	p := packagedIn("/", "windows", `C:\Users\yeton\AppData\Local\Microsoft\WinGet\Packages\odd\magpie.exe`)
-	if p == nil || p.Manager != "winget" || p.Command() != "winget upgrade magpie" {
+	p := packagedIn("/", "windows", `C:\Users\yeton\AppData\Local\Microsoft\WinGet\Packages\odd\sparrow.exe`)
+	if p == nil || p.Manager != "winget" || p.Command() != "winget upgrade sparrow" {
 		t.Fatalf("unknown id: got %+v", p)
 	}
 }

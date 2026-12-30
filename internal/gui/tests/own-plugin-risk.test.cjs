@@ -13,7 +13,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const own = (id) => `@magpie-community/opencode-${id}-auth`;
 // what each says, by a word of its note no other has
 const MARKED = {

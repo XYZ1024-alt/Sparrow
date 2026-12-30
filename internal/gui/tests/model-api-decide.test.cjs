@@ -14,7 +14,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { sheetIn, sheetDone } = require("./model-sheet.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const base = { icon: "generic", catalog: "", agents: [], fallback: [], headers: {}, keyList: [], balanceToken: { takes: false, set: false }, proxy: "", ready: true, key: { set: true, masked: "sk-…one" } };
 const relay = (saved) => ({
   ...base, id: "ark", name: "Ark", chat: "https://ark.example.com/api/v3", responses: "", anthropic: "", gemini: "", decide: "https://ark.example.com/api/v3", decideAPIKind: true, takesModelHeaders: true,

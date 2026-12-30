@@ -9,7 +9,7 @@
 // row's model is read whole (the name's part before " · provider"), its
 // full name is its title, and the speed isn't cut. Every language, the column
 // beside the chart and the ranking under it in a narrow window, both
-// engines; no backend, the API is faked. MAGPIE_ASSETS runs it on other
+// engines; no backend, the API is faked. SPARROW_ASSETS runs it on other
 // assets (the code before the fix, to see it fail).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const reader = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const H = 3600e3;
 const hour = (i) => new Date(Math.floor(now / H) * H - i * H).toISOString();

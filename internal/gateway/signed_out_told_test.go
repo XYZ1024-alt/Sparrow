@@ -86,7 +86,7 @@ func TestSignedOutLastIsNotTold(t *testing.T) {
 			for _, aff := range []string{"", provider.AffinityStrict} {
 				t.Run(c.name+"/"+strings.Split(order[0], "/")[0]+"-first/"+aff, func(t *testing.T) {
 					fresh(t)
-					t.Setenv("MAGPIE_BUN", bun)
+					t.Setenv("SPARROW_BUN", bun)
 					var gone, other atomic.Int32
 					signedOutMember(t, &gone)
 					serveOn(t, "other", "sk-other", []string{"m"}, vendorSays(&other, c.status, c.said))
@@ -129,7 +129,7 @@ func TestSignedOutLastIsNotTold(t *testing.T) {
 func TestSignedOutAloneIsTold(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	var gone atomic.Int32
 	signedOutMember(t, &gone)
 	if err := provider.SaveGroup(provider.Group{Name: "G", Members: []string{"fakeco/fake-1"}, Routing: provider.Ordered}); err != nil {
@@ -171,7 +171,7 @@ func TestSignedOutLastTellsTheOthersCap(t *testing.T) {
 	bun := testenv.Bun(t)
 	setup := func(t *testing.T, change func(*provider.Provider)) (*Server, *atomic.Int32) {
 		fresh(t)
-		t.Setenv("MAGPIE_BUN", bun)
+		t.Setenv("SPARROW_BUN", bun)
 		var gone atomic.Int32
 		signedOutMember(t, &gone)
 		serveOn(t, "other", "sk-other", []string{"m"}, http.HandlerFunc(streamed))

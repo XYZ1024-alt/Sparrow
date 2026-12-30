@@ -8,7 +8,7 @@
 // over the list says no risk. agy-tui, the plugin new Antigravity sign-ins
 // are pointed to (the owner, 12-11), says the same before its first. In
 // every language and both engines; the API is
-// faked here. MAGPIE_ASSETS points at older assets to see it red.
+// faked here. SPARROW_ASSETS points at older assets to see it red.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const plugin = { id: "agy-cli", pid: "agy-cli", name: "Antigravity (local agy CLI)", icon: "antigravity-color", spec: "@magpie-community/opencode-agy-cli-auth@0.1.153", models: 4, methods: [{ type: "oauth", label: "agy" }] };
 const agyRow = { id: "agy-cli", name: "Antigravity (local agy CLI)", icon: "antigravity-color", chat: "plugin://agy-cli/v1", models: [{ id: "m", name: "M", on: true }], agents: [], fallback: [], headers: {}, keyList: [], key: {},
   account: { agent: "agy-cli", agentName: "Antigravity (local agy CLI)", user: "ada@g", logins: [{ user: "ada@g", active: true, on: true }] } };

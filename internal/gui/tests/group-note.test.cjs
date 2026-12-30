@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const models = [
   { id: "a/sol", name: "sol", providerName: "A", icon: "generic" },
   { id: "b/flash", name: "flash", providerName: "B", icon: "generic" },

@@ -8,7 +8,7 @@
 // showsOverflowControls, canUseCompositedScrolling). Playwright's WebKit is
 // the Mac's, so that rule is played here; the same pages are also held with
 // the bar a browser draws itself. Each page on phones upright and turned, in
-// Chromium and WebKit; the API is faked. MAGPIE_ASSETS selects older assets
+// Chromium and WebKit; the API is faked. SPARROW_ASSETS selects older assets
 // to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const SIZES = [[390, 844], [844, 390], [320, 700], [430, 932]];
 
 function serve(ios) {

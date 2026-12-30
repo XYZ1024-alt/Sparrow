@@ -18,7 +18,7 @@ import (
 // (#9894).
 func TestLongSignInInARealKeychain(t *testing.T) {
 	testenv.SetHome(t, t.TempDir())
-	t.Setenv("MAGPIE_NO_KEYCHAIN", "")
+	t.Setenv("SPARROW_NO_KEYCHAIN", "")
 	file := filepath.Join(t.TempDir(), "测试.keychain-db")
 	security := func(args ...string) string {
 		t.Helper()

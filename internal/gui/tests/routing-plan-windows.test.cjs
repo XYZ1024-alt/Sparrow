@@ -8,7 +8,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ROUTING_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ROUTING_ASSETS || path.resolve(__dirname, "../assets");
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const kept = now - 24 * 3600e3;

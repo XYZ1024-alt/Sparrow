@@ -8,7 +8,7 @@
 // it comes back: Settings › General › Advanced, whose fold is open while
 // the rows are away. They stay away after a reload, and On there brings
 // them back. Every language, Chromium and WebKit, at a phone's width and
-// a window's. MAGPIE_ASSETS=<dir> runs it against older assets to see it
+// a window's. SPARROW_ASSETS=<dir> runs it against older assets to see it
 // fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { holdWrite, until } = require("./held-write.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const models = [

@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
 const H = 3600e3, D = 24 * H;
 const iso = (ms) => new Date(ms).toISOString();
 

@@ -9,7 +9,7 @@
 // never saved without a count, which would pause the model for all its hours.
 // The server keeps the conditions inside the amount (provider.PauseAfter), and
 // the page sends them beside it. In every language, and at a phone's width
-// inside the editor. MAGPIE_ASSETS selects older assets to see it fail,
+// inside the editor. SPARROW_ASSETS selects older assets to see it fail,
 // BROWSER and LANGS narrow a run, ARTIFACT_DIR keeps pictures of the editor.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const models = [
   { id: "a/opus", name: "opus", providerName: "A", icon: "generic", context: 1000000, ready: true },
   { id: "b/opus", name: "opus", providerName: "B", icon: "generic", context: 1000000, ready: true },

@@ -28,11 +28,11 @@ func newInstallFixture(t *testing.T) *installFixture {
 	root := t.TempDir()
 	f := &installFixture{
 		downloads: filepath.Join(root, "Downloads"),
-		to:        filepath.Join(root, "Local", "Programs", "magpie", "magpie.exe"),
+		to:        filepath.Join(root, "Local", "Programs", "sparrow", "sparrow.exe"),
 		profiles:  filepath.Join(root, "Roaming"),
 		versions:  map[string]uint64{},
 	}
-	f.exe = filepath.Join(f.downloads, "magpie-windows-amd64.exe")
+	f.exe = filepath.Join(f.downloads, "sparrow-windows-amd64.exe")
 	if err := os.MkdirAll(f.downloads, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -142,7 +142,7 @@ func TestSettleInstallsADownload(t *testing.T) {
 
 // A copy kept anywhere the user chose under a name of its own, or a
 // portable one, runs where it is and installs nothing; so does one run
-// with MAGPIE_NO_INSTALL=1.
+// with SPARROW_NO_INSTALL=1.
 func TestSettleLeavesAChosenPlace(t *testing.T) {
 	f := newInstallFixture(t)
 	f.ask(t, filepath.Dir(f.to))
@@ -169,10 +169,10 @@ func TestSettleLeavesAChosenPlace(t *testing.T) {
 	}
 	t.Setenv(NoInstallEnv, "1")
 	if from, to := Settle(); from != "" || to != "" {
-		t.Fatalf("MAGPIE_NO_INSTALL=1 still opens %q", to)
+		t.Fatalf("SPARROW_NO_INSTALL=1 still opens %q", to)
 	}
 	if forwards(f.exe) {
-		t.Fatal("MAGPIE_NO_INSTALL=1 still counts as forwarding")
+		t.Fatal("SPARROW_NO_INSTALL=1 still counts as forwarding")
 	}
 }
 
@@ -237,7 +237,7 @@ func TestSettleFailingRunsOn(t *testing.T) {
 // one of its own.
 func TestSettleKeepsTheWebViewProfile(t *testing.T) {
 	f := newInstallFixture(t)
-	old := filepath.Join(f.profiles, "magpie-windows-amd64.exe")
+	old := filepath.Join(f.profiles, "sparrow-windows-amd64.exe")
 	if err := os.MkdirAll(old, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -250,7 +250,7 @@ func TestSettleKeepsTheWebViewProfile(t *testing.T) {
 	}
 
 	g := newInstallFixture(t)
-	for _, d := range []string{"magpie-windows-amd64.exe", "magpie.exe"} {
+	for _, d := range []string{"sparrow-windows-amd64.exe", "sparrow.exe"} {
 		if err := os.MkdirAll(filepath.Join(g.profiles, d), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -425,13 +425,13 @@ func TestInFolder(t *testing.T) {
 // Discord).
 func TestSettleInstallsWhereTheUserChose(t *testing.T) {
 	f := newInstallFixture(t)
-	mine := filepath.Join(filepath.Dir(f.downloads), "D", "Apps", "magpie")
+	mine := filepath.Join(filepath.Dir(f.downloads), "D", "Apps", "sparrow")
 	f.ask(t, mine)
 	to, err := settle(f.exe)
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := filepath.Join(mine, "magpie.exe")
+	want := filepath.Join(mine, "sparrow.exe")
 	if to != want {
 		t.Fatalf("settle opens %q, want %q", to, want)
 	}
@@ -525,9 +525,9 @@ func TestSettleOffersTheChosenFolderAgain(t *testing.T) {
 func TestInstallDir(t *testing.T) {
 	root := t.TempDir()
 	for _, c := range []struct{ picked, want string }{
-		{filepath.Join(root, "Apps"), filepath.Join(root, "Apps", "magpie")},
-		{filepath.Join(root, "Apps", "magpie"), filepath.Join(root, "Apps", "magpie")},
-		{filepath.Join(root, "Apps", "Magpie") + string(filepath.Separator), filepath.Join(root, "Apps", "Magpie")},
+		{filepath.Join(root, "Apps"), filepath.Join(root, "Apps", "sparrow")},
+		{filepath.Join(root, "Apps", "sparrow"), filepath.Join(root, "Apps", "sparrow")},
+		{filepath.Join(root, "Apps", "Sparrow") + string(filepath.Separator), filepath.Join(root, "Apps", "Sparrow")},
 	} {
 		if got := InstallDir(c.picked); got != c.want {
 			t.Errorf("InstallDir(%q) = %q, want %q", c.picked, got, c.want)
@@ -603,7 +603,7 @@ func TestInstallableRefuses(t *testing.T) {
 // copy, as a download in Downloads does. Without a dialog to ask in it
 // is never installed.
 func TestSettleAsksAboutADownloadKeptElsewhere(t *testing.T) {
-	for _, name := range []string{"magpie-windows-amd64.exe", "magpie-windows-arm64 (1).exe", "MAGPIE-WINDOWS-AMD64(2).EXE"} {
+	for _, name := range []string{"sparrow-windows-amd64.exe", "sparrow-windows-arm64 (1).exe", "SPARROW-WINDOWS-AMD64(2).EXE"} {
 		t.Run(name, func(t *testing.T) {
 			f := newInstallFixture(t)
 			kept := filepath.Join(filepath.Dir(f.downloads), "下载", name)
@@ -643,7 +643,7 @@ func TestSettleAsksAboutADownloadKeptElsewhere(t *testing.T) {
 // a download in Downloads as before.
 func TestSettleDeclinedElsewhereIsKept(t *testing.T) {
 	f := newInstallFixture(t)
-	kept := filepath.Join(filepath.Dir(f.downloads), "Tools", "magpie-windows-amd64.exe")
+	kept := filepath.Join(filepath.Dir(f.downloads), "Tools", "sparrow-windows-amd64.exe")
 	if err := os.MkdirAll(filepath.Dir(kept), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -668,7 +668,7 @@ func TestSettleDeclinedElsewhereIsKept(t *testing.T) {
 	if to, err := settle(kept); to != "" || err != nil || forwards(kept) {
 		t.Fatalf("the declined copy opens %q (%v)", to, err)
 	}
-	other := filepath.Join(filepath.Dir(kept), "magpie-windows-amd64 (1).exe")
+	other := filepath.Join(filepath.Dir(kept), "sparrow-windows-amd64 (1).exe")
 	if err := os.WriteFile(other, []byte("MZ other"), 0o755); err != nil {
 		t.Fatal(err)
 	}

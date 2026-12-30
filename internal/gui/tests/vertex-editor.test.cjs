@@ -16,8 +16,8 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { inEditor, openAdd } = require("./reader.cjs");
 
-// MAGPIE_GUI_ASSETS: an older assets folder, to see the test fail on it
-const assets = path.resolve(process.env.MAGPIE_GUI_ASSETS || path.resolve(__dirname, "../assets"));
+// SPARROW_GUI_ASSETS: an older assets folder, to see the test fail on it
+const assets = path.resolve(process.env.SPARROW_GUI_ASSETS || path.resolve(__dirname, "../assets"));
 const SA = "magpie@my-project-123.iam.gserviceaccount.com";
 const presets = (added) => [
   { id: "google", name: "Google Gemini", icon: "gemini-color", kind: "vendor", chat: "https://generativelanguage.googleapis.com/v1beta/openai", note: "Gemini Developer API", added: false },

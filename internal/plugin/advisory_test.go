@@ -205,7 +205,7 @@ func TestMalwareInstalledByTagIsTakenOut(t *testing.T) {
 	depsSandbox(t, map[string]string{malPkg: malPkg + "@" + cleanVer}, `{"plugins":[{"spec":"`+malPkg+`@`+cleanVer+`"}]}`)
 	fakeNPM(t, func(w http.ResponseWriter, r *http.Request) { http.Error(w, "down", http.StatusBadGateway) })
 	serveAdvisories(t, malPkg+"@"+malVer)
-	t.Setenv("MAGPIE_FAKE_BUN_LATEST", malVer)
+	t.Setenv("SPARROW_FAKE_BUN_LATEST", malVer)
 	_, err := AddExact(ctxMinute(t), malPkg+"@latest")
 	var me *MalwareError
 	if !errors.As(err, &me) || me.Version != malVer {

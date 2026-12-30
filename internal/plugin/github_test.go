@@ -41,7 +41,7 @@ var holding atomic.Pointer[held]
 func fakeGitHub(t *testing.T, up *atomic.Bool, asked *atomic.Int32) {
 	t.Helper()
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "")
+	t.Setenv("SPARROW_PLUGIN_MARKET", "")
 	b, err := os.ReadFile("testdata/github/search.json")
 	if err != nil {
 		t.Fatal(err)
@@ -316,7 +316,7 @@ func TestTaggedRepos(t *testing.T) {
 
 	// off: GitHub never asked
 	up.Store(true)
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "off")
+	t.Setenv("SPARROW_PLUGIN_MARKET", "off")
 	taggedMu.Lock()
 	taggedL = nil
 	taggedMu.Unlock()
@@ -609,7 +609,7 @@ type soonFake struct {
 func fakeSoon(t *testing.T) *soonFake {
 	t.Helper()
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "")
+	t.Setenv("SPARROW_PLUGIN_MARKET", "")
 	f := &soonFake{}
 	f.pj.Store("")
 	var items []map[string]any

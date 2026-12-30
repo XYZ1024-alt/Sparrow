@@ -319,7 +319,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
     });
   }
 
-  test(`${engine}: MAGPIE_PUBLIC_URL is the address given, and no keys gives none`, async (t) => {
+  test(`${engine}: SPARROW_PUBLIC_URL is the address given, and no keys gives none`, async (t) => {
     const browser = await (engine === "webkit" ? webkit.launch() : chromium.launch({ channel: "chromium" }));
     t.after(() => browser.close());
     const ctx = await browser.newContext({ viewport: { width: 1000, height: 800 }, reducedMotion: "reduce" });

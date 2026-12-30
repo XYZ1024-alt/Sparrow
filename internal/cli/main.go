@@ -53,8 +53,8 @@ const usage = `magpie — local AI gateway, provider pool, and usage hub
   magpie tui                      open magpie in the terminal (providers, routing, usage)
   magpie web [--addr host:port] [--lan] [--no-open] [--tls-cert <file> --tls-key <file>]
                                   the app's window in a browser, with the gateway
-                                  a new key each run, signed in until the next; MAGPIE_WEB_KEY (16+ letters, digits, - . _ ~) keeps one, signed in for 400 days
-                                  behind a reverse proxy, MAGPIE_WEB_URL=https://<the page there> prints the link through it
+                                  a new key each run, signed in until the next; SPARROW_WEB_KEY (16+ letters, digits, - . _ ~) keeps one, signed in for 400 days
+                                  behind a reverse proxy, SPARROW_WEB_URL=https://<the page there> prints the link through it
                                   --tls-cert/--tls-key: the page and the gateway over https:// to other computers
   magpie <command> --help         what a command takes; -h or --help anywhere does nothing else
   magpie data [move <folder>|move --home]   where magpie keeps its files and cache, and moving them to another disk
@@ -76,7 +76,7 @@ const usage = `magpie — local AI gateway, provider pool, and usage hub
   magpie accounts [agent] [--json]  every subscription magpie knows, with each one's allowance used and when it resets
   magpie accounts add <agent>     sign in to one more Claude, ChatGPT or Google (Gemini CLI) subscription
   magpie accounts add copilot [--host <name>.ghe.com]   one more Copilot account, on github.com or an enterprise's GHE.com
-  magpie accounts discovery [on|off]   read agents' sign-ins (default on; MAGPIE_NO_ACCOUNTS=1 disables too)
+  magpie accounts discovery [on|off]   read agents' sign-ins (default on; SPARROW_NO_ACCOUNTS=1 disables too)
   magpie accounts import <codex|claude|antigravity|factory|<plugin>> <file>... [--yes]   bring in accounts from other tools' files
   magpie accounts export <codex|claude> [<email>...] [--format sub2api|cliproxyapi] [--to <folder>] [--yes]   export accounts (0600)
   magpie accounts switch <agent> <email|name>   switch the active account

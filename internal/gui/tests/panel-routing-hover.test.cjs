@@ -9,7 +9,7 @@
 // numbers moved, and then with it answered. The row under a still pointer,
 // the request list, the stage and the head are the same nodes all along, and
 // the row stays hovered in every frame; once its request is answered that
-// same row says where it went. MAGPIE_ASSETS selects older assets to see it
+// same row says where it went. SPARROW_ASSETS selects older assets to see it
 // fail; BROWSER and LANGS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const at = (s) => new Date(now - s * 1e3).toISOString();
 const relay = { id: "relay:team", provider: "relay", name: "Relay", kind: "key", who: "team", model: "gpt-6-sol" };

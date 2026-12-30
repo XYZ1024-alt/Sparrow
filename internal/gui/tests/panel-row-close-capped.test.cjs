@@ -11,7 +11,7 @@
 // open and close within a beat, before the first move has settled. Under
 // reduced motion a row opens at once too, as it closes. With and
 // without reduced motion, en zh zh-TW ja de, Chromium and WebKit;
-// MAGPIE_ASSETS selects older assets to see it fail, BROWSER, LANGS and
+// SPARROW_ASSETS selects older assets to see it fail, BROWSER, LANGS and
 // MOTION narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -19,7 +19,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const MIN = 220, MAX = 560;
 
 function agents() {

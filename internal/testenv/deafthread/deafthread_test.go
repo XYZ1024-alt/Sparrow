@@ -20,7 +20,7 @@ func TestMain(m *testing.M) { testenv.Main(m) }
 // same. It runs in a process of its own: one that hangs so runs no timer
 // of Go's either, -test.timeout's included.
 func TestLoseSignalEndsUnderGC(t *testing.T) {
-	const child = "MAGPIE_TEST_DEAF_CHILD"
+	const child = "SPARROW_TEST_DEAF_CHILD"
 	if os.Getenv(child) != "" {
 		go func() {
 			time.Sleep(60 * time.Millisecond) // the thread spins for 200

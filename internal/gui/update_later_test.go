@@ -19,7 +19,7 @@ import (
 // in (the click's restart follows at once).
 func TestLaterGivesWayToTheNewest(t *testing.T) {
 	f := newFreshFeed(t)
-	t.Setenv("MAGPIE_NOTES_FEED", "http://127.0.0.1:1/")
+	t.Setenv("SPARROW_NOTES_FEED", "http://127.0.0.1:1/")
 	downloadsOnClick(t)
 	u := freshUpdater(t, true)
 	now := time.Now()

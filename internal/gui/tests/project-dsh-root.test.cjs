@@ -102,10 +102,10 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ['chromium',
         assert.match(await dsh.getAttribute('class'), /\bblocked\b/);
         assert.ok((await dsh.getAttribute('title')).startsWith(words[lang].replace('{root}', ROOT)));
         await wheelTo(page, card.locator('.lib-projdsh'));
-        if (process.env.MAGPIE_QA_DIR && lang === 'en') {
-          await page.screenshot({ path: path.join(process.env.MAGPIE_QA_DIR, `5172-${engine}-${width}-note.png`) });
+        if (process.env.SPARROW_QA_DIR && lang === 'en') {
+          await page.screenshot({ path: path.join(process.env.SPARROW_QA_DIR, `5172-${engine}-${width}-note.png`) });
           await wheelTo(page, row('pdf'));
-          await page.screenshot({ path: path.join(process.env.MAGPIE_QA_DIR, `5172-${engine}-${width}.png`) });
+          await page.screenshot({ path: path.join(process.env.SPARROW_QA_DIR, `5172-${engine}-${width}.png`) });
         }
         assert.equal(await row('pdf').locator('.lib-ag[data-agent="codex"]').getAttribute('aria-disabled'), null);
         const global = row('global').locator('.lib-ag[data-agent="dsh"]');

@@ -12,7 +12,7 @@ const { test } = require("node:test");
 const { pathToFileURL } = require("node:url");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const siteDir = path.resolve(__dirname, "../../../site");
 
 const ZED = "@magpie-community/opencode-zed-auth";

@@ -57,7 +57,7 @@ func TestClaudeIdleReplacementKeepsItsKey(t *testing.T) {
 // the loop allocates (drop), not on a deadline: the loop that ends is done
 // in microseconds, but a busy machine may take seconds to start the child.
 func TestClaudeIdleEvictionEnds(t *testing.T) {
-	const child = "MAGPIE_TEST_IDLE_EVICTION"
+	const child = "SPARROW_TEST_IDLE_EVICTION"
 	if scenario := os.Getenv(child); scenario != "" {
 		idleEvictionChild(t, scenario)
 		return

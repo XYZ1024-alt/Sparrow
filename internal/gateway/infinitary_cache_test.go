@@ -18,7 +18,7 @@ import (
 // sent it, and a Chat relay the request is translated for too, so what the
 // file claims is what the upstream is asked.
 func TestInfinitaryPromptCacheKeyReachesTheUpstream(t *testing.T) {
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	was := usage.PluginAgents
 	usage.PluginAgents = func() []usage.Known { return []usage.Known{{ID: "infinitary", Names: []string{"infinitary"}}} }
 	t.Cleanup(func() { usage.PluginAgents = was })

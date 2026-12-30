@@ -51,7 +51,7 @@ type claudeCLISignIn struct {
 
 // openedURLEnv names the file the browser Claude Code is given (magpie
 // itself, TookOpenedURL) writes the page it was asked to open to.
-const openedURLEnv = "MAGPIE_OPENED_URL"
+const openedURLEnv = "SPARROW_OPENED_URL"
 
 // claudeURLOpener is the browser `claude auth login` is given; a var so
 // tests can give another.

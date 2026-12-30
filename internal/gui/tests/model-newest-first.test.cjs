@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const fetched = new Date(Date.now() - 3600e3).toISOString();
 
 // the days models.dev gives them (catalog/testdata), listed in the order

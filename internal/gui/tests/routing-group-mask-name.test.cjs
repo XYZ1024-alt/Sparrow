@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const NAME = "Opencode", MAIL = "chen.dev@example.com", KEY = "sk-o…9f3e";
 const RELAY = "bob relay", URL_ = "https://relay.example.com/v1", HOST = "relay.example.com";
 const GROUP = "deepseek-v4.1-flash-cc";

@@ -12,7 +12,7 @@
 // of a plugin's subscription, and an API key, by the mouse and by the keyboard
 // (WebKit focuses no button that is clicked, so only its keyboard showed it).
 // In every language, large, the window's smallest and a phone's browser;
-// Chromium as Windows has it (WebView2), WebKit as the Mac. MAGPIE_ASSETS
+// Chromium as Windows has it (WebView2), WebKit as the Mac. SPARROW_ASSETS
 // selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -20,7 +20,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const words = { en: "Remove", zh: "移除", "zh-TW": "移除", ja: "削除", de: "Entfernen", ko: "제거" };
 const names = ["one@example.com", "two@example.com", "three@example.com", "four@example.com", "five@example.com"];
 const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png" };

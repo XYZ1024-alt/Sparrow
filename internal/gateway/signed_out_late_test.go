@@ -37,7 +37,7 @@ func newLapsing(t *testing.T, teams ...string) *lapsing {
 	t.Helper()
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 	v := &lapsing{asked: map[string]int{}, gone: map[string]bool{}, held: map[string]chan struct{}{}, fails: map[string]int{}}
 	up := testenv.FakeVendor(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

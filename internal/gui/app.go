@@ -436,9 +436,9 @@ func Run(version string, showMain bool, link string) error {
 			log.Println("open at login:", err)
 		}
 	}()
-	// MAGPIE_THEME=light|dark forces the palette; handy for screenshots.
+	// SPARROW_THEME=light|dark forces the palette; handy for screenshots.
 	theme := ""
-	if t := os.Getenv("MAGPIE_THEME"); t != "" {
+	if t := os.Getenv("SPARROW_THEME"); t != "" {
 		theme = "&theme=" + t
 	}
 	h := &host{query: theme, ready: make(chan struct{})}
@@ -471,7 +471,7 @@ func Run(version string, showMain bool, link string) error {
 		// second launch); it hands its arguments to the running one and quits.
 		// The Mac sends the link to the running app itself.
 		SingleInstance: singleInstance(h),
-		Name:           "magpie",
+		Name:           "sparrow",
 		Description:    "one place to pick every agent's model",
 		Icon:           appIconFor(),
 		Assets:         appAssets(handler),
@@ -910,7 +910,7 @@ func singleInstance(h *host) *application.SingleInstanceOptions {
 // instanceID is the single instance's id, the config dir's.
 func instanceID() string {
 	sum := sha256.Sum256([]byte(settings.Dir()))
-	return "ai.usemagpie.app.i" + hex.EncodeToString(sum[:6])
+	return "com.xyz1024.sparrow.i" + hex.EncodeToString(sum[:6])
 }
 
 // flap plays trayFlap on the tray icon, a frame every 30ms as they were

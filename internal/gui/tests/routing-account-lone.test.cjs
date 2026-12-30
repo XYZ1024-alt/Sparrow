@@ -13,7 +13,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const LONG = "a-mailbox-longer-than-the-line.at-work@engineering.example.com";
 const acct = (provider, name, who, plan) => ({ id: provider + "@" + who, provider, name, who, kind: "account", agent: provider, model: "m-" + provider, plan });

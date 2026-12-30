@@ -9,7 +9,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
 const assets = path.resolve(__dirname, "../assets");
-const alternateAppJS = process.env.MAGPIE_APP_JS;
+const alternateAppJS = process.env.SPARROW_APP_JS;
 
 function serve() {
   const state = { agents: [], profiles: [], settings: { lang: "en", theme: "light" } };

@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { strings } = require("./strings.cjs");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 const HOME = "/Users/windy";
 const agent = (id, name, more = {}) => ({ id, name, icon: "", skills: `${HOME}/.${id}/skills`, mcp: `${HOME}/.${id}/mcp.json`, ...more });
 const lib = (s) => ({

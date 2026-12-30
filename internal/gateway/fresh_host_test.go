@@ -15,7 +15,7 @@ func TestFreshEndsItsPluginHost(t *testing.T) {
 	bun := testenv.Bun(t)
 	t.Run("a test that starts a host", func(t *testing.T) {
 		fresh(t)
-		t.Setenv("MAGPIE_BUN", bun)
+		t.Setenv("SPARROW_BUN", bun)
 		if err := plugin.Warm(t.Context()); err != nil {
 			t.Fatal(err)
 		}

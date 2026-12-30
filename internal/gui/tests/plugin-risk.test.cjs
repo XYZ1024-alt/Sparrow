@@ -10,7 +10,7 @@
 // magpie's words, in each language. A provider that declares nothing is
 // marked nowhere and signs in at once, and a plugin can't put its words
 // over magpie's own warning (agy-tui's). Every language, 900 and 420 wide,
-// both engines; the API is faked here. MAGPIE_ASSETS points at older assets
+// both engines; the API is faked here. SPARROW_ASSETS points at older assets
 // to see it red; BROWSER and LANGS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -19,7 +19,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const FB_NOTE = "Floatboat bans accounts it sees used outside its desktop app.";
 const MARKUP = '<img src=x onerror="window.__ran=1"> <b>Bold</b> bans accounts';
 const spec = "@floatboat/magpie-plugin@1.0.0";

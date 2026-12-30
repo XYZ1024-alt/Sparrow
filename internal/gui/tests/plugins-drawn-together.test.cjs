@@ -5,14 +5,14 @@
 // meanwhile, a draw the user makes before that has it already, and the first
 // cards still come as soon as the listings do. The page's clock is held, so
 // a slow machine draws no more and no fewer. No backend: the API is faked.
-// MAGPIE_ASSETS picks another assets folder (the old code, to see it red).
+// SPARROW_ASSETS picks another assets folder (the old code, to see it red).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const N = 4; // with the tagged one, a shelf shows them all
 const listings = Array.from({ length: N }, (_, i) => ({
   package: `opencode-p${i}`, name: `Plugin ${i}`, icon: "generic", providers: [`p${i}`], summary: { en: `Models of plugin ${i}` },

@@ -7,7 +7,7 @@
 // list on every page app-pages draws, every Settings tab and every Library
 // tab (row-line.cjs), the folded rows of RTK's, billion-context's and
 // context-mode's agents among them. Both engines, every language, a wide
-// and a narrow window. MAGPIE_ASSETS runs it on older assets to see it fail.
+// and a narrow window. SPARROW_ASSETS runs it on older assets to see it fail.
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");

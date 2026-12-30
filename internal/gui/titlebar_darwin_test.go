@@ -202,7 +202,7 @@ func macOSMajor(t *testing.T) int {
 // and decodes what it measured into v.
 func measureWindows(t *testing.T, sdk uint32, mode string, v any, args ...string) {
 	t.Helper()
-	out, err := runAppKitSDK(t, sdk, 40*time.Second, []string{"MAGPIE_TEST_TITLEBAR=" + mode}, args...)
+	out, err := runAppKitSDK(t, sdk, 40*time.Second, []string{"SPARROW_TEST_TITLEBAR=" + mode}, args...)
 	i := bytes.LastIndex(out, []byte(titlebarMark))
 	if err != nil || i < 0 {
 		t.Fatalf("measuring the windows: %v\n%s", err, out)
@@ -216,7 +216,7 @@ func measureWindows(t *testing.T, sdk uint32, mode string, v any, args ...string
 // The process measureWindows runs: the arguments go to AppKit, as the
 // test's own flags are never parsed.
 func init() {
-	mode := os.Getenv("MAGPIE_TEST_TITLEBAR")
+	mode := os.Getenv("SPARROW_TEST_TITLEBAR")
 	if mode == "" {
 		return
 	}

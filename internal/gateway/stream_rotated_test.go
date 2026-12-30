@@ -51,7 +51,7 @@ func TestStreamsEndWhenTheirKeyIsRotatedOrHeld(t *testing.T) {
 		})
 		t.Run("usage, "+name, func(t *testing.T) {
 			fresh(t)
-			t.Setenv("MAGPIE_ADDR", "")
+			t.Setenv("SPARROW_ADDR", "")
 			usage.ResetFeedForTest()
 			t.Cleanup(usage.ResetFeedForTest)
 			streamCheckedEachTime(t)

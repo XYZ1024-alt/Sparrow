@@ -9,7 +9,7 @@
 // under a fold that keeps its size too. Each editor's Advanced starts
 // where its fields do, OpenCode Go's as DeepSeek's, with its account,
 // embedding models and System One endpoint; Chromium and WebKit, wide and
-// narrow, English and Chinese. MAGPIE_GUI_ASSETS selects older assets to
+// narrow, English and Chinese. SPARROW_GUI_ASSETS selects older assets to
 // see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_GUI_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_GUI_ASSETS || path.resolve(__dirname, "../assets"));
 const saved = { agents: [], fallback: [], headers: {}, keyList: [], key: { set: true, masked: "sk-…ab12" } };
 // OpenCode Go as /api/providers gives it (internal/provider/presets.go,
 // opencode_account.go), and a provider with nothing lazy beside it

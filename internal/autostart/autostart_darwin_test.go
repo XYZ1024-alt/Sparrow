@@ -13,9 +13,9 @@ const olderPlist = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>Label</key><string>com.yetone.magpie</string>
+	<key>Label</key><string>com.xyz1024.sparrow</string>
 	<key>ProgramArguments</key>
-	<array><string>/Applications/Tom &amp; Jerry/magpie.app/Contents/MacOS/magpie</string><string>tray</string></array>
+	<array><string>/Applications/Tom &amp; Jerry/sparrow.app/Contents/MacOS/sparrow</string><string>tray</string></array>
 	<key>RunAtLoad</key><true/>
 	<key>LimitLoadToSessionType</key><string>Aqua</string>
 	<key>ProcessType</key><string>Interactive</string>
@@ -69,7 +69,7 @@ func TestRefreshOlderLaunchAgent(t *testing.T) {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(p)
-	want := plist("/Applications/Tom & Jerry/magpie.app/Contents/MacOS/magpie")
+	want := plist("/Applications/Tom & Jerry/sparrow.app/Contents/MacOS/sparrow")
 	if string(b) != string(want) {
 		t.Fatalf("not rewritten as this version writes it:\n%s\nwant:\n%s", b, want)
 	}
@@ -89,7 +89,7 @@ func TestRefreshOlderLaunchAgent(t *testing.T) {
 // beside Contents/Info.plist carrying the bundle id.
 func fakeApp(t *testing.T, dir, id string) string {
 	t.Helper()
-	app := filepath.Join(dir, "Tom & Jerry", "magpie.app", "Contents")
+	app := filepath.Join(dir, "Tom & Jerry", "sparrow.app", "Contents")
 	if err := os.MkdirAll(filepath.Join(app, "MacOS"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -97,16 +97,16 @@ func fakeApp(t *testing.T, dir, id string) string {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key><string>magpie</string>
+	<key>CFBundleName</key><string>sparrow</string>
 	<key>CFBundleIdentifier</key><string>` + id + `</string>
-	<key>CFBundleExecutable</key><string>magpie</string>
+	<key>CFBundleExecutable</key><string>sparrow</string>
 </dict>
 </plist>
 `
 	if err := os.WriteFile(filepath.Join(app, "Info.plist"), []byte(info), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	exe := filepath.Join(app, "MacOS", "magpie")
+	exe := filepath.Join(app, "MacOS", "sparrow")
 	if err := os.WriteFile(exe, []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -122,16 +122,16 @@ func TestLaunchAgentNamesItsApp(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
-	exe := fakeApp(t, home, "com.yetone.magpie")
+	exe := fakeApp(t, home, "com.xyz1024.sparrow")
 
-	key := "<key>AssociatedBundleIdentifiers</key>\n\t<array><string>com.yetone.magpie</string></array>"
+	key := "<key>AssociatedBundleIdentifiers</key>\n\t<array><string>com.xyz1024.sparrow</string></array>"
 	if b := string(plist(exe)); !strings.Contains(b, key) {
-		t.Fatalf("the launch agent doesn't name magpie's app:\n%s", b)
+		t.Fatalf("the launch agent doesn't name sparrow's app:\n%s", b)
 	}
 
 	p := record()
 	os.MkdirAll(filepath.Dir(p), 0o755)
-	older := strings.Replace(olderPlist, "/Applications/Tom &amp; Jerry/magpie.app/Contents/MacOS/magpie", strings.ReplaceAll(exe, "&", "&amp;"), 1)
+	older := strings.Replace(olderPlist, "/Applications/Tom &amp; Jerry/sparrow.app/Contents/MacOS/sparrow", strings.ReplaceAll(exe, "&", "&amp;"), 1)
 	if err := os.WriteFile(p, []byte(older), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -146,7 +146,7 @@ func TestLaunchAgentNamesItsApp(t *testing.T) {
 		t.Fatalf("not a valid plist: %s", out)
 	}
 	out, err := exec.Command("plutil", "-extract", "AssociatedBundleIdentifiers.0", "raw", p).CombinedOutput()
-	if err != nil || strings.TrimSpace(string(out)) != "com.yetone.magpie" {
+	if err != nil || strings.TrimSpace(string(out)) != "com.xyz1024.sparrow" {
 		t.Fatalf("plutil reads AssociatedBundleIdentifiers as %q (%v)", out, err)
 	}
 
@@ -273,8 +273,8 @@ func TestLegacyStatusAsksTheSystem(t *testing.T) {
 		t.Skip("no sw_vers")
 	}
 	dir := t.TempDir()
-	p := filepath.Join(dir, "com.yetone.magpie-test.plist")
-	b := strings.Replace(string(plist("/usr/bin/true")), "<string>"+label+"</string>", "<string>com.yetone.magpie-test-"+filepath.Base(dir)+"</string>", 1)
+	p := filepath.Join(dir, "com.xyz1024.sparrow-test.plist")
+	b := strings.Replace(string(plist("/usr/bin/true")), "<string>"+label+"</string>", "<string>com.xyz1024.sparrow-test-"+filepath.Base(dir)+"</string>", 1)
 	if err := os.WriteFile(p, []byte(b), 0o644); err != nil {
 		t.Fatal(err)
 	}

@@ -181,8 +181,8 @@ func TestOffModelIsNotSentAsSent(t *testing.T) {
 // Nor does an event of a realtime session name one.
 func TestOffModelIsNamedInNoRealtimeEvent(t *testing.T) {
 	_, _, ts := rtServe(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	turnOff(t, "oa/evil")
 	_, secrets := newCaller(t, "Free")
 	c, resp, err := rtDial(t, ts, "/v1/realtime?model=oa/gpt-realtime", http.Header{"X-Test-Remote": {"192.168.1.9:5000"}, "Authorization": {"Bearer " + secrets[0]}})

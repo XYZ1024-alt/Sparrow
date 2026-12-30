@@ -2296,7 +2296,7 @@ func refreshLive(ctx context.Context) error {
 
 // keyNote says who the gateway takes any key from: this machine (in a
 // container, the container) alone. Shared from Settings, or put on the
-// network by MAGPIE_ADDR (a server, a Docker image), it takes others with
+// network by SPARROW_ADDR (a server, a Docker image), it takes others with
 // an enabled gateway key.
 func keyNote() string {
 	// pinned to one network address, the gateway hears this machine from
@@ -2321,7 +2321,7 @@ func keyNote() string {
 // container, which are the container's own: other machines reach it at
 // the host's, and other containers on the host at the bridge's gateway
 // (jiezhengj on Discord: 172.17.0.1 on a NAS), containerLine's.
-const containerNote = "these are the container's own addresses: other machines use the host's, and MAGPIE_PUBLIC_URL=http://<host>:<port> puts it here"
+const containerNote = "these are the container's own addresses: other machines use the host's, and SPARROW_PUBLIC_URL=http://<host>:<port> puts it here"
 
 // containerLine is where other containers on this host reach the gateway
 // while magpie runs in one, "" when that isn't known. In a LazyCat app on
@@ -2359,7 +2359,7 @@ func shareLines() []string {
 }
 
 // advertisedURL is what the CLIs print for other machines: the public
-// address when MAGPIE_PUBLIC_URL is valid, otherwise the one reached from
+// address when SPARROW_PUBLIC_URL is valid, otherwise the one reached from
 // this machine.
 func advertisedURL() string {
 	if u := gateway.PublicURL(); u != "" {

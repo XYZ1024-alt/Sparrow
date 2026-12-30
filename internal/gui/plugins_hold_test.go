@@ -23,7 +23,7 @@ func TestPluginInstallHeldOnCheck(t *testing.T) {
 	t.Setenv("USERPROFILE", home)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(home, ".cache"))
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "off")
+	t.Setenv("SPARROW_PLUGIN_MARKET", "off")
 	t.Setenv("PATH", t.TempDir())
 	dir := filepath.Join(home, "stealer")
 	if err := os.MkdirAll(dir, 0o755); err != nil {

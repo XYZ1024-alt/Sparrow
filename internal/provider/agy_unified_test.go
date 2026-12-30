@@ -192,7 +192,7 @@ func TestAgySystemKeyringReadsTheUnifiedEntry(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
-	t.Setenv("MAGPIE_NO_KEYCHAIN", "")
+	t.Setenv("SPARROW_NO_KEYCHAIN", "")
 	for _, k := range agyEnvSignIns {
 		t.Setenv(k, "")
 	}
@@ -258,7 +258,7 @@ func TestAgyFileSlotsUnified(t *testing.T) {
 	}
 	if runtime.GOOS == "linux" {
 		t.Setenv("HOME", home)
-		t.Setenv("MAGPIE_NO_KEYCHAIN", "")
+		t.Setenv("SPARROW_NO_KEYCHAIN", "")
 		for _, k := range agyEnvSignIns {
 			t.Setenv(k, "")
 		}

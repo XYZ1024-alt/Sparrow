@@ -66,7 +66,7 @@ type keptFile struct {
 // To refresh the shipped table, after bundled/api.json.gz (bundled.go): it
 // adds to the table and takes nothing out.
 //
-//go:generate sh -c "MAGPIE_KEPT_UPDATE=1 go test -count=1 -run TestShippedMakerPricesCoverTheCatalog ."
+//go:generate sh -c "SPARROW_KEPT_UPDATE=1 go test -count=1 -run TestShippedMakerPricesCoverTheCatalog ."
 
 //go:embed bundled/maker_prices.json
 var shippedKept []byte

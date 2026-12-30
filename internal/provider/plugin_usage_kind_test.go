@@ -104,7 +104,7 @@ func TestPluginUsageKind(t *testing.T) {
 func TestPluginHostPassesUsageKindOn(t *testing.T) {
 	bun := testenv.Bun(t)
 	home := claudeHome(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 	ForgetAccounts()
 	t.Cleanup(ForgetAccounts)

@@ -20,14 +20,14 @@ import (
 // opens it again; closed, the icon did nothing until a restart. A panel
 // lightweight mode let go still closes.
 func TestPanelCloseHidesIt(t *testing.T) {
-	out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_PANEL_CLOSE=1"})
+	out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_PANEL_CLOSE=1"})
 	if err != nil || !strings.Contains(string(out), "panel close: ok") {
 		t.Fatalf("panel close: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_PANEL_CLOSE") != "1" {
+	if os.Getenv("SPARROW_TEST_PANEL_CLOSE") != "1" {
 		return
 	}
 	app := application.New(application.Options{

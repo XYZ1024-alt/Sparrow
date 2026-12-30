@@ -9,14 +9,14 @@
 // the heads that read it, and a head up in the title bar still sits in it.
 // Counted, not timed. In every language, Chromium and WebKit, at 1100px
 // and 420px (the sidebar opened by its button); LANGS, WIDTHS and BROWSER
-// narrow a run, and MAGPIE_ASSETS selects older assets to see it fail.
+// narrow a run, and SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de"];
 const WIDTHS = process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [1100, 420];
 // the sidebar's groups, top to bottom: My data, My models, Insights

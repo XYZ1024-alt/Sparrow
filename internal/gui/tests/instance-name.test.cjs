@@ -1,7 +1,7 @@
 // Run with Node's test runner and Playwright on the module path; see README.md.
 // A browser tab's title names the magpie it shows (starballl on X: several
 // deployed, every tab titled "magpie"): "<name> · magpie" from the first
-// paint (boot.js), MAGPIE_NAME's while Settings has none, and the name set
+// paint (boot.js), SPARROW_NAME's while Settings has none, and the name set
 // in Settings › Network and sharing › Advanced › Name once saved. The
 // field sits under Advanced, closed until a name is set, the variable's
 // name its placeholder. The app's own window keeps "magpie". Every
@@ -74,7 +74,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
     for (const lang of ["en", "zh", "zh-TW", "ja", "de"]) {
       await t.test(lang, async () => {
         const { page, errors, posts, tr } = await open(lang, true);
-        assert.equal(await page.title(), "nas · magpie", "MAGPIE_NAME's name from the first paint");
+        assert.equal(await page.title(), "nas · magpie", "SPARROW_NAME's name from the first paint");
         const more = page.locator("#netMore");
         const field = page.locator("#netMoreList input.instance-name");
         await field.waitFor({ state: "attached" });

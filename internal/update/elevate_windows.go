@@ -82,7 +82,7 @@ func RunElevated(ctx context.Context, dir string, env []string, argv ...string) 
 	if len(argv) == 0 {
 		return nil, errors.New("nothing to run")
 	}
-	tmp, err := appdir.MkdirTemp("", "magpie-elevated-*")
+	tmp, err := appdir.MkdirTemp("", "sparrow-elevated-*")
 	if err != nil {
 		return nil, err
 	}

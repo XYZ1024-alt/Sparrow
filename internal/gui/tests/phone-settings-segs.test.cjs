@@ -9,7 +9,7 @@
 // nor what is typed beside it runs past the row. About's four choices, the
 // text sizes and the day's hours are on one line at every width. The page is
 // turned from width to width, as a phone is. Chromium and WebKit; the API is
-// faked. MAGPIE_ASSETS selects older assets to see it fail.
+// faked. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openPart, settingsDrawn, watchSettingsReads } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = (process.env.LANGS || "en,zh,zh-TW,ja,de,ko").split(",");
 const WIDTHS = [390, 320, 375, 430, 360];
 // how many strips a tab has at least, so one that didn't draw is no pass

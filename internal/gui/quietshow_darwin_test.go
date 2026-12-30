@@ -21,7 +21,7 @@ import (
 // magpie doesn't come to the front. makeKeyAndOrderFront alone put it in
 // front of that window.
 func TestQuietShowStaysBehind(t *testing.T) {
-	out, err := runAppKit(t, 60*time.Second, []string{"MAGPIE_TEST_QUIET_BEHIND=1"})
+	out, err := runAppKit(t, 60*time.Second, []string{"SPARROW_TEST_QUIET_BEHIND=1"})
 	if strings.Contains(string(out), "quiet behind: skip") {
 		t.Skipf("this session draws no windows:\n%s", out)
 	}
@@ -31,7 +31,7 @@ func TestQuietShowStaysBehind(t *testing.T) {
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_QUIET_BEHIND") != "1" {
+	if os.Getenv("SPARROW_TEST_QUIET_BEHIND") != "1" {
 		return
 	}
 	app := application.New(application.Options{

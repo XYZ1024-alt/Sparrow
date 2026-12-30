@@ -18,7 +18,7 @@ import (
 
 // childDB names the database the started-again test binary opens; only
 // that child runs TestOpenInChild.
-const childDB = "MAGPIE_SQLITEDB_CHILD"
+const childDB = "SPARROW_SQLITEDB_CHILD"
 
 // The environment #2327's reporter's magpie was started with: a fragment
 // of a DLP tool's dylib path, with no "=", ahead of everything else. The

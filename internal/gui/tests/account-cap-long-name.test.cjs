@@ -6,14 +6,14 @@
 // whole words. Under it, a window named for a long model ends in an
 // ellipsis inside the row, and its meter's own cap (上限 50%) stays whole
 // and inside the row too. Both engines, every language, at 420px and
-// 1100px. MAGPIE_ASSETS runs it on older assets.
+// 1100px. SPARROW_ASSETS runs it on older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const inHours = (h) => new Date(Date.now() + h * 3600e3 + 60e3).toISOString();
 const LONG = "Claude Opus 4.5 (Thinking) · gemini-3-pro-high-preview-2025-12-01-experimental";
 const win = (name, used, h, x = {}) => ({ name, capId: name.toLowerCase(), used, resetsAt: inHours(h), capped: true, ...x });

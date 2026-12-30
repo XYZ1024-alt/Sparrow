@@ -10,7 +10,7 @@ const { fixture } = require("./fixtures/caller-keys.cjs");
 const { I18N } = require("./strings.cjs").strings();
 const { clickUnset } = require("./fixtures/key-badge.cjs");
 const say = (lang, key) => lang === "en" ? key : I18N[lang][key];
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 
 function server(lang, events) {
   const relay = { id: "relay", name: "Audio relay", icon: "openai", chat: "http://relay.test/v1", key: { set: true, masked: "fixture" }, agents: [], models: [{ id: "chat", name: "Chat", on: true }], transcribeIds: ["whisper-1"], speechIds: ["read-aloud"], audioNames: { "read-aloud": "My voice" }, apiModels: true };

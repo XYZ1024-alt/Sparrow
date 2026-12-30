@@ -3,7 +3,7 @@
 // Providers page, where every subscription then stops working, said nothing
 // of it (the scattered settings audit after netube99 on X). A line over the
 // list now says they are off, with a Settings › Privacy & Security that opens the
-// switch, lit; while they are on, no line. MAGPIE_NO_ACCOUNTS says so
+// switch, lit; while they are on, no line. SPARROW_NO_ACCOUNTS says so
 // instead. Every language, Chromium and WebKit, at 1100 and 420 wide,
 // nothing past the window's edge.
 const assert = require("node:assert/strict");
@@ -79,11 +79,11 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
         assert(await page.locator("#navBack").isVisible(), "Back to Providers");
         assert.deepEqual(page.errors, []);
 
-        // MAGPIE_NO_ACCOUNTS: why it is off, once Settings has been read
+        // SPARROW_NO_ACCOUNTS: why it is off, once Settings has been read
         page = await open("env");
         await page.evaluate(() => api("settings").then((s) => { prefs = s; renderMovable(); }));
         await page.locator("#movable .discovery-off").waitFor();
-        assert.equal((await page.locator("#movable .discovery-off .dep-why").textContent()).trim(), await tr(page, "Off for this run: MAGPIE_NO_ACCOUNTS is set"));
+        assert.equal((await page.locator("#movable .discovery-off .dep-why").textContent()).trim(), await tr(page, "Off for this run: SPARROW_NO_ACCOUNTS is set"));
         assert.deepEqual(page.errors, []);
       });
     }

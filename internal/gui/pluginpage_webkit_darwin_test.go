@@ -19,14 +19,14 @@ import (
 // its own. Under pagePolicy, served as the app serves it (ownWindow names
 // the scheme), its stylesheet and its scripts load there.
 func TestPluginPageLoadsItsFilesInTheWindow(t *testing.T) {
-	out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_PLUGIN_PAGE=1"})
+	out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_PLUGIN_PAGE=1"})
 	if err != nil || !strings.Contains(string(out), "plugin page: styled script") {
 		t.Fatalf("plugin page: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_PLUGIN_PAGE") != "1" {
+	if os.Getenv("SPARROW_TEST_PLUGIN_PAGE") != "1" {
 		return
 	}
 	const tok = "0123456789abcdef0123456789abcdef"

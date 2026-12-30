@@ -16,7 +16,7 @@ func TestComMagicIsTheLaunchers(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(b), `const magic = "\x00magpie-com-target"`) || comMagic != "\x00magpie-com-target" {
+	if !strings.Contains(string(b), `const magic = "\x00sparrow-com-target"`) || comMagic != "\x00sparrow-com-target" {
 		t.Fatal("magpie.com's marker differs between the app and the launcher")
 	}
 }
@@ -26,20 +26,20 @@ func TestComMagicIsTheLaunchers(t *testing.T) {
 // runs; written once, again only when its bytes differ (an update).
 func TestWriteCom(t *testing.T) {
 	dir := t.TempDir()
-	exe := filepath.Join(dir, "magpie-windows-amd64.exe")
+	exe := filepath.Join(dir, "sparrow-windows-amd64.exe")
 	if err := os.WriteFile(exe, []byte("MZ"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	launcher := []byte("MZ launcher v1")
 	p, err := writeCom(launcher, filepath.Dir(exe), exe)
-	if err != nil || p != filepath.Join(dir, "magpie.com") {
+	if err != nil || p != filepath.Join(dir, "sparrow.com") {
 		t.Fatalf("writeCom: %q, %v", p, err)
 	}
 	b, _ := os.ReadFile(p)
-	if !bytes.HasPrefix(b, launcher) || comTarget(b) != "magpie-windows-amd64.exe" {
-		t.Fatalf("magpie.com: %q", b)
+	if !bytes.HasPrefix(b, launcher) || comTarget(b) != "sparrow-windows-amd64.exe" {
+		t.Fatalf("sparrow.com: %q", b)
 	}
-	if !comRuns(p, exe) || comRuns(p, filepath.Join(dir, "magpie.exe")) {
+	if !comRuns(p, exe) || comRuns(p, filepath.Join(dir, "sparrow.exe")) {
 		t.Fatal("magpie.com not read as running this app alone")
 	}
 	st1, _ := os.Stat(p)
@@ -70,18 +70,18 @@ func TestWriteCom(t *testing.T) {
 
 func TestComOwner(t *testing.T) {
 	dir := t.TempDir()
-	dl := filepath.Join(dir, "magpie-windows-amd64.exe")
+	dl := filepath.Join(dir, "sparrow-windows-amd64.exe")
 	if !comOwner(dl) {
 		t.Fatal("a lone download doesn't own magpie.com")
 	}
-	if err := os.WriteFile(filepath.Join(dir, "magpie.exe"), []byte("MZ"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "sparrow.exe"), []byte("MZ"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if comOwner(dl) {
 		t.Fatal("a copy beside magpie.exe takes `magpie` from it")
 	}
-	if !comOwner(filepath.Join(dir, "Magpie.exe")) {
-		t.Fatal("magpie.exe doesn't own its magpie.com")
+	if !comOwner(filepath.Join(dir, "Sparrow.exe")) {
+		t.Fatal("sparrow.exe doesn't own its sparrow.com")
 	}
 }
 
@@ -97,7 +97,7 @@ func TestEnsureCompanion(t *testing.T) {
 
 	comLauncher = nil
 	dir := t.TempDir()
-	exe := filepath.Join(dir, "magpie.exe")
+	exe := filepath.Join(dir, "sparrow.exe")
 	t.Setenv("PATH", dir)
 	if err := EnsureCompanion(exe); err != nil || exists(filepath.Join(dir, comName)) {
 		t.Fatalf("a build with no launcher wrote magpie.com: %v", err)
@@ -106,7 +106,7 @@ func TestEnsureCompanion(t *testing.T) {
 	comLauncher = []byte("MZ launcher")
 	off := t.TempDir()
 	t.Setenv("PATH", "/x"+sep+dir+string(filepath.Separator))
-	if err := EnsureCompanion(filepath.Join(off, "magpie.exe")); err != nil || exists(filepath.Join(off, comName)) {
+	if err := EnsureCompanion(filepath.Join(off, "sparrow.exe")); err != nil || exists(filepath.Join(off, comName)) {
 		t.Fatalf("magpie.com written off PATH: %v", err)
 	}
 	if err := EnsureCompanion(exe); err != nil || !comRuns(filepath.Join(dir, comName), exe) {
@@ -115,7 +115,7 @@ func TestEnsureCompanion(t *testing.T) {
 
 	// off PATH, but a magpie.cmd says a terminal runs it from there
 	shim := t.TempDir()
-	dl := filepath.Join(shim, "magpie-windows-arm64.exe")
+	dl := filepath.Join(shim, "sparrow-windows-arm64.exe")
 	if err := os.WriteFile(filepath.Join(shim, shimName), []byte("@echo off\r\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -131,12 +131,12 @@ func TestFindCLIPrefersCom(t *testing.T) {
 		t.Skip("PATHEXT is Windows'")
 	}
 	dir := t.TempDir()
-	for _, n := range []string{"magpie.exe", "magpie.com"} {
+	for _, n := range []string{"sparrow.exe", "sparrow.com"} {
 		if err := os.WriteFile(filepath.Join(dir, n), []byte("MZ"), 0o755); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if got := findCLI([]string{dir}); !strings.EqualFold(got, filepath.Join(dir, "magpie.com")) {
+	if got := findCLI([]string{dir}); !strings.EqualFold(got, filepath.Join(dir, "sparrow.com")) {
 		t.Fatalf("findCLI: %q", got)
 	}
 }

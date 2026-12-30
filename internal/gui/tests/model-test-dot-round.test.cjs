@@ -10,14 +10,14 @@
 // line, and the chip's name is still trimmed to its capitals. The add
 // form's dots and the Routing editor's are checked the same way with the
 // real stylesheets. Wide and narrow, English and Chinese, Chromium and
-// WebKit. MAGPIE_ASSETS selects older assets to see it fail.
+// WebKit. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const IDS = ["gpt-5.4", "claude-opus-4.5", "slow-model", "queued-model", "free-model-with-a-rather-long-name-that-wraps"];
 const relay = {
   id: "relay", name: "Relay", icon: "generic", chat: "https://relay.example.com/v1", responses: "", anthropic: "", catalog: "",

@@ -32,7 +32,7 @@ func besideFakeAt(t *testing.T, id, file string, up http.Handler) string {
 	t.Helper()
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("FAKE_ID", id)
 	t.Setenv("FAKE_RESPONSES", "1")
 	t.Cleanup(plugin.Settle)

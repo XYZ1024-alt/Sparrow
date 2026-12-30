@@ -18,7 +18,7 @@ import (
 // first, as it does with no Also said.
 func TestPluginNativeDeclaredProtocolFirst(t *testing.T) {
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", "") // nothing here runs a plugin
+	t.Setenv("SPARROW_BUN", "") // nothing here runs a plugin
 	t.Cleanup(func() { plugin.UseCached(nil) })
 	t.Cleanup(ForgetAccounts)
 
@@ -87,7 +87,7 @@ func TestPluginNativeDeclaredProtocolFirst(t *testing.T) {
 // client asks on, and the one the user set over them all.
 func TestPluginNativeInTheOrderDeclared(t *testing.T) {
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", "") // nothing here runs a plugin
+	t.Setenv("SPARROW_BUN", "") // nothing here runs a plugin
 	t.Cleanup(func() { plugin.UseCached(nil) })
 	t.Cleanup(ForgetAccounts)
 	if err := os.MkdirAll(settings.Dir(), 0o700); err != nil {

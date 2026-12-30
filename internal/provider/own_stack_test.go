@@ -18,7 +18,7 @@ import (
 // test.
 func onSmallStack(t *testing.T) bool {
 	t.Helper()
-	const here = "MAGPIE_TEST_SMALL_STACK"
+	const here = "SPARROW_TEST_SMALL_STACK"
 	if os.Getenv(here) == t.Name() {
 		debug.SetMaxStack(16 << 20)
 		return true

@@ -80,7 +80,7 @@ ENV HOME=/config/home \
     NPM_CONFIG_UPDATE_NOTIFIER=false \
     UV_PYTHON_PREFERENCE=only-managed \
     UV_PYTHON=3.14 \
-    MAGPIE_ADDR=0.0.0.0:3425
+    SPARROW_ADDR=0.0.0.0:3425
 
 VOLUME /config
 

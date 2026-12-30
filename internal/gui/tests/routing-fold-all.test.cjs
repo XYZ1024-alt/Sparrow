@@ -11,7 +11,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { reach } = require("./reader.cjs");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ROUTING_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ROUTING_ASSETS || "../assets");
 const now = new Date();
 const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
 const stamp = (d) => {

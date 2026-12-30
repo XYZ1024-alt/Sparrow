@@ -7,7 +7,7 @@
 // below lit with it. System One's snippets pick among the decision models
 // alone. With the model list folded away, as the reporter had it. Every
 // language, wide and narrow, Chromium and WebKit; no click moves the page.
-// MAGPIE_ASSETS points at older assets to see it fail.
+// SPARROW_ASSETS points at older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -15,7 +15,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const providers = {
   providers: [
     { id: "relay", name: "Relay", icon: "generic", agents: [], models: ["m1", "m2", "m3"].map((id) => ({ id, name: id, on: true, efforts: [], context: 128000 })) },

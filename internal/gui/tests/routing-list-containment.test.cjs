@@ -9,7 +9,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const accounts = Array.from({ length: 16 }, (_, i) => ({ id: `p${i % 4}#a${i}`, provider: `p${i % 4}`, name: `Plan ${i % 4}`, who: `user${i}@example.com`, kind: "account", model: `model-${i % 4}`, known: true, used: i * 4, plan: "Pro" }));
 const routes = Array.from({ length: 32 }, (_, i) => {
   const a = accounts[i % accounts.length], time = new Date(Date.now() - (i + 1) * 60000).toISOString();

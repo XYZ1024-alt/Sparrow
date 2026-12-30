@@ -18,7 +18,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openRequest, closeRequest } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS ? path.resolve(process.env.MAGPIE_ASSETS) : path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS ? path.resolve(process.env.SPARROW_ASSETS) : path.resolve(__dirname, "../assets");
 const now = Date.now();
 const at = (i) => new Date(now - i * 60000).toISOString();
 const BASE = { agent: "infinitary", agentName: "Infinitary", icon: "", provider: "codex", providerName: "Codex", req: "codex/gpt-6.3-astra", model: "gpt-6.3-astra", served: "gpt-6.3-astra", in: 1200, out: 300, cache_read: 0, cache_write: 0, ms: 2100, status: 200, cost: 0.01, priced: true };

@@ -11,7 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 function scripts(dir) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

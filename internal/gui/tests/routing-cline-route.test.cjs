@@ -6,7 +6,7 @@
 // named for another model (vmc/cw-glm-53-flash-fallbacks for glm-5.3)
 // reads as any swap does, the same on both pages: "served …", "likely
 // another model". Who answered is the Upstream tag. English and Chinese;
-// the API is faked. MAGPIE_ROUTE_ASSETS points at an older asset folder
+// the API is faked. SPARROW_ROUTE_ASSETS points at an older asset folder
 // to watch it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTE_ASSETS || path.join(__dirname, "../assets"));
 const now = new Date();
 const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
 const at = (i) => new Date(now.getTime() - (i + 1) * 60e3).toISOString();

@@ -12,7 +12,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/lazyre"
 )
 
-const label = "com.yetone.magpie"
+const label = "com.xyz1024.sparrow"
 
 func record() string {
 	home, _ := os.UserHomeDir()
@@ -127,7 +127,7 @@ var appDirs = func() []string {
 // install.sh puts it when /Applications can't be written.
 func appFor(string) string {
 	for _, d := range appDirs() {
-		p := filepath.Join(d, "magpie.app", "Contents", "MacOS", "magpie")
+		p := filepath.Join(d, "sparrow.app", "Contents", "MacOS", "sparrow")
 		if gui, _ := showsTray(p); gui {
 			return p
 		}

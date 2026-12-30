@@ -8,7 +8,7 @@
 // groups and how long recorded gateway conversations are kept. Where nothing reads
 // images (Docker) it is open of itself; where the system reads them it is
 // folded, and opening it shows all three. In every language, in a wide
-// window and a narrow one, on Chromium and WebKit; `MAGPIE_ASSETS` selects
+// window and a narrow one, on Chromium and WebKit; `SPARROW_ASSETS` selects
 // older assets to see it fail, `BROWSER` and `LANGS` narrow a run, and
 // `ARTIFACT_DIR` keeps a screenshot of each.
 const assert = require("node:assert/strict");
@@ -18,7 +18,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { reach, watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const words = {
   en: { adv: "Advanced", folder: "Models folder", ocr: "Read images with a local model", strict: "Hold back requests with unread images" },
   zh: { adv: "高级", folder: "模型文件夹", ocr: "用本地模型识别图片", strict: "图片无法识别时拦截请求" },

@@ -29,7 +29,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { reach, openAdd } = require("./reader.cjs");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 // pairs drawn otherwise on purpose: a piece of the icon's or the words'
 // path, and why
 const ALLOW = [

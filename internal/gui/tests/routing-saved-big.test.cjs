@@ -9,7 +9,7 @@
 // sidebar's card says its sum whole too, not cut to an ellipsis. In
 // dollars and in yuan, every language, Chromium and WebKit, from the
 // reporter's window (macOS app, 1580px) to a phone's width.
-// MAGPIE_ROUTING_ASSETS selects older assets to see it fail; BROWSER,
+// SPARROW_ROUTING_ASSETS selects older assets to see it fail; BROWSER,
 // LANGS and WIDTHS narrow a run, and ARTIFACT_DIR keeps a screenshot of
 // each.
 const assert = require("node:assert/strict");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const models = [
   { id: "a/cheap", name: "cheap", providerName: "A", icon: "generic" },
   { id: "b/dear", name: "dear", providerName: "B", icon: "generic" },

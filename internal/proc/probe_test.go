@@ -192,7 +192,7 @@ func missFor(t *testing.T, d time.Duration) {
 // The exit is a real one: the test runs itself as a magpie that ends its
 // probes and exits at once.
 func TestEndProbesThenExitLeavesNothing(t *testing.T) {
-	if os.Getenv("MAGPIE_PROC_EXIT_HELPER") == "1" {
+	if os.Getenv("SPARROW_PROC_EXIT_HELPER") == "1" {
 		missFor(t, 300*time.Millisecond)
 		sh, pidFile := probeScript(t)
 		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
@@ -208,7 +208,7 @@ func TestEndProbesThenExitLeavesNothing(t *testing.T) {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(self, "-test.run=^TestEndProbesThenExitLeavesNothing$")
-	cmd.Env = append(os.Environ(), "MAGPIE_PROC_EXIT_HELPER=1")
+	cmd.Env = append(os.Environ(), "SPARROW_PROC_EXIT_HELPER=1")
 	out, err := cmd.Output()
 	if err != nil {
 		t.Fatalf("the exiting magpie: %v\n%s", err, out)

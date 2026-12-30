@@ -22,20 +22,20 @@ func TestRestartAfterALostSignal(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	switch os.Getenv("MAGPIE_UPDATE_RESTART") {
+	switch os.Getenv("SPARROW_UPDATE_RESTART") {
 	case "old":
 		if err := deafthread.LoseSignal(); err != nil {
 			t.Skip("no signal lost: ", err)
 		}
 		restartEnds = 50 * time.Millisecond
-		os.Setenv("MAGPIE_UPDATE_RESTART", "new")
+		os.Setenv("SPARROW_UPDATE_RESTART", "new")
 		t.Fatal(Restart(self, os.Args[1:], os.Environ(), func() { select {} }))
 	case "new":
 		t.Log("the new version runs")
 		return
 	}
 	cmd := exec.Command(self, "-test.run=^TestRestartAfterALostSignal$", "-test.v")
-	cmd.Env = append(os.Environ(), "MAGPIE_UPDATE_RESTART=old")
+	cmd.Env = append(os.Environ(), "SPARROW_UPDATE_RESTART=old")
 	var out bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &out
 	if err := cmd.Start(); err != nil {

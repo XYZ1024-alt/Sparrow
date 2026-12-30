@@ -26,7 +26,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const TYPED = "http://127.0.0.1:8888";
 const WHY = "{addr} won't carry connections to {host}, which the sign-in needs: it may block that site, or need a login";
 const SAID = "Couldn't log in: Proxy connection ended before receiving CONNECT response";

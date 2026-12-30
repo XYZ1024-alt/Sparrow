@@ -9,7 +9,7 @@
 // nothing. Chromium gets real side buttons (CDP); WebKit gets the events
 // as each engine sends them: button 3 and 4 as the Mac's WebKit does, and
 // WebKitGTK's button 0 with the window's word for which (titlebar_gtk3.go).
-// Every language; no backend, the API is faked. MAGPIE_ASSETS runs it on
+// Every language; no backend, the API is faked. SPARROW_ASSETS runs it on
 // another tree's assets (the code before the change, to see it fail).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const reader = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = ["en", "zh", "zh-TW", "ja", "de"];
 const now = Date.now();
 const at = (n) => new Date(now - (n + 1) * 60e3).toISOString();

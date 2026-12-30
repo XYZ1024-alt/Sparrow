@@ -453,7 +453,7 @@ const settled = () => (was ? new Promise((done) => setTimeout(done, SETTLE)) : u
 //
 // And it has the proxy the plugin's own fetches take, as a built-in's CLI
 // had magpie's (netproxy.Env): the host has its *_PROXY only as
-// MAGPIE_*_PROXY (see below), so `grok login`, which the Grok plugin runs,
+// SPARROW_*_PROXY (see below), so `grok login`, which the Grok plugin runs,
 // went out with none and, where x.ai is reached only through one, printed
 // no link to open (𝕏 on Discord). One the plugin set itself is kept.
 // Node's fetch goes past *_PROXY unless NODE_USE_ENV_PROXY=1 says to take
@@ -668,14 +668,14 @@ function inTime(step, ms, what, ctl) {
 // (#237) goes through it, and so does every fetch the plugin makes for
 // it; one for a provider set to "direct" goes through none. Bun reads
 // *_PROXY once, and a fetch given no proxy option can't be told to skip
-// them, so the host is started with them as MAGPIE_*_PROXY and each
+// them, so the host is started with them as SPARROW_*_PROXY and each
 // fetch is given magpie's own here when it has none of its own.
 // Loopback never goes through one.
 const via = new AsyncLocalStorage() // the proxy: "", "direct" or its URL
 const bunFetch = globalThis.fetch
 
 function proxyVar(k) {
-  return process.env["MAGPIE_" + k] || process.env["MAGPIE_" + k.toLowerCase()] || ""
+  return process.env["SPARROW_" + k] || process.env["SPARROW_" + k.toLowerCase()] || ""
 }
 
 const globalProxy = {

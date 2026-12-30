@@ -7,7 +7,7 @@
 // Agents page's More in Plugins (asked while fresh, or after the click is
 // stale), and a short kind. A long kind leaves nothing below the footer; a
 // search for a few ends at its cards. Every language, wide and narrow, both
-// engines; the API is faked. MAGPIE_ASSETS selects older assets to see it
+// engines; the API is faked. SPARROW_ASSETS selects older assets to see it
 // fail; BROWSER, LANGS and WIDTHS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 // a long All, 34 agents (the last row a card or two at every width) and
 // one tool
 const subs = Array.from({ length: 40 }, (_, i) => "Sub" + i);

@@ -35,7 +35,7 @@ import (
 // package as Plugin and no endpoint: it is listed at the top of the
 // Plugins page's Discover (PluginPartners), never in the add sheet.
 
-// PartnersURL is disabled by default; set MAGPIE_PARTNERS to supply a partner feed.
+// PartnersURL is disabled by default; set SPARROW_PARTNERS to supply a partner feed.
 const PartnersURL = ""
 
 // KindPartner is a partner's Kind: the add sheet lists them apart.
@@ -131,7 +131,7 @@ var npmPackage = lazyre.New(`^(@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*$`)
 func partnerCacheFile() string { return filepath.Join(appdir.Cache(), "partners.json") }
 
 func partnersSource() string {
-	src := os.Getenv("MAGPIE_PARTNERS")
+	src := os.Getenv("SPARROW_PARTNERS")
 	if src == "" {
 		if testing.Testing() || PartnersURL == "" {
 			return "off"

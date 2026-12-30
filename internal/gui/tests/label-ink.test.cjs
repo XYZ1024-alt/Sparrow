@@ -115,7 +115,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
 // their tops and feet again, on a page this doesn't visit too. A box with its own height, or lines cut by
 // line-clamp, is let be: it holds whole lines, not one.
 test("no rule cuts words short with an overflow that clips up and down", () => {
-  const dir = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+  const dir = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
   const sheets = [];
   const walk = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (f.name.endsWith(".css")) sheets.push(p); } };
   walk(dir);

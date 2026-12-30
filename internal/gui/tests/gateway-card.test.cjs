@@ -139,11 +139,11 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       });
     }
 
-    // On the network by MAGPIE_ADDR (Docker's image, a service), the switch
+    // On the network by SPARROW_ADDR (Docker's image, a service), the switch
     // could be clicked and did nothing: it is on and held, as Settings holds
     // its own, and says what turns it off. With sharing on in Settings too
     // it is the user's to switch, as there.
-    test(`${engine} ${locale}: MAGPIE_ADDR on the network holds the card's share switch`, async (t) => {
+    test(`${engine} ${locale}: SPARROW_ADDR on the network holds the card's share switch`, async (t) => {
       const w = WORDS[locale];
       const browser = await (engine === "webkit" ? webkit.launch() : chromium.launch({ channel: "chromium" }));
       t.after(() => browser.close());

@@ -20,7 +20,7 @@ import (
 // new magpie's WebView2 joined the old browser going down and hung). The
 // old magpie here is this test binary; its "WebView2" is a copy of it named
 // msedgewebview2.exe that ends 3s after it.
-const testPredecessorEnv = "MAGPIE_TEST_PREDECESSOR"
+const testPredecessorEnv = "SPARROW_TEST_PREDECESSOR"
 
 func init() {
 	v := os.Getenv(testPredecessorEnv)
@@ -106,7 +106,7 @@ func TestAwaitGoneWaitsForTheOldWebView(t *testing.T) {
 		time.Sleep(300 * time.Millisecond)
 		in.Close() // the old magpie quits; its WebView2 runs on 3s
 	}()
-	t.Setenv("MAGPIE_REPLACES", strconv.Itoa(old.Process.Pid))
+	t.Setenv("SPARROW_REPLACES", strconv.Itoa(old.Process.Pid))
 	start := time.Now()
 	AwaitPredecessor()
 	if _, err := os.Stat(done); err != nil {
@@ -145,7 +145,7 @@ func TestAwaitGoneEndsAMagpieStuckInItsExit(t *testing.T) {
 	saved := predecessorMax
 	predecessorMax = 20 * time.Second
 	t.Cleanup(func() { predecessorMax = saved })
-	t.Setenv("MAGPIE_REPLACES", strconv.Itoa(old.Process.Pid))
+	t.Setenv("SPARROW_REPLACES", strconv.Itoa(old.Process.Pid))
 	start := time.Now()
 	AwaitPredecessor()
 	took := time.Since(start)

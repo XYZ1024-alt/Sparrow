@@ -14,7 +14,7 @@ import (
 // Bearer magpie-cindy) both filter models using settings.HiddenModels["cindy"].
 func TestCindyModelsFilteredByHiddenModels(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	was := usage.PluginAgents
 	usage.PluginAgents = func() []usage.Known {
 		return []usage.Known{{ID: "cindy", Name: "Cindy", Names: []string{"cindy"}, UA: []string{"cindy"}}}

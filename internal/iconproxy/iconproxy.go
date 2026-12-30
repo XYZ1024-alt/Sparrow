@@ -11,13 +11,13 @@ import (
 	"os"
 )
 
-// Base is empty by default so icons are fetched directly unless MAGPIE_ICON_PROXY is configured.
+// Base is empty by default so icons are fetched directly unless SPARROW_ICON_PROXY is configured.
 const Base = ""
 
-// URL returns the icon address directly unless MAGPIE_ICON_PROXY (or Base) is configured.
+// URL returns the icon address directly unless SPARROW_ICON_PROXY (or Base) is configured.
 func URL(u string) string {
 	base := Base
-	if v := os.Getenv("MAGPIE_ICON_PROXY"); v != "" {
+	if v := os.Getenv("SPARROW_ICON_PROXY"); v != "" {
 		base = v
 	}
 	if base == "" {

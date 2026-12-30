@@ -17,7 +17,7 @@ const { recordNavigationErrors } = require("./reader.cjs");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const ids = ["m1", "m2", "m3", "m4"];
 const models = ids.map((id) => ({ id, name: id, on: true }));
 const base = {

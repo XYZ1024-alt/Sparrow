@@ -5,7 +5,7 @@
 // the ones off are), among the ones off in it, and out of it under Turned
 // off, never under Ungrouped. The order of the ones on isn't touched. At
 // 1100px and 420px on Chromium and WebKit, in English and Chinese;
-// MAGPIE_ASSETS selects older assets to see it fail, BROWSER, LANGS and
+// SPARROW_ASSETS selects older assets to see it fail, BROWSER, LANGS and
 // WIDTHS narrow a run, and ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -13,7 +13,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const ASSETS = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const ASSETS = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const prov = (id, name, extra = {}) => ({
   id, name, icon: "generic", host: id + ".example.com", chat: "https://" + id + ".example.com/v1", responses: "", anthropic: "", catalog: "",
   models: [{ id: id + "-chat", name: name + " Chat", on: true }], agents: [], fallback: [], headers: {},

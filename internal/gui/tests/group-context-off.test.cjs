@@ -19,7 +19,7 @@ const openAdvanced = async (page) => {
   if (!(await d.evaluate((e) => e.open))) await d.locator(":scope > summary").click();
 };
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const model = (id, name, context) => ({ id, name, providerName: id.split("/")[0].toUpperCase(), icon: "generic", context });
 const models = [
   model("oa/big", "big-1m", 1000000),

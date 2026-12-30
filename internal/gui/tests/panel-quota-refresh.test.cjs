@@ -9,7 +9,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
-const assets = process.env.MAGPIE_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
 const iso = n => new Date(n).toISOString();
 const words = {
   en: { reset: "Resets", label: "Refresh this card" },

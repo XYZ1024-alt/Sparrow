@@ -266,7 +266,7 @@ module.exports.P = async () => ({})
 // TestPluginLeftOutStaysOutAcrossRestarts: it starts the plugins and says
 // how each loaded.
 func TestLeftOutOtherMagpie(t *testing.T) {
-	if os.Getenv("MAGPIE_LEFT_OUT_OTHER") == "" {
+	if os.Getenv("SPARROW_LEFT_OUT_OTHER") == "" {
 		t.Skip("run by TestPluginLeftOutStaysOutAcrossRestarts")
 	}
 	t.Cleanup(Settle)
@@ -306,7 +306,7 @@ func TestPluginLeftOutStaysOutAcrossRestarts(t *testing.T) {
 
 	mend()
 	other := exec.Command(os.Args[0], "-test.run=^TestLeftOutOtherMagpie$", "-test.count=1", "-test.v")
-	other.Env = append(os.Environ(), "MAGPIE_LEFT_OUT_OTHER=1")
+	other.Env = append(os.Environ(), "SPARROW_LEFT_OUT_OTHER=1")
 	out, err := other.CombinedOutput()
 	if err != nil {
 		t.Fatalf("the next magpie: %v\n%s", err, out)

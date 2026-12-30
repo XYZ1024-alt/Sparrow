@@ -26,7 +26,7 @@ import (
 // fatalthrow's runtime.exit(2) self-deadlocks on runtime.finlock, leaving the
 // process wedged with one thread holding the single-instance mutex and
 // WebView2 profile (#6705, root cause of #5922 and #6678).
-const testNoActivateExitEnv = "MAGPIE_TEST_NOACTIVATE_EXIT"
+const testNoActivateExitEnv = "SPARROW_TEST_NOACTIVATE_EXIT"
 
 var procDestroyWindowHookTest = windows.NewLazySystemDLL("user32.dll").NewProc("DestroyWindow")
 

@@ -5,7 +5,7 @@
 // req_name, a split's name), and the Requests' Requested, Sent and Served
 // cells, a request's details and the Model filter say the name, the id on
 // hover; a model with no name keeps its id. Both engines, every language,
-// at 1100px and 420px; the API is faked, and MAGPIE_ASSETS selects older
+// at 1100px and 420px; the API is faked, and SPARROW_ASSETS selects older
 // assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -14,7 +14,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const reader = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const now = Date.now();
 const H = 3600e3;
 const hour = (i) => new Date(Math.floor(now / H) * H - i * H).toISOString();

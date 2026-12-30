@@ -16,20 +16,20 @@ import (
 // TestDimScale measures Dim's listing over a large store: what a poll
 // costs, how long it holds mu (the lock every agent's read takes), and
 // how long another reader waits for mu while it runs. It runs only with
-// MAGPIE_DIM_SCALE_HOME set, a folder of its own: the store is made
-// there (rust/dimcode.sqlite) the first time, MAGPIE_DIM_SCALE_EVENTS
+// SPARROW_DIM_SCALE_HOME set, a folder of its own: the store is made
+// there (rust/dimcode.sqlite) the first time, SPARROW_DIM_SCALE_EVENTS
 // rows (2,000,000 when not set), shaped as dimFixture's, and
-// MAGPIE_DIM_SCALE_PASSES passes of each kind (5).
+// SPARROW_DIM_SCALE_PASSES passes of each kind (5).
 func TestDimScale(t *testing.T) {
-	home := os.Getenv("MAGPIE_DIM_SCALE_HOME")
+	home := os.Getenv("SPARROW_DIM_SCALE_HOME")
 	if home == "" {
-		t.Skip("MAGPIE_DIM_SCALE_HOME not set")
+		t.Skip("SPARROW_DIM_SCALE_HOME not set")
 	}
 	events, passes := 2_000_000, 5
-	if n, err := strconv.Atoi(os.Getenv("MAGPIE_DIM_SCALE_EVENTS")); err == nil && n > 0 {
+	if n, err := strconv.Atoi(os.Getenv("SPARROW_DIM_SCALE_EVENTS")); err == nil && n > 0 {
 		events = n
 	}
-	if n, err := strconv.Atoi(os.Getenv("MAGPIE_DIM_SCALE_PASSES")); err == nil && n > 0 {
+	if n, err := strconv.Atoi(os.Getenv("SPARROW_DIM_SCALE_PASSES")); err == nil && n > 0 {
 		passes = n
 	}
 	path := dimDBIn(home)

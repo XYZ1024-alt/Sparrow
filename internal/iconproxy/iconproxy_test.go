@@ -6,7 +6,7 @@ import (
 )
 
 func TestURLDirectByDefault(t *testing.T) {
-	t.Setenv("MAGPIE_ICON_PROXY", "")
+	t.Setenv("SPARROW_ICON_PROXY", "")
 	pic := "https://github.com/magpie-community.png?size=96&x=a b#c"
 	if got := URL(pic); got != pic {
 		t.Fatalf("URL(%q) = %q, want direct %q", pic, got, pic)
@@ -15,7 +15,7 @@ func TestURLDirectByDefault(t *testing.T) {
 
 func TestURLUsesConfiguredProxy(t *testing.T) {
 	const proxy = "https://icons.example.com/api/icon"
-	t.Setenv("MAGPIE_ICON_PROXY", proxy)
+	t.Setenv("SPARROW_ICON_PROXY", proxy)
 	pic := "https://github.com/magpie-community.png?size=96&x=a b#c"
 	got := URL(pic)
 	u, err := url.Parse(got)

@@ -85,15 +85,15 @@ type said struct{ First, Then answers }
 // machine.start, that reads the ledger in its home and writes what it says
 // to a file.
 func TestPricedDaysMagpie(t *testing.T) {
-	out := os.Getenv("MAGPIE_PRICED_DAYS_OUT")
+	out := os.Getenv("SPARROW_PRICED_DAYS_OUT")
 	if out == "" {
 		t.Skip("started by the tests below")
 	}
-	catalog.Build = os.Getenv("MAGPIE_PRICED_DAYS_BUILD")
-	if os.Getenv("MAGPIE_PRICED_DAYS_RULES") == "before" {
+	catalog.Build = os.Getenv("SPARROW_PRICED_DAYS_BUILD")
+	if os.Getenv("SPARROW_PRICED_DAYS_RULES") == "before" {
 		provider.PriceSnapshotsAsBefore()
 	}
-	if os.Getenv("MAGPIE_PRICED_DAYS_RULES") == "before Kimi" {
+	if os.Getenv("SPARROW_PRICED_DAYS_RULES") == "before Kimi" {
 		provider.PriceKimiFlashAsBefore()
 	}
 	usage.Clock = func() time.Time { return ledgerNow }
@@ -105,7 +105,7 @@ func TestPricedDaysMagpie(t *testing.T) {
 	}})
 
 	usage.PricesAside(true)
-	if os.Getenv("MAGPIE_PRICED_DAYS_QUIT") != "" {
+	if os.Getenv("SPARROW_PRICED_DAYS_QUIT") != "" {
 		quitHalfway(t)
 	}
 	var a said
@@ -304,11 +304,11 @@ func (m *machine) start(build, rules string, quit bool) said {
 	m.runs++
 	out := filepath.Join(m.home, fmt.Sprintf("answers-%d.json", m.runs))
 	cmd := proc.Command(os.Args[0], "-test.run=^TestPricedDaysMagpie$", "-test.count=1", "-test.timeout=10m")
-	cmd.Env = append(os.Environ(), "MAGPIE_PRICED_DAYS_OUT="+out, "MAGPIE_PRICED_DAYS_BUILD="+build, "MAGPIE_PRICED_DAYS_RULES="+rules)
+	cmd.Env = append(os.Environ(), "SPARROW_PRICED_DAYS_OUT="+out, "SPARROW_PRICED_DAYS_BUILD="+build, "SPARROW_PRICED_DAYS_RULES="+rules)
 	if quit {
 		// under -race an exit first waits a second, all else still running,
 		// which no kill does
-		cmd.Env = append(cmd.Env, "MAGPIE_PRICED_DAYS_QUIT=1", "GORACE=atexit_sleep_ms=0")
+		cmd.Env = append(cmd.Env, "SPARROW_PRICED_DAYS_QUIT=1", "GORACE=atexit_sleep_ms=0")
 	}
 	if b, err := cmd.CombinedOutput(); err != nil {
 		m.t.Fatalf("magpie %s: %v\n%s", build, err, b)

@@ -11,7 +11,7 @@
 // group's name, each plan's provider and figure are whole, no tag runs into
 // another, the words or Edit and the switch, nothing runs past the row,
 // and Edit stands at one x on every row. en/zh/zh-TW/ja/de, Chromium and
-// WebKit; the API is faked. MAGPIE_ASSETS selects older assets to see it
+// WebKit; the API is faked. SPARROW_ASSETS selects older assets to see it
 // fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -19,7 +19,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/></svg>';
 const provs = [["workbuddy-ai", "WorkBuddy AI"], ["opencode-go", "OpenCode Go"], ["claude", "Claude"], ["codex", "Codex"]];
 const models = [

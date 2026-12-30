@@ -72,7 +72,7 @@ func TestQuitWhileASignInIsRenewed(t *testing.T) {
 		}
 		t.Run(name, func(t *testing.T) {
 			cliHome(t)
-			t.Setenv("MAGPIE_BUN", bun)
+			t.Setenv("SPARROW_BUN", bun)
 			t.Cleanup(plugin.Settle)
 			hold := make(chan struct{})
 			release := sync.OnceFunc(func() { close(hold) })

@@ -34,7 +34,7 @@ func pagePlugins(t *testing.T) (on, off string) {
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(h, ".config"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(h, ".cache"))
 	t.Setenv("XDG_DATA_HOME", filepath.Join(h, ".local", "share"))
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	t.Setenv("PATH", "")
 	copyDir := func(to string) {
 		t.Helper()

@@ -23,11 +23,11 @@ import (
 
 // launcherMark is in every launcher magpie writes, so one of the user's
 // own by the same name is never taken for magpie's.
-const launcherMark = "written by magpie"
+const launcherMark = "written by sparrow"
 
-// Launchers are the launchers magpie puts beside its command, each name
-// with the arguments it runs magpie with.
-var Launchers = map[string][]string{"claude-magpie": {"claude", "run"}}
+// Launchers are the launchers sparrow puts beside its command, each name
+// with the arguments it runs sparrow with.
+var Launchers = map[string][]string{"claude-sparrow": {"claude", "run"}}
 
 // LauncherFile is the file name of the launcher name on goos.
 func LauncherFile(goos, name string) string {
@@ -42,7 +42,7 @@ func LauncherFile(goos, name string) string {
 func launcherText(goos, prog string, args ...string) string {
 	if goos == "windows" {
 		var b strings.Builder
-		b.WriteString("@echo off\r\nrem " + launcherMark + ": runs magpie " + strings.Join(args, " ") + "\r\n\"%~dp0magpie\"")
+		b.WriteString("@echo off\r\nrem " + launcherMark + ": runs sparrow " + strings.Join(args, " ") + "\r\n\"%~dp0sparrow\"")
 		for _, a := range args {
 			b.WriteString(" " + strings.ReplaceAll(a, "%", "%%"))
 		}
@@ -51,7 +51,7 @@ func launcherText(goos, prog string, args ...string) string {
 	}
 	q := func(s string) string { return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'" }
 	var b strings.Builder
-	b.WriteString("#!/bin/sh\n# " + launcherMark + ": runs magpie " + strings.Join(args, " ") + "\nexec " + q(prog))
+	b.WriteString("#!/bin/sh\n# " + launcherMark + ": runs sparrow " + strings.Join(args, " ") + "\nexec " + q(prog))
 	for _, a := range args {
 		b.WriteString(" " + q(a))
 	}
@@ -127,7 +127,7 @@ func writeLauncher(exe, p, text string) error {
 // writeScript writes the script text to p, all at once, for the user alone
 // to change (appdir.CreateProgram).
 func writeScript(p, text string) error {
-	f, err := appdir.CreateProgram(filepath.Dir(p), ".magpie-script-*")
+	f, err := appdir.CreateProgram(filepath.Dir(p), ".sparrow-script-*")
 	if err != nil {
 		return err
 	}

@@ -45,12 +45,12 @@ func stubUnregister(t *testing.T) *[]string {
 // aren't an app's, then removes the staging folder and nothing beside it.
 func TestInstallStagesNoApp(t *testing.T) {
 	apps := filepath.Join(t.TempDir(), "Applications")
-	bundle := filepath.Join(apps, "magpie.app")
+	bundle := filepath.Join(apps, "sparrow.app")
 	app(t, bundle, "old")
 	app(t, filepath.Join(apps, "Other.app"), "other")
 	staged := filepath.Join(stageDir(apps), stagedName)
 	app(t, staged, "new")
-	noApps(t, filepath.Join(apps, ".magpie-update"))
+	noApps(t, filepath.Join(apps, ".sparrow-update"))
 
 	if err := Install(staged, bundle); err != nil {
 		t.Fatal(err)
@@ -61,7 +61,7 @@ func TestInstallStagesNoApp(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(apps, "Other.app")); err != nil {
 		t.Errorf("Install removed an app beside magpie: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(apps, ".magpie-update")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(apps, ".sparrow-update")); !os.IsNotExist(err) {
 		t.Errorf(".magpie-update is left: %v", err)
 	}
 }
@@ -81,7 +81,7 @@ func TestInstallAsAdminAsideIsNoApp(t *testing.T) {
 		return nil, nil
 	}
 	apps := filepath.Join(t.TempDir(), "Applications")
-	bundle := filepath.Join(apps, "magpie.app")
+	bundle := filepath.Join(apps, "sparrow.app")
 	unused, inUse := filepath.Join(retiredDir(bundle), "1-unused"), filepath.Join(retiredDir(bundle), "2-inuse")
 	for _, p := range []string{unused, inUse} {
 		os.MkdirAll(filepath.Join(p, "Contents", "MacOS"), 0o755)
@@ -145,9 +145,9 @@ func TestStageUnpacksNoApp(t *testing.T) {
 	forgot := stubUnregister(t)
 	root := t.TempDir()
 	src := filepath.Join(root, "src")
-	fakeApp(t, filepath.Join(src, "magpie.app"), "2.0")
+	fakeApp(t, filepath.Join(src, "sparrow.app"), "2.0")
 	zip := filepath.Join(root, "a.zip")
-	cmd := exec.Command("ditto", "-c", "-k", "--keepParent", "magpie.app", zip)
+	cmd := exec.Command("ditto", "-c", "-k", "--keepParent", "sparrow.app", zip)
 	cmd.Dir = src
 	if b, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("ditto: %v: %s", err, b)
@@ -161,19 +161,19 @@ func TestStageUnpacksNoApp(t *testing.T) {
 	defer srv.Close()
 
 	apps := filepath.Join(root, "Applications")
-	bundle := filepath.Join(apps, "magpie.app")
+	bundle := filepath.Join(apps, "sparrow.app")
 	fakeApp(t, bundle, "1.0")
 	rel := &Release{Version: "2.0", Assets: map[string]Asset{AppAsset(): {URL: srv.URL, SHA256: hex.EncodeToString(sum[:])}}}
 	staged, err := Stage(context.Background(), rel, bundle)
 	if err != nil {
 		t.Fatal(err)
 	}
-	stage := filepath.Join(apps, ".magpie-update")
+	stage := filepath.Join(apps, ".sparrow-update")
 	if staged != filepath.Join(stage, stagedName) {
 		t.Errorf("staged at %s", staged)
 	}
 	noApps(t, stage)
-	if want := filepath.Join(stage, "unzip", "magpie.app"); !slices.Contains(*forgot, want) {
+	if want := filepath.Join(stage, "unzip", "sparrow.app"); !slices.Contains(*forgot, want) {
 		t.Errorf("LaunchServices was told to forget %q, want %s", *forgot, want)
 	}
 	if err := Install(staged, bundle); err != nil {
@@ -202,18 +202,18 @@ func TestForgetOldStaging(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ForgetOldStaging("/Applications/magpie.app")
+	ForgetOldStaging("/Applications/sparrow.app")
 	want := []string{
-		"/Applications/.magpie-update/app/magpie.app",
-		"/Applications/.magpie-update/old.app",
-		filepath.Join(cache, "update", "app", "magpie.app"),
+		"/Applications/.sparrow-update/app/sparrow.app",
+		"/Applications/.sparrow-update/old.app",
+		filepath.Join(cache, "update", "app", "sparrow.app"),
 		filepath.Join(cache, "update", "old.app"),
 	}
 	if !slices.Equal(*forgot, want) {
 		t.Errorf("forgot %q, want %q", *forgot, want)
 	}
 	*forgot = nil
-	ForgetOldStaging("/Applications/magpie.app")
+	ForgetOldStaging("/Applications/sparrow.app")
 	if len(*forgot) != 0 {
 		t.Errorf("forgot %q again", *forgot)
 	}

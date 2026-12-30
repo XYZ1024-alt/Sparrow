@@ -16,7 +16,7 @@ import (
 
 // While a key is asked on this computer too (Settings › Network and
 // sharing › Advanced › Require a key on this computer), a plugin that
-// reads only MAGPIE_ADDR and calls the gateway with no key, or with
+// reads only SPARROW_ADDR and calls the gateway with no key, or with
 // magpie's bare token, was refused: chat, fingerprint and agent-console
 // among them (mrchi110108 on X, #10253). The host's preload (opens.js)
 // puts the key on every such call, in the host and in a Bun program a
@@ -24,8 +24,8 @@ import (
 // a key of its own, or to another port, as it was.
 func TestPluginCallsToTheGatewayCarryTheKeyHere(t *testing.T) {
 	sandbox(t)
-	t.Setenv("MAGPIE_KEY", "")
-	os.Unsetenv("MAGPIE_KEY")
+	t.Setenv("SPARROW_KEY", "")
+	os.Unsetenv("SPARROW_KEY")
 	was := proxyLookNone
 	proxyLookNone = 0
 	t.Cleanup(func() { proxyLookNone = was })
@@ -46,7 +46,7 @@ func TestPluginCallsToTheGatewayCarryTheKeyHere(t *testing.T) {
 	defer other.Close()
 	addr := strings.TrimPrefix(gw.URL, "http://")
 	port := addr[strings.LastIndex(addr, ":")+1:]
-	t.Setenv("MAGPIE_ADDR", addr)
+	t.Setenv("SPARROW_ADDR", addr)
 	t.Setenv("OTHER_URL", other.URL)
 
 	key := "local-" + strings.Repeat("cd", 24)
@@ -65,10 +65,10 @@ func TestPluginCallsToTheGatewayCarryTheKeyHere(t *testing.T) {
 	files := map[string]string{
 		"package.json": `{"name": "keyed-probe", "version": "0.0.1", "type": "module", "main": "./index.mjs"}`,
 		// as magpie-chat's server and agent-console's daemon call the
-		// gateway: by MAGPIE_ADDR, with no key or with the bare token
+		// gateway: by SPARROW_ADDR, with no key or with the bare token
 		"index.mjs": `import { writeFileSync } from "node:fs"
 import http from "node:http"
-const gw = "http://" + process.env.MAGPIE_ADDR
+const gw = "http://" + process.env.SPARROW_ADDR
 const errs = []
 const go = async (what, p) => { try { await p } catch (e) { errs.push(what + ": " + e) } }
 await go("none", fetch(gw + "/none"))

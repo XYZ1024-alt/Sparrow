@@ -49,7 +49,7 @@ func TestParseEnviron(t *testing.T) {
 // from ps, so the child is this test binary, as the Codex app's codex is
 // its own.
 func TestEnvOfHelper(t *testing.T) {
-	if os.Getenv("MAGPIE_ENV_HELPER") != "1" {
+	if os.Getenv("SPARROW_ENV_HELPER") != "1" {
 		return
 	}
 	os.Stdout.WriteString("running\n")
@@ -65,7 +65,7 @@ func TestEnvOfChild(t *testing.T) {
 	cmd := CommandContext(ctx, os.Args[0], "-test.run=^TestEnvOfHelper$")
 	// TMPDIR is this test's: given no testenv.Marker, the helper makes a
 	// test home of its own there, which it never removes once killed
-	cmd.Env = []string{"MAGPIE_ENV_HELPER=1", "HOME=/sand box/h", "CODEX_HOME=/sand box/h/.codex", "TMPDIR=" + t.TempDir()}
+	cmd.Env = []string{"SPARROW_ENV_HELPER=1", "HOME=/sand box/h", "CODEX_HOME=/sand box/h/.codex", "TMPDIR=" + t.TempDir()}
 	out, _ := cmd.StdoutPipe()
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
@@ -92,7 +92,7 @@ func TestEnvOfChild(t *testing.T) {
 // is shown as a fatal error), SIGTERM elsewhere.
 func TestEndExitsClean(t *testing.T) {
 	cmd := CommandContext(context.Background(), os.Args[0], "-test.run=^TestEnvOfHelper$")
-	cmd.Env = append(os.Environ(), "MAGPIE_ENV_HELPER=1")
+	cmd.Env = append(os.Environ(), "SPARROW_ENV_HELPER=1")
 	out, _ := cmd.StdoutPipe()
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)

@@ -24,7 +24,7 @@ import (
 // written before, says none of it.
 func TestLedgerTellsWhatTheRequestAsked(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b, _ := io.ReadAll(r.Body)
 		switch {

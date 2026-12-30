@@ -23,7 +23,7 @@ func codexSignedIn(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(home, ".cache"))
 	t.Setenv("XDG_STATE_HOME", filepath.Join(home, ".local", "state"))
 	t.Setenv("CODEX_HOME", "")
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	t.Setenv("DSH_HOME", "")
 	jwt := func(m map[string]any) string {
 		b, _ := json.Marshal(m)

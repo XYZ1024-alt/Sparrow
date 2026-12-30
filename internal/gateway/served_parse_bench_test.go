@@ -40,10 +40,10 @@ func longChatConversation(turns int) string {
 }
 
 // What serving one long request through a group allocates, with a member
-// too small for it (MAGPIE_BENCH=1).
+// too small for it (SPARROW_BENCH=1).
 func TestServedParseBench(t *testing.T) {
-	if os.Getenv("MAGPIE_BENCH") == "" {
-		t.Skip("MAGPIE_BENCH=1")
+	if os.Getenv("SPARROW_BENCH") == "" {
+		t.Skip("SPARROW_BENCH=1")
 	}
 	fresh(t)
 	small := &scripted{replies: []reply{{200, "", chatOK}}}

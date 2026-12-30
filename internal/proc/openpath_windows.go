@@ -61,12 +61,12 @@ func trashPath(path string) error {
 	}
 	cmd := Command(powerShellExe(), "-NoProfile", "-NonInteractive", "-Command", `$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName Microsoft.VisualBasic
-$p = $env:MAGPIE_TRASH_PATH
+$p = $env:SPARROW_TRASH_PATH
 if (Test-Path -LiteralPath $p -PathType Container) {
   [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($p, 'OnlyErrorDialogs', 'SendToRecycleBin')
 } else {
   [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($p, 'OnlyErrorDialogs', 'SendToRecycleBin')
 }`)
-	cmd.Env = append(os.Environ(), "MAGPIE_TRASH_PATH="+path)
+	cmd.Env = append(os.Environ(), "SPARROW_TRASH_PATH="+path)
 	return ran(cmd)
 }

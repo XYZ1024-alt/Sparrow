@@ -10,14 +10,14 @@
 // and another's, on another provider, ended seconds before: it
 // leaves the stage, the list holds its room, then lets it go while the
 // first is still answering. Both engines, two languages, wide and narrow.
-// MAGPIE_ASSETS selects older assets to see it fail.
+// SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const iso = (ms) => new Date(ms).toISOString();
 const provs = [{ id: "p0", name: "Plan Zero", model: "model-0" }, { id: "p1", name: "Plan One", model: "model-1" }];
 const accts = provs.flatMap((p, pi) => Array.from({ length: 5 }, (_, i) => ({ id: `${p.id}#a${i}`, provider: p.id, name: p.name, who: `user${pi}-${i}@example.com`, kind: "account", model: p.model, known: true, used: 10 + i * 9, plan: "Pro" })));

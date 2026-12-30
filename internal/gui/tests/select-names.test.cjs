@@ -9,7 +9,7 @@
 // and opens nothing; a plain click on the row still opens its editor. The
 // window's chrome stays chrome: the navigation, every button, tab and
 // segment, the title bar that drags the window. Both engines, English and
-// Chinese, wide and narrow. MAGPIE_ASSETS selects older assets to see it fail.
+// Chinese, wide and narrow. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");

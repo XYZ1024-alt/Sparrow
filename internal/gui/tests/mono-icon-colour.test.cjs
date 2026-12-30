@@ -6,7 +6,7 @@
 // colour wherever it is drawn: every mask on the Routing groups page (a
 // group's card, its editor, the pools) and on Providers takes its .ic's
 // colour, and a pool's logo is the text colour. Both engines, light and
-// dark, English and Chinese. MAGPIE_ASSETS selects older assets to see it
+// dark, English and Chinese. SPARROW_ASSETS selects older assets to see it
 // fail; ARTIFACT_DIR keeps a picture of the pools.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const odSVG = path.join(__dirname, "fixtures/opendesign-favicon.svg");
 
 // Open Design's favicon, one near-black tone (drawn as a mask once in), and

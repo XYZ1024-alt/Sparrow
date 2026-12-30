@@ -13,7 +13,7 @@
 //   one with none ready is dimmed and says "no member ready". A narrow
 //   list keeps a picked row's words by its logos.
 // All five languages at 1100px and 420px on Chromium and WebKit;
-// MAGPIE_ASSETS selects older assets to see it fail, BROWSER, LANGS and
+// SPARROW_ASSETS selects older assets to see it fail, BROWSER, LANGS and
 // WIDTHS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -21,7 +21,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const models = [
   { id: "a/one", name: "one", providerName: "A", icon: "generic" },
   { id: "b/two", name: "two", providerName: "B", icon: "generic" },

@@ -6,7 +6,7 @@
 // pill names what is ticked at once, before the save is answered; the menu
 // stays open on the same pill through the save, and its ticks hold. English
 // and Chinese, Chromium and WebKit; no backend, the API is faked here.
-// MAGPIE_ASSETS selects older assets to see it fail.
+// SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -14,7 +14,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openPart } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 
 const quotas = [
   { provider: "claude", name: "Claude Code", icon: "claude-color", user: "a@b.c", plan: "Max", windows: [{ name: "5-hour", used: 42 }] },

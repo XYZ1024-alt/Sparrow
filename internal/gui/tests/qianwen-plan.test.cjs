@@ -8,7 +8,7 @@
 // the card says magpie waits for the approval, and is read again once it
 // is given. The editor's link starts the same one, and the editor then
 // says whose sign-in it is, with Sign out for that provider's id. No
-// backend, the API is faked here. MAGPIE_ASSETS runs it on other assets
+// backend, the API is faked here. SPARROW_ASSETS runs it on other assets
 // (the old ones, to see it fail).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 // qianwen_plan.go's words
 const NONE = "this plan's usage is told only to a sign-in on the Qwen AI platform: sign in in Qwen Token Plan's settings";
 const ENDED = "signed out of the Qwen AI platform: sign in again in the provider's settings";

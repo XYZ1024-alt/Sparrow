@@ -12,7 +12,7 @@ import (
 )
 
 func TestProviderLastUsed(t *testing.T) {
-	t.Setenv("MAGPIE_HOME", t.TempDir())
+	t.Setenv("SPARROW_HOME", t.TempDir())
 	t1 := time.Date(2026, 10, 1, 10, 0, 0, 0, time.UTC)
 	t2 := time.Date(2026, 11, 20, 12, 0, 0, 0, time.UTC)
 	t3 := time.Date(2026, 12, 10, 8, 0, 0, 0, time.UTC)

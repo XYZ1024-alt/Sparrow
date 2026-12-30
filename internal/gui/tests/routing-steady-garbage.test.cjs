@@ -12,7 +12,7 @@
 //   It walks them with for…in.
 //
 // The test counts both while requests come in and fly, and checks the
-// arc is still drawn and the names still hidden. MAGPIE_ROUTING_ASSETS
+// arc is still drawn and the names still hidden. SPARROW_ROUTING_ASSETS
 // points the page at an older asset tree, to watch this go red there.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -21,7 +21,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const engines = process.env.BROWSER ? [process.env.BROWSER] : ["chromium", "webkit"];
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const iso = (ms) => new Date(ms).toISOString();
 const acct = (n) => ({ id: `acct-${n}`, provider: `prov${n}`, name: `Provider ${n}`, who: `user${n}@example.com`, kind: "account", model: `model-${n}`, known: true, used: 10 * n, plan: "Pro" });
 const agentsOf = ["codex", "claude", "opencode", "kimi"];

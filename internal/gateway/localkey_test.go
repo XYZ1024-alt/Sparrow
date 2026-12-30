@@ -37,9 +37,9 @@ func setKeyHere(t *testing.T, on bool) {
 // default), a call on loopback is answered on any token, as before.
 func TestKeyHereAskedOnEveryRoute(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_TRUST_PROXY", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_TRUST_PROXY", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	reached := ""
 	h := lanGuard(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		reached = r.URL.Path + "|" + access.Caller(r.Context()).KeyID + "|" + r.Header.Get("Authorization") + "|" + r.Header.Get("x-api-key") + "|" + r.URL.Query().Get("key")
@@ -314,7 +314,7 @@ func TestCodexRelayTakesTheLocalKeyOff(t *testing.T) {
 // this computer, or on another, is never handed the local key.
 func TestOwnURLIsTheGatewayOnLoopbackAlone(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:3591")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:3591")
 	for u, want := range map[string]bool{
 		"http://127.0.0.1:3591/mcp/tools/x": true,
 		"http://localhost:3591/mcp":         true,

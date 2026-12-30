@@ -54,7 +54,7 @@ func registerScheme() error {
 	data := dataHome()
 	iconErr := installIcon(data)
 	dir := filepath.Join(data, "applications")
-	path := filepath.Join(dir, "magpie.desktop")
+	path := filepath.Join(dir, "sparrow.desktop")
 	run, entry := schemeEntry(exe)
 	if old, err := os.ReadFile(path); err == nil && strings.Contains(string(old), run) && strings.Contains(string(old), "x-scheme-handler/magpie") &&
 		strings.Contains(string(old), "\nStartupWMClass="+programName+"\n") {
@@ -67,7 +67,7 @@ func registerScheme() error {
 		return err
 	}
 	_ = proc.Command("update-desktop-database", dir).Run()
-	return errors.Join(iconErr, proc.Command("xdg-mime", "default", "magpie.desktop", "x-scheme-handler/magpie").Run())
+	return errors.Join(iconErr, proc.Command("xdg-mime", "default", "sparrow.desktop", "x-scheme-handler/magpie").Run())
 }
 
 // schemeEntry is the desktop entry that starts exe, and its Exec line.
@@ -75,10 +75,10 @@ func schemeEntry(exe string) (run, entry string) {
 	run = "Exec=" + deskentry.Word(exe) + " %u"
 	return run, `[Desktop Entry]
 Type=Application
-Name=magpie
+Name=sparrow
 Comment=Every agent's model. One place.
 ` + run + `
-Icon=magpie
+Icon=sparrow
 StartupWMClass=` + programName + `
 Categories=Development;Utility;
 MimeType=x-scheme-handler/magpie;
@@ -86,11 +86,11 @@ Terminal=false
 `
 }
 
-// installIcon puts magpie's icon where the entry's Icon=magpie is looked
+// installIcon puts sparrow's icon where the entry's Icon=sparrow is looked
 // up, the user's hicolor theme, unless the same picture is there already.
 func installIcon(data string) error {
 	dir := filepath.Join(data, "icons", "hicolor", "256x256", "apps")
-	path := filepath.Join(dir, "magpie.png")
+	path := filepath.Join(dir, "sparrow.png")
 	if old, err := os.ReadFile(path); err == nil && bytes.Equal(old, desktopIcon) {
 		return nil
 	}

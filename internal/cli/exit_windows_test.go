@@ -20,7 +20,7 @@ import (
 // fiber-local storage callback, which ExitProcess runs on its last thread
 // and TerminateProcess doesn't: kernel32's Sleep, with INFINITE as its
 // value.
-const testExitEnv = "MAGPIE_TEST_EXIT_STUCK"
+const testExitEnv = "SPARROW_TEST_EXIT_STUCK"
 
 func init() {
 	how := os.Getenv(testExitEnv)

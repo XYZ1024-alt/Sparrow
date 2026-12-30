@@ -180,7 +180,7 @@ func TestPluginPageServiceSpec(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			servicePlugins(t, c.service, c.options)
-			t.Setenv("MAGPIE_ADDR", "127.0.0.1:3425")
+			t.Setenv("SPARROW_ADDR", "127.0.0.1:3425")
 			ps := pluginPages()
 			if len(ps) != 1 {
 				t.Fatalf("a wrong service lost the page: %+v", ps)
@@ -219,7 +219,7 @@ func TestPluginPageServiceSpec(t *testing.T) {
 func TestPluginPageServiceProxied(t *testing.T) {
 	f := newFakeService(t)
 	servicePlugins(t, `{"port": `+strconv.Itoa(f.port)+`}`, nil)
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:3425")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:3425")
 	page := serviceMux(true)
 	p := listed(t, page)
 	srv := httptest.NewServer(webHandler("3430", onePortWebKey, "", nil, page))
@@ -356,7 +356,7 @@ func TestPluginPageServiceStreamOutlivesTheRequestsLastRead(t *testing.T) {
 	t.Cleanup(svc.Close)
 	_, port, _ := net.SplitHostPort(svc.Listener.Addr().String())
 	servicePlugins(t, `{"port": `+port+`}`, nil)
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:3425")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:3425")
 	page := serviceMux(true)
 	p := listed(t, page)
 	srv := httptest.NewServer(l.Front(webHandler("3430", onePortWebKey, "", nil, page)))
@@ -385,7 +385,7 @@ func TestPluginPageServiceDown(t *testing.T) {
 	}()
 	_, ps, _ := net.SplitHostPort(l.Addr().String())
 	servicePlugins(t, `{"port": `+ps+`}`, nil)
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:3425")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:3425")
 	page := serviceMux(true)
 	p := listed(t, page)
 	base := strings.TrimSuffix(p.URL, "index.html") + pageServicePath
@@ -466,7 +466,7 @@ func TestPluginPagesOnOnePortMoveApart(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(settings.Dir(), "plugins.json"), b, 0o644); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:3425")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:3425")
 
 	ports := map[string]int{}
 	for _, p := range pluginPages() {

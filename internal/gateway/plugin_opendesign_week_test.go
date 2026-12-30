@@ -47,7 +47,7 @@ func openDesignWindows(fiveUsed, weekUsed float64, fiveReset, weekReset time.Tim
 func TestPluginOpenDesignWeekUsedUpHolds(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("FAKE_ID", "opendesign")
 	windows := filepath.Join(t.TempDir(), "windows.json")
 	t.Setenv("FAKE_WINDOWS", windows)

@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_COAST_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_COAST_ASSETS || path.resolve(__dirname, "../assets");
 const AGENTS = Array.from({ length: 20 }, (_, i) => ({
   id: "a" + i, name: "Agent " + i, path: "/t/a" + i + ".json", icon: "generic", wired: true,
   fields: [{ key: "model", label: "model", value: "m", options: [{ value: "m", label: "M", ref: "a/m" }] }],

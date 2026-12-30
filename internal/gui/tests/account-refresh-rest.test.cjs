@@ -13,7 +13,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_GUI_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_GUI_ASSETS || path.resolve(__dirname, "../assets"));
 const until = new Date(Date.now() + 48 * 3600e3).toISOString(), at = new Date(Date.now() - 3600e3).toISOString();
 const SPENT = "Spent@example.com", STILL = "still@example.com", FINE = "fine@example.com";
 const rest = (user) => ({ why: "quota", status: 429, until, at, key: "codex@" + user.toLowerCase() });

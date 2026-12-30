@@ -10,7 +10,7 @@
 // each other. A narrow window's top strip and the tray panel keep every
 // page; the reader's own order (no headings) shows every page, and the
 // home order brings the headings back folded as they were, in the
-// reader's language. `MAGPIE_ASSETS` points at older assets to see it
+// reader's language. `SPARROW_ASSETS` points at older assets to see it
 // fail; `BROWSER` and `LANGS` narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const entry = (name) => ({ spec: "/x/" + name, name, key: "plugin-" + name, title: name, reads: [], url: `/_magpie/plugin/${"a".repeat(32)}/${name}.html` });
 // a plugin's own page (the Plugins group) and one in Usage's place (Insights)
 const pages = [entry("alpha"), { ...entry("dash"), replaces: "usage" }];

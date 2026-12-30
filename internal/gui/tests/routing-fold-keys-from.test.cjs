@@ -10,7 +10,7 @@
 // across a reload; the fold opens to both keys. Before a pick, and with
 // Never or 6 picked, the page is as it was: two keys two rows, three keys
 // folded. In Chromium and WebKit, in every language, at 1100 and 420
-// wide; no backend, the API is faked here. MAGPIE_ASSETS selects older
+// wide; no backend, the API is faked here. SPARROW_ASSETS selects older
 // assets to see it fail; BROWSER, LANGS and WIDTHS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -19,7 +19,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = new Date();
 const ago = (s) => new Date(now.getTime() - s * 1e3).toISOString();
 const M = "deepseek-v4.1-flash";

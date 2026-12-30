@@ -494,7 +494,7 @@ func TestPriceNeverGoesRound(t *testing.T) {
 // for the id they list it by still wins.
 func TestOwnIDPricedFromTheVendorsList(t *testing.T) {
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	catalog.Reset()
 	t.Cleanup(catalog.Reset)
 	write := func(name string, v any) {

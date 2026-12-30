@@ -9,7 +9,7 @@
 // in the update's ask at 420px and 340px the table stays inside the notes
 // (scrolling sideways at 340px) and the dialog inside the window. The What's new dialog and the update's ask, light and dark, every
 // language, Chromium and WebKit; the API is faked, and one of the user's
-// plugins is named Claude Code so the focus is on. MAGPIE_ASSETS selects
+// plugins is named Claude Code so the focus is on. SPARROW_ASSETS selects
 // older assets to see it fail; BROWSER and LANGS narrow a run, and
 // ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
@@ -19,7 +19,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const LANGS = (process.env.LANGS || "en,zh,zh-TW,ja,de").split(",");
 
 // update.InLang(body, "zh"), what follows the marker, without its Install

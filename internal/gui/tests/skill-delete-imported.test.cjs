@@ -10,7 +10,7 @@
 // sends skills/remove with delete, Put back (its own test,
 // skill-put-back) without. A skill from anywhere else is as before. In
 // every language, in Chromium and WebKit, wide and narrow. No backend:
-// the API is faked here. MAGPIE_ASSETS runs it against older assets.
+// the API is faked here. SPARROW_ASSETS runs it against older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -18,7 +18,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { strings } = require("./strings.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const HOME = "/Users/ef";
 const agent = (id, name) => ({ id, name, icon: "", skills: `${HOME}/.${id}/skills`, mcp: `${HOME}/.${id}/mcp.json` });
 const skills = () => [

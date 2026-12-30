@@ -61,7 +61,7 @@ func TestRefusalsNameNoAccountToAHeldKey(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			fresh(t)
-			t.Setenv("MAGPIE_ADDR", "")
+			t.Setenv("SPARROW_ADDR", "")
 			var mu sync.Mutex
 			asked := 0
 			hold := make(chan struct{})

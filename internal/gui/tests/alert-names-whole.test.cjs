@@ -8,7 +8,7 @@
 // and only when they don't fit beside it, the highlight on the one picked.
 // Nothing runs past its row and the page doesn't scroll sideways. The two
 // servers' rows under Advanced are held to the same. Chromium and WebKit; the
-// API is faked. MAGPIE_ASSETS selects older assets to see it fail.
+// API is faked. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = (process.env.LANGS || "en,zh,zh-TW,ja,de,ko").split(",");
 const WIDTHS = [980, 420, 390, 360];
 const CHANNELS = ["barkRow", "telegramRow", "discordRow", "pushoverRow", "dingtalkRow", "serverchanRow", "ntfyRow"];

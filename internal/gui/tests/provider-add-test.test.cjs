@@ -15,7 +15,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const URL_ = "https://relay.example.com/v1";
 const presets = [{ id: "openai", name: "OpenAI", kind: "vendor", icon: "openai", chat: "https://api.openai.example/v1", added: false }];
 const listed = [{ id: "gpt-5.5" }, { id: "claude-sonnet-5", name: "Claude Sonnet 5" }, { id: "deepseek-v4" }];

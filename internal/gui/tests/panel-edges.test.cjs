@@ -10,7 +10,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now(), H = 3600e3;
 const iso = (n) => new Date(n).toISOString();
 const agents = ["codex", "claude", "gemini", "opencode", "kimi"].map((id) => ({ id, name: id, path: "/test/" + id, wired: true, fields: [{ key: "model", label: "model", value: "magpie/relay/gpt-6-sol", options: [{ value: "magpie/relay/gpt-6-sol", ref: "relay/gpt-6-sol", label: "gpt-6-sol", group: "Relay", icon: "generic" }] }] }));

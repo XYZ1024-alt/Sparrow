@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_GUI_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_GUI_ASSETS || path.join(__dirname, "../assets"));
 const HOME = "/Users/tester";
 const agent = (id, name, icon) => ({ id, name, icon, skills: `${HOME}/.${id}/skills`, mcp: `${HOME}/.${id}/mcp.json` });
 

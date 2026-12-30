@@ -11,7 +11,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ICON_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ICON_ASSETS || "../assets");
 const BASE = "https://relay.example.com/v1", SITE = "file:00000000000000ee.png", LETTER = "file:00000000000000cc.svg";
 
 function serve(lang, posts) {

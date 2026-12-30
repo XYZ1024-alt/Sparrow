@@ -298,7 +298,7 @@ func startFakeClaudeBridge(t *testing.T, script string) (*Server, *httptest.Serv
 	srv := httptest.NewServer(s.Handler())
 	t.Cleanup(srv.Close)
 	t.Cleanup(s.subscription.abortAll)
-	t.Setenv("MAGPIE_ADDR", srv.Listener.Addr().String())
+	t.Setenv("SPARROW_ADDR", srv.Listener.Addr().String())
 	return s, srv, dir
 }
 
@@ -498,7 +498,7 @@ func besideFakePlugin(t *testing.T, id string, chatOnly bool, up http.Handler) s
 	t.Helper()
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("FAKE_ID", id)
 	if chatOnly {
 		t.Setenv("FAKE_CHAT_ONLY", "1")

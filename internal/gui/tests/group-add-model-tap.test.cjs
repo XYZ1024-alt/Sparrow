@@ -9,14 +9,14 @@
 // row, let go first or in order, ticks it or takes it out once, the
 // filter keeps the keys, and Save sends the ones picked. Every language,
 // 1100 and 390 wide, Chromium and WebKit. The API is faked;
-// MAGPIE_ASSETS selects older assets to see it fail.
+// SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const { I18N } = require("./strings.cjs").strings();
 const tr = (lang, s) => (lang === "en" ? s : I18N[lang][s]) || s;
 const models = [

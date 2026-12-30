@@ -11,7 +11,7 @@
 // row, a classifier's the Routing groups page, Memory's the Library's
 // Memory tab. In every language, both engines, a phone's width and a
 // desk's: nothing runs over. No backend: the API is faked here.
-// MAGPIE_ASSETS picks another assets folder (the old code, to see it red).
+// SPARROW_ASSETS picks another assets folder (the old code, to see it red).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -19,7 +19,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { strings } = require("./strings.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const { I18N } = strings();
 const tr = (lang, key) => {
   if (lang === "en") return key;

@@ -14,14 +14,14 @@
 // leaves out (routing-group-tokens); with Hide accounts on, not there
 // either (#9550).
 // Every language, Chromium and WebKit, wide and a phone's width.
-// MAGPIE_ROUTING_ASSETS=<dir> runs it against older assets to see it fail.
+// SPARROW_ROUTING_ASSETS=<dir> runs it against older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const pname = { cx: "Codex", office: "Office" };
 const members = [
   ["cx/gpt", "GPT Local", "cx", "gpt", ""],

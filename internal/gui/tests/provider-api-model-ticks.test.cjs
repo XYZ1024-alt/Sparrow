@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const fetched = new Date(Date.now() - 3600e3).toISOString();
 const embedIds = ["qwen3.7-text-embedding-flash", "qwen3.7-text-embedding"];
 const rerankIds = ["qwen3.7-text-rerank"];

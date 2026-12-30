@@ -189,7 +189,7 @@ func standSandbox(t *testing.T, n *standNPM, idle string) (bun, scriptRan string
 	t.Helper()
 	bun = testenv.Bun(t)
 	dir := storeSandbox(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("NPM_CONFIG_REGISTRY", n.URL+"/")
 	t.Setenv("BUN_CONFIG_REGISTRY", "")
 	t.Setenv("npm_config_registry", n.URL+"/")
@@ -892,15 +892,15 @@ func TestOfflineAddThatFallsShort(t *testing.T) {
 		want               []string
 	}{
 		{"done", "", BunVersion, []string{fetch, offline}},
-		{"older", "MAGPIE_FAKE_BUN_OFFLINE_OLD=1.1.0", BunVersion, []string{fetch, offline, online}},
-		{"fails", "MAGPIE_FAKE_BUN_OFFLINE_FAILS=1", BunVersion, []string{fetch, offline, online}},
-		{"no flag", "MAGPIE_FAKE_BUN_OFFLINE_OLD=1.1.0", "1.4.0", []string{fetch, online}},
-		{"unknown bun", "MAGPIE_FAKE_BUN_OFFLINE_OLD=1.1.0", "", []string{fetch, online}},
+		{"older", "SPARROW_FAKE_BUN_OFFLINE_OLD=1.1.0", BunVersion, []string{fetch, offline, online}},
+		{"fails", "SPARROW_FAKE_BUN_OFFLINE_FAILS=1", BunVersion, []string{fetch, offline, online}},
+		{"no flag", "SPARROW_FAKE_BUN_OFFLINE_OLD=1.1.0", "1.4.0", []string{fetch, online}},
+		{"unknown bun", "SPARROW_FAKE_BUN_OFFLINE_OLD=1.1.0", "", []string{fetch, online}},
 		{"the flag's first", "", offlineSince, []string{fetch, offline}},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			depsSandbox(t, nil, `{"plugins":[]}`)
-			self := os.Getenv("MAGPIE_BUN")
+			self := os.Getenv("SPARROW_BUN")
 			bunMu.Lock()
 			envBunVersion[self] = c.version
 			bunMu.Unlock()
@@ -909,7 +909,7 @@ func TestOfflineAddThatFallsShort(t *testing.T) {
 				envBunVersion[self] = BunVersion
 				bunMu.Unlock()
 			})
-			t.Setenv("MAGPIE_FAKE_BUN_LATEST", newest)
+			t.Setenv("SPARROW_FAKE_BUN_LATEST", newest)
 			if k, v, ok := strings.Cut(c.env, "="); ok {
 				t.Setenv(k, v)
 			}
@@ -956,7 +956,7 @@ func TestCacheIsNotPrunedUnderAFetch(t *testing.T) {
 // waited for with installMu free too.
 func TestDistInNPMsPlaceIsHadBeforeTheLock(t *testing.T) {
 	depsSandbox(t, nil, `{"plugins":[]}`)
-	t.Setenv("MAGPIE_FAKE_BUN_NPM404", distOnly)
+	t.Setenv("SPARROW_FAKE_BUN_NPM404", distOnly)
 	fakeDist(t, map[string][]string{distOnly: {"0.1.286"}}, false)
 	inner := distBase
 	asked, release := make(chan string, 8), make(chan struct{})

@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_RULE_OPS_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_RULE_OPS_ASSETS || "../assets");
 const models = [
   { id: "a/glm", name: "glm", providerName: "A", icon: "generic", context: 200000, ready: true },
   { id: "b/other", name: "other", providerName: "B", icon: "generic", context: 200000, ready: true },

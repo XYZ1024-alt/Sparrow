@@ -54,7 +54,7 @@ func TestSharedLibraryTagged(t *testing.T) {
 // get_skill gives it none.
 func TestSharedLibraryNotToAHeldKey(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	was := SharedLibrary
 	SharedLibrary = func() ([]byte, error) { return []byte(`{"texts":{"default":"my words"}}`), nil }
 	t.Cleanup(func() { SharedLibrary = was })

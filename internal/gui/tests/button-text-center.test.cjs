@@ -60,7 +60,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
 // every one at the same weight. .text sat at line 2482 and won over five
 // such rules declared before it, .led-spd-check's among them.
 test("no text button's own rule comes before .text's", () => {
-  const dir = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+  const dir = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
   const css = fs.readFileSync(path.join(dir, "app.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
   const rules = [...css.matchAll(/([^{}@;]+)\{([^{}]*)\}/g)].map((m) => ({ line: css.slice(0, m.index).split("\n").length, sels: m[1].split(",").map((s) => s.trim()), body: m[2] }));
   const props = (body) => new Set(body.split(";").map((d) => d.split(":")[0].trim()).filter(Boolean));

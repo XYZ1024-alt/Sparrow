@@ -38,7 +38,7 @@ func cliHome(t *testing.T) {
 	t.Setenv("APPDATA", filepath.Join(home, "AppData", "Roaming"))
 	t.Setenv("LOCALAPPDATA", filepath.Join(home, "AppData", "Local"))
 	t.Setenv("CLAUDE_CONFIG_DIR", "")
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:1")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:1")
 }
 
 // storedGroups: the groups as the file keeps them.

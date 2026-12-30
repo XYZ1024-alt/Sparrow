@@ -8,14 +8,14 @@
 // Every height around the one where the page just fits is tried, each with a
 // refresh, and the head's right edge, the interval's place and the view's
 // width are read every frame. WebKit showed it, Chromium never did; both
-// engines, every language. MAGPIE_ASSETS can point at older assets.
+// engines, every language. SPARROW_ASSETS can point at older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 // the reporter's page: a few Codex rows, a day of hourly points, a year's heatmap

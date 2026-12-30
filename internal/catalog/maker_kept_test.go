@@ -357,7 +357,7 @@ func TestShippedMakerPrices(t *testing.T) {
 
 // Every model a maker lists as its own in the shipped catalog is in the
 // shipped table, so none is lost when models.dev drops it before this
-// computer has fetched a catalog that has it. With MAGPIE_KEPT_UPDATE=1 the
+// computer has fetched a catalog that has it. With SPARROW_KEPT_UPDATE=1 the
 // table is written with what it lacks (maker_kept.go's go:generate).
 func TestShippedMakerPricesCoverTheCatalog(t *testing.T) {
 	table := parseKept(shippedKept)
@@ -385,7 +385,7 @@ func TestShippedMakerPricesCoverTheCatalog(t *testing.T) {
 	if len(lacks) == 0 {
 		return
 	}
-	if os.Getenv("MAGPIE_KEPT_UPDATE") != "1" {
+	if os.Getenv("SPARROW_KEPT_UPDATE") != "1" {
 		t.Fatalf("not in bundled/maker_prices.json, or seen later than it says (go generate adds them): %s", lacks)
 	}
 	if err := os.WriteFile(filepath.Join("bundled", "maker_prices.json"), keptJSON(max(f.Through, day), table), 0o644); err != nil {

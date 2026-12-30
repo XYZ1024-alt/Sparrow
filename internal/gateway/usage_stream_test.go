@@ -100,7 +100,7 @@ func nextRows(t *testing.T, events <-chan usageEvent, what string) usageEvent {
 // while magpie isn't shared, as the usage API is.
 func TestUsageStreamTellsEachRowOnceWritten(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	usage.ResetFeedForTest()
 	t.Cleanup(usage.ResetFeedForTest)
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -178,7 +178,7 @@ func TestUsageStreamTellsEachRowOnceWritten(t *testing.T) {
 // A stream ends when the gateway stops serving, as the route events do.
 func TestUsageStreamEndsWithTheGateway(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	usage.ResetFeedForTest()
 	t.Cleanup(usage.ResetFeedForTest)
 	s := New()

@@ -22,7 +22,7 @@ import (
 // fixture's token (TestAccountSaveKeepsPriceRate, #5255).
 func TestMain(m *testing.M) {
 	// started by TestGatewayFixQuitsOnlyAMagpie as an older magpie
-	if addr := os.Getenv("MAGPIE_TEST_FAKE_GATEWAY"); addr != "" {
+	if addr := os.Getenv("SPARROW_TEST_FAKE_GATEWAY"); addr != "" {
 		fakeOlderGateway(addr)
 		return
 	}
@@ -37,7 +37,7 @@ func TestMain(m *testing.M) {
 		addr := l.Addr().String()
 		l.Close() // refused at once from here on
 		fx.SetRateURL("http://" + addr + "/")
-		os.Setenv("MAGPIE_NOTES_FEED", "http://"+addr+"/") // no test asks the site for notes
+		os.Setenv("SPARROW_NOTES_FEED", "http://"+addr+"/") // no test asks the site for notes
 	}
 	testenv.NoTestLog()           // #8401
 	testenv.ZoneQuiet = fx.Settle // a stale rate is asked for behind a read

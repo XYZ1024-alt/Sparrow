@@ -9,14 +9,14 @@
 // provider picked the whole page is its calls: the total and the axis in its
 // currency. Every language, a 440px and a 320px panel, a 1100px and a 420px
 // window; no backend, the API is faked as the Go side answers it
-// (usageapi.Ledger's provider, fx.yuan). MAGPIE_ASSETS runs it on other assets.
+// (usageapi.Ledger's provider, fx.yuan). SPARROW_ASSETS runs it on other assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const midnight = new Date();
 midnight.setHours(0, 0, 0, 0);
 

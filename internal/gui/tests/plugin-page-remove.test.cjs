@@ -12,7 +12,7 @@
 // the plugin.
 // The menu is stepped by the keyboard as the agent rows' is. A built-in
 // page's tab has no such menu. At 1200px and in the narrow sidebar
-// (800px, picked as a reader picks it), in every language, on Chromium and WebKit; `MAGPIE_ASSETS` points at
+// (800px, picked as a reader picks it), in every language, on Chromium and WebKit; `SPARROW_ASSETS` points at
 // older assets to see it fail, `BROWSER`, `LANGS` and `WIDTHS` narrow a
 // run. The API is faked.
 const assert = require("node:assert/strict");
@@ -21,7 +21,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const widths = process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [1200, 800];
 
 const W = {

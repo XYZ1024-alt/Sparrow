@@ -25,14 +25,14 @@ import (
 // level Wails' PositionWindow gives it, where WeChat's screenshot couldn't
 // draw over it (zyh6036 on X).
 func TestPanelJoinsFullScreenSpaces(t *testing.T) {
-	out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_PANEL_SPACE=1"})
+	out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_PANEL_SPACE=1"})
 	if err != nil || !strings.Contains(string(out), "panel space: ok") {
 		t.Fatalf("panel space: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_PANEL_SPACE") != "1" {
+	if os.Getenv("SPARROW_TEST_PANEL_SPACE") != "1" {
 		return
 	}
 	app := application.New(application.Options{

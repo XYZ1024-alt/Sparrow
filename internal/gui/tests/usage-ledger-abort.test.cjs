@@ -8,7 +8,7 @@
 // page's and the heatmap's), and the page asked again while it is read (the
 // refresh button, the timer) waits for that read instead of sending another.
 // Checked in Chromium and WebKit, wide and narrow; no backend, every answer
-// held until the test lets it go. MAGPIE_ASSETS selects another assets
+// held until the test lets it go. SPARROW_ASSETS selects another assets
 // directory to check the same cases against the code before the fix.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { inView } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const now = Date.now();
 const ROW = (req) => ({ t: new Date(now - 60e3).toISOString(), agent: "codex", agentName: "Codex", icon: "codex-color", provider: "relay", providerName: "Relay", host: "team", req, model: "gpt-6-sol", in: 100, out: 10, ms: 900, status: 200, cost: 0.01, priced: true });
 

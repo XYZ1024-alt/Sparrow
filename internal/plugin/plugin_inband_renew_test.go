@@ -128,7 +128,7 @@ func begun(logf string) int {
 // it says "ready" once its host runs, and on "go" sends a request on the
 // account and says "sent".
 func TestInBandOtherHost(t *testing.T) {
-	account := os.Getenv("MAGPIE_INBAND_OTHER")
+	account := os.Getenv("SPARROW_INBAND_OTHER")
 	if account == "" {
 		t.Skip("run by TestInBandRenewOnceAcrossHosts")
 	}
@@ -168,7 +168,7 @@ func TestInBandRenewOnceAcrossHosts(t *testing.T) {
 	key := inbandAccount(t, ctx)
 
 	other := exec.Command(os.Args[0], "-test.run=^TestInBandOtherHost$", "-test.count=1", "-test.v")
-	other.Env = append(os.Environ(), "MAGPIE_INBAND_OTHER="+key)
+	other.Env = append(os.Environ(), "SPARROW_INBAND_OTHER="+key)
 	stdin, _ := other.StdinPipe()
 	stdout, _ := other.StdoutPipe()
 	other.Stderr = os.Stderr

@@ -11,7 +11,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const models = ["office/x", "office/y", "spare/x"].map((id) => ({ id, name: id.split("/")[1], providerName: id[0].toUpperCase() + id.slice(1, id.indexOf("/")), icon: "generic" }));
 const LINK = "https://usemagpie.ai/g/g9";
 const CARD = { id: "g9", url: LINK, title: "Everything", author: "ann", version: 1, members: [], match: ["custom/*", "free:custom/*", "*/x"], models: ["custom/x", "custom/z"], unnamed: 2, routing: "order", rules: 0, uses: 3, likes: 2, public: true, here: 1, of: 2 };

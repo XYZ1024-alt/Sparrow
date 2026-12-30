@@ -9,7 +9,7 @@
 // sight though another account is called that; with provider names hidden
 // too, the provider's goes as well. The menu-bar panel's Routing tab reads
 // the names by itself. Every language, wide and narrow; the panel at its
-// own width. MAGPIE_ASSETS runs it on another build's page.
+// own width. SPARROW_ASSETS runs it on another build's page.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { click } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const ONE = "one@example.com", TWO = "two@example.com", THREE = "three@example.com";
 const WORK = "工作账号", SPARE = "备用账号", TEAM = "teamx";
 const now = Date.now();

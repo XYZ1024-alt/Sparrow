@@ -10,7 +10,7 @@
 // whatever the plugin calls its provider (xingchi, xingchiapi, xingchi-pro)
 // and its first sign-in stops at the same words, though the plugin calls
 // itself safe, a key's (type "api") as well as a page's. Every language, 980
-// and 420 wide, both engines; the API is faked here. MAGPIE_ASSETS points at
+// and 420 wide, both engines; the API is faked here. SPARROW_ASSETS points at
 // older assets to see it red; BROWSER and LANGS narrow a run; ARTIFACT_DIR
 // keeps pictures.
 const assert = require("node:assert/strict");
@@ -19,7 +19,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const repo = (full, pkg, summary) => ({ spec: "github:" + full, repo: full, url: "https://github.com/" + full, owner: full.split("/")[0], description: summary, stars: 5, license: "MIT", pushed: "2026-12-20T00:00:00Z", package: pkg, version: "0.2.0", kind: "provider" });
 // as the magpie-plugin topic has them: named after it, a repository named
 // after it whose package isn't, and one neither of whose names says it

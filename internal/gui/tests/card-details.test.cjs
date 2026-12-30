@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openPart, reach } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const at = (h) => new Date(Date.now() + h * 3600e3).toISOString();
 const holds = (tokens, cost, used) => ({ tokens, cost, priced: true, used, since: at(-2.5), routed: { calls: 41, tokens: Math.round(tokens * used / 100), cacheRead: 0, cost: cost * used / 100 } });
 // half of each window gone by: 70% used is a Pace of +20

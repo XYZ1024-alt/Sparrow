@@ -66,12 +66,12 @@ func plistDict(t *testing.T, name string) map[string]string {
 // driving PowerPoint on v0.1.5326). yetone/magpie-releases signs
 // magpie.app with magpie.entitlements.
 func TestAppSendsAppleEvents(t *testing.T) {
-	ent := plistDict(t, "magpie.entitlements")
+	ent := plistDict(t, "sparrow.entitlements")
 	if ent["com.apple.security.automation.apple-events"] != "true" {
-		t.Errorf("magpie.entitlements: com.apple.security.automation.apple-events = %q, want true (%v)", ent["com.apple.security.automation.apple-events"], ent)
+		t.Errorf("sparrow.entitlements: com.apple.security.automation.apple-events = %q, want true (%v)", ent["com.apple.security.automation.apple-events"], ent)
 	}
 	info := plistDict(t, "Info.plist")
-	if info["CFBundleIdentifier"] != "com.yetone.magpie" {
+	if info["CFBundleIdentifier"] != "com.xyz1024.sparrow" {
 		t.Fatalf("Info.plist read wrong: CFBundleIdentifier = %q (%v)", info["CFBundleIdentifier"], info)
 	}
 	if strings.TrimSpace(info["NSAppleEventsUsageDescription"]) == "" {
@@ -79,14 +79,14 @@ func TestAppSendsAppleEvents(t *testing.T) {
 	}
 }
 
-// macOS asks to let magpie find devices on the local network when it, or
-// a program it starts, first reaches one: a Remote magpie, a model served
+// macOS asks to let sparrow find devices on the local network when it, or
+// a program it starts, first reaches one: a Remote sparrow, a model served
 // on the network. The ask says why only with an
 // NSLocalNetworkUsageDescription (Apple's TN3179), which magpie didn't
 // have (dannisun0412, #8280).
 func TestAppSaysWhyItUsesTheLocalNetwork(t *testing.T) {
 	info := plistDict(t, "Info.plist")
-	if info["CFBundleIdentifier"] != "com.yetone.magpie" {
+	if info["CFBundleIdentifier"] != "com.xyz1024.sparrow" {
 		t.Fatalf("Info.plist read wrong: CFBundleIdentifier = %q (%v)", info["CFBundleIdentifier"], info)
 	}
 	if strings.TrimSpace(info["NSLocalNetworkUsageDescription"]) == "" {
@@ -95,14 +95,14 @@ func TestAppSaysWhyItUsesTheLocalNetwork(t *testing.T) {
 }
 
 // Each entitlement was added on purpose: a new key changes what macOS
-// lets magpie, and everything it starts, do.
+// lets sparrow, and everything it starts, do.
 func TestEntitlementsKnown(t *testing.T) {
 	known := map[string]bool{
 		"com.apple.security.automation.apple-events": true,
 	}
-	for k := range plistDict(t, "magpie.entitlements") {
+	for k := range plistDict(t, "sparrow.entitlements") {
 		if !known[k] {
-			t.Errorf("magpie.entitlements has %s: add it to known here, with why", k)
+			t.Errorf("sparrow.entitlements has %s: add it to known here, with why", k)
 		}
 	}
 }

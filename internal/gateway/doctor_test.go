@@ -497,7 +497,7 @@ func TestDoctorFingerprint(t *testing.T) {
 // a browser asks for with no Origin) or one on this computer.
 func TestDoctorToldHereOnly(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	tried := connects(t)
 	doctorProvider(t, "p", nil)
 	keys, secrets := newCaller(t, "Owner", "Held")

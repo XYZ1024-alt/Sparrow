@@ -15,7 +15,7 @@
 //
 // With motion on, the same request's dashes move (the timer runs), and
 // once another page is shown the Routing page's timers and frames stop.
-// MAGPIE_ASSETS points the page at an older asset tree, to watch this go
+// SPARROW_ASSETS points the page at an older asset tree, to watch this go
 // red there; BROWSER narrows a run to one engine (msedge: Edge, as
 // WebView2 is the Windows app's).
 const assert = require("node:assert/strict");
@@ -24,7 +24,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = new Date();
 const ago = (s) => new Date(now.getTime() - s * 1e3).toISOString();
 const M = "glm-5.1";

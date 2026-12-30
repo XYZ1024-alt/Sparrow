@@ -20,14 +20,14 @@ import (
 // back found it blank or gone. Hidden with magpie (Command-H) or minimised,
 // it is open too; closed by magpie, it isn't.
 func TestCoveredWindowStaysUp(t *testing.T) {
-	out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_WINDOW_UP=1"})
+	out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_WINDOW_UP=1"})
 	if err != nil || !strings.Contains(string(out), "window up: ok") {
 		t.Fatalf("window up: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_WINDOW_UP") != "1" {
+	if os.Getenv("SPARROW_TEST_WINDOW_UP") != "1" {
 		return
 	}
 	app := application.New(application.Options{

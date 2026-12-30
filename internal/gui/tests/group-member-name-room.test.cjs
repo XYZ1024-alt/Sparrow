@@ -7,7 +7,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 const art = process.env.ARTIFACT_DIR;
 const all = ["none", "minimal", "low", "medium", "high", "xhigh", "max"];
 const low = all.slice(2);

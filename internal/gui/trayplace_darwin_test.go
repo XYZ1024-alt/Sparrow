@@ -30,7 +30,7 @@ func TestQuitKeepsTheMenuBarIconsPlace(t *testing.T) {
 		// version's Item-0 shares
 		{"handover", "tray place: kept"},
 	} {
-		out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_TRAY_PLACE=" + c.keep})
+		out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_TRAY_PLACE=" + c.keep})
 		if err != nil || !strings.Contains(string(out), c.want) {
 			t.Fatalf("keep %s: want %q: %v\n%s", c.keep, c.want, err, out)
 		}
@@ -38,7 +38,7 @@ func TestQuitKeepsTheMenuBarIconsPlace(t *testing.T) {
 }
 
 func init() {
-	keep := os.Getenv("MAGPIE_TEST_TRAY_PLACE")
+	keep := os.Getenv("SPARROW_TEST_TRAY_PLACE")
 	if keep == "" {
 		return
 	}

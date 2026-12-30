@@ -7,7 +7,7 @@
 // bars (.rt-gplan .rt-pbar: --fg-2 at half opacity; chen again: --fg-2
 // alone read nearly black), full ones --fg at that opacity; every bar is
 // on Usage's track. Both engines, every language, light and dark,
-// wide and narrow; no backend, the API is faked here. MAGPIE_ASSETS runs
+// wide and narrow; no backend, the API is faked here. SPARROW_ASSETS runs
 // it on older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const nowMs = Date.now(), now = new Date(nowMs).toISOString(), iso = (ms) => new Date(ms).toISOString();
 const acct = (provider, name, user, used, extra) => ({ provider, name, kind: "subscription", icon: "generic", plan: "Pro", user, readAt: now,
   windows: [{ name: "5h", used, resetsAt: iso(nowMs + 3600e3) }, { name: "Weekly", used: used / 2, resetsAt: iso(nowMs + 3 * 864e5) }], ...extra });

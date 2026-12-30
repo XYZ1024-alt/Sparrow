@@ -6,7 +6,7 @@
 // the page was laid out twice a frame (justforlxz on X: "路由页面好像非常
 // 吃性能"). The rows' animations say how far each has come, so the frames
 // of a slide read no box: counted here, frame by frame, while every wire
-// still ends at its row's middle in each of them. MAGPIE_ROUTING_ASSETS
+// still ends at its row's middle in each of them. SPARROW_ROUTING_ASSETS
 // runs it on older assets; the API is faked.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 
 const ago = (s) => new Date(Date.now() - s * 1e3).toISOString();
 const SEATS = ["a", "b", "c", "d", "e", "f"].map((k, i) => ({ id: `p${i}#${k}`, provider: `p${i}`, name: `Provider ${i}`, who: `key-${k}`, kind: "key", model: "glm-5.1" }));

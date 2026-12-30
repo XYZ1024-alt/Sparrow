@@ -8,14 +8,14 @@
 // stays where it is on the screen through every frame. Opened again, with
 // the cards' heights known from before, no card in sight moves at all: a
 // card waiting on its read or its curve keeps the room it had.
-// MAGPIE_ASSETS can point at older assets.
+// SPARROW_ASSETS can point at older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const H = 3600e3, iso = (ms) => new Date(ms).toISOString();
 
 // eight accounts' cards; the n-th read has the first 3 + 2n read, the rest

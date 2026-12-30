@@ -8,7 +8,7 @@
 // stays open, ticking posts it on. Off, "Sign in anyway" fails with
 // magpie's "install Claude Code first" and the sheet says so, not waiting.
 // Every language, Chromium and WebKit, at 900 and 420 wide;
-// `MAGPIE_ASSETS` selects older assets to see it fail, `BROWSER`, `LANGS`
+// `SPARROW_ASSETS` selects older assets to see it fail, `BROWSER`, `LANGS`
 // and `WIDTHS` narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 // provider.startClaudeSignIn's words with the download off (claudecode.Hint)
 const refused = "install Claude Code first, the `claude` command line (the Claude desktop app is not it): magpie signs in to Claude through it; install it with `curl -fsSL https://claude.ai/install.sh | bash`";
 

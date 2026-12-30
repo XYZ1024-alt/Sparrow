@@ -9,14 +9,14 @@
 // counts tokens, the cache's in or out (#10722), and the tokens tile says
 // the cache's beside them either way (Sheldon43725597 on X). Nothing leaves the page's own address. In
 // every language, Chromium and WebKit, wide and narrow; no backend, the
-// API is faked. MAGPIE_ASSETS selects older assets to see it fail.
+// API is faked. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const d = new Date();
 // the year the button names: this one, the one just ended in January
 const Y = d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear();

@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const providers = [{ id: "openrouter", name: "OpenRouter", icon: "openai", models: [], agents: [], key: { set: true, masked: "sk-…ab12" } }];
 
 function server(lang) {

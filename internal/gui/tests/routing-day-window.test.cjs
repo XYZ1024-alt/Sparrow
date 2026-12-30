@@ -7,7 +7,7 @@
 // of them in: its columns are as wide as the widest row of the day, drawn
 // or not, and stay so as it scrolls; a row scrolled to stays where it is
 // as the rows around it are drawn; a row picked far down is marked.
-// MAGPIE_ROUTING_ASSETS points the page at an older asset tree, to watch
+// SPARROW_ROUTING_ASSETS points the page at an older asset tree, to watch
 // this go red there.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const iso = (ms) => new Date(ms).toISOString();
 const acct = (n) => ({ id: `acct-${n}`, provider: `prov${n}`, name: `Provider ${n}`, who: `user${n}@example.com`, kind: "account", model: `model-${n}`, known: true, used: 10 * n, plan: "Pro" });
 const agentsOf = ["codex", "claude", "opencode", "kimi"];

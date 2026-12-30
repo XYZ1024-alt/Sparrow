@@ -51,7 +51,7 @@ func TestProvidersPresetsWrittenAsEncoded(t *testing.T) {
 	}
 }
 
-const presetsWriteAllocEnv = "MAGPIE_TEST_PRESETS_WRITE_ALLOC"
+const presetsWriteAllocEnv = "SPARROW_TEST_PRESETS_WRITE_ALLOC"
 
 // The presets were encoded twice a poll, into the answer and into the
 // copy kept of it, each into a buffer grown to their size and copied

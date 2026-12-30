@@ -41,7 +41,7 @@ import (
 //
 // The windows are real, so this runs on the Windows box's signed-in
 // session, not over ssh (session 0).
-const testRestartDrawEnv = "MAGPIE_TEST_RESTART_DRAW"
+const testRestartDrawEnv = "SPARROW_TEST_RESTART_DRAW"
 
 func TestRestartedWindowIsDrawn(t *testing.T) {
 	var session uint32
@@ -297,7 +297,7 @@ func restartDrawOld(mode string, report func(string, ...any)) {
 					fail("old: the other app: %v", err)
 				}
 				other := uint32(ps.Process.Pid)
-				os.Setenv("MAGPIE_TEST_OTHER_PID", strconv.Itoa(int(other)))
+				os.Setenv("SPARROW_TEST_OTHER_PID", strconv.Itoa(int(other)))
 				for deadline, click := time.Now().Add(20*time.Second), time.Now().Add(time.Second); ; time.Sleep(100 * time.Millisecond) {
 					var pid uint32
 					windows.GetWindowThreadProcessId(windows.GetForegroundWindow(), &pid)
@@ -330,7 +330,7 @@ func restartDrawOld(mode string, report func(string, ...any)) {
 			// as update's launch starts the new version: detached, no
 			// console, its window on the desktop this one is on
 			cmd := proc.Command(self, "-test.run=^$")
-			cmd.Env = append(os.Environ(), "MAGPIE_REPLACES="+strconv.Itoa(os.Getpid()),
+			cmd.Env = append(os.Environ(), "SPARROW_REPLACES="+strconv.Itoa(os.Getpid()),
 				testRestartDrawEnv+"=new,"+mode+","+strings.SplitN(os.Getenv(testRestartDrawEnv), ",", 3)[2])
 			if cmd.SysProcAttr == nil {
 				cmd.SysProcAttr = &syscall.SysProcAttr{}
@@ -378,7 +378,7 @@ func restartDrawNew(mode string, report func(string, ...any), end func(bool)) {
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(*application.ApplicationEvent) {
 		go func() {
 			defer func() {
-				if pid, err := strconv.Atoi(os.Getenv("MAGPIE_TEST_OTHER_PID")); err == nil {
+				if pid, err := strconv.Atoi(os.Getenv("SPARROW_TEST_OTHER_PID")); err == nil {
 					endProcess(uint32(pid))
 				}
 				end(ok)
@@ -433,7 +433,7 @@ func restartDrawNew(mode string, report func(string, ...any), end func(bool)) {
 			if strings.Contains(mode, "cover") {
 				// the cover goes after the window has been up under it
 				time.Sleep(2 * time.Second)
-				if pid, err := strconv.Atoi(os.Getenv("MAGPIE_TEST_OTHER_PID")); err == nil {
+				if pid, err := strconv.Atoi(os.Getenv("SPARROW_TEST_OTHER_PID")); err == nil {
 					endProcess(uint32(pid))
 				}
 				time.Sleep(500 * time.Millisecond)

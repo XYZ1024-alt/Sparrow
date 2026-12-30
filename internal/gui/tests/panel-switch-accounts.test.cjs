@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const own = [{ value: "sonnet", label: "Sonnet" }];
 const agents = (claudeWired) => [
   { id: "claude", name: "Claude Code", icon: "generic", path: "/fixture/claude", source: "sub", wired: claudeWired, fields: [{ key: "model", label: "model", value: "sonnet", options: own }] },

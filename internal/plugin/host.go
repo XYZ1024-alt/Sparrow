@@ -1502,7 +1502,7 @@ func start(ctx context.Context) (*host, error) {
 		// one aside would mark a good version bad (#1877)
 		return h, cantStart(bun, err)
 	}
-	if os.Getenv("MAGPIE_BUN") == "" {
+	if os.Getenv("SPARROW_BUN") == "" {
 		// the Bun magpie last took died starting the host: the one before
 		// it, and the new one set aside when that one starts it
 		if prev, ok := fallBack(); ok {
@@ -3088,19 +3088,19 @@ func netLine(env []string) string {
 	return strings.Join(parts, " ")
 }
 
-// hostAddr is the gateway's address a host is told, as MAGPIE_ADDR: the
+// hostAddr is the gateway's address a host is told, as SPARROW_ADDR: the
 // variable's own value when magpie runs under one, else Settings' port on
 // loopback. A plugin with a service of its own reaches magpie's gateway
-// there: Magiczerowxy/magpie-chat's chat server asks MAGPIE_ADDR, then
+// there: Magiczerowxy/magpie-chat's chat server asks SPARROW_ADDR, then
 // 3425, so with the port set in Settings (or a portable magpie's) its
 // model list was empty and every message failed, "Unable to connect"
 // (yuesh1_ on X, Magiczerowxy/magpie-chat#1). A gateway listening on
-// every interface (MAGPIE_ADDR=0.0.0.0:…) is reached on loopback, as
+// every interface (SPARROW_ADDR=0.0.0.0:…) is reached on loopback, as
 // gateway.URL does.
 func hostAddr(env []string) string {
 	a := ""
 	for _, e := range env {
-		if k, v, ok := strings.Cut(e, "="); ok && strings.EqualFold(k, "MAGPIE_ADDR") && v != "" {
+		if k, v, ok := strings.Cut(e, "="); ok && strings.EqualFold(k, "SPARROW_ADDR") && v != "" {
 			a = v
 		}
 	}
@@ -3113,13 +3113,13 @@ func hostAddr(env []string) string {
 	return a
 }
 
-// HostKey is the key a host is told, as MAGPIE_KEY, for its calls to the
+// HostKey is the key a host is told, as SPARROW_KEY, for its calls to the
 // gateway on this computer: "" while the gateway takes any key here. The
 // gateway sets it (gateway.OwnKey), which this package can't import.
 var HostKey = func() string { return "" }
 
-// hostEnv is env for the host, MAGPIE_ADDR the gateway's (hostAddr), its
-// *_PROXY named MAGPIE_*_PROXY: Bun
+// hostEnv is env for the host, SPARROW_ADDR the gateway's (hostAddr), its
+// *_PROXY named SPARROW_*_PROXY: Bun
 // reads *_PROXY once and puts every fetch through them, so a provider set
 // to "direct" couldn't go around them. host.js gives each fetch the proxy
 // they name instead. A SOCKS5 one, which Bun can't use, is bridged.
@@ -3130,41 +3130,41 @@ func hostEnv(env []string) []string {
 		k, v, _ := strings.Cut(e, "=")
 		switch strings.ToUpper(k) {
 		case "HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY":
-			out = append(out, "MAGPIE_"+k+"="+netproxy.ForBun(v))
+			out = append(out, "SPARROW_"+k+"="+netproxy.ForBun(v))
 		case "NO_PROXY":
-			out = append(out, "MAGPIE_"+k+"="+v)
-		case "MAGPIE_ADDR":
+			out = append(out, "SPARROW_"+k+"="+v)
+		case "SPARROW_ADDR":
 			// an empty one is Settings' (hostAddr)
-		case "MAGPIE_EXE", "MAGPIE_HELPER_EXE", "MAGPIE_LOCAL_KEY":
+		case "SPARROW_EXE", "SPARROW_HELPER_EXE", "SPARROW_LOCAL_KEY":
 			// this magpie's own, below
 		default:
 			out = append(out, e)
 		}
 	}
-	out = append(out, "MAGPIE_ADDR="+addr)
-	// the key a plugin's own calls to the gateway send (MAGPIE_KEY, as
+	out = append(out, "SPARROW_ADDR="+addr)
+	// the key a plugin's own calls to the gateway send (SPARROW_KEY, as
 	// page-usage-board's and page-account-map's servers read it), while
 	// one is asked of this computer's apps too; a key of the user's own
 	// in env stays
-	if k := HostKey(); k != "" && !slices.ContainsFunc(out, func(e string) bool { return strings.HasPrefix(e, "MAGPIE_KEY=") && e != "MAGPIE_KEY=" }) {
-		out = append(out, "MAGPIE_KEY="+k)
+	if k := HostKey(); k != "" && !slices.ContainsFunc(out, func(e string) bool { return strings.HasPrefix(e, "SPARROW_KEY=") && e != "SPARROW_KEY=" }) {
+		out = append(out, "SPARROW_KEY="+k)
 	}
-	// and the local key alone, whatever MAGPIE_KEY is, which opens.js puts
+	// and the local key alone, whatever SPARROW_KEY is, which opens.js puts
 	// on every call to the gateway a plugin's program makes with no key of
-	// its own or the bare token, as most read MAGPIE_ADDR only (#10253)
+	// its own or the bare token, as most read SPARROW_ADDR only (#10253)
 	if k := HostKey(); k != "" {
-		out = append(out, "MAGPIE_LOCAL_KEY="+k)
+		out = append(out, "SPARROW_LOCAL_KEY="+k)
 	}
 	// a plugin that drives an agent's interactive mode runs
-	// `$MAGPIE_EXE tui-helper` (internal/tuihelper) for its terminal
+	// `$SPARROW_EXE tui-helper` (internal/tuihelper) for its terminal
 	if exe, err := os.Executable(); err == nil {
-		out = append(out, "MAGPIE_EXE="+exe)
+		out = append(out, "SPARROW_EXE="+exe)
 	}
 	// and the program a release runs those helpers as (internal/helperexe),
 	// to start them as directly: the two helpers alone start in half the
 	// time and take ~2.5 MB less each than the whole magpie would
 	if p := helperExe(); p != "" {
-		out = append(out, "MAGPIE_HELPER_EXE="+p)
+		out = append(out, "SPARROW_HELPER_EXE="+p)
 	}
 	return out
 }

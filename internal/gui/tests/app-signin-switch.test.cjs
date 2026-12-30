@@ -8,7 +8,7 @@
 // account… says to sign in to another in the app; Forget an account… asks,
 // then forgets one that isn't signed in now. With no account kept, or
 // connected, there is no entry. In every language, at a narrow width too, in
-// Chromium and WebKit; no click moves the page. MAGPIE_ASSETS selects older
+// Chromium and WebKit; no click moves the page. SPARROW_ASSETS selects older
 // assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const own = [{ value: "auto", label: "Auto" }];
 const agents = (w) => [
   { id: "workbuddy", name: "WorkBuddy", icon: "generic", path: "/fixture/workbuddy", wired: !!w.wired, signIns: w.wired || !w.signIns.length ? undefined : w.signIns, fields: [{ key: "model", label: "model", value: "auto", options: own }] },

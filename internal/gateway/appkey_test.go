@@ -115,9 +115,9 @@ func TestAppKeyUnreadIsNotMadeAgain(t *testing.T) {
 // words given before are answered as any token on loopback is.
 func TestAppKeyReachesThisComputerOnly(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_TRUST_PROXY", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_TRUST_PROXY", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	infinitaryNamed(t)
 	var got *http.Request
 	h := lanGuard(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { got = r }))
@@ -209,7 +209,7 @@ func TestAppKeyReachesThisComputerOnly(t *testing.T) {
 // one with the word before: corsGuard asks a gateway key of it.
 func TestAppKeyLetsNoWebPageIn(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	k := appKeyOf(t, "infinitary")
 	st := settings.Load()
 	st.CORSOrigins = []string{"https://app.example.com"}
@@ -238,8 +238,8 @@ func TestAppKeyLetsNoWebPageIn(t *testing.T) {
 // it.
 func TestAppKeyOldFollowsTheApp(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_TRUST_PROXY", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_TRUST_PROXY", "")
 	infinitaryNamed(t)
 	_, secret := tunnelKey(t, "Mine")
 	h := lanGuard(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
@@ -308,7 +308,7 @@ func TestAppKeyOldFollowsTheApp(t *testing.T) {
 // headers, its request, the log, or what goes to the vendor.
 func TestAppKeyIsInNoLog(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	infinitaryNamed(t)
 	var sent string
 	serveOn(t, "fake", "sk-vendor-0123456789", []string{"m1"}, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_SPEED_ALL_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_SPEED_ALL_ASSETS || path.resolve(__dirname, "../assets");
 const D = 86400e3, H = 3600e3, now = Date.now();
 const today0 = new Date(new Date(now).setHours(0, 0, 0, 0)).getTime();
 

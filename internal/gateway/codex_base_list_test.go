@@ -24,7 +24,7 @@ import (
 // ModelInfo can't do without.
 func TestCodexListAtItsProvidersBaseURL(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	plan := &fake{t: t, ctype: "application/json", reply: `{}`}
 	spare := &fake{t: t, ctype: "application/json", reply: `{}`}
 	twoProviders(t, plan, spare)
@@ -73,7 +73,7 @@ func TestCodexListAtItsProvidersBaseURL(t *testing.T) {
 // before.
 func TestModelsListStaysOpenAIsForOthers(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	plan := &fake{t: t, ctype: "application/json", reply: `{}`}
 	spare := &fake{t: t, ctype: "application/json", reply: `{}`}
 	twoProviders(t, plan, spare)

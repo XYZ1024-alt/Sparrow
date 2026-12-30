@@ -44,8 +44,8 @@ func TestChildEnvAndArgsContainNoMagpie(t *testing.T) {
 	t.Setenv(DeadlineEnv, "9999999999999")
 	t.Setenv(WSLEnv, "")
 	t.Setenv(GuardEnv, filepath.Join(tmp, "guard.json"))
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:3425")
-	t.Setenv("MAGPIE_EXTRA_TEST_VAR", "leak")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:3425")
+	t.Setenv("SPARROW_EXTRA_TEST_VAR", "leak")
 
 	tp, extra := newTap(func(p string) string { return p })
 	if tp == nil {
@@ -60,8 +60,8 @@ func TestChildEnvAndArgsContainNoMagpie(t *testing.T) {
 	got := childEnv(extra...)
 	for _, kv := range got {
 		k, _, _ := strings.Cut(kv, "=")
-		if strings.HasPrefix(strings.ToUpper(k), "MAGPIE_") {
-			t.Errorf("childEnv leaked MAGPIE_* variable: %q", kv)
+		if strings.HasPrefix(strings.ToUpper(k), "SPARROW_") {
+			t.Errorf("childEnv leaked SPARROW_* variable: %q", kv)
 		}
 		if k == "BUN_OPTIONS" || k == tapEnv || k == tapGuardEnv {
 			noMagpie("childEnv "+k, kv)

@@ -8,14 +8,14 @@
 // its bar at the page's foot, in full, from its first frames (client.js
 // slotMorph). Cancel folds it back to its row in the same place. The found
 // groups folded and open, both engines, two languages, wide and narrow.
-// MAGPIE_ASSETS selects older assets to see it fail.
+// SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const pv = ["relay", "moon", "sun", "star", "sky"];
 const models = pv.flatMap((p) => Array.from({ length: 8 }, (_, i) => ({ id: `${p}/m${i}`, name: `m${i}`, provider: p, providerName: p[0].toUpperCase() + p.slice(1), icon: "generic" })));
 const grp = (id, name, ms, auto) => ({ id, name, routing: "order", ready: true, auto: !!auto, members: ms.map((m) => m.id),

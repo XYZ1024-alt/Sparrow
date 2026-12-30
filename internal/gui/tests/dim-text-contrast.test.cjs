@@ -25,7 +25,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const langs = ["zh", "en", "zh-TW", "ja", "de"];
 // the look appearance.go draws for a picture at magpie's own share, and
 // the text it inks again for each picture (wallpaper_show_test.go and

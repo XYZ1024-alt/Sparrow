@@ -4,7 +4,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 const now = Date.now();
 // the Usage page's Requests tab, with its model speed table by provider
 const SPEEDS = [{ model: "glm-fast", name: "GLM Fast", requests: 28, tps: 75.4, tps_n: 27, ttft_ms: 600 }];

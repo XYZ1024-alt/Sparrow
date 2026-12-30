@@ -20,7 +20,7 @@ import (
 // own calls alone, whatever key it names.
 func TestUsageFiltersCombine(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	keys, secrets := newCaller(t, "Host A", "Host B", "Held")
 	if _, err := access.Update("limit-key", access.Change{Key: keys[2].ID, Limit: &access.Limit{Period: "day", Tokens: 1_000_000}}); err != nil {
 		t.Fatal(err)

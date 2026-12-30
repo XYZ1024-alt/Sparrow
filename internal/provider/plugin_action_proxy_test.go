@@ -20,7 +20,7 @@ import (
 func TestPluginCardActionGoesThroughItsProxy(t *testing.T) {
 	bun := testenv.Bun(t)
 	home := claudeHome(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("FAKE_ACTIONS", filepath.Join(home, "actions"))
 	t.Cleanup(plugin.Settle)
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)

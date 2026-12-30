@@ -11,7 +11,7 @@
 // updating and Off download and restart at once, and the tray's panel
 // with no window to ask in too. A restart asked already that finds a
 // newer version and downloads it first isn't asked twice. Every language,
-// Chromium and WebKit, 900 and 420 wide; the API is faked. MAGPIE_ASSETS
+// Chromium and WebKit, 900 and 420 wide; the API is faked. SPARROW_ASSETS
 // runs it on other assets, BROWSER, LANGS and WIDTHS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -19,7 +19,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS ? path.resolve(process.env.MAGPIE_ASSETS) : path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS ? path.resolve(process.env.SPARROW_ASSETS) : path.resolve(__dirname, "../assets");
 const langs = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de", "ko"];
 const widths = process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [900, 420];
 

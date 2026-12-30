@@ -6,7 +6,7 @@
 // hand afterwards opens alone, and all of it is kept across a reload. It is
 // there with two cards that fold, and not over the table. Folded, the cards'
 // tops line up in 2 columns or 3. Chromium and WebKit, at 1280 and 420px, in
-// every language; no backend, the API is faked here. MAGPIE_ASSETS selects
+// every language; no backend, the API is faked here. SPARROW_ASSETS selects
 // older assets to see it fail; BROWSER, LANGS and WIDTHS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const H = 3600e3;
 const iso = (ms) => new Date(ms).toISOString();
 const w = (name, used, h) => ({ name, used, resetsAt: iso(Date.now() + h * H) });

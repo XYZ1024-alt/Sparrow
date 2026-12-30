@@ -11,7 +11,7 @@
 // A release build carries the program (-tags packedhelper, the Makefile
 // builds it first). The plugin host writes it once to a folder of the
 // user's own under the temporary folder and tells plugins its path
-// (MAGPIE_HELPER_EXE), which they start the helpers as. Where it can't be
+// (SPARROW_HELPER_EXE), which they start the helpers as. Where it can't be
 // written or run (a build without it, Windows, a temporary folder mounted
 // noexec), or a plugin doesn't know it, the helpers run as magpie, as
 // before.

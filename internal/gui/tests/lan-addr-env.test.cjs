@@ -1,11 +1,11 @@
 // Run with Node's test runner and Playwright on the module path; see README.md.
-// Share on local network while MAGPIE_ADDR puts the gateway on the network
+// Share on local network while SPARROW_ADDR puts the gateway on the network
 // (rael_tao on X: the switch said Off and the gateway still listened on
 // [::] after a restart). Docker's image and a service that carried
-// MAGPIE_ADDR listen on every address whatever the switch says, so the row
+// SPARROW_ADDR listen on every address whatever the switch says, so the row
 // says On, can't be switched, and says what keeps the gateway on this
 // computer: in a container, publishing the port on 127.0.0.1; elsewhere,
-// MAGPIE_ADDR set to 127.0.0.1 or unset. Off the network, the switch is as
+// SPARROW_ADDR set to 127.0.0.1 or unset. Off the network, the switch is as
 // it was. The rows sharing has follow it there too: the address, and Join
 // with a password with its link (corndogjpn2 on X asked how others are let
 // in, and a Docker magpie showed neither). No backend, the API is faked here.
@@ -61,18 +61,18 @@ function server(lang, over, posts) {
 
 const words = {
   en: {
-    container: "MAGPIE_ADDR=0.0.0.0:3425 listens on every address in this container: publish the port as -p 127.0.0.1:3425:3425 to keep the gateway on this computer",
-    service: "MAGPIE_ADDR=0.0.0.0:3999 has the gateway listen on the network whatever is set here: set it to 127.0.0.1:3999, or unset it, and restart magpie to keep the gateway on this computer",
+    container: "SPARROW_ADDR=0.0.0.0:3425 listens on every address in this container: publish the port as -p 127.0.0.1:3425:3425 to keep the gateway on this computer",
+    service: "SPARROW_ADDR=0.0.0.0:3999 has the gateway listen on the network whatever is set here: set it to 127.0.0.1:3999, or unset it, and restart magpie to keep the gateway on this computer",
   },
   zh: {
-    container: "网关在此容器的所有地址上监听（MAGPIE_ADDR=0.0.0.0:3425）。发布端口时使用 -p 127.0.0.1:3425:3425，则只有这台电脑可以访问",
-    service: "MAGPIE_ADDR=0.0.0.0:3999 让网关在网络上监听，与这里的设置无关：把它设为 127.0.0.1:3999 或去掉，再重启 magpie，网关就只在这台电脑上",
+    container: "网关在此容器的所有地址上监听（SPARROW_ADDR=0.0.0.0:3425）。发布端口时使用 -p 127.0.0.1:3425:3425，则只有这台电脑可以访问",
+    service: "SPARROW_ADDR=0.0.0.0:3999 让网关在网络上监听，与这里的设置无关：把它设为 127.0.0.1:3999 或去掉，再重启 magpie，网关就只在这台电脑上",
   },
   "zh-TW": {}, ja: {}, de: {},
 };
 
 for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium", "webkit"])) {
-  test(engine + ": MAGPIE_ADDR on the network: Share says On and what turns it off", async (t) => {
+  test(engine + ": SPARROW_ADDR on the network: Share says On and what turns it off", async (t) => {
     assert(["chromium", "webkit"].includes(engine), "BROWSER must be chromium or webkit");
     const browser = await (engine === "webkit" ? webkit.launch() : chromium.launch({ channel: "chromium" }));
     t.after(() => browser.close());
@@ -103,7 +103,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
             if (lang === "en") english[kind] = sub;
             if (words[lang][kind]) assert.equal(sub, words[lang][kind]);
             else {
-              assert(sub.includes("MAGPIE_ADDR=" + over.addrEnv), sub);
+              assert(sub.includes("SPARROW_ADDR=" + over.addrEnv), sub);
               assert.notEqual(sub, english[kind], lang + " left in English");
             }
             const opts = row.locator(".segs .opt");
@@ -120,7 +120,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
             await page.context().close();
           }
         }
-        // MAGPIE_ADDR on this computer, or unset: the switch is as it was
+        // SPARROW_ADDR on this computer, or unset: the switch is as it was
         for (const over of [{}, { addrEnv: "127.0.0.1:3426", gateway: "http://127.0.0.1:3426" }]) {
           const { page, errors, posts, row } = await open(lang, over);
           const opts = row.locator(".segs .opt");
@@ -143,7 +143,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       // opened on the host itself, magpie knows no address others reach,
       // and the link's row offers none (a link to 172.17.0.1 was one a
       // colleague could never open), only where they open it;
-      // MAGPIE_PUBLIC_URL is the address wherever the page is opened.
+      // SPARROW_PUBLIC_URL is the address wherever the page is opened.
       const docker = { addrEnv: "0.0.0.0:3425", onNetwork: true, inContainer: true, lanURLs: ["http://172.17.0.2:3425"], lanContainer: true, lanContainerHost: "http://172.17.0.1:3425" };
       const named = { ...docker, lanURLs: ["https://magpie.example.com"], publicURL: "https://magpie.example.com", publicKind: "", lanContainer: false };
       await t.test(lang + ": the address and the join password follow", async () => {
@@ -193,7 +193,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
             const at172 = () => page.evaluate(() => [...document.querySelectorAll("body *")]
               .filter((e) => [e.textContent, ...[...e.attributes].map((a) => a.value)].some((x) => /172\.17[\d.:]*\/join/.test(x))).map((e) => e.className));
             const want = link ? { link: [link], copy: 1, said: [] }
-              : { link: [], copy: 0, said: [await page.evaluate((x) => t(x), "Other devices open it at the host’s own address, which MAGPIE_PUBLIC_URL puts here")] };
+              : { link: [], copy: 0, said: [await page.evaluate((x) => t(x), "Other devices open it at the host’s own address, which SPARROW_PUBLIC_URL puts here")] };
             assert.deepEqual(await offers(), want, kind);
             assert.deepEqual(await at172(), [], kind);
             if (!link && lang !== "en") assert.doesNotMatch(want.said[0], /Other devices/, lang + " left in English");

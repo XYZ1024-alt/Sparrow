@@ -12,7 +12,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const M = "zc/glm";
 const models = [{ id: M, name: "GLM-5.3-Flash", providerName: "ZCode", icon: "generic" }];
 const info = (ids) => ids.map((id) => ({ id, ready: true, provider: "zc", name: "ZCode" }));

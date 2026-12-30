@@ -12,7 +12,7 @@
 // A balance read at zero or below (nb5p on Discord: DeepSeek at ¥-0.03,
 // "runs out in 2 days at this pace") says it is used up instead, with no
 // dashes past now, even from a magpie that still sends a runsOut: in all
-// five languages at 900px and 380px. MAGPIE_ASSETS selects older assets
+// five languages at 900px and 380px. SPARROW_ASSETS selects older assets
 // to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -20,7 +20,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const H = 3600e3;
 const iso = (ms) => new Date(ms).toISOString();
 

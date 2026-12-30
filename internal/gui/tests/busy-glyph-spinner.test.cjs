@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { strings } = require("./strings.cjs");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 const SPIN = "M13.5 8a5.5 5.5 0 1 1-5.5-5.5"; // app.js CLI_SPIN
 const UP = "M8 12.5v-9 M4.5 7 8 3.5 11.5 7"; // the library's GLYPH.up
 const REAPPLY = "M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3.25h-3.25"; // app.js REAPPLY

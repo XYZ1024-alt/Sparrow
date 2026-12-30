@@ -13,7 +13,7 @@
 // 1100px window, in every language, Chromium and WebKit. Each drawn button is
 // a pill no taller than 28px, each of those places has a filled one, on the
 // phone a finger 6px above a pill still reaches it, and the registry's Save
-// stays on its field's line in zh. The API is faked here; MAGPIE_ASSETS
+// stays on its field's line in zh. The API is faked here; SPARROW_ASSETS
 // selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -21,7 +21,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 
 const DOUBAO = "@magpie-community/opencode-doubao-auth@latest";
 const GW = "opencode-some-gateway@latest";

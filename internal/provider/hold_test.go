@@ -57,7 +57,7 @@ func TestHoldBuildsOnce(t *testing.T) {
 func TestHoldKeptForTheNextRequest(t *testing.T) {
 	defer func(d time.Duration) { heldFor = d }(heldFor)
 	heldFor = time.Minute // a loaded machine's pause between requests isn't the change
-	t.Setenv("MAGPIE_HOLD_TEST", "1")
+	t.Setenv("SPARROW_HOLD_TEST", "1")
 	n := 0
 	build := func() int { n++; return n }
 	for range 5 {
@@ -76,7 +76,7 @@ func TestHoldKeptForTheNextRequest(t *testing.T) {
 			t.Fatalf("after a write: built %d times, want 2", n)
 		}
 	}()
-	t.Setenv("MAGPIE_HOLD_TEST", "2")
+	t.Setenv("SPARROW_HOLD_TEST", "2")
 	func() {
 		defer Hold()()
 		if heldOf("t-next", build); n != 3 {
@@ -384,7 +384,7 @@ func TestHeldGroupsAreTheCallers(t *testing.T) {
 // and every dsh round each 30s, most of its idle CPU (xsw on Discord).
 func TestAllReadsNoSettingsPerLookWhileHeld(t *testing.T) {
 	signIn(t)
-	t.Setenv("MAGPIE_NO_ACCOUNTS", "")
+	t.Setenv("SPARROW_NO_ACCOUNTS", "")
 	if err := settings.Save(settings.Settings{Proxy: "direct"}); err != nil {
 		t.Fatal(err)
 	}
@@ -416,7 +416,7 @@ func TestAllReadsNoSettingsPerLookWhileHeld(t *testing.T) {
 		t.Fatalf("settings.json parsed %d times for %d looks at %d accounts under one Hold: once a look or more", n, looks, accounts)
 	}
 	// turned off, the accounts are still left out
-	t.Setenv("MAGPIE_NO_ACCOUNTS", "1")
+	t.Setenv("SPARROW_NO_ACCOUNTS", "1")
 	for _, p := range All() {
 		if p.Account != nil {
 			t.Fatalf("%s's account listed with discovery off", p.ID)

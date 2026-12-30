@@ -7,7 +7,7 @@
 // over the line carry no ink. The list's ends and a list that fits have no
 // fade, and the foot, too short for its tabs, fades at its top and keeps
 // its line. In all five languages at the reporter's size and two more, on
-// Chromium and WebKit; MAGPIE_ASSETS selects older assets to see it fail,
+// Chromium and WebKit; SPARROW_ASSETS selects older assets to see it fail,
 // ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const artifacts = process.env.ARTIFACT_DIR;
 
 function serve(lang) {

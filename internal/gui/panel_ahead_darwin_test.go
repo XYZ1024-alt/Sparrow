@@ -25,7 +25,7 @@ import (
 // made until the click, which notes it for the next start.
 func TestPanelMadeAhead(t *testing.T) {
 	for _, used := range []string{"used", "new"} {
-		out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_PANEL_AHEAD=" + used})
+		out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_PANEL_AHEAD=" + used})
 		if err != nil || !strings.Contains(string(out), "panel ahead: ok") {
 			t.Fatalf("panel ahead (%s): %v\n%s", used, err, out)
 		}
@@ -33,7 +33,7 @@ func TestPanelMadeAhead(t *testing.T) {
 }
 
 func init() {
-	used := os.Getenv("MAGPIE_TEST_PANEL_AHEAD")
+	used := os.Getenv("SPARROW_TEST_PANEL_AHEAD")
 	if used == "" {
 		return
 	}

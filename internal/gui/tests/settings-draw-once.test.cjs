@@ -9,7 +9,7 @@
 // it, no row of it comes in after the tab first shows, and the modules are
 // asked for beside the settings read, not after it. Every tab, in the app
 // and in a browser, in English and Chinese, Chromium and WebKit; the API is
-// faked. MAGPIE_ASSETS selects older assets to see it fail.
+// faked. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function server(lang, web, seen) {

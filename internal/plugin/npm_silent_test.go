@@ -229,7 +229,7 @@ func TestLatestIsBunsToPickOtherwise(t *testing.T) {
 			dir := os.Getenv("HOME")
 			c.npm(t)
 			checkEachFor(t, time.Second)
-			t.Setenv("MAGPIE_FAKE_BUN_LATEST", "0.1.286")
+			t.Setenv("SPARROW_FAKE_BUN_LATEST", "0.1.286")
 			fakeDist(t, map[string][]string{distOnly: {"0.1.286"}}, false)
 			serveAdvisories(t)
 			if err := install(ctxMinute(t), c.pkg+"@latest"); err != nil {

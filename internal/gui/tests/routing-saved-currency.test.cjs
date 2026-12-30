@@ -8,7 +8,7 @@
 // its line, the group rows, the chart's readout, the tooltips, the
 // aria-label, Share's sentence and picture, a group's proof table and its
 // card's week; and all of it said again when the currency changes, with
-// no reload. zh and en, Chromium and WebKit. MAGPIE_ROUTING_ASSETS selects
+// no reload. zh and en, Chromium and WebKit. SPARROW_ROUTING_ASSETS selects
 // older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const models = [
   { id: "a/cheap", name: "cheap", providerName: "A", icon: "generic" },
   { id: "b/dear", name: "dear", providerName: "B", icon: "generic" },

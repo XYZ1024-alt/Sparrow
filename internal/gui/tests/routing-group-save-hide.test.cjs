@@ -19,7 +19,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { holdWrite, until } = require("./held-write.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const models = [
   { id: "a/cheap", name: "cheap", providerName: "A", icon: "generic" },
   { id: "b/dear", name: "dear", providerName: "B", icon: "generic" },

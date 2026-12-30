@@ -9,7 +9,7 @@
 // page's own stay text, and a page with a tab of its own has no button in
 // its crumb. The title bar's room is measured with the button in it. In
 // every language, Chromium and WebKit, at 1200px and the sidebar's least
-// width; LANGS, WIDTHS and BROWSER narrow a run, MAGPIE_ASSETS selects
+// width; LANGS, WIDTHS and BROWSER narrow a run, SPARROW_ASSETS selects
 // older assets to see it fail, and ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de"];
 const WIDTHS = process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [1200, 1024];
 const card = (i) => ({ id: "g" + String(i).padStart(11, "0"), url: `https://usemagpie.ai/g/${i}`, title: `Group ${i}`, author: "ZYY", description: "x first, then y", version: 1, members: ["a/x", "b/y"], routing: "order", rules: 0, likes: 0, here: 1, of: 2 });

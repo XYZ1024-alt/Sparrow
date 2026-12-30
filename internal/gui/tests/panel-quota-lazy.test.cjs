@@ -4,14 +4,14 @@
 // not changed (and restarted the skeleton's shimmer while loading); and
 // each draw also built the Usage page's cards and curves, which the panel
 // never shows. Real page, isolated responses: no vendor, account or
-// installed app is used. MAGPIE_QUOTA_ASSETS points at older assets to see
+// installed app is used. SPARROW_QUOTA_ASSETS points at older assets to see
 // it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
-const assets = process.env.MAGPIE_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
 const iso = n => new Date(n).toISOString();
 function fixtures() {
   const now = Date.now(), readAt = iso(now - 60000), resetsAt = iso(now + 2 * 3600000);

@@ -32,7 +32,7 @@ func skewHome(t *testing.T, mine string) string {
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(h, ".config"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(h, ".cache"))
 	addr := "127.0.0.1:" + strconv.Itoa(freePort(t))
-	t.Setenv("MAGPIE_ADDR", addr)
+	t.Setenv("SPARROW_ADDR", addr)
 	was, wasHost := gateway.Version, handoverHost.Load()
 	gateway.Version = mine
 	handoverHost.Store(true)
@@ -83,7 +83,7 @@ func startFakeMagpie(t *testing.T, addr, v, serves string) (ended chan struct{})
 		}
 	}
 	cmd := exec.Command(bin, "-test.run=^$")
-	cmd.Env = append(os.Environ(), "MAGPIE_TEST_FAKE_GATEWAY="+addr, "MAGPIE_TEST_FAKE_VERSION="+v, "MAGPIE_TEST_FAKE_SERVES="+serves)
+	cmd.Env = append(os.Environ(), "SPARROW_TEST_FAKE_GATEWAY="+addr, "SPARROW_TEST_FAKE_VERSION="+v, "SPARROW_TEST_FAKE_SERVES="+serves)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}

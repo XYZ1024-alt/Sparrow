@@ -11,7 +11,7 @@
 // too (StudyingPython on X), and Restore default takes that away with any
 // price. A model
 // with a list price is offered none of it. Narrow window, both engines,
-// every language; no backend, the API is faked, and MAGPIE_ASSETS selects
+// every language; no backend, the API is faked, and SPARROW_ASSETS selects
 // older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -19,7 +19,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 
 const G = (id, name, tokens, extra) => ({ id, name, icon: "generic", calls: 10, input: tokens - 100, output: 100, cache_read: 0, cache_write: 0, cost: 0, ...extra });
 const NEON = "gemini-4-neon-cc-format", OPUS = "claude-opus-5-5-medium-thinking";

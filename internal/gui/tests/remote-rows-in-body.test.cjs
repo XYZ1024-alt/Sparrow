@@ -9,7 +9,7 @@
 // column, the tick or the button where MCP servers' tick is, below that
 // row. The Add sheet's editor and a saved one's, every language, both
 // engines, at 947px (the report's) and 420px. No backend;
-// `MAGPIE_ASSETS` selects older assets to see it fail, `BROWSER`,
+// `SPARROW_ASSETS` selects older assets to see it fail, `BROWSER`,
 // `LANGS` and `WIDTHS` narrow a run, `ARTIFACT_DIR` keeps a screenshot of
 // each.
 const assert = require("node:assert/strict");
@@ -19,7 +19,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 
 const presets = [{ id: "remote-magpie", name: "Remote magpie", icon: "magpie", kind: "remote", added: false, endpoint: "http://192.168.1.20:3425",
   note: "another computer's magpie, shared on its network" }];

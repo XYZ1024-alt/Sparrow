@@ -23,7 +23,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const iso = (ms) => new Date(ms).toISOString();
 // four subscriptions of twelve accounts each, members of one smart group
 const provs = Array.from({ length: 4 }, (_, p) => ({ id: `p${p}`, name: `Plan ${p}`, model: `model-${p}` }));

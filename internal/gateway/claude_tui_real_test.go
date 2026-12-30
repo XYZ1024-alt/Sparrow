@@ -24,13 +24,13 @@ import (
 // computer: every reply that stops on tool_use has a tool_use block, each
 // call is told the client once, and the turn ends with its answer (#9441,
 // Claude Code 2.1.339 writing a message only after its calls' results).
-// Run only when asked: MAGPIE_REAL_CLAUDE is the Claude Code binary and
-// MAGPIE_REAL_HELPER a magpie built from this tree. No account is used:
+// Run only when asked: SPARROW_REAL_CLAUDE is the Claude Code binary and
+// SPARROW_REAL_HELPER a magpie built from this tree. No account is used:
 // the stand-in takes any key.
 func TestClaudeTUIRealClaudeCode(t *testing.T) {
-	real, helper := os.Getenv("MAGPIE_REAL_CLAUDE"), os.Getenv("MAGPIE_REAL_HELPER")
+	real, helper := os.Getenv("SPARROW_REAL_CLAUDE"), os.Getenv("SPARROW_REAL_HELPER")
 	if real == "" || helper == "" {
-		t.Skip("MAGPIE_REAL_CLAUDE and MAGPIE_REAL_HELPER name a real Claude Code and magpie")
+		t.Skip("SPARROW_REAL_CLAUDE and SPARROW_REAL_HELPER name a real Claude Code and magpie")
 	}
 	for _, shape := range []string{"one by one", "side by side"} {
 		t.Run(shape, func(t *testing.T) { realTurn(t, real, helper, shape == "side by side") })
@@ -143,7 +143,7 @@ func realTurn(t *testing.T, real, helper string, sideBySide bool) {
 		}
 		w.Header().Set("Content-Type", "text/event-stream")
 		pace := time.Duration(0)
-		if v, err := time.ParseDuration(os.Getenv("MAGPIE_REAL_PACE")); err == nil {
+		if v, err := time.ParseDuration(os.Getenv("SPARROW_REAL_PACE")); err == nil {
 			pace = v // as slowly as Anthropic streams
 		}
 		ev := func(name string, d any) {
@@ -178,7 +178,7 @@ func realTurn(t *testing.T, real, helper string, sideBySide bool) {
 	mux.HandleFunc("POST "+claudeMCPPath+"{token}", h.s.subscription.mcpCall)
 	back := httptest.NewServer(mux)
 	t.Cleanup(back.Close)
-	t.Setenv("MAGPIE_ADDR", strings.TrimPrefix(back.URL, "http://"))
+	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(back.URL, "http://"))
 
 	// Claude Code, as the bridge starts it, sent to the stand-in: the
 	// bridge clears ANTHROPIC_BASE_URL and the key from what it hands down
@@ -312,9 +312,9 @@ os.execve(real, [real] + args, env)
 // back)" when they don't, 時壹 on Discord). Run only when asked, as
 // TestClaudeTUIRealClaudeCode is.
 func TestClaudeTUIRealSafeguardResults(t *testing.T) {
-	real, helper := os.Getenv("MAGPIE_REAL_CLAUDE"), os.Getenv("MAGPIE_REAL_HELPER")
+	real, helper := os.Getenv("SPARROW_REAL_CLAUDE"), os.Getenv("SPARROW_REAL_HELPER")
 	if real == "" || helper == "" {
-		t.Skip("MAGPIE_REAL_CLAUDE and MAGPIE_REAL_HELPER name a real Claude Code and magpie")
+		t.Skip("SPARROW_REAL_CLAUDE and SPARROW_REAL_HELPER name a real Claude Code and magpie")
 	}
 	logs := keepLog(t)
 	h := newScriptHarness(t, "ok", "")
@@ -377,7 +377,7 @@ func TestClaudeTUIRealSafeguardResults(t *testing.T) {
 	mux.HandleFunc("POST "+claudeMCPPath+"{token}", h.s.subscription.mcpCall)
 	back := httptest.NewServer(mux)
 	t.Cleanup(back.Close)
-	t.Setenv("MAGPIE_ADDR", strings.TrimPrefix(back.URL, "http://"))
+	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(back.URL, "http://"))
 
 	const key = "sk-ant-api03-fake-0123456789abcdefghijklmnop"
 	bin := t.TempDir()

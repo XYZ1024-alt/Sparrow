@@ -10,7 +10,7 @@
 // window. A plugin the community's list names keeps that name on its row
 // and in the row's dialog, and its tab's menu and dialog still say what
 // the tab says. At 1200px and 800px, in every language, on Chromium and WebKit;
-// `MAGPIE_ASSETS` points at older assets to see it fail, `BROWSER`,
+// `SPARROW_ASSETS` points at older assets to see it fail, `BROWSER`,
 // `LANGS` and `WIDTHS` narrow a run. The API is faked.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const widths = process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [1200, 800];
 
 const W = {

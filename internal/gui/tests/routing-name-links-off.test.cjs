@@ -10,14 +10,14 @@
 // click beside it does: a group's card opens the group, nothing opens a
 // provider. On again brings them back at once, the headings drawn before
 // too, and Off takes them away at once. Both engines, every language,
-// wide and narrow. MAGPIE_ASSETS selects older assets to see it fail.
+// wide and narrow. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const words = {
   en: "Names open their settings",
   zh: "名称可点击跳转",

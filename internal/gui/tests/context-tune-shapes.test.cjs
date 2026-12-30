@@ -6,14 +6,14 @@
 // compact or ttl), and a row this page doesn't know, a null or one with
 // no setting, is left out: the page draws the rest and throws nothing, in
 // Chromium and WebKit, in English and Chinese, at 900 and 420 wide.
-// MAGPIE_ASSETS runs it against another version's assets.
+// SPARROW_ASSETS runs it against another version's assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const facts = { calls: 4100, streams: 60, compacts: 0, peak: 166000, after: 57000, growth: 1000, rework: 4700, quick: 0.95, pause: 0.045, away: 0.005, hour: 0.9 };
 // as magpie sends them since v0.1.3120: put in, too few calls, no replay
 const fewRows = { knob: "cache_ttl", setting: { value: "1h", source: "settings", ours: true }, few: true };

@@ -8,12 +8,12 @@
 // web), the page offers the address it was opened at first (its port
 // hands the gateway's routes on), and after it the host's bridge address, named other containers';
 // opened at localhost it offers the bridge address and says the host's
-// own is MAGPIE_PUBLIC_URL's. With no default route known it keeps the
+// own is SPARROW_PUBLIC_URL's. With no default route known it keeps the
 // container's addresses, said to be its own. Outside a container nothing
 // changes. The OpenAI/Anthropic switch keeps the host and moves nothing.
 // The Gateway page's list, the key page's address and the sidebar's line
 // say the same, whether Share on local network is on or not (the image's
-// MAGPIE_ADDR puts the gateway on the network either way). No backend,
+// SPARROW_ADDR puts the gateway on the network either way). No backend,
 // the API is faked here.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -62,16 +62,16 @@ function server(lang, web, over) {
 const words = {
   en: {
     container: "In a container",
-    opened: "Other devices use the address this page was opened at, and other containers on this host the host’s Docker bridge address, on the gateway’s port; MAGPIE_PUBLIC_URL sets another",
-    bridge: "Other containers on this host use the host’s Docker bridge address, on the gateway’s port; other devices use the host’s own, which MAGPIE_PUBLIC_URL puts here",
-    own: "The container’s own addresses, which other devices can’t reach: set MAGPIE_PUBLIC_URL to the host’s",
+    opened: "Other devices use the address this page was opened at, and other containers on this host the host’s Docker bridge address, on the gateway’s port; SPARROW_PUBLIC_URL sets another",
+    bridge: "Other containers on this host use the host’s Docker bridge address, on the gateway’s port; other devices use the host’s own, which SPARROW_PUBLIC_URL puts here",
+    own: "The container’s own addresses, which other devices can’t reach: set SPARROW_PUBLIC_URL to the host’s",
     others: "Other containers on this host", lan: "Local network", here: "This computer", where: "Where this page was opened",
   },
   zh: {
     container: "在容器中运行",
-    opened: "其他设备用打开这个页面所用的地址，本机上的其他容器用宿主机的 Docker bridge 地址，端口是网关的端口；MAGPIE_PUBLIC_URL 可另设",
-    bridge: "本机上的其他容器用宿主机的 Docker bridge 地址，端口是网关的端口；其他设备用宿主机自己的地址，用 MAGPIE_PUBLIC_URL 把它设在这里",
-    own: "容器自身的地址，其他设备无法访问：请将 MAGPIE_PUBLIC_URL 设为宿主机地址",
+    opened: "其他设备用打开这个页面所用的地址，本机上的其他容器用宿主机的 Docker bridge 地址，端口是网关的端口；SPARROW_PUBLIC_URL 可另设",
+    bridge: "本机上的其他容器用宿主机的 Docker bridge 地址，端口是网关的端口；其他设备用宿主机自己的地址，用 SPARROW_PUBLIC_URL 把它设在这里",
+    own: "容器自身的地址，其他设备无法访问：请将 SPARROW_PUBLIC_URL 设为宿主机地址",
     others: "同一主机上的其他容器", lan: "局域网", here: "本机", where: "打开本页所用的地址",
   },
   "zh-TW": { others: "同一主機上的其他容器", lan: "區域網", here: "本機", where: "開啟本頁所用的位址" },
@@ -151,7 +151,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
         }
         // opened at localhost (a tunnel, or on the NAS itself): the host's
         // bridge address, for other containers, and the host's own is
-        // MAGPIE_PUBLIC_URL's
+        // SPARROW_PUBLIC_URL's
         {
           const { page, errors } = await open(lang, "http://localhost:3430", true, { lanContainer: true, lanContainerHost: BRIDGE });
           assert.equal(await address(page), BRIDGE + "/v1");
@@ -165,7 +165,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
           assert.equal((await note(page).locator(".sub").textContent()).trim(), w.own);
           assert.deepEqual(errors, []);
         }
-        // not in a container (or MAGPIE_PUBLIC_URL set): the page's own
+        // not in a container (or SPARROW_PUBLIC_URL set): the page's own
         // address first too, with no line on it; opened here, as it was
         {
           const { page, errors } = await open(lang, "http://192.168.1.20:3430", true, { lanURLs: ["http://192.168.1.5:3425"] });
@@ -266,7 +266,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
     test(`${engine} ${lang}: in a container opened as localhost, the key page's line has no address only this host opens`, async (t) => {
       const browser = await (engine === "webkit" ? webkit.launch() : chromium.launch({ channel: "chromium" }));
       t.after(() => browser.close());
-      const said = "Other devices open it at the host’s own address, which MAGPIE_PUBLIC_URL puts here";
+      const said = "Other devices open it at the host’s own address, which SPARROW_PUBLIC_URL puts here";
       const AT = "http://192.168.31.218:3430", PUB = "https://ai.corp.example";
       for (const [at, containerHost, publicURL, link] of [
         ["http://localhost:3430", HOSTBR, "", ""],
@@ -302,7 +302,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
   }
 }
 
-// jiezhengj on Discord: magpie in Docker on a NAS, MAGPIE_PUBLIC_URL at the
+// jiezhengj on Discord: magpie in Docker on a NAS, SPARROW_PUBLIC_URL at the
 // NAS's own 192.168.31.218. The list on the Gateway page called it "Public
 // address" (公网地址), as if anyone online reached it, and Connect's menu
 // called the Docker bridge's 172.17.0.1 "Local network" while the list
@@ -313,7 +313,7 @@ const NAS = "http://192.168.31.218:3999";
 for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium", "webkit"])) {
   for (const lang of ["en", "zh", "zh-TW", "ja", "de"]) {
     for (const width of [1100, 420]) {
-      test(`${engine} ${lang} ${width}: MAGPIE_PUBLIC_URL at a private address is the local network's, the bridge other containers'`, async (t) => {
+      test(`${engine} ${lang} ${width}: SPARROW_PUBLIC_URL at a private address is the local network's, the bridge other containers'`, async (t) => {
         const browser = await (engine === "webkit" ? webkit.launch() : chromium.launch({ channel: "chromium" }));
         t.after(() => browser.close());
         const w = words[lang];
@@ -324,7 +324,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
           page.setDefaultNavigationTimeout(60000);
           const errors = [];
           page.on("pageerror", (e) => errors.push(e.message));
-          await page.route("**/*", fixture(lang, "light", [], { lan: true, web, containerHost: HOSTBR, // MAGPIE_PUBLIC_URL says the host's: no container's own addresses
+          await page.route("**/*", fixture(lang, "light", [], { lan: true, web, containerHost: HOSTBR, // SPARROW_PUBLIC_URL says the host's: no container's own addresses
             lanURLs: [NAS], publicURL: NAS, publicKind: "local", ...over }));
           await page.goto(at + "/?view=gateway");
           await page.locator("#gatewayLan .gw-url").first().waitFor();

@@ -27,12 +27,12 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
-// The test binary is also the shim (MAGPIE_TUI_TEST=shim) and a fake
-// Claude Code (MAGPIE_TUI_TEST=claude): interactive, it shows a prompt,
+// The test binary is also the shim (SPARROW_TUI_TEST=shim) and a fake
+// Claude Code (SPARROW_TUI_TEST=claude): interactive, it shows a prompt,
 // writes each line typed into its transcript as a turn answered "echo:
 // <line>"; with -p it answers each stream-json line with a -p result.
 func TestMain(m *testing.M) {
-	switch os.Getenv("MAGPIE_TUI_TEST") {
+	switch os.Getenv("SPARROW_TUI_TEST") {
 	case "shim":
 		// FAKE_IMAGE_PAD: imagePad, as another system's
 		if pad := os.Getenv("FAKE_IMAGE_PAD"); pad != "" {
@@ -822,7 +822,7 @@ func startShim(t *testing.T, env []string, pargs []string, lines []string, want 
 	cmd = exec.Command(exe, pargs...)
 	tmp := filepath.Join(home, "tmp")
 	_ = os.Mkdir(tmp, 0o700)
-	cmd.Env = append(os.Environ(), "MAGPIE_TUI_TEST=shim", "HOME="+home, "XDG_CACHE_HOME="+filepath.Join(home, "cache"), "LOCALAPPDATA="+filepath.Join(home, "cache"),
+	cmd.Env = append(os.Environ(), "SPARROW_TUI_TEST=shim", "HOME="+home, "XDG_CACHE_HOME="+filepath.Join(home, "cache"), "LOCALAPPDATA="+filepath.Join(home, "cache"),
 		"TMPDIR="+tmp, "TMP="+tmp, "TEMP="+tmp, "CLAUDE_CONFIG_DIR="+cfg)
 	cmd.Env = append(cmd.Env, env...)
 	in, _ := cmd.StdinPipe()
@@ -835,7 +835,7 @@ func startShim(t *testing.T, env []string, pargs []string, lines []string, want 
 		_ = cmd.Process.Kill()
 		_ = cmd.Wait()
 	})
-	t.Setenv("MAGPIE_TUI_TEST_CFG", cfg)
+	t.Setenv("SPARROW_TUI_TEST_CFG", cfg)
 	for _, l := range lines {
 		// a line after "raw:" is said as it is
 		if raw, ok := strings.CutPrefix(l, "raw:"); ok {
@@ -916,7 +916,7 @@ func TestShimTurnsInteractive(t *testing.T) {
 	if !strings.Contains(texts[1], `\n/help"`) {
 		t.Fatalf("the second turn said %s", texts[1])
 	}
-	args, _ := os.ReadFile(filepath.Join(os.Getenv("MAGPIE_TUI_TEST_CFG"), "args"))
+	args, _ := os.ReadFile(filepath.Join(os.Getenv("SPARROW_TUI_TEST_CFG"), "args"))
 	got := strings.Split(string(args), "\n")
 	for _, no := range []string{"-p", "--dangerously-skip-permissions", "--output-format", "--verbose", "--thinking-display"} {
 		if slices.Contains(got, no) {
@@ -1037,7 +1037,7 @@ func TestShimPastesImages(t *testing.T) {
 	}
 	// Claude Code has them once their message is in the transcript: the
 	// files are gone while the helper goes on
-	left, _ := filepath.Glob(filepath.Join(filepath.Dir(os.Getenv("MAGPIE_TUI_TEST_CFG")), "tmp", imagesPrefix+"*"))
+	left, _ := filepath.Glob(filepath.Join(filepath.Dir(os.Getenv("SPARROW_TUI_TEST_CFG")), "tmp", imagesPrefix+"*"))
 	if len(left) > 0 {
 		t.Fatalf("the images are left after their message: %v", left)
 	}
@@ -1391,7 +1391,7 @@ func runEndsTold(t *testing.T, home string, env []string, line string) (out, std
 	tmp := filepath.Join(home, "tmp")
 	_ = os.Mkdir(tmp, 0o700)
 	cmd := exec.Command(exe, append([]string{fakePath(t)}, pArgs...)...)
-	cmd.Env = append(os.Environ(), "MAGPIE_TUI_TEST=shim", "HOME="+home, "XDG_CACHE_HOME="+filepath.Join(home, "cache"), "LOCALAPPDATA="+filepath.Join(home, "cache"),
+	cmd.Env = append(os.Environ(), "SPARROW_TUI_TEST=shim", "HOME="+home, "XDG_CACHE_HOME="+filepath.Join(home, "cache"), "LOCALAPPDATA="+filepath.Join(home, "cache"),
 		"TMPDIR="+tmp, "TMP="+tmp, "TEMP="+tmp, "CLAUDE_CONFIG_DIR="+cfg)
 	cmd.Env = append(cmd.Env, env...)
 	stdin, _ := cmd.StdinPipe()
@@ -2476,7 +2476,7 @@ func TestShimShowsItsScreenWhileStarting(t *testing.T) {
 	tmp := filepath.Join(home, "tmp")
 	_ = os.Mkdir(tmp, 0o700)
 	cmd := exec.Command(exe, append([]string{fakePath(t)}, pArgs...)...)
-	cmd.Env = append(os.Environ(), "MAGPIE_TUI_TEST=shim", "FAKE_STALL=1", "HOME="+home, "XDG_CACHE_HOME="+filepath.Join(home, "cache"),
+	cmd.Env = append(os.Environ(), "SPARROW_TUI_TEST=shim", "FAKE_STALL=1", "HOME="+home, "XDG_CACHE_HOME="+filepath.Join(home, "cache"),
 		"LOCALAPPDATA="+filepath.Join(home, "cache"), "TMPDIR="+tmp, "TMP="+tmp, "TEMP="+tmp, "CLAUDE_CONFIG_DIR="+filepath.Join(home, "claude"))
 	stdin, _ := cmd.StdinPipe()
 	stdout, _ := cmd.StdoutPipe()

@@ -13,7 +13,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const left = { en: "6,291 积分 left", zh: "剩余 6,291 积分", "zh-TW": "剩餘 6,291 积分", ja: "残り 6,291 积分", de: "6,291 积分 übrig" };
 
 const quotas = [

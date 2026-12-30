@@ -13,7 +13,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { click } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const WALL = "@magpie-community/page-contributors", MATE = "opencode-mate-auth", FOLDER = "/Users/me/plugins/opencode-mine", GIT = "git+https://git.example.com/me/opencode-hidden.git";
 // the account, and who the notes name
 const ACCOUNT = "chen";

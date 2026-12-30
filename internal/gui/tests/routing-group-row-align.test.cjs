@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/></svg>';
 const prov = ["claude", "codex", "factory", "copilot", "kiro"];
 const models = prov.map((p) => ({ id: `${p}/opus`, name: "Opus 5.5", providerName: p[0].toUpperCase() + p.slice(1), icon: "file:logo.svg" }));

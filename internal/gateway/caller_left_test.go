@@ -144,8 +144,8 @@ func TestRealtimeEndedByMagpieIsNoVendorFailure(t *testing.T) {
 	realtimeKeyCheck = 20 * time.Millisecond
 	t.Cleanup(func() { realtimeKeyCheck = was })
 	u, s, ts := rtServe(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	keys, secrets := newCaller(t, "Revoked")
 	c, resp, err := rtDial(t, ts, "/v1/realtime?model=plan/qwen-audio-3.0-realtime-plus",
 		http.Header{"X-Test-Remote": {"192.168.1.9:5000"}, "Authorization": {"Bearer " + secrets[0]}})

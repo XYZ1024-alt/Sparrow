@@ -36,8 +36,8 @@ func displayKey(t *testing.T) (access.Key, string) {
 // every other route is.
 func TestRouteEventsTold(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	_, display := displayKey(t)
 	keys, secrets := newCaller(t, "Laptop", "Held")
 	full, held := secrets[0], secrets[1]

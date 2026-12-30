@@ -21,8 +21,8 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
-const WALL = require(process.env.MAGPIE_WALL || "./fixtures/look-wallpaper.json");
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
+const WALL = require(process.env.SPARROW_WALL || "./fixtures/look-wallpaper.json");
 const PIC = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#3a6bc9"/><circle cx="32" cy="32" r="22" fill="#e879b9"/></svg>`;
 
 const ids = Array.from({ length: 14 }, (_, i) => `rl/model-${i}`);

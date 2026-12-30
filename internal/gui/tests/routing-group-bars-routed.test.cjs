@@ -13,7 +13,7 @@
 // group (and one whose pick is gone), an empty group, every member off,
 // and a provider switched off in a group magpie found and in one of the
 // user's. Chromium and WebKit, every language, wide and narrow.
-// MAGPIE_ASSETS=<dir> runs it against older assets to see it fail.
+// SPARROW_ASSETS=<dir> runs it against older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -21,7 +21,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const ev = require("./fixtures/chen-group-bars.json");

@@ -82,8 +82,8 @@ window.drawHookFold = function (about, s) {
   const edit = el("button", "text", t(s.updateHookHost ? "Change" : "Set up"));
   edit.onclick = () => { hookEditing = true; drawHookFold(about, s); };
   if (!s.updateHookHost) return val.append(edit);
-  // MAGPIE_UPDATE_HOOK's, which one set here takes the place of
-  if (s.updateHookEnv) sub.textContent = t("From MAGPIE_UPDATE_HOOK; one set here takes its place");
+  // SPARROW_UPDATE_HOOK's, which one set here takes the place of
+  if (s.updateHookEnv) sub.textContent = t("From SPARROW_UPDATE_HOOK; one set here takes its place");
   val.append(el("code", "", s.updateHookHost + (s.updateHookTokenSet ? " · " + t("with a token") : "")), edit);
   if (s.updateHookEnv) return;
   const off = el("button", "text", t("Remove"));

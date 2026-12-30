@@ -12,7 +12,7 @@
 // read the requests alone: the Routing head folds it, the fold is kept
 // over a reload, and the requests' list goes on filling meanwhile. Both
 // engines; the fold in every language at a desk's width and a narrow one,
-// the scroll in English and Chinese, wide and narrow. MAGPIE_ASSETS
+// the scroll in English and Chinese, wide and narrow. SPARROW_ASSETS
 // selects older assets to see it fail; BROWSER narrows a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -20,7 +20,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const iso = (ms) => new Date(ms).toISOString();
 // four subscriptions of five accounts in one group, and a provider's keys
 const provs = [0, 1, 2, 3].map((p) => ({ id: `p${p}`, name: `Plan ${p}`, model: `model-${p}` }));

@@ -14,8 +14,8 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
-// MAGPIE_ASSETS runs it on other assets, to see it fail on the old ones
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+// SPARROW_ASSETS runs it on other assets, to see it fail on the old ones
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 const words = {
   en: { name: "Show window when magpie opens", off: "Off", on: "On" },
   zh: { name: "打开 magpie 时显示窗口", off: "关闭", on: "开启" },

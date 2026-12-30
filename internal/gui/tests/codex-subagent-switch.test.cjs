@@ -8,7 +8,7 @@
 // is sealed with it off (the gateway's codexSubagentPick), and only then
 // does the row say so: switched on, or a ChatGPT account's model picked,
 // the line is the plain one again. Both engines, wide and narrow, five
-// languages and Korean; no backend, the API is faked here. MAGPIE_ASSETS
+// languages and Korean; no backend, the API is faked here. SPARROW_ASSETS
 // selects older assets to see it fail; BROWSER and LANGS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, openAgentSettings, recordNavigationErrors } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const own = [{ value: "gpt-5.5", label: "GPT-5.5", ref: "openai/gpt-5.5" }];
 const picks = [
   { value: "codex/gpt-6-astra", label: "GPT-6 Astra", note: "me@example.com · via magpie", group: "ChatGPT", ref: "codex/gpt-6-astra", icon: "openai", opens: true },

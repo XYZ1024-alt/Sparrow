@@ -62,7 +62,7 @@ func TestTerminalBuildNamesTheMacApp(t *testing.T) {
 		t.Fatal("on with no app wrote a launch agent")
 	}
 
-	own := filepath.Join(home, "Applications", "magpie.app", "Contents", "MacOS", "magpie")
+	own := filepath.Join(home, "Applications", "sparrow.app", "Contents", "MacOS", "sparrow")
 	writeFile(t, own, machO(libSys, webKit))
 	if err := Set(true); err != nil {
 		t.Fatal(err)
@@ -70,7 +70,7 @@ func TestTerminalBuildNamesTheMacApp(t *testing.T) {
 	if got := launchProgram(t); got != own {
 		t.Fatalf("the launch agent starts %s; want %s", got, own)
 	}
-	sys := filepath.Join(sysApps, "magpie.app", "Contents", "MacOS", "magpie")
+	sys := filepath.Join(sysApps, "sparrow.app", "Contents", "MacOS", "sparrow")
 	writeFile(t, sys, machO(libSys, webKit))
 	if err := Set(true); err != nil {
 		t.Fatal(err)
@@ -87,11 +87,11 @@ func TestTerminalBuildNamesTheMacApp(t *testing.T) {
 // wrote, which exits at login; one naming any other program stays.
 func TestRefreshRepairsATerminalBuildsLaunchAgent(t *testing.T) {
 	home, sysApps := macHome(t)
-	app := filepath.Join(sysApps, "magpie.app", "Contents", "MacOS", "magpie")
+	app := filepath.Join(sysApps, "sparrow.app", "Contents", "MacOS", "sparrow")
 	writeFile(t, app, machO(libSys, webKit))
-	cli := filepath.Join(home, ".local", "bin", "magpie")
+	cli := filepath.Join(home, ".local", "bin", "sparrow")
 	writeFile(t, cli, machO(libSys))
-	other := filepath.Join(home, "Applications", "magpie.app", "Contents", "MacOS", "magpie")
+	other := filepath.Join(home, "Applications", "sparrow.app", "Contents", "MacOS", "sparrow")
 	writeFile(t, other, machO(libSys, webKit))
 	wrapper := filepath.Join(home, ".nix-profile", "bin", "magpie")
 	writeFile(t, wrapper, []byte("#!/bin/sh\nexec /nix/store/x/bin/.magpie-wrapped \"$@\"\n"))

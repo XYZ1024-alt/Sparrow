@@ -110,7 +110,7 @@ func TestReadOnlyRunLeavesLogins(t *testing.T) {
 // TestLoginsOtherMagpie is the gateway of TestLoginsKeepAnotherMagpiesWrite:
 // it renews the saved account's sign-in, as renewSavedLogin writes it.
 func TestLoginsOtherMagpie(t *testing.T) {
-	if os.Getenv("MAGPIE_LOGINS_WRITER") == "" {
+	if os.Getenv("SPARROW_LOGINS_WRITER") == "" {
 		t.Skip("run by TestLoginsKeepAnotherMagpiesWrite")
 	}
 	loginsMu.Lock()
@@ -154,7 +154,7 @@ func TestLoginsKeepAnotherMagpiesWrite(t *testing.T) {
 	beforeLoginsWrite = func() {
 		beforeLoginsWrite = func() {}
 		other = exec.Command(os.Args[0], "-test.run=^TestLoginsOtherMagpie$", "-test.count=1")
-		other.Env = append(os.Environ(), "MAGPIE_LOGINS_WRITER=1")
+		other.Env = append(os.Environ(), "SPARROW_LOGINS_WRITER=1")
 		var out bytes.Buffer
 		other.Stdout, other.Stderr = &out, &out
 		if err := other.Start(); err != nil {

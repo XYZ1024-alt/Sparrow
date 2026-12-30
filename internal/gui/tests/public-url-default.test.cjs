@@ -5,7 +5,7 @@ const { fixture } = require("./fixtures/caller-keys.cjs");
 const { openPart } = require("./reader.cjs");
 
 // #1551 (everpcpc): magpie web in Docker behind a reverse proxy, with
-// MAGPIE_PUBLIC_URL=https://magpie.example.com. The page is opened from
+// SPARROW_PUBLIC_URL=https://magpie.example.com. The page is opened from
 // other machines, yet Gateway's Connect started at http://127.0.0.1:3425,
 // and so did the copied snippets and the gateway's own address. With no
 // address picked, Connect now starts at the public URL, labelled as such,
@@ -13,10 +13,10 @@ const { openPart } = require("./reader.cjs");
 // here use. An address the user picked, this computer's included, still
 // wins after a reload. Served to other machines (magpie web), the
 // gateway's address and Settings' MCP server show the public URL too; in
-// the app they stay this computer's. Without MAGPIE_PUBLIC_URL nothing
+// the app they stay this computer's. Without SPARROW_PUBLIC_URL nothing
 // changes: Connect starts at this computer's. The sidebar's gateway line
 // and About's Gateway URL follow the same rule (noahhrreion on Discord:
-// magpie web in Docker with MAGPIE_PUBLIC_URL, and the line at the foot
+// magpie web in Docker with SPARROW_PUBLIC_URL, and the line at the foot
 // said the container's own address).
 const PUBLIC = "https://magpie.example.com";
 const LOCAL = "http://127.0.0.1:3999";
@@ -58,7 +58,7 @@ const keyed = (page, base) => page.waitForFunction((u) => {
 for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium", "webkit"])) {
   for (const lang of LANGS) {
     for (const width of [1100, 420]) {
-      test(`${engine} ${lang} ${width}: Connect starts at MAGPIE_PUBLIC_URL until an address is picked`, async (t) => {
+      test(`${engine} ${lang} ${width}: Connect starts at SPARROW_PUBLIC_URL until an address is picked`, async (t) => {
         const { page, errors, open, shown, settingsTab, fits } = await setup(t, engine, lang, width, { lanURLs: [PUBLIC], publicURL: PUBLIC });
 
         // nothing picked yet: the public URL, with a gateway key, in the
@@ -100,7 +100,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
     }
   }
   for (const width of [1100, 420]) {
-    test(`${engine} ${width}: magpie web shows MAGPIE_PUBLIC_URL as the gateway's address`, async (t) => {
+    test(`${engine} ${width}: magpie web shows SPARROW_PUBLIC_URL as the gateway's address`, async (t) => {
       const { page, errors, open, shown, settingsTab } = await setup(t, engine, "en", width, { lanURLs: [PUBLIC], publicURL: PUBLIC, web: true });
       await open();
       assert.equal(await shown("#connectAddress"), PUBLIC + "/v1");
@@ -124,7 +124,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
   }
   // (remote-page-addresses.test.cjs: on magpie web opened from another
   // computer, at the address the page was opened at; KaCli on Discord)
-  test(`${engine}: without MAGPIE_PUBLIC_URL Connect starts at this computer's address`, async (t) => {
+  test(`${engine}: without SPARROW_PUBLIC_URL Connect starts at this computer's address`, async (t) => {
     const { page, errors, open, shown, settingsTab } = await setup(t, engine, "en", 1100, { lanURLs: ["http://192.168.1.10:3999"] });
     await open();
     assert.equal(await shown("#connectAddress"), LOCAL + "/v1");

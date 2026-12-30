@@ -44,7 +44,7 @@ import (
 )
 
 // DefaultAddr is where the gateway listens unless Settings' port or
-// MAGPIE_ADDR says otherwise.
+// SPARROW_ADDR says otherwise.
 const DefaultAddr = "127.0.0.1:3425"
 
 // Token is the bearer token agents are told to use. The gateway only
@@ -516,11 +516,11 @@ func notServedNow(model string) string {
 // Version is set by main.
 var Version = "dev"
 
-// Addr is the listen address: MAGPIE_ADDR, else Settings' port on
+// Addr is the listen address: SPARROW_ADDR, else Settings' port on
 // loopback (settings.GatewayAddr).
 func Addr() string { return settings.GatewayAddr() }
 
-// SavedURL is URL by Settings alone, MAGPIE_ADDR left aside: where the
+// SavedURL is URL by Settings alone, SPARROW_ADDR left aside: where the
 // installed magpie, whose settings these are, is reached.
 func SavedURL() string { return "http://" + settings.SavedAddr() }
 
@@ -891,7 +891,7 @@ func New() *Server {
 		voidRooms:     make(map[string]int),
 		subscription:  newSubscriptionBridge(),
 		sessionsSaved: make(chan struct{}),
-		debug:         os.Getenv("MAGPIE_DEBUG") != "",
+		debug:         os.Getenv("SPARROW_DEBUG") != "",
 	}
 	return s
 }
@@ -1553,7 +1553,7 @@ func (s *Server) info(w http.ResponseWriter, r *http.Request) {
 // for an agent choosing where to send its work (magpie quota --json is the
 // same). It names the accounts and their balances, so it answers this
 // machine, and another only with an enabled gateway key, which lanGuard
-// asks of it while the gateway is shared or MAGPIE_ADDR puts it on the
+// asks of it while the gateway is shared or SPARROW_ADDR puts it on the
 // network. A key held to a budget, models or accounts is someone else's
 // to use and is told none of it (refuseHeld), as are quotasHistory,
 // quotaCards, quotaCardsRefresh and concurrency; one its owner lets be

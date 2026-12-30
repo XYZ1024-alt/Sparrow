@@ -31,7 +31,7 @@ import (
 //
 // The windows are real, so this runs on the Windows box's signed-in
 // session, not over ssh (session 0).
-const testMendEnv = "MAGPIE_TEST_WEBVIEW_MEND"
+const testMendEnv = "SPARROW_TEST_WEBVIEW_MEND"
 
 func TestWebViewComesBackFromEachProcessEnd(t *testing.T) {
 	var session uint32

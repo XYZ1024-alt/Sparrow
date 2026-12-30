@@ -29,7 +29,7 @@ import (
 func TestPluginGeminiModelTestedOnGenerateContent(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 
 	type seen struct{ path, body string }
@@ -106,7 +106,7 @@ func TestPluginGeminiModelTestedOnGenerateContent(t *testing.T) {
 func TestPluginGeminiCardTestAndThinkingProbe(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 
 	type seen struct{ path, body string }

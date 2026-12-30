@@ -18,11 +18,11 @@ func installPath() string {
 	local := appdir.Getenv("LOCALAPPDATA")
 	if local == "" {
 		if p, err := windows.KnownFolderPath(windows.FOLDERID_UserProgramFiles, 0); err == nil && p != "" {
-			return filepath.Join(p, "magpie", "magpie.exe")
+			return filepath.Join(p, "sparrow", "sparrow.exe")
 		}
 		return ""
 	}
-	return filepath.Join(local, "Programs", "magpie", "magpie.exe")
+	return filepath.Join(local, "Programs", "sparrow", "sparrow.exe")
 }
 
 // isDownloadFolder: Downloads and Desktop, where they are kept (the
@@ -105,7 +105,7 @@ func hide(p string) {
 // installKey holds InstallLocation, the folder the user chose to install
 // magpie in (Settle). Uninstall removes it. A var so the test writes a
 // key of its own.
-var installKey = `Software\magpie`
+var installKey = `Software\sparrow`
 
 func readInstallDir() string {
 	k, err := registry.OpenKey(registry.CURRENT_USER, installKey, registry.QUERY_VALUE)

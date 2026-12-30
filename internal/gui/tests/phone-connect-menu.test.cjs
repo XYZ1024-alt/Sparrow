@@ -1,7 +1,7 @@
 // Run with Node's test runner and Playwright on the module path; see README.md.
 // In magpie web at phone width, the Gateway page's Connect menus (the
 // address, the gateway key) shut again as soon as they opened, with or
-// without MAGPIE_PUBLIC_URL (found during #1551). The phone header takes two
+// without SPARROW_PUBLIC_URL (found during #1551). The phone header takes two
 // rows, so Connect is below the fold, and a scroll of the view that wasn't
 // the reader's came in the frame after the click: the browser bringing the
 // address into sight, code, a scroll whose event lands after the tap. An app

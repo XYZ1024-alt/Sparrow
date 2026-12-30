@@ -8,7 +8,7 @@
 // card's colour, on a page and in a provider's editor. A panel that sets a
 // ground of its own keeps it, and a plugin's page still has the window's.
 // Both engines, every language, light and dark, two widths. The API is
-// faked. MAGPIE_ASSETS and MAGPIE_BRIDGE select an older window and bridge
+// faked. SPARROW_ASSETS and SPARROW_BRIDGE select an older window and bridge
 // to see it fail; ARTIFACT_DIR keeps screenshots.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -16,8 +16,8 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
-const bridge = path.resolve(process.env.MAGPIE_BRIDGE || path.join(__dirname, "../pagebridge.js"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
+const bridge = path.resolve(process.env.SPARROW_BRIDGE || path.join(__dirname, "../pagebridge.js"));
 const gray = path.resolve(__dirname, "../testdata/gray-connecting.html");
 const TOK = { gray: "1".repeat(32), own: "2".repeat(32), note: "3".repeat(32), page: "4".repeat(32) };
 const url = (k) => `/_magpie/plugin/${TOK[k]}/panel.html`;

@@ -14,8 +14,8 @@ import (
 func TestInstallKeepsTheBundleAtEveryStep(t *testing.T) {
 	setup := func(t *testing.T) (bundle, staged string) {
 		dir := t.TempDir()
-		bundle = filepath.Join(dir, "magpie.app")
-		staged = filepath.Join(dir, ".magpie-update", stagedName)
+		bundle = filepath.Join(dir, "sparrow.app")
+		staged = filepath.Join(dir, ".sparrow-update", stagedName)
 		for p, v := range map[string]string{bundle: "old version", staged: "new version"} {
 			if err := os.MkdirAll(filepath.Join(p, "Contents"), 0o755); err != nil {
 				t.Fatal(err)

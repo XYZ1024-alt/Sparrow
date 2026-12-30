@@ -534,11 +534,11 @@ func writeBig(w io.Writer, total int, sse bool, block []byte) (int64, [32]byte) 
 // TestFlowBigReplyProd is the production-scale check: 100 MiB of a non-SSE body
 // and of an SSE stream, each read through the real host and hashed; an SSE
 // stream a reader pauses 12 s in the middle of and then finishes. It is behind
-// MAGPIE_FLOW_BIG because each case moves 100 MiB, and it should be run against
-// the Bun magpie itself picks (MAGPIE_BUN set to it).
+// SPARROW_FLOW_BIG because each case moves 100 MiB, and it should be run against
+// the Bun magpie itself picks (SPARROW_BUN set to it).
 func TestFlowBigReplyProd(t *testing.T) {
-	if os.Getenv("MAGPIE_FLOW_BIG") == "" {
-		t.Skip("set MAGPIE_FLOW_BIG=1 to run the 100 MiB flow cases")
+	if os.Getenv("SPARROW_FLOW_BIG") == "" {
+		t.Skip("set SPARROW_FLOW_BIG=1 to run the 100 MiB flow cases")
 	}
 	const total = 100 << 20
 	block := make([]byte, 64<<10)
@@ -656,7 +656,7 @@ func TestFlowBigReplyProd(t *testing.T) {
 			if tc.pause > 0 {
 				// Preserve the original length/hash failure as the negative
 				// control; only these new producer assertions are optional.
-				if os.Getenv("MAGPIE_FLOW_ORIGINAL_BEHAVIOR_ONLY") != "1" {
+				if os.Getenv("SPARROW_FLOW_ORIGINAL_BEHAVIOR_ONLY") != "1" {
 					if !windowExhausted {
 						t.Error("the paused reader did not exhaust the Go credit window")
 					}

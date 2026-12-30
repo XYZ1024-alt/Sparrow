@@ -401,7 +401,7 @@ function renderGatewayLan() {
   choice.setAttribute("role", "group");
   choice.setAttribute("aria-label", t("Share on local network"));
   head.append(el("div", "name grow", t("Share on local network")), choice);
-  // on by MAGPIE_ADDR, not by this switch: held, as Settings holds it
+  // on by SPARROW_ADDR, not by this switch: held, as Settings holds it
   // and says why, which a finger can't hover for: a tap says it at the foot
   if (prefs?.onNetwork && !prefs.lan) {
     head.title = lanHeld(prefs, choice);
@@ -417,7 +417,7 @@ function renderGatewayLan() {
     list.append(r);
   };
   // served to other machines' browsers (magpie web), the address shown is
-  // the one they reach, MAGPIE_PUBLIC_URL's (#1551) or the page's own
+  // the one they reach, SPARROW_PUBLIC_URL's (#1551) or the page's own
   // (pageAt), not this computer's loopback
   const shown = gwShown(g);
   const { urls, others, sub } = gwLAN(g);
@@ -736,12 +736,12 @@ function renderConnect() {
   const urls = [g.url, ...gwLAN(g).urls];
   // the address picked is kept (coeo91): an address not offered right now
   // (the network not up yet after a start) shows this computer's, and the
-  // pick comes back with it. With none picked, MAGPIE_PUBLIC_URL is where
+  // pick comes back with it. With none picked, SPARROW_PUBLIC_URL is where
   // it starts: it says the address other machines use (#1551); else, on a
   // page another computer opened, where that one reaches the gateway
   const first = g.publicURL && urls.includes(g.publicURL) ? g.publicURL : gwLAN(g).here || g.url;
   connectURL = urls.includes(connectWant) ? connectWant : first;
-  // a gateway MAGPIE_ADDR puts on the network (a Docker image's, whose
+  // a gateway SPARROW_ADDR puts on the network (a Docker image's, whose
   // host is another machine to it) is shown with a gateway key everywhere
   const remote = connectURL !== g.url || !!g.onNetwork;
   const keys = g.lan ? (gatewayKeys || []).filter((k) => !k.off) : [];

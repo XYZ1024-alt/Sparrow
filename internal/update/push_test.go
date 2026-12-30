@@ -64,7 +64,7 @@ func TestPushTaken(t *testing.T) {
 
 // The signature over the checksum list is what a push rests on: a list
 // signed by any other key, a signature changed by one byte, or none at
-// all is refused, with MAGPIE_UPDATE_FEED set too, which lifts the need
+// all is refused, with SPARROW_UPDATE_FEED set too, which lifts the need
 // for a signature from a feed of one's own but never from a push.
 func TestPushNeedsTheSignature(t *testing.T) {
 	pushCache(t)
@@ -91,7 +91,7 @@ func TestPushNeedsTheSignature(t *testing.T) {
 	unsigned.Sig = ""
 
 	for _, feed := range []string{"", "http://127.0.0.1:1/feed"} {
-		t.Setenv("MAGPIE_UPDATE_FEED", feed)
+		t.Setenv("SPARROW_UPDATE_FEED", feed)
 		for name, m := range map[string]PushMeta{"another key": forged, "a byte changed": flipped, "a checksum swapped": swapped, "unsigned": unsigned} {
 			got, err := PushedRelease(m, "0.1.6200", "magpie-cli-linux-amd64")
 			if err == nil {
@@ -185,7 +185,7 @@ func TestPushedTakesNoOtherFile(t *testing.T) {
 func TestForPushSendsTheSignedList(t *testing.T) {
 	pushCache(t)
 	rel := signedRelease(t, "0.1.6300", map[string]string{"magpie-cli-linux-amd64": "new program"})
-	t.Setenv("MAGPIE_UPDATE_FEED", "http://127.0.0.1:1/feed") // no attestation asked
+	t.Setenv("SPARROW_UPDATE_FEED", "http://127.0.0.1:1/feed") // no attestation asked
 	own := filepath.Join(t.TempDir(), "magpie")
 	os.WriteFile(own, []byte("new program"), 0o755)
 	old := offerable
@@ -199,7 +199,7 @@ func TestForPushSendsTheSignedList(t *testing.T) {
 		t.Fatalf("got %+v %s", m, path)
 	}
 	// what a magpie on 0.1.6200 makes of it
-	t.Setenv("MAGPIE_UPDATE_FEED", "")
+	t.Setenv("SPARROW_UPDATE_FEED", "")
 	got, err := PushedRelease(m, "0.1.6200", "magpie-cli-linux-amd64")
 	if err != nil {
 		t.Fatal(err)

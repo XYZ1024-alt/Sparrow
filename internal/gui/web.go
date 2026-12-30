@@ -67,7 +67,7 @@ var openOnHost = func(u string) error {
 }
 
 // Web is a started `magpie web`: its address and the link that signs a
-// browser in, and with MAGPIE_WEB_SIGN_IN=lazycat the box's address its
+// browser in, and with SPARROW_WEB_SIGN_IN=lazycat the box's address its
 // administrators open the page at, signed in to the box (BoxLink).
 type Web struct {
 	Addr, Link, BoxLink string
@@ -82,14 +82,14 @@ var webReexec atomic.Bool
 
 // webRunKey hands a run's own key to the version it restarts into, so the
 // browser's cookie still opens the page (#111).
-const webRunKey = "MAGPIE_WEB_RUNKEY"
+const webRunKey = "SPARROW_WEB_RUNKEY"
 
 // StartWeb serves the page on addr (host:port), as the given version of
 // magpie, which keeps itself up to date as the app does. Every request needs the
 // key the link carries, taken once into a cookie other sites' pages can't
 // send with a POST (every change is one), so neither a page elsewhere nor
 // anyone else on the network reaches the settings and keys behind it. On a
-// LazyCat box, MAGPIE_WEB_SIGN_IN=lazycat lets the box's administrators in
+// LazyCat box, SPARROW_WEB_SIGN_IN=lazycat lets the box's administrators in
 // without it, signed in to the box (webBoxSignIn).
 func StartWeb(addr, version string) (*Web, error) {
 	Version = version
@@ -104,7 +104,7 @@ func StartWeb(addr, version string) (*Web, error) {
 	// where a browser turned away finds the key
 	where := "the k= in the link magpie printed when it started (docker logs shows it for a container, magpie daemon web for the service)"
 	if fixed {
-		where += ", or MAGPIE_WEB_KEY"
+		where += ", or SPARROW_WEB_KEY"
 	}
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
@@ -211,7 +211,7 @@ func (w *Web) Close() {
 // magpie has it.
 func ServedGateway() *gateway.Server { return served.Load() }
 
-// webKeyMin is the shortest MAGPIE_WEB_KEY taken: it is all that stands
+// webKeyMin is the shortest SPARROW_WEB_KEY taken: it is all that stands
 // between the network and the keys behind the page.
 const webKeyMin = 16
 
@@ -224,16 +224,16 @@ const webKeyMin = 16
 const webCookieAge = 400 * 24 * time.Hour
 
 // webKey is the key the link carries: a new one each run, unless
-// MAGPIE_WEB_KEY names one — for a page kept running as a service, which
+// SPARROW_WEB_KEY names one — for a page kept running as a service, which
 // browsers then stay signed in to across restarts. fixed says which.
 func webKey() (key string, fixed bool, err error) {
 	if k := os.Getenv(webRunKey); k != "" {
 		os.Unsetenv(webRunKey) // the run's alone, not its children's
-		if len(k) == 32 && strings.Trim(k, "0123456789abcdef") == "" && os.Getenv("MAGPIE_WEB_KEY") == "" {
+		if len(k) == 32 && strings.Trim(k, "0123456789abcdef") == "" && os.Getenv("SPARROW_WEB_KEY") == "" {
 			return k, false, nil
 		}
 	}
-	if k := os.Getenv("MAGPIE_WEB_KEY"); k != "" {
+	if k := os.Getenv("SPARROW_WEB_KEY"); k != "" {
 		if err := CheckWebKey(k); err != nil {
 			return "", false, err
 		}
@@ -249,16 +249,16 @@ func NewWebKey() string {
 	return hex.EncodeToString(b)
 }
 
-// CheckWebKey says what is wrong with k as a MAGPIE_WEB_KEY, nil when
+// CheckWebKey says what is wrong with k as a SPARROW_WEB_KEY, nil when
 // nothing is.
 func CheckWebKey(k string) error {
 	if len(k) < webKeyMin {
-		return fmt.Errorf("MAGPIE_WEB_KEY is %d characters; it needs at least %d", len(k), webKeyMin)
+		return fmt.Errorf("SPARROW_WEB_KEY is %d characters; it needs at least %d", len(k), webKeyMin)
 	}
 	// a cookie can't hold a space, ; " \ or a comma: the browser would
 	// be sent one that isn't the key, and turned away
 	if strings.Trim(k, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~") != "" {
-		return errors.New("MAGPIE_WEB_KEY takes letters, digits and - . _ ~ only (openssl rand -hex 16 makes one)")
+		return errors.New("SPARROW_WEB_KEY takes letters, digits and - . _ ~ only (openssl rand -hex 16 makes one)")
 	}
 	return nil
 }
@@ -351,7 +351,7 @@ func webGuard(cookie, key, where string, box boxSignIn, next http.Handler) http.
 		}
 		why, short := "This browser isn't signed in at this address: it sent no sign-in cookie. Opening the link with the key once signs it in, at the address in the link (a name and an IP are two addresses, and a private window is a browser of its own). A browser keeps cookies per host, not per port, so another service on this host's other ports can take the sign-in away: by clearing its site data (a sign-out often does), or by filling the host's cookie limit.", "no cookie sent"
 		if len(sent) > 0 {
-			why, short = "This browser's sign-in cookie holds a key that isn't this magpie web's: the key changed after it signed in (MAGPIE_WEB_KEY changed, or a start without it made a new one).", "its cookie holds another key"
+			why, short = "This browser's sign-in cookie holds a key that isn't this magpie web's: the key changed after it signed in (SPARROW_WEB_KEY changed, or a start without it made a new one).", "its cookie holds another key"
 		}
 		lead := "the key is " + where + ". "
 		// on a LazyCat box the box's sign-in is the way in, with no
@@ -465,7 +465,7 @@ var webLogo = sync.OnceValue(func() string {
 
 // NetworkLinks are the links to the page, served on port, that other
 // machines open; key is the link's "/?k=…": PageAt when it names the
-// page's address, else MAGPIE_PUBLIC_URL's host (one with a port of its
+// page's address, else SPARROW_PUBLIC_URL's host (one with a port of its
 // own names the host the container's ports are published on, so the page
 // is there on its own port) or the gateway's own addresses.
 func NetworkLinks(port, key string) []string {
@@ -480,16 +480,16 @@ func NetworkLinks(port, key string) []string {
 }
 
 // PageAt is the page's own address behind a reverse proxy, without a
-// trailing slash: MAGPIE_WEB_URL, else MAGPIE_PUBLIC_URL when it names a
+// trailing slash: SPARROW_WEB_URL, else SPARROW_PUBLIC_URL when it names a
 // proxy, path and all: one with no port (https://magpie.example.com,
 // #372), or https while magpie itself serves plain http, where TLS ends
 // at a proxy and the port is the proxy's (https://magpie.example.com:666,
 // #8014), not one a container publishes. "" otherwise.
-// WebURL is MAGPIE_WEB_URL, magpie web's own address behind a reverse
+// WebURL is SPARROW_WEB_URL, magpie web's own address behind a reverse
 // proxy (https:// when it names no scheme), without its trailing slash;
 // "" when it isn't set or isn't a plain http(s) address.
 func WebURL() string {
-	v := strings.TrimSpace(os.Getenv("MAGPIE_WEB_URL"))
+	v := strings.TrimSpace(os.Getenv("SPARROW_WEB_URL"))
 	if v == "" {
 		return ""
 	}
@@ -529,7 +529,7 @@ func webMountPath() string {
 }
 
 // LANAddrs are this computer's addresses on the local network, for the
-// links to print when the page is served there: MAGPIE_PUBLIC_URL's host
+// links to print when the page is served there: SPARROW_PUBLIC_URL's host
 // when set (in a container, whose own addresses the network can't reach),
 // else the gateway's own (gateway.LANHosts), so Settings lists one
 // computer's addresses the same way twice.
@@ -597,7 +597,7 @@ func webHandler(port, key, where string, box boxSignIn, page http.Handler) http.
 // GET, HEAD and OPTIONS) is judged by net/http's CrossOriginProtection,
 // which takes the browser's Sec-Fetch-Site (same-origin, or none for what
 // the user did) and, from a browser too old to send it, an Origin that is
-// absent or names the request's own Host or MAGPIE_PUBLIC_URL. A read is
+// absent or names the request's own Host or SPARROW_PUBLIC_URL. A read is
 // turned away too when the browser says another origin sent it, so that
 // no GET route that does something (an import read once, a sign-in
 // started) is any page's to call, whether or not it answers.
@@ -629,7 +629,7 @@ func ownPageCheck() func(*http.Request) error {
 		// behind a proxy that passes on a Host of its own, the page's
 		// address is the one the user named
 		if err := cop.AddTrustedOrigin(u.Scheme + "://" + u.Host); err != nil {
-			log.Printf("magpie web: MAGPIE_PUBLIC_URL %s is no origin: %v", u, err)
+			log.Printf("magpie web: SPARROW_PUBLIC_URL %s is no origin: %v", u, err)
 		}
 	}
 	return func(r *http.Request) error {

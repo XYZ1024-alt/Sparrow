@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_PANEL_UNITS_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_PANEL_UNITS_ASSETS || path.join(__dirname, "../assets"));
 const midnight = new Date();
 midnight.setHours(0, 0, 0, 0);
 
@@ -84,7 +84,7 @@ async function hideAndShow(p, store) {
   assert(store.stateReads > before, "shown again, the panel reads the state again");
 }
 
-const LANGS = (process.env.MAGPIE_LANGS || "zh,en,zh-TW,ja,de").split(",");
+const LANGS = (process.env.SPARROW_LANGS || "zh,en,zh-TW,ja,de").split(",");
 for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium", "webkit"])) {
   test(engine + ": the tray panel's Usage tab follows Settings' currency and number units", async (t) => {
     const browser = await (engine === "webkit" ? webkit.launch() : chromium.launch({ channel: "chromium" }));

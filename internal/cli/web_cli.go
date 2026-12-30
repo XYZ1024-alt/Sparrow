@@ -42,7 +42,7 @@ func webCmd(args []string) error {
 		case a == "--no-open":
 			open = false
 		default:
-			return fmt.Errorf("magpie web: unknown %q · magpie web [--addr host:port] [--lan] [--no-open] [--tls-cert <file> --tls-key <file>], MAGPIE_WEB_KEY to keep one key", a)
+			return fmt.Errorf("magpie web: unknown %q · magpie web [--addr host:port] [--lan] [--no-open] [--tls-cert <file> --tls-key <file>], SPARROW_WEB_KEY to keep one key", a)
 		}
 	}
 	if lan && addr == webAddr {
@@ -158,9 +158,9 @@ func printWeb(w *gui.Web) {
 	} else if l := proxyLink(key); l != "" {
 		fmt.Println(muted.Render("  through your proxy"), l)
 	}
-	carries := "this run's key (MAGPIE_WEB_KEY keeps one across runs)"
-	if os.Getenv("MAGPIE_WEB_KEY") != "" {
-		carries = "MAGPIE_WEB_KEY"
+	carries := "this run's key (SPARROW_WEB_KEY keeps one across runs)"
+	if os.Getenv("SPARROW_WEB_KEY") != "" {
+		carries = "SPARROW_WEB_KEY"
 	}
 	fmt.Println(muted.Render("  the link carries " + carries + " · gateway " + advertisedURL() + " · Ctrl-C to stop"))
 	if l := netfsLine(); l != "" {
@@ -196,12 +196,12 @@ func webLink(addr, key string) string {
 }
 
 // proxyLink is the page's link through a reverse proxy in front of a page
-// served on loopback (#1479), with the key: gui.PageAt, MAGPIE_WEB_URL
-// (the page's own address there), else MAGPIE_PUBLIC_URL when it names a
-// proxy. "" with neither, or a MAGPIE_WEB_URL that isn't a plain http(s)
+// served on loopback (#1479), with the key: gui.PageAt, SPARROW_WEB_URL
+// (the page's own address there), else SPARROW_PUBLIC_URL when it names a
+// proxy. "" with neither, or a SPARROW_WEB_URL that isn't a plain http(s)
 // address.
 func proxyLink(key string) string {
-	if os.Getenv("MAGPIE_WEB_URL") != "" && gui.WebURL() == "" {
+	if os.Getenv("SPARROW_WEB_URL") != "" && gui.WebURL() == "" {
 		return ""
 	}
 	if u := gui.PageAt(); u != "" {

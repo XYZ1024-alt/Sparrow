@@ -18,7 +18,7 @@ window.renderDiscovery = function (s, keep) {
   const who = el("div", "who");
   who.append(el("div", "name", t("Subscription accounts")),
     el("div", "sub", s.noAccountsEnv
-      ? t("Off for this run: MAGPIE_NO_ACCOUNTS is set")
+      ? t("Off for this run: SPARROW_NO_ACCOUNTS is set")
       : t("Read the accounts your agents are signed in to (Claude Code, Codex, Copilot, Cursor and others: their files and the Keychain) and serve them. Off, magpie reads none of them; API-key providers work as before")));
   const val = el("div", "val");
   const on = !s.noAccountDiscovery && !s.noAccountsEnv;

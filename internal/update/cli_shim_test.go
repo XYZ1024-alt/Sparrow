@@ -14,7 +14,7 @@ import (
 // that magpie.cmd as this app; one written for another program isn't.
 func TestCLIShim(t *testing.T) {
 	dir := t.TempDir()
-	exe := filepath.Join(dir, "magpie-windows-amd64.exe")
+	exe := filepath.Join(dir, "sparrow-windows-amd64.exe")
 	if err := os.WriteFile(exe, []byte("MZ"), 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -22,14 +22,14 @@ func TestCLIShim(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p != filepath.Join(dir, "magpie.cmd") {
+	if p != filepath.Join(dir, "sparrow.cmd") {
 		t.Fatalf("shim at %q", p)
 	}
 	b, err := os.ReadFile(p)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(b), "\"%~dp0magpie-windows-amd64.exe\" %*\r\n") || !strings.HasPrefix(string(b), "@echo off\r\n") {
+	if !strings.Contains(string(b), "\"%~dp0sparrow-windows-amd64.exe\" %*\r\n") || !strings.HasPrefix(string(b), "@echo off\r\n") {
 		t.Fatalf("magpie.cmd:\n%q", b)
 	}
 	if !shimRuns(p, exe) {
@@ -39,7 +39,7 @@ func TestCLIShim(t *testing.T) {
 		t.Fatal("magpie.cmd read as running another program")
 	}
 	// renamed, as a second download is: written again for the new name
-	exe2 := filepath.Join(dir, "magpie-windows-amd64 (1).exe")
+	exe2 := filepath.Join(dir, "sparrow-windows-amd64 (1).exe")
 	if _, err := writeShim(exe2); err != nil {
 		t.Fatal(err)
 	}
@@ -49,10 +49,10 @@ func TestCLIShim(t *testing.T) {
 
 	// magpie.exe is found by its own name: nothing written
 	dir2 := t.TempDir()
-	if p, err := writeShim(filepath.Join(dir2, "Magpie.exe")); err != nil || p != "" {
+	if p, err := writeShim(filepath.Join(dir2, "Sparrow.exe")); err != nil || p != "" {
 		t.Fatalf("magpie.exe given a shim: %q, %v", p, err)
 	}
-	if _, err := os.Stat(filepath.Join(dir2, "magpie.cmd")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(dir2, "sparrow.cmd")); !os.IsNotExist(err) {
 		t.Fatal("magpie.cmd written beside magpie.exe")
 	}
 }

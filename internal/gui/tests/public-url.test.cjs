@@ -1,8 +1,8 @@
 // Run with Node's test runner and Playwright on the module path; see README.md.
-// MAGPIE_PUBLIC_URL is the address other machines are told to reach the
+// SPARROW_PUBLIC_URL is the address other machines are told to reach the
 // gateway at: the connect page offers it beside this computer's loopback
 // address, and its hint tells the truth about the states — loopback, on the
-// network (MAGPIE_ADDR beyond loopback with nothing shared, which is the
+// network (SPARROW_ADDR beyond loopback with nothing shared, which is the
 // Docker image's default: its host and other machines need a gateway key,
 // and no "This computer · any key" is offered), and a network address that
 // needs a gateway key.

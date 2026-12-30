@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const A = "a@mmuu.mom", B = "b@tirol.url", C = "c@corp.example";
 const login = (user, on = true) => ({ user, plan: "Max", on, active: user === A });
 const claude = { icon: "claude", chat: "", responses: "", anthropic: "https://api.anthropic.com", catalog: "", agents: [], fallback: [], headers: {},

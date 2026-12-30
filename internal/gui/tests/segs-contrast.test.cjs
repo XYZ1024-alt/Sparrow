@@ -10,7 +10,7 @@
 // Chromium and WebKit, from the colours the browser computed, each
 // background laid over the ones under it; and so are the two strips drawn
 // the same way outside .segs, the context card's look buttons and the
-// import sheet's app tabs. The API is faked; MAGPIE_ASSETS selects older
+// import sheet's app tabs. The API is faked; SPARROW_ASSETS selects older
 // assets to see it fail, and ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -19,7 +19,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 
 function serve(lang, theme) {
   const settings = { lang, theme, tray: "panel", currency: "usd" };

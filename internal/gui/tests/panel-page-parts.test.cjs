@@ -11,7 +11,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const playwright = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const go = fs.readFileSync(path.join(__dirname, "../panel_page.go"), "utf8");
 const list = (name) => [...go.split(`var ${name} = []string{`)[1].split("\n}")[0].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 const scripts = list("windowScripts"), styles = [...list("sharedStyles"), ...list("pageStyles")];

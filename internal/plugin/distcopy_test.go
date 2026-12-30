@@ -91,8 +91,8 @@ func TestDistAddOverAHeldCopy(t *testing.T) {
 // as it is.
 func TestDistAddBunCantCopy(t *testing.T) {
 	for _, c := range []struct{ name, env, val string }{
-		{"Bun can't copy it", "MAGPIE_FAKE_BUN_HELD", "1"},
-		{"exit 0, a file missing", "MAGPIE_FAKE_BUN_LOSE", "index.js"},
+		{"Bun can't copy it", "SPARROW_FAKE_BUN_HELD", "1"},
+		{"exit 0, a file missing", "SPARROW_FAKE_BUN_LOSE", "index.js"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			goanyapiSandbox(t, nil, `{"plugins":[]}`, "")
@@ -138,8 +138,8 @@ func TestDistAddBunCantCopy(t *testing.T) {
 // listed, no dependency left, and the error says which file.
 func TestDistAddNeverRecordsAPartialCopy(t *testing.T) {
 	for _, c := range []struct{ name, env, val string }{
-		{"exit 0, a file missing", "MAGPIE_FAKE_BUN_LOSE", "index.js"},
-		{"held", "MAGPIE_FAKE_BUN_HELD", "1"},
+		{"exit 0, a file missing", "SPARROW_FAKE_BUN_LOSE", "index.js"},
+		{"held", "SPARROW_FAKE_BUN_HELD", "1"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			goanyapiSandbox(t, nil, `{"plugins":[]}`, "")

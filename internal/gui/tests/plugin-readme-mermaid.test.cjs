@@ -13,7 +13,7 @@
 // inside its own box past that, never the page. Words on a box its author
 // coloured can be read, and charts seen, in both themes (the last tests
 // here). In all five languages at
-// 980px (light) and 420px (dark) on Chromium and WebKit; MAGPIE_ASSETS
+// 980px (light) and 420px (dark) on Chromium and WebKit; SPARROW_ASSETS
 // selects older assets to see it fail, BROWSER, LANGS and WIDTHS narrow a
 // run, ARTIFACT_DIR keeps screenshots.
 const assert = require("node:assert/strict");
@@ -22,7 +22,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const mermaidJS = require("node:zlib").gunzipSync(require("node:fs").readFileSync(path.join(__dirname, "../../artifact/libs/mermaid.js.gz"))).toString();
 const LANGS = (process.env.LANGS || "en,zh,zh-TW,ja,de").split(",");
 const WIDTHS = (process.env.WIDTHS || "980,420").split(",").map(Number);

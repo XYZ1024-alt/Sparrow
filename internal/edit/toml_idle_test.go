@@ -162,9 +162,9 @@ func TestTOMLNamesLetGoWhenIdle(t *testing.T) {
 }
 
 func BenchmarkTOMLTablesCold(b *testing.B) {
-	src := os.Getenv("MAGPIE_BENCH_TOML")
+	src := os.Getenv("SPARROW_BENCH_TOML")
 	if src == "" {
-		b.Skip("MAGPIE_BENCH_TOML unset")
+		b.Skip("SPARROW_BENCH_TOML unset")
 	}
 	for b.Loop() {
 		filememo.DropKind("toml file")

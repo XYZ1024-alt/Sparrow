@@ -20,7 +20,7 @@ import (
 // app's /api nor Wails' runtime, however it asks. The main window's own page
 // does both.
 func TestAPageFromElsewhereCannotWriteToTheApp(t *testing.T) {
-	out, err := runAppKit(t, 60*time.Second, []string{"MAGPIE_TEST_APP_ADDRESS=1"})
+	out, err := runAppKit(t, 60*time.Second, []string{"SPARROW_TEST_APP_ADDRESS=1"})
 	if err != nil || !strings.Contains(string(out), "app address: done") {
 		t.Fatalf("app address: %v\n%s", err, out)
 	}
@@ -37,7 +37,7 @@ func TestAPageFromElsewhereCannotWriteToTheApp(t *testing.T) {
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_APP_ADDRESS") != "1" {
+	if os.Getenv("SPARROW_TEST_APP_ADDRESS") != "1" {
 		return
 	}
 	// what a page can try, each named for how it asks

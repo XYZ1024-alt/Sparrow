@@ -22,7 +22,7 @@ func timedWorld(t *testing.T, id string, hold func(timed bool)) (ctx context.Con
 	t.Helper()
 	bun := testenv.Bun(t)
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("FAKE_ID", id)
 	var mu sync.Mutex
 	var got []string

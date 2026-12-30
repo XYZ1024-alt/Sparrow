@@ -6,7 +6,7 @@
 // is lit; a click lights its row, kept across a reload. Over a wallpaper the
 // lit row is frosted glass, under Increase contrast and with no wallpaper
 // the accent's soft colour. Both themes, Chromium and WebKit.
-// MAGPIE_ASSETS and WALL_FIXTURE point at older ones to see it fail.
+// SPARROW_ASSETS and WALL_FIXTURE point at older ones to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -14,7 +14,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const WALL = require(process.env.WALL_FIXTURE ? path.resolve(process.env.WALL_FIXTURE) : "./fixtures/look-wallpaper.json");
 const PIC = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#3a6bc9"/><circle cx="32" cy="32" r="22" fill="#e879b9"/></svg>`;
 const providers = {

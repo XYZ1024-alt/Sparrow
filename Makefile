@@ -61,7 +61,7 @@ assets-pack:
 	@go run ./build/datapack
 
 # The small program a plugin starts tui-helper and mcp-helper as
-# (internal/helperexe, MAGPIE_HELPER_EXE): the two helpers alone, without
+# (internal/helperexe, SPARROW_HELPER_EXE): the two helpers alone, without
 # the app's inits. Built for the system the release is for, just before
 # it, and embedded with -tags packedhelper beside its SHA-256.
 # -buildvcs=false: the same source at two commits is the same bytes, so
@@ -115,14 +115,14 @@ test-ui:
 
 # macOS bundle: menu bar app with no Dock icon (LSUIElement).
 app: build-release
-	@rm -rf magpie.app
-	@mkdir -p magpie.app/Contents/MacOS magpie.app/Contents/Resources
-	@cp sparrow magpie.app/Contents/MacOS/magpie
-	@cp build/darwin/magpie.icns magpie.app/Contents/Resources/magpie.icns
-	@cp build/darwin/Assets.car magpie.app/Contents/Resources/Assets.car
-	@cp THIRD_PARTY_NOTICES magpie.app/Contents/Resources/THIRD_PARTY_NOTICES
-	@sed 's/@VERSION@/$(VERSION)/' build/darwin/Info.plist > magpie.app/Contents/Info.plist
-	@echo "  magpie.app"
+	@rm -rf sparrow.app
+	@mkdir -p sparrow.app/Contents/MacOS sparrow.app/Contents/Resources
+	@cp sparrow sparrow.app/Contents/MacOS/sparrow
+	@cp build/darwin/sparrow.icns sparrow.app/Contents/Resources/sparrow.icns
+	@cp build/darwin/Assets.car sparrow.app/Contents/Resources/Assets.car
+	@cp THIRD_PARTY_NOTICES sparrow.app/Contents/Resources/THIRD_PARTY_NOTICES
+	@sed 's/@VERSION@/$(VERSION)/' build/darwin/Info.plist > sparrow.app/Contents/Info.plist
+	@echo "  sparrow.app"
 
 icons:
 	@go run build/icon/gen.go tray internal/gui/tray.png
@@ -140,19 +140,19 @@ icons:
 	@go run build/icon/gen.go web 180 internal/gui/assets/icons/apple-touch-icon.png
 	@go run build/icon/gen.go web 512 internal/gui/assets/icons/icon-512.png
 	@if command -v iconutil >/dev/null; then \
-		rm -rf build/darwin/magpie.iconset && mkdir -p build/darwin/magpie.iconset; \
+		rm -rf build/darwin/sparrow.iconset && mkdir -p build/darwin/sparrow.iconset; \
 		for s in 16 32 128 256 512; do \
-			go run build/icon/gen.go app $$s build/darwin/magpie.iconset/icon_$${s}x$${s}.png; \
-			go run build/icon/gen.go app $$((s*2)) build/darwin/magpie.iconset/icon_$${s}x$${s}@2x.png; \
+			go run build/icon/gen.go app $$s build/darwin/sparrow.iconset/icon_$${s}x$${s}.png; \
+			go run build/icon/gen.go app $$((s*2)) build/darwin/sparrow.iconset/icon_$${s}x$${s}@2x.png; \
 		done; \
-		iconutil -c icns build/darwin/magpie.iconset -o build/darwin/magpie.icns && rm -rf build/darwin/magpie.iconset; \
+		iconutil -c icns build/darwin/sparrow.iconset -o build/darwin/sparrow.icns && rm -rf build/darwin/sparrow.iconset; \
 	else \
-		go run build/icon/gen.go icns build/darwin/magpie.icns; \
+		go run build/icon/gen.go icns build/darwin/sparrow.icns; \
 	fi
 	@# macOS 26 draws the Dock icon from AppIcon.icon (Xcode 26's actool) in every icon
 	@# style: light, dark, and clear or tinted, where the bird's luminance takes the tint;
 	@# the compiled Assets.car is kept in the tree so a release needn't have it
-	@go run build/icon/gen.go glyph 1024 build/darwin/AppIcon.icon/Assets/magpie.png
+	@go run build/icon/gen.go glyph 1024 build/darwin/AppIcon.icon/Assets/sparrow.png
 	@if command -v xcrun >/dev/null; then \
 		rm -rf build/darwin/actool && mkdir -p build/darwin/actool; \
 		xcrun actool build/darwin/AppIcon.icon --compile build/darwin/actool --platform macosx \
@@ -217,9 +217,9 @@ DEV_BACKEND ?= 127.0.0.1:3428
 DEV_CONTROL ?= 127.0.0.1:3429
 dev:
 	@if command -v fswatch >/dev/null; then \
-	  MAGPIE_ADDR=$(DEV_ADDR) MAGPIE_DEV_UI=$(DEV_UI) MAGPIE_DEV_BACKEND=$(DEV_BACKEND) MAGPIE_DEV_CONTROL=$(DEV_CONTROL) build/dev.sh; \
+	  SPARROW_ADDR=$(DEV_ADDR) SPARROW_DEV_UI=$(DEV_UI) SPARROW_DEV_BACKEND=$(DEV_BACKEND) SPARROW_DEV_CONTROL=$(DEV_CONTROL) build/dev.sh; \
 	else $(MAKE) --no-print-directory dev-once; fi
 
 dev-once:
 	@go build -tags dev -o sparrow-dev . && echo "  sparrow-dev · UI from internal/gui/assets, reload on save · gateway $(DEV_ADDR)"
-	@MAGPIE_ADDR=$(DEV_ADDR) MAGPIE_DEV_UI=$(DEV_UI) ./sparrow-dev app
+	@SPARROW_ADDR=$(DEV_ADDR) SPARROW_DEV_UI=$(DEV_UI) ./sparrow-dev app

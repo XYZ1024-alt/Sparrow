@@ -22,7 +22,7 @@ import (
 // as members and counts, never whose: no key's name, no key.
 func TestRemoteMagpiePlanThere(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	for _, p := range []provider.Provider{
 		{ID: "ra", Name: "RA", Key: "k-secret-a", Models: []string{"m"}, Chat: "http://127.0.0.1:9/v1"},
 		{ID: "rk", Name: "RK", Routing: provider.Ordered, Key: "k-secret-b", KeyName: "bob@example.com", Keys: []provider.KeyAccount{{Name: "carol@example.com", Key: "k-secret-c"}}, Models: []string{"m"}, Chat: "http://127.0.0.1:9/v1"},
@@ -216,7 +216,7 @@ func TestRemotePlanTellsRests(t *testing.T) {
 // before the owner turns it on, and told it after.
 func TestRemotePlanRestsNeedThePermission(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	if err := provider.Save(provider.Provider{ID: "ra", Name: "RA", Key: "k-a", Models: []string{"m"}, Chat: "http://127.0.0.1:9/v1"}); err != nil {
 		t.Fatal(err)
 	}
@@ -260,7 +260,7 @@ func TestRemotePlanRestsNeedThePermission(t *testing.T) {
 // failed read is unknown, kept as one, and never an empty group.
 func TestRemoteMagpiePlanKept(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	asked := 0
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		asked++

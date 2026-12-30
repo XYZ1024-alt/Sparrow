@@ -262,8 +262,8 @@ func TestRealtimeOpenAIStyleAndClientClose(t *testing.T) {
 // its status. None reaches the vendor but the last.
 func TestRealtimeGuards(t *testing.T) {
 	u, _, ts := rtServe(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	keys, secrets := newCaller(t, "Laptop", "Held")
 	if _, err := access.Update("models-key", access.Change{Key: keys[1].ID, Models: []string{"oa/*"}}); err != nil {
 		t.Fatal(err)
@@ -428,8 +428,8 @@ func TestRealtimeDeepFrame(t *testing.T) {
 // said, and what a key that isn't held sends, goes as it came.
 func TestRealtimeHeldKeyNamesNoOtherModel(t *testing.T) {
 	u, _, ts := rtServe(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	keys, secrets := newCaller(t, "Held", "Whole", "Free")
 	for i, models := range [][]string{{"oa/gpt-realtime", "oa/listen"}, {"oa/*"}} {
 		if _, err := access.Update("models-key", access.Change{Key: keys[i].ID, Models: models}); err != nil {
@@ -538,8 +538,8 @@ func TestRealtimeHeldKeyNamesNoOtherModel(t *testing.T) {
 // realtime session lasts: a second session waits until the first ends.
 func TestRealtimeHoldsKeySlot(t *testing.T) {
 	u, _, ts := rtServe(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	keys, secrets := newCaller(t, "One")
 	if _, err := access.Update("concurrency-key", access.Change{Key: keys[0].ID, MaxConcurrency: 1}); err != nil {
 		t.Fatal(err)

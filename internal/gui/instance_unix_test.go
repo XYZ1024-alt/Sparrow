@@ -15,24 +15,24 @@ import (
 // on Discord: two magpies after each boot).
 func TestOneMagpieAtATime(t *testing.T) {
 	dir := t.TempDir()
-	if os.Getenv("MAGPIE_HOLD_LOCK") != "" {
-		if held, err := holdInstance(os.Getenv("MAGPIE_HOLD_LOCK")); err != nil || !held {
+	if os.Getenv("SPARROW_HOLD_LOCK") != "" {
+		if held, err := holdInstance(os.Getenv("SPARROW_HOLD_LOCK")); err != nil || !held {
 			os.Exit(3)
 		}
 		os.Stdout.WriteString("held\n")
 		select {}
 	}
-	lock := instanceLock(dir, "/Applications/Magpie.app/Contents/MacOS/magpie")
-	if dev := instanceLock(dir, "/src/magpie/magpie-dev"); dev == lock {
-		t.Fatal("magpie-dev shares the app's lock")
+	lock := instanceLock(dir, "/Applications/sparrow.app/Contents/MacOS/sparrow")
+	if dev := instanceLock(dir, "/src/sparrow/sparrow-dev"); dev == lock {
+		t.Fatal("sparrow-dev shares the app's lock")
 	}
-	// every installed copy shares the lock: another magpie.app (one the
+	// every installed copy shares the lock: another sparrow.app (one the
 	// Mac reopens, one run translocated from Downloads) and Homebrew's of
 	// any version (inaction on Discord: two birds after a restart)
 	for _, other := range []string{
-		"/Users/u/Downloads/magpie.app/Contents/MacOS/magpie",
-		"/private/var/folders/x/T/AppTranslocation/1F2E/d/magpie.app/Contents/MacOS/magpie",
-		"/opt/homebrew/Cellar/magpie/0.1.900/bin/magpie",
+		"/Users/u/Downloads/sparrow.app/Contents/MacOS/sparrow",
+		"/private/var/folders/x/T/AppTranslocation/1F2E/d/sparrow.app/Contents/MacOS/sparrow",
+		"/opt/homebrew/Cellar/sparrow/0.1.900/bin/sparrow",
 	} {
 		if instanceLock(dir, other) != lock {
 			t.Errorf("%s has a lock of its own", other)
@@ -44,7 +44,7 @@ func TestOneMagpieAtATime(t *testing.T) {
 
 	// the first magpie: another process, killed as a shutdown would
 	cmd := exec.Command(os.Args[0], "-test.run=^TestOneMagpieAtATime$")
-	cmd.Env = append(os.Environ(), "MAGPIE_HOLD_LOCK="+lock)
+	cmd.Env = append(os.Environ(), "SPARROW_HOLD_LOCK="+lock)
 	out, _ := cmd.StdoutPipe()
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)

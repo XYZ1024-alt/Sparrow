@@ -12,7 +12,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_REFUSED_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_REFUSED_ASSETS || path.resolve(__dirname, "../assets"));
 const W = {
   en: { remove: "Remove", row: "GitHub refused this token: it may have expired or been revoked. Requests go without one (60 an hour) until it is replaced." },
   zh: { remove: "移除", row: "GitHub 拒绝了这个令牌：它可能已过期或被撤销。在换成新令牌之前，请求改为不带令牌发出（每小时 60 次）。" },

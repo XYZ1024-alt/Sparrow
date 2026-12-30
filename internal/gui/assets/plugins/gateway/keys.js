@@ -466,7 +466,7 @@ function gatewayKeyPage() {
   const url = (at || "").replace(/\/+$/, "") + "/me";
   const p = el("div", "usage-note gw-key-page");
   p.append(el("span", "", t("Key holders see their usage and setup at")), " ", el("code", "", url),
-    at ? copyBtn(url, t("Key page")) : el("span", "", " · " + t("Other devices open it at the host’s own address, which MAGPIE_PUBLIC_URL puts here")));
+    at ? copyBtn(url, t("Key page")) : el("span", "", " · " + t("Other devices open it at the host’s own address, which SPARROW_PUBLIC_URL puts here")));
   return p;
 }
 

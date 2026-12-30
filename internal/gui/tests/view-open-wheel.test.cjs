@@ -23,7 +23,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_OPEN_WHEEL_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_OPEN_WHEEL_ASSETS || path.resolve(__dirname, "../assets");
 const now = new Date();
 const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
 const at = (i) => new Date(now.getTime() - (i + 1) * 60e3).toISOString();
@@ -101,8 +101,8 @@ const UPS = `{
     d.set.call(this, y);
   } });
 }`;
-// MAGPIE_OPEN_WHEEL_HEARD=late or unheard runs only that half
-const HEARD = process.env.MAGPIE_OPEN_WHEEL_HEARD ? [process.env.MAGPIE_OPEN_WHEEL_HEARD] : ["late", "unheard"];
+// SPARROW_OPEN_WHEEL_HEARD=late or unheard runs only that half
+const HEARD = process.env.SPARROW_OPEN_WHEEL_HEARD ? [process.env.SPARROW_OPEN_WHEEL_HEARD] : ["late", "unheard"];
 const LANGS = ["en", "zh", "zh-TW", "ja", "de"];
 
 for (const engine of ["chromium", "webkit"]) {

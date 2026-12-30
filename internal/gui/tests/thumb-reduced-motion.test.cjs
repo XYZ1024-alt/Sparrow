@@ -6,7 +6,7 @@
 // curve (the rail's 220 ms), from where it was to the pick. Each movement
 // started on a pill is written down, and its place against the pick's at
 // every frame. In every language, 900 and 440px and the 420px panel, on
-// Chromium and WebKit, with the API faked. MAGPIE_ASSETS selects older
+// Chromium and WebKit, with the API faked. SPARROW_ASSETS selects older
 // assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -15,7 +15,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { reach } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const options = [["OpenAI", "openai", "gpt-6-sol"], ["Kimi", "kimi", "k3"], ["DeepSeek", "deepseek-color", "v4"]]
   .map(([group, icon, id]) => ({ value: icon + "/" + id, ref: icon + "/" + id, label: id, group, icon }));
 

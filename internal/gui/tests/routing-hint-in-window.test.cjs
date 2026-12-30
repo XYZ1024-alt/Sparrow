@@ -12,7 +12,7 @@
 //   for it over or under the whole picker (a picker of many lines, long
 //   words), not the one pointed at; and where it has none beside that
 //   either, it is still inside the window, its words whole.
-// Both engines, every language; MAGPIE_ASSETS selects older assets to see
+// Both engines, every language; SPARROW_ASSETS selects older assets to see
 // it fail, BROWSER, LANGS and SIZES narrow a run, ARTIFACT_DIR keeps a
 // screenshot of each failure.
 const assert = require("node:assert/strict");
@@ -21,7 +21,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const base = { icon: "generic", catalog: "", models: [{ id: "gpt-5.5", name: "GPT-5.5", on: true }], agents: [], fallback: [], headers: {}, affinity: "", ready: true };
 const codex = {
   ...base, id: "codex", name: "Codex", routing: "", chat: "", responses: "", anthropic: "", keyList: [],

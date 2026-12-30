@@ -5,7 +5,7 @@
 // no such text holds the window: a heading of "# a" over 30K spaces ran
 // for minutes, and a line of "**a ", "<a " or "![" for seconds. Each case
 // here, drawn both ways, must finish in 2s on Chromium and WebKit (a few
-// ms now). MAGPIE_ASSETS selects older assets to see it fail, BROWSER
+// ms now). SPARROW_ASSETS selects older assets to see it fail, BROWSER
 // narrows a run. No words of the UI are drawn, so one language.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -13,7 +13,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const engines = { chromium, webkit };
 const BAR = 2000;
 

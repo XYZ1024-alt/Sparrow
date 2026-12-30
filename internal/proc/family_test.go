@@ -44,10 +44,10 @@ func TestPicks(t *testing.T) {
 // A helper for TestEndTreesEndsWhatItStarted: the parent starts a child,
 // and both wait.
 func TestFamilyHelper(t *testing.T) {
-	switch os.Getenv("MAGPIE_FAMILY_HELPER") {
+	switch os.Getenv("SPARROW_FAMILY_HELPER") {
 	case "parent":
 		cmd := Command(os.Args[0], "-test.run=^TestFamilyHelper$")
-		cmd.Env = append(os.Environ(), "MAGPIE_FAMILY_HELPER=child")
+		cmd.Env = append(os.Environ(), "SPARROW_FAMILY_HELPER=child")
 		if err := cmd.Start(); err != nil {
 			t.Fatal(err)
 		}
@@ -64,7 +64,7 @@ func TestFamilyHelper(t *testing.T) {
 func TestEndTreesEndsWhatItStarted(t *testing.T) {
 	mark := fmt.Sprintf("family-%d-%d", os.Getpid(), time.Now().UnixNano())
 	cmd := Command(os.Args[0], "-test.run=^TestFamilyHelper$", mark)
-	cmd.Env = append(os.Environ(), "MAGPIE_FAMILY_HELPER=parent")
+	cmd.Env = append(os.Environ(), "SPARROW_FAMILY_HELPER=parent")
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}

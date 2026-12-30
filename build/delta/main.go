@@ -73,11 +73,11 @@ func sizeOf(fi os.FileInfo) int64 {
 // updated says whether name is a file an update installs: a Mac app's zip,
 // a desktop app or a CLI (not the dmgs, which only a person opens).
 func updated(name string) bool {
-	if strings.HasPrefix(name, "magpie-darwin-") {
+	if strings.HasPrefix(name, "sparrow-darwin-") {
 		return strings.HasSuffix(name, ".zip") && strings.Count(name, ".") == 1
 	}
 	program := !strings.Contains(name, ".") || strings.HasSuffix(name, ".exe") && strings.Count(name, ".") == 1
-	return program && (strings.HasPrefix(name, "magpie-cli-") || strings.HasPrefix(name, "magpie-linux-") || strings.HasPrefix(name, "magpie-windows-"))
+	return program && (strings.HasPrefix(name, "sparrow-cli-") || strings.HasPrefix(name, "sparrow-linux-") || strings.HasPrefix(name, "sparrow-windows-"))
 }
 
 func make1(version, from, base, dist string, jobs, level int) (*delta.Manifest, error) {
@@ -188,7 +188,7 @@ func patch(name, from, oldFile, newFile, dist, scratch string, level int) (delta
 			return p, err
 		}
 		defer os.RemoveAll(d)
-		app := filepath.Join(d, "magpie.app")
+		app := filepath.Join(d, "sparrow.app")
 		if err := delta.Unpack(bytes.NewReader(got.Bytes()), app); err != nil {
 			return p, fmt.Errorf("%s doesn't unpack: %w", p.File, err)
 		}

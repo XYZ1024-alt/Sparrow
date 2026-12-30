@@ -13,7 +13,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const MONO = "a".repeat(32), COLOR = "b".repeat(32);
 const icons = {
   [MONO]: () => fs.readFile(path.join(__dirname, "fixtures/day-card-icon.svg")),

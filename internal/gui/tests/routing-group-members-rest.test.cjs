@@ -8,14 +8,14 @@
 // that is a group), and is left out when every member has its bar; hidden,
 // the whole line as before, and a group with no bar keeps its line either
 // way. Every language, Chromium and WebKit, wide and a phone's width.
-// MAGPIE_ROUTING_ASSETS=<dir> runs it against older assets to see it fail.
+// SPARROW_ROUTING_ASSETS=<dir> runs it against older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const names = { wb: "WorkBuddy", og: "OpenCode Go", cc: "Command Code Plan", sf: "SiliconFlow" };
 const ids = ["cc/flash", "og/flash", "wb/flash", "sf/pro", "og/pro", "wb/pro", "sf/max"];
 const models = ids.map((id) => ({ id, name: "DeepSeek " + id.split("/")[1], providerName: names[id.split("/")[0]], icon: "generic" }));

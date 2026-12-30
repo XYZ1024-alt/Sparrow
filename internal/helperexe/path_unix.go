@@ -8,7 +8,7 @@ import (
 )
 
 // Path is the small program, written where it can be run, for a plugin
-// to start a helper as (MAGPIE_HELPER_EXE, internal/plugin): "" where
+// to start a helper as (SPARROW_HELPER_EXE, internal/plugin): "" where
 // the build carries none, or it can't be written or run there (a
 // temporary folder mounted noexec).
 func Path() string {

@@ -51,10 +51,10 @@ var (
 	errNotesDisabled   = errors.New("release notes disabled")
 )
 
-// Feed is where the newest release is described. Set MAGPIE_UPDATE_FEED to
+// Feed is where the newest release is described. Set SPARROW_UPDATE_FEED to
 // point updates at your own feed.
 func Feed() string {
-	if f := os.Getenv("MAGPIE_UPDATE_FEED"); f != "" {
+	if f := os.Getenv("SPARROW_UPDATE_FEED"); f != "" {
 		return f
 	}
 	return siteFeed
@@ -357,11 +357,11 @@ func arch() string {
 }
 
 // AppAsset and BinaryAsset name the files this machine would install.
-func AppAsset() string { return "magpie-darwin-" + arch() + ".zip" }
+func AppAsset() string { return "sparrow-darwin-" + arch() + ".zip" }
 func BinaryAsset() string {
-	name := "magpie-cli-" + goos + "-" + arch()
+	name := "sparrow-cli-" + goos + "-" + arch()
 	if GUI && goos != "darwin" {
-		name = "magpie-" + goos + "-" + arch()
+		name = "sparrow-" + goos + "-" + arch()
 	}
 	if goos == "windows" {
 		name += ".exe"
@@ -391,7 +391,7 @@ func Bundle() string {
 // which keeps it in its Cellar and has to be the one to upgrade it: a
 // binary replaced under it leaves brew thinking the old version is there.
 func Homebrew(exe string) bool {
-	return strings.Contains(filepath.ToSlash(exe), "/Cellar/magpie/")
+	return strings.Contains(filepath.ToSlash(exe), "/Cellar/sparrow/")
 }
 
 // Executable is the running binary, symlinks resolved. When they can't be
@@ -416,7 +416,7 @@ func resolved(path string) string {
 
 // Writable reports whether magpie may replace what lives in dir.
 func Writable(dir string) bool {
-	f, err := os.CreateTemp(dir, ".magpie-update-*")
+	f, err := os.CreateTemp(dir, ".sparrow-update-*")
 	if err != nil {
 		return false
 	}
@@ -459,7 +459,7 @@ func Stage(ctx context.Context, rel *Release, bundle string) (string, error) {
 	// the zip holds magpie.app, which leaves that name at once: a folder
 	// ending in .app beside the installed one is taken by LaunchServices
 	// for a second magpie, and Spotlight lists it after it is gone (#3965)
-	unzipped := filepath.Join(out, "magpie.app")
+	unzipped := filepath.Join(out, "sparrow.app")
 	app := filepath.Join(dir, stagedName)
 	if err := os.Rename(unzipped, app); err != nil {
 		os.RemoveAll(dir)
@@ -513,7 +513,7 @@ func stageDir(dir string) string {
 			return filepath.Join(cache, "update")
 		}
 	}
-	return filepath.Join(dir, ".magpie-update")
+	return filepath.Join(dir, ".sparrow-update")
 }
 
 // Install swaps the staged app in for bundle. The running copy keeps going
@@ -684,7 +684,7 @@ func bundleExecutable(bundle string) string {
 	if exe, err := Executable(); err == nil && filepath.Dir(exe) == filepath.Join(bundle, "Contents", "MacOS") {
 		return filepath.Base(exe)
 	}
-	return "magpie"
+	return "sparrow"
 }
 
 // retried is a shell command that runs command until it succeeds, sleeping
@@ -854,7 +854,7 @@ func stageBinaryFrom(ctx context.Context, rel *Release, name string, a Asset, ex
 
 // besideStage is the hidden folder beside the program an update is
 // downloaded into when no rename from the cache reaches the program.
-const besideStage = ".magpie-update"
+const besideStage = ".sparrow-update"
 
 // stageCache is magpie's cache folder; tests set it.
 var stageCache = appdir.SystemCache
@@ -922,7 +922,7 @@ func cacheStage(exe string) string {
 // renamesInto says whether a file in from can be renamed into dir: the
 // same volume, which a move that can't fail half way needs.
 func renamesInto(from, dir string) bool {
-	f, err := os.CreateTemp(from, ".magpie-update-*")
+	f, err := os.CreateTemp(from, ".sparrow-update-*")
 	if err != nil {
 		return false
 	}
@@ -1352,7 +1352,7 @@ func InstallBinaryAsAdmin(staged, exe string) error {
 // adminSwapScript is InstallBinaryAsAdmin's shell script.
 func adminSwapScript(staged, exe string) string {
 	s, e := shellQuote(staged), shellQuote(exe)
-	t := shellQuote(filepath.Join(filepath.Dir(exe), "."+filepath.Base(exe)+".magpie-update"))
+	t := shellQuote(filepath.Join(filepath.Dir(exe), "."+filepath.Base(exe)+".sparrow-update"))
 	return "cp -f " + s + " " + t + " && chmod 755 " + t + " && sync && mv -f " + t + " " + e + " || { rm -f " + t + "; exit 1; }"
 }
 
@@ -1365,7 +1365,7 @@ func adminSwapScript(staged, exe string) string {
 // one then runs on rather than quitting.
 func RelaunchBinary(exe, old string, window bool, view string) error {
 	args := RelaunchArgs(window, view)
-	env := append(os.Environ(), "MAGPIE_REPLACES="+strconv.Itoa(os.Getpid()))
+	env := append(os.Environ(), "SPARROW_REPLACES="+strconv.Itoa(os.Getpid()))
 	if old != "" {
 		return startChecked(exe, old, args, env)
 	}
@@ -1389,8 +1389,8 @@ func RelaunchArgs(window bool, view string) []string {
 // relaunched this one has exited; on Windows its WebView2 too (awaitGone).
 func AwaitPredecessor() {
 	reportStarted() // first: the one that started this waits for it
-	pid, err := strconv.Atoi(os.Getenv("MAGPIE_REPLACES"))
-	os.Unsetenv("MAGPIE_REPLACES")
+	pid, err := strconv.Atoi(os.Getenv("SPARROW_REPLACES"))
+	os.Unsetenv("SPARROW_REPLACES")
 	if err != nil || pid <= 0 {
 		return
 	}
@@ -1858,7 +1858,7 @@ func openBeside(bundle string, window, quiet bool) string {
 
 // StartBeside starts exe now, beside this process, as RelaunchBinary's
 // args say: the new version of a restart that hands the gateway over. It
-// isn't told to wait for this one (MAGPIE_REPLACES): it takes the gateway
+// isn't told to wait for this one (SPARROW_REPLACES): it takes the gateway
 // from it while it runs.
 func StartBeside(exe string, window bool, view string) error {
 	_, _, err := launch(exe, RelaunchArgs(window, view), os.Environ())

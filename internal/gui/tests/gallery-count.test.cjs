@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = ["en", "zh", "zh-TW", "ja", "de", "ko"];
 const card = (id, title, more) => ({ id, url: `https://usemagpie.ai/g/${id}`, title, author: "ann", version: 1, members: [], routing: "usage", uses: 2, likes: 0, here: 0, of: 0, ...more });
 const LONG = "glm-5-preview-20261017";

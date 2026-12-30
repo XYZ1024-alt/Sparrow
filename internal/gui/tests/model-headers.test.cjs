@@ -14,7 +14,7 @@ const { chromium, webkit } = require("playwright");
 const { sheetIn, sheetDone } = require("./model-sheet.cjs");
 const { press } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const ark = {
   id: "volcengine", name: "Volcengine Ark", icon: "generic", chat: "https://ark.cn-beijing.volces.com/api/v3", responses: "", anthropic: "", catalog: "",
   models: [{ id: "ep-a", name: "ep-a", on: true }, { id: "ep-b", name: "ep-b", on: true, headers: { "X-Endpoint": "ep-b-1" } }],

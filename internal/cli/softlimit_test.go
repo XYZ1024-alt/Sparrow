@@ -161,7 +161,7 @@ func TestUsableMemoryHere(t *testing.T) {
 // softLimitEnv starts the test binary again as `magpie serve --web` or
 // `magpie web` (softLimitChild), on a port already taken so the command
 // returns once it set up and failed to listen.
-const softLimitEnv = "MAGPIE_CLI_TEST_SOFT_LIMIT"
+const softLimitEnv = "SPARROW_CLI_TEST_SOFT_LIMIT"
 
 // Both daemons set the limit when they start, and a GOMEMLIMIT the user
 // set is the one the process runs under.

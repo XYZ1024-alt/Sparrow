@@ -44,7 +44,7 @@ func (p *Packaged) Name() string {
 func (p *Packaged) Command() string {
 	pkg := p.Package
 	if pkg == "" {
-		pkg = "magpie"
+		pkg = "sparrow"
 	}
 	switch p.Manager {
 	case "pacman":
@@ -59,7 +59,7 @@ func (p *Packaged) Command() string {
 		return "scoop update " + pkg
 	case "winget":
 		if p.Package == "" {
-			return "winget upgrade magpie"
+			return "winget upgrade sparrow"
 		}
 		return "winget upgrade --id " + p.Package
 	}

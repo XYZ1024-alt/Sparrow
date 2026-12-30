@@ -54,7 +54,7 @@ func pluginListed(pkg string) (bool, error) {
 func movedPlugin(t *testing.T, id string, auths map[string]map[string]any) {
 	t.Helper()
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	spec := "opencode-" + id + "-auth"
 	write := func(name string, v any) {
 		t.Helper()

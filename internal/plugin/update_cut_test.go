@@ -23,7 +23,7 @@ func cutSandbox(t *testing.T, cuts string) {
 	if err := os.WriteFile(cut, []byte(cuts), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("MAGPIE_FAKE_BUN_CUT", cut)
+	t.Setenv("SPARROW_FAKE_BUN_CUT", cut)
 	was, wasAgain := latestOf, installAgainAfter
 	t.Cleanup(func() { latestOf, installAgainAfter = was, wasAgain })
 	latestOf = func(context.Context, []string) map[string]NPM { return versionsOnly(map[string]string{p: "1.0.1"}) }

@@ -330,7 +330,7 @@ func TestCodexAppServerStuck(t *testing.T) {
 // TestCodexAppHomeHelper is TestCodexAppServersOnHome's app-server: it
 // waits to be ended (a system binary's environment is kept from ps).
 func TestCodexAppHomeHelper(t *testing.T) {
-	if os.Getenv("MAGPIE_CODEX_HOME_HELPER") != "1" {
+	if os.Getenv("SPARROW_CODEX_HOME_HELPER") != "1" {
 		return
 	}
 	os.Stdout.WriteString("running\n")
@@ -348,7 +348,7 @@ func TestCodexAppServersOnHome(t *testing.T) {
 		cmd := proc.CommandContext(ctx, os.Args[0], "-test.run=^TestCodexAppHomeHelper$")
 		// TMPDIR is this test's: given no testenv.Marker, the helper makes
 		// a test home of its own there, which it never removes once killed
-		cmd.Env = append([]string{"MAGPIE_CODEX_HOME_HELPER=1", "TMPDIR=" + t.TempDir()}, env...)
+		cmd.Env = append([]string{"SPARROW_CODEX_HOME_HELPER=1", "TMPDIR=" + t.TempDir()}, env...)
 		out, _ := cmd.StdoutPipe()
 		if err := cmd.Start(); err != nil {
 			t.Fatal(err)

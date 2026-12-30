@@ -42,7 +42,7 @@ func TestPortHolderNamesTheProgram(t *testing.T) {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(bin, "-test.run=^$")
-	cmd.Env = append(os.Environ(), "MAGPIE_PROC_LISTEN=127.0.0.1:"+strconv.Itoa(port))
+	cmd.Env = append(os.Environ(), "SPARROW_PROC_LISTEN=127.0.0.1:"+strconv.Itoa(port))
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
 		t.Fatal(err)

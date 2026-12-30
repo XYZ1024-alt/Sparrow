@@ -148,7 +148,7 @@ func TestRunsMagpieByItsBuild(t *testing.T) {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(bin, "-test.run=^$")
-	cmd.Env = append(os.Environ(), "MAGPIE_PROC_SLEEP=1")
+	cmd.Env = append(os.Environ(), "SPARROW_PROC_SLEEP=1")
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
 		t.Fatal(err)

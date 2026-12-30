@@ -212,7 +212,7 @@ func updateCmd(args []string) error {
 	if err != nil {
 		return err
 	}
-	// --addr: where the running magpie is, when it isn't where MAGPIE_ADDR
+	// --addr: where the running magpie is, when it isn't where SPARROW_ADDR
 	// or the gateway's own record says
 	args, addr, err := addrFlag(args)
 	if err != nil {
@@ -305,7 +305,7 @@ func updateCmd(args []string) error {
 	// the Docker image's /magpie, run as nonroot: the image is what is
 	// updated, and a replace would only fail with "permission denied"
 	if exe, err := updateExecutable(); err == nil && !update.Writable(filepath.Dir(exe)) && !updateCanElevate() && updateInContainer() {
-		// an update webhook set (Settings' UpdateHook, MAGPIE_UPDATE_HOOK)
+		// an update webhook set (Settings' UpdateHook, SPARROW_UPDATE_HOOK)
 		// pulls it: Watchtower's, a redeploy webhook, the user's own script
 		if h := update.UpdateHook(); h.On() {
 			fmt.Println(muted.Render("  asking the update webhook at " + h.Host() + " for " + rel.Version + " …"))

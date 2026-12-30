@@ -5044,7 +5044,7 @@ func cleanClaudeEnvTTL(env []string, ttl string) []string {
 	out := make([]string, 0, len(env)+3)
 	for _, e := range env {
 		k, _, _ := strings.Cut(e, "=")
-		if !blocked[k] && !strings.HasPrefix(strings.ToUpper(k), "MAGPIE_") {
+		if !blocked[k] && !strings.HasPrefix(strings.ToUpper(k), "SPARROW_") {
 			out = append(out, e)
 		}
 	}

@@ -195,7 +195,7 @@ var offerable = ownFiles
 // cache's update folder) and the program itself.
 func ownFiles() []string {
 	if b := Bundle(); b != "" {
-		out := []string{filepath.Join(filepath.Dir(b), ".magpie-update", AppAsset())}
+		out := []string{filepath.Join(filepath.Dir(b), ".sparrow-update", AppAsset())}
 		if cache, err := appdir.SystemCache(); err == nil && cache != "" {
 			out = append(out, filepath.Join(cache, "update", AppAsset()))
 		}

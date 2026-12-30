@@ -4,13 +4,13 @@
 // round). Every authored weight moves by the chosen face's distance from
 // Regular, the code font's own for text drawn in the code font. Real
 // assets, faked API, Chromium and WebKit, every language, wide (sidebar)
-// and narrow (tabs). MAGPIE_FONT_ASSETS selects older assets to see it fail.
+// and narrow (tabs). SPARROW_FONT_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
-const assets = process.env.MAGPIE_FONT_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_FONT_ASSETS || path.resolve(__dirname, "../assets");
 const LANGS = ["en", "zh", "zh-TW", "ja", "de"];
 const UI = "UI Test Sans", CODE = "Code Test Mono";
 const face = (family, weight) => ({ family, name: "W" + weight, weight, style: "normal", stretch: 100 });

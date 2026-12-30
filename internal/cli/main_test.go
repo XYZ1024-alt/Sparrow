@@ -15,10 +15,10 @@ import (
 // and a host started in a home without a models.dev catalog fetched the
 // real one for up to 30s (#1922).
 //
-// With MAGPIE_CLI_TEST_SERVE set, inside a test's sandbox, the test binary
+// With SPARROW_CLI_TEST_SERVE set, inside a test's sandbox, the test binary
 // is `magpie serve` of a released version (serve_update_test.go).
 func TestMain(m *testing.M) {
-	if os.Getenv("MAGPIE_CLI_TEST_SERVE") != "" {
+	if os.Getenv("SPARROW_CLI_TEST_SERVE") != "" {
 		if os.Getenv(testenv.Marker) == "" {
 			os.Exit(2)
 		}
@@ -30,7 +30,7 @@ func TestMain(m *testing.M) {
 		}
 		os.Exit(0)
 	}
-	// With MAGPIE_CLI_TEST_SOFT_LIMIT set, it is `magpie serve` or
+	// With SPARROW_CLI_TEST_SOFT_LIMIT set, it is `magpie serve` or
 	// `magpie web` setting its memory limit (softlimit_test.go).
 	if which := os.Getenv(softLimitEnv); which != "" {
 		if os.Getenv(testenv.Marker) == "" {
@@ -38,7 +38,7 @@ func TestMain(m *testing.M) {
 		}
 		os.Exit(softLimitChild(which))
 	}
-	// With MAGPIE_CLI_TEST_HOST_EXIT set, it starts a plugin host and
+	// With SPARROW_CLI_TEST_HOST_EXIT set, it starts a plugin host and
 	// ends as magpie does (plugin_host_exit_cli_test.go).
 	if how := os.Getenv(hostExitEnv); how != "" {
 		if os.Getenv(testenv.Marker) == "" {

@@ -11,7 +11,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const KEY_ALLOW = "{{SECRET_aaaa1111}}", KEY_KEEP = "{{API_KEY_bbbb2222}}", GONE = "{{PERSON_cccc3333}}";
 const VAL_ALLOW = "0x1111222233334444", VAL_KEEP = "sk-proj-KeepThisKey99999";
 const ago = (ms) => new Date(Date.now() - ms).toISOString();

@@ -3,13 +3,13 @@
 // rings and left out a wallet window beside them; it now says what is left
 // on it under the rings, in the reader's language, inside a narrow panel.
 // Real page, isolated responses: no vendor or account is used.
-// MAGPIE_QUOTA_ASSETS points at older assets to see it fail.
+// SPARROW_QUOTA_ASSETS points at older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
-const assets = process.env.MAGPIE_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
 const iso = n => new Date(n).toISOString();
 function fixtures() {
   const now = Date.now(), readAt = iso(now - 60000);

@@ -5,7 +5,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
-const assets = process.env.MAGPIE_GROUP_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_GROUP_ASSETS || path.resolve(__dirname, "../assets");
 function fixture() {
   const models = Array.from({ length: 4000 }, (_, i) => ({ id: `p${i % 10}/model-${i}`, name: "Model " + i,
     provider: "p" + i % 10, providerName: "Provider " + i % 10, icon: "generic" }));

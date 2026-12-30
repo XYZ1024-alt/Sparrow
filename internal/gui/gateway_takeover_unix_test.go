@@ -28,7 +28,7 @@ func TestGatewayFixQuitsAReplacedMagpieReal(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(h, ".cache"))
 	port := freePort(t)
 	addr := "127.0.0.1:" + strconv.Itoa(port)
-	t.Setenv("MAGPIE_ADDR", addr)
+	t.Setenv("SPARROW_ADDR", addr)
 	was := gateway.Version
 	gateway.Version = "0.1.630"
 	defer func() { gateway.Version = was }()
@@ -59,7 +59,7 @@ func TestGatewayFixQuitsAReplacedMagpieReal(t *testing.T) {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(bin, "-test.run=^$")
-	cmd.Env = append(os.Environ(), "MAGPIE_TEST_FAKE_GATEWAY="+addr)
+	cmd.Env = append(os.Environ(), "SPARROW_TEST_FAKE_GATEWAY="+addr)
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}

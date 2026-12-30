@@ -138,7 +138,7 @@ func changeStored(key, refresh string) error {
 // account, says "renewing" once its host is renewing the sign-in, and
 // "said …" for whatever its host says of the sign-in.
 func TestRenewOtherHost(t *testing.T) {
-	account := os.Getenv("MAGPIE_RENEW_OTHER")
+	account := os.Getenv("SPARROW_RENEW_OTHER")
 	if account == "" {
 		t.Skip("run by TestRenewOnceAcrossHosts")
 	}
@@ -194,7 +194,7 @@ func TestRenewOnceAcrossHosts(t *testing.T) {
 	key := raceAccount(t, ctx, "r1")
 
 	other := exec.Command(os.Args[0], "-test.run=^TestRenewOtherHost$", "-test.count=1", "-test.v")
-	other.Env = append(os.Environ(), "MAGPIE_RENEW_OTHER="+key)
+	other.Env = append(os.Environ(), "SPARROW_RENEW_OTHER="+key)
 	stdin, _ := other.StdinPipe()
 	stdout, _ := other.StdoutPipe()
 	other.Stderr = os.Stderr

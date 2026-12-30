@@ -7,7 +7,7 @@
 // (appearance.go wallCSS, --rt-wire); a wire in flight (.live, .lit) keeps
 // its agent's colour, and the light theme, and the dark one without a
 // wallpaper, keep --line. English, at 1100px; no backend, the API is faked
-// here. MAGPIE_ASSETS points the page at an older asset tree; BROWSER
+// here. SPARROW_ASSETS points the page at an older asset tree; BROWSER
 // narrows a run to one engine.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const WALL = require("./fixtures/look-wallpaper.json");
 const iso = (ms) => new Date(ms).toISOString();
 const now = Date.now();

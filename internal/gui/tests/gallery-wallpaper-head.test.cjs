@@ -12,7 +12,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const WALL = require("./fixtures/look-wallpaper.json");
 
 const CELLS = ["#e03020", "#2050e0", "#20b040", "#e0c020", "#a020e0", "#20d0d0", "#f07090", "#806040"];

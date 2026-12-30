@@ -4,13 +4,13 @@
 // storage and drawn at once, each card's refresh turning until the read
 // lands, and the read is asked for beside the state, not after it. Real
 // page, isolated responses: no vendor, account or installed app is used.
-// MAGPIE_QUOTA_ASSETS points at older assets to see it fail.
+// SPARROW_QUOTA_ASSETS points at older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
-const assets = process.env.MAGPIE_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
 const iso = n => new Date(n).toISOString();
 function fixtures(used) {
   const now = Date.now(), readAt = iso(now - 60000), resetsAt = iso(now + 2 * 3600000);

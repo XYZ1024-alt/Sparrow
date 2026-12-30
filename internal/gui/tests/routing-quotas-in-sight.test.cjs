@@ -10,7 +10,7 @@
 // the backend's caches and #1518's "only when I ask" decide whether a
 // vendor is asked. A clock stands in for time, so nothing waits on a
 // duration; the API is faked. Chromium and WebKit, every language, at a
-// window's width and at 420px. MAGPIE_ASSETS selects older assets to see
+// window's width and at 420px. SPARROW_ASSETS selects older assets to see
 // it fail; BROWSER, LANGS and WIDTHS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const acct = { id: "claude", provider: "claude", name: "Claude", who: "work@example.com", kind: "account", agent: "claude", model: "claude-opus-5", known: true, used: 40, plan: "Max" };

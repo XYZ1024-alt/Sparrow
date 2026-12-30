@@ -6,14 +6,14 @@
 // when Providers is opened, as under Routing (#4652): at once, from the list
 // already read, with what changed since. Chromium and WebKit, in English and
 // Chinese; no backend, the API is faked.
-// MAGPIE_ASSETS picks another assets folder (the old code, to see it red).
+// SPARROW_ASSETS picks another assets folder (the old code, to see it red).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const presets = ["openai", "deepseek-color", "gemini-color", "moonshot", "qwen-color"].map((icon) => {
   const id = icon.replace("-color", "");
   return { id, name: "Vendor " + id, kind: "vendor", icon, chat: `https://api.${id}.example/v1` };

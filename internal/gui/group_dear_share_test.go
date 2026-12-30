@@ -103,10 +103,10 @@ func TestSavingsPriceMembersOnceAMinute(t *testing.T) {
 	}
 }
 
-// MAGPIE_BENCH=1: a minute of the Routing page's savings reads.
+// SPARROW_BENCH=1: a minute of the Routing page's savings reads.
 func TestSavingsMinuteBench(t *testing.T) {
-	if testing.Short() || os.Getenv("MAGPIE_BENCH") == "" {
-		t.Skip("MAGPIE_BENCH=1")
+	if testing.Short() || os.Getenv("SPARROW_BENCH") == "" {
+		t.Skip("SPARROW_BENCH=1")
 	}
 	dearFixture(t, 8, 24, 10)
 	savingsMinute(time.Now()) // warm
@@ -157,11 +157,11 @@ func TestDearMembersAsPricedAlone(t *testing.T) {
 	}
 }
 
-// MAGPIE_BENCH=1: one pass over the members, 8 providers of 24 models in
+// SPARROW_BENCH=1: one pass over the members, 8 providers of 24 models in
 // 10 groups.
 func TestDearMembersBench(t *testing.T) {
-	if testing.Short() || os.Getenv("MAGPIE_BENCH") == "" {
-		t.Skip("MAGPIE_BENCH=1")
+	if testing.Short() || os.Getenv("SPARROW_BENCH") == "" {
+		t.Skip("SPARROW_BENCH=1")
 	}
 	dearFixture(t, 8, 24, 10)
 	dearMembers(time.Now())

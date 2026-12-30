@@ -5,7 +5,7 @@
 // editor says what was removed here and offers Bring back
 // (/api/provider/libraryback). Nothing shows when nothing was removed or
 // the switch is off. Every language, both engines, at 947px and 420px.
-// No backend; `MAGPIE_ASSETS` selects older assets to see it fail,
+// No backend; `SPARROW_ASSETS` selects older assets to see it fail,
 // `BROWSER`, `LANGS` and `WIDTHS` narrow a run, `ARTIFACT_DIR` keeps a
 // screenshot of each.
 const assert = require("node:assert/strict");
@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 
 const base = { name: "Office", icon: "magpie", preset: "remote-magpie", chat: "http://office/v1", responses: "http://office/v1", anthropic: "http://office",
   models: [{ id: "lib/m1", name: "Chat", on: true }], agents: [], key: { set: true, masked: "sk-…ab12" } };

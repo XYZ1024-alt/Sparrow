@@ -13,7 +13,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const fonts = Array.from({ length: 30 }, (_, i) => ({
   name: i === 0 ? "Baskerville" : `Font Family ${i}`,
   styles: [{ family: i === 0 ? "Baskerville" : `Font Family ${i}`, name: "Regular", weight: 400, style: "normal", stretch: 100 }],

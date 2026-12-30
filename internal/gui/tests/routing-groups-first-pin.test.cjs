@@ -11,7 +11,7 @@
 // magpie found, have no such pin. The note comes in on
 // cubic-bezier(.23, 1, .32, 1) in under 250ms and goes at once.
 // English and Chinese, Chromium and WebKit; no backend, the API is faked
-// here. MAGPIE_ASSETS points the page at an older asset tree, BROWSER
+// here. SPARROW_ASSETS points the page at an older asset tree, BROWSER
 // narrows a run, and ARTIFACT_DIR keeps screenshots (light, and dark over
 // a wallpaper).
 const assert = require("node:assert/strict");
@@ -20,7 +20,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const WALL = require("./fixtures/look-wallpaper.json");
 const PIC = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#0b0d14"/><circle cx="32" cy="32" r="22" fill="#1d2540"/></svg>`;
 

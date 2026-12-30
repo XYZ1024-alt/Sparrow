@@ -14,7 +14,7 @@ import (
 // answered as 30 days, 271,080 calls where a day's were asked for.
 func TestUsageParamsRefused(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	h := lanGuard(New().Handler())
 	get := func(path string) (int, string, string) {
 		r := httptest.NewRequest("GET", path, nil)

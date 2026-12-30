@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- magpie.app is signed with these under the hardened runtime
+	<!-- sparrow.app is signed with these under the hardened runtime
 	     (yetone/magpie-releases' release.yml). An MCP server, agent or tool
 	     magpie starts is its child, so macOS asks on magpie's behalf when
 	     one drives another app through Apple Events (osascript, JXA,

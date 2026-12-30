@@ -24,7 +24,7 @@ import (
 // to update, and an address where no magpie answers is said as such.
 func TestRemotePathNotPassedIsNotTooOld(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	limitedUpstream(t, 0)
 	was := Version
 	Version = "0.1.5452"

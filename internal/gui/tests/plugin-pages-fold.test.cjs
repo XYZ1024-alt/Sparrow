@@ -9,7 +9,7 @@
 // the first paint. A plugin page in a built-in's place is not in the group
 // and stays; the top strip of a narrow window keeps every page. The rows
 // go on the ease-out curve under 250ms, and reduced motion keeps the fade
-// without the movement. `MAGPIE_ASSETS` points at older assets to see it
+// without the movement. `SPARROW_ASSETS` points at older assets to see it
 // fail; `BROWSER` and `LANGS` narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const entry = (name) => ({ spec: "/x/" + name, name, key: "plugin-" + name, title: name, reads: [], url: `/_magpie/plugin/${"a".repeat(32)}/${name}.html` });
 const pages = [...["alpha", "beta", "gamma"].map(entry), { ...entry("dash"), replaces: "usage" }];
 const langs = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de"];

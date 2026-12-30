@@ -153,7 +153,7 @@ func TestInstallFailingKeepsTheAppInPlace(t *testing.T) {
 // helperEnv has this test binary, copied into an app, run as the magpie
 // still running the old version (a `magpie web` beside the app).
 const (
-	helperEnv = "MAGPIE_TEST_RETIRED_RUNNING"
+	helperEnv = "SPARROW_TEST_RETIRED_RUNNING"
 	helperUp  = "running from the old app"
 )
 

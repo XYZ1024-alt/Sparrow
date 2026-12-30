@@ -13,7 +13,7 @@ import (
 func startedWith(t *testing.T, env ...string) map[string]string {
 	t.Helper()
 	cmd := Command(os.Args[0], "-test.run=^$")
-	cmd.Env = append(append(slices.Clone(os.Environ()), env...), "MAGPIE_PROC_ENV=1")
+	cmd.Env = append(append(slices.Clone(os.Environ()), env...), "SPARROW_PROC_ENV=1")
 	out, err := cmd.Output()
 	if err != nil {
 		t.Fatalf("the started binary: %v", err)
@@ -40,14 +40,14 @@ func TestHostAuthMarksLeftBehind(t *testing.T) {
 		"CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR=3",
 		"ANTHROPIC_AUTH_TOKEN=the-hosts-token",
 		"CLAUDE_CONFIG_DIR=/the/users/own",
-		"MAGPIE_HOSTAUTH_KEPT=yes",
+		"SPARROW_HOSTAUTH_KEPT=yes",
 	)
 	for _, k := range append(slices.Clone(hostAuthMarks), "ANTHROPIC_AUTH_TOKEN") {
 		if v, ok := got[k]; ok {
 			t.Errorf("%s=%s reached what magpie starts", k, v)
 		}
 	}
-	for k, want := range map[string]string{"CLAUDE_CONFIG_DIR": "/the/users/own", "MAGPIE_HOSTAUTH_KEPT": "yes"} {
+	for k, want := range map[string]string{"CLAUDE_CONFIG_DIR": "/the/users/own", "SPARROW_HOSTAUTH_KEPT": "yes"} {
 		if got[k] != want {
 			t.Errorf("%s = %q, want the user's %q kept", k, got[k], want)
 		}
@@ -72,10 +72,10 @@ func TestHostAuthKeepsTheUsersOwn(t *testing.T) {
 
 	got = startedWith(t,
 		"CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST=1",
-		"CLAUDE_CODE_HOST_AUTH_ENV_VAR=MAGPIE_HOSTAUTH_NOT_A_TOKEN",
-		"MAGPIE_HOSTAUTH_NOT_A_TOKEN=kept",
+		"CLAUDE_CODE_HOST_AUTH_ENV_VAR=SPARROW_HOSTAUTH_NOT_A_TOKEN",
+		"SPARROW_HOSTAUTH_NOT_A_TOKEN=kept",
 	)
-	if got["MAGPIE_HOSTAUTH_NOT_A_TOKEN"] != "kept" {
-		t.Errorf("a variable that is no credential was taken out: %q", got["MAGPIE_HOSTAUTH_NOT_A_TOKEN"])
+	if got["SPARROW_HOSTAUTH_NOT_A_TOKEN"] != "kept" {
+		t.Errorf("a variable that is no credential was taken out: %q", got["SPARROW_HOSTAUTH_NOT_A_TOKEN"])
 	}
 }

@@ -43,13 +43,13 @@ func TestServingWorkWaitsForTheOtherMagpie(t *testing.T) {
 	}}, oldWork...)
 	t.Cleanup(func() { WhileServing = oldWork })
 
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:0")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
 	old := New()
 	stopOld, oldDone := listening(t, old)
 	defer stopOld()
 	waitFor(t, "the first gateway's work to begin", func() bool { return began.Load() == 1 })
 
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:0")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
 	next := New()
 	stopNext, nextDone := listening(t, next)
 	defer stopNext()
@@ -172,7 +172,7 @@ func ends(t *testing.T, which string, done <-chan error) error {
 func TestServingLockHeldForALoopStillEnding(t *testing.T) {
 	fresh(t)
 	w := holdServingWork(t, time.Minute)
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:0")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
 	s := New()
 	stop, done := listening(t, s)
 	defer stop()
@@ -206,7 +206,7 @@ func TestServingLockHeldForALoopStillEnding(t *testing.T) {
 func TestServingLockLetGoOfALoopThatNeverEnds(t *testing.T) {
 	fresh(t)
 	w := holdServingWork(t, time.Second)
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:0")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
 	stopOld, oldDone := listening(t, New())
 	defer stopOld()
 	waitFor(t, "the first gateway's work to begin", func() bool { return w.began.Load() == 1 })
@@ -252,7 +252,7 @@ func TestServingWorkPassesOnDuringTheDrain(t *testing.T) {
 	if err := provider.Save(provider.Provider{ID: "plan", Name: "Plan", Key: "upstream", Chat: up.URL + "/v1", Models: []string{"m1"}}); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:0")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
 	old := New()
 	stopOld, oldDone := listening(t, old)
 	defer stopOld()
@@ -306,7 +306,7 @@ func TestServingWorkPassesOnDuringTheDrain(t *testing.T) {
 func TestServingWaiterEndsAtOnce(t *testing.T) {
 	fresh(t)
 	w := holdServingWork(t, time.Minute)
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:0")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
 	stopOld, oldDone := listening(t, New())
 	defer stopOld()
 	waitFor(t, "the first gateway's work to begin", func() bool { return w.began.Load() == 1 })
@@ -337,7 +337,7 @@ func TestServingWorkEndsWithAServerThatFails(t *testing.T) {
 	fresh(t)
 	w := holdServingWork(t, time.Minute)
 	w.letEnd() // each loop ends with its ctx
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:0")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
 	s := New()
 	stop, done := listening(t, s)
 	defer stop()
@@ -365,7 +365,7 @@ func TestServingWorkEndsWithAServerThatFails(t *testing.T) {
 // magpie/redact-sent, 1.5ms before).
 func TestServerThatFailsSavesBeforeItReturns(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:0")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:0")
 	s := New()
 	stop, done := listening(t, s)
 	defer stop()

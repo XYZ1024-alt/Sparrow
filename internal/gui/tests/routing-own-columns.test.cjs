@@ -6,7 +6,7 @@
 // minute under traffic). No rule of the list's rows says subgrid, and the
 // rows still line up as they did: each column starts at one x down the
 // list, as wide as its widest row's, in every layout the list takes.
-// MAGPIE_ROUTING_ASSETS points the page at an older asset tree, to watch
+// SPARROW_ROUTING_ASSETS points the page at an older asset tree, to watch
 // this go red there.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assetsDir = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assetsDir = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const now = new Date();
 const at = (i) => new Date(now.getTime() - (i + 1) * 60e3).toISOString();
 const renew = new Date(now.getTime() + 3 * 864e5).toISOString();

@@ -491,7 +491,7 @@ func TestPutLocalDependencies(t *testing.T) {
 		return exec.CommandContext(ctx, os.Args[0], "-test.run=^$")
 	}
 	t.Cleanup(func() { bunCommand = orig })
-	t.Setenv("MAGPIE_BUN", os.Args[0])
+	t.Setenv("SPARROW_BUN", os.Args[0])
 
 	with := func(pj, code string) Local {
 		return local("a", map[string]string{"package.json": pj, "index.ts": code})
@@ -577,10 +577,10 @@ var bunFailures = []struct{ name, out, said string }{
 }
 
 func init() {
-	if f := os.Getenv("MAGPIE_TEST_BUN_SAYS"); f != "" {
+	if f := os.Getenv("SPARROW_TEST_BUN_SAYS"); f != "" {
 		b, _ := os.ReadFile(f)
 		os.Stderr.Write(b)
-		if os.Getenv("MAGPIE_TEST_BUN_HANGS") != "" {
+		if os.Getenv("SPARROW_TEST_BUN_HANGS") != "" {
 			os.WriteFile(f+".ran", nil, 0o600)
 			time.Sleep(time.Minute)
 		}
@@ -598,11 +598,11 @@ func TestPutLocalInstallSaid(t *testing.T) {
 	orig := bunCommand
 	bunCommand = func(ctx context.Context, bun, dir string, args ...string) *exec.Cmd {
 		c := exec.CommandContext(ctx, os.Args[0], "-test.run=^$")
-		c.Env = append(os.Environ(), "MAGPIE_TEST_BUN_SAYS="+says, "MAGPIE_TEST_BUN_HANGS="+hangs)
+		c.Env = append(os.Environ(), "SPARROW_TEST_BUN_SAYS="+says, "SPARROW_TEST_BUN_HANGS="+hangs)
 		return c
 	}
 	t.Cleanup(func() { bunCommand = orig })
-	t.Setenv("MAGPIE_BUN", os.Args[0])
+	t.Setenv("SPARROW_BUN", os.Args[0])
 	say := func(s string) {
 		t.Helper()
 		if err := os.WriteFile(says, []byte(s), 0o600); err != nil {

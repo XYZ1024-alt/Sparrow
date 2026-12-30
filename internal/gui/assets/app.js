@@ -6929,7 +6929,7 @@ function renderMovable() {
 function discoveryOffLine() {
   const go = el("button", "text action", t("Settings › Privacy & Security"));
   go.onclick = (e) => openSettingsAt(e, "privacy", "#discoveryList .row");
-  return depLine("discovery-off", t("Subscription accounts are off"), prefs?.noAccountsEnv ? t("Off for this run: MAGPIE_NO_ACCOUNTS is set") : t("magpie reads none of your agents' sign-ins, so no subscription works. API-key providers work as before."), go);
+  return depLine("discovery-off", t("Subscription accounts are off"), prefs?.noAccountsEnv ? t("Off for this run: SPARROW_NO_ACCOUNTS is set") : t("magpie reads none of your agents' sign-ins, so no subscription works. API-key providers work as before."), go);
 }
 
 // depLine: one quiet line over the Providers list: an amber dot, what
@@ -19252,7 +19252,7 @@ function applyPrefs(s, rate) {
   if (look !== (applyPrefs.look ??= window.bootPrefs?.look ?? ",")) applyPrefs.look = look, import("./appearance.js").then(() => lookPaint(), () => {});
   applyPrefs.ready = true;
   // a browser tab's title names this magpie (Settings' Name, else
-  // MAGPIE_NAME; starballl on X), as boot.js did for the first paint; the
+  // SPARROW_NAME; starballl on X), as boot.js did for the first paint; the
   // app's windows keep theirs
   const named = s.name || s.nameEnv;
   if (web) document.title = named ? named + " · magpie" : "magpie";
@@ -19833,7 +19833,7 @@ function renderSettings() {
   const cli = row(t("Command line"), t("Checking your shells…"), "");
   modDraw("renderCLI", () => import("./clirow.js"), () => renderCLI(cli));
   // served to other machines (magpie web), the one they reach:
-  // MAGPIE_PUBLIC_URL's (noahhrreion), else the page's own (KaCli on
+  // SPARROW_PUBLIC_URL's (noahhrreion), else the page's own (KaCli on
   // Discord; setGwShown, the gateway plugin's, which index.html loads)
   const gw = self.setGwShown?.(s) || s.gateway;
   row(t("Gateway URL"), t("the address every agent is pointed at"), gw, copyBtn(gw, t("Gateway URL")));
@@ -19842,10 +19842,10 @@ function renderSettings() {
     const cmd = "curl -fsS -m 1 -H 'Authorization: Bearer <gateway key>' --data-binary @- " + gw + "/v1/magpie/statusline || true";
     row(t("Status line on another computer"), t("statusLine's command in Claude Code's settings.json there; a read-only gateway key is enough"), cmd, copyBtn(cmd, t("Command"))).id = "statuslineRemoteRow";
   }
-  // MAGPIE_PUBLIC_URL (#1551), named as the Gateway page names it
+  // SPARROW_PUBLIC_URL (#1551), named as the Gateway page names it
   if (s.publicURL && gw !== s.publicURL) {
     const who = self.pubWho?.(s) || t("Public address");
-    row(who, t("MAGPIE_PUBLIC_URL: where other computers reach the gateway, with a gateway key"), s.publicURL, copyBtn(s.publicURL, who)).id = "publicURLRow";
+    row(who, t("SPARROW_PUBLIC_URL: where other computers reach the gateway, with a gateway key"), s.publicURL, copyBtn(s.publicURL, who)).id = "publicURLRow";
   }
   const lic = el("button", "text", t("View"));
   lic.onclick = showNotices;
@@ -20855,7 +20855,7 @@ function waitRow(id, name, sub, ns, cur, unit, pick) {
 }
 
 // mcpAddress: where one of the gateway's own MCP servers is, at path. A
-// page other machines open (magpie web) shows MAGPIE_PUBLIC_URL's (#1551).
+// page other machines open (magpie web) shows SPARROW_PUBLIC_URL's (#1551).
 function mcpAddress(s, path) {
   return (self.mcpBase?.(s) || (web && s.publicURL) || s.gateway || providers?.gateway?.url || `http://127.0.0.1:${s.port || 3425}`).replace(/\/+$/, "") + path;
 }
@@ -22814,7 +22814,7 @@ function renderSideGw(g) {
   b.hidden = !g?.url;
   if (b.hidden) return;
   // a page other machines open (magpie web) says where they reach it,
-  // MAGPIE_PUBLIC_URL, as the Gateway page does (#1551; noahhrreion)
+  // SPARROW_PUBLIC_URL, as the Gateway page does (#1551; noahhrreion)
   const url = self.sideLAN?.(g) || web && g.publicURL || g.url;
   let host = url;
   try { host = new URL(url).host; } catch {}

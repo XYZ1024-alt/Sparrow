@@ -13,7 +13,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const models = ["a/x", "b/x", "a/y", "b/y", "a/m"].map((id) => ({ id, name: id.split("/")[1], providerName: id[0].toUpperCase(), icon: "generic" }));
 const info = (ids) => ids.map((id) => ({ id, ready: true }));
 const group = (id, name, members, more = {}) => ({ id, name, members, ready: true, memberInfo: info(members), ...more });

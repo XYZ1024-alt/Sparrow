@@ -16,7 +16,7 @@
 // icon's rows are icon-text-top.test.cjs's), whose name is one line and
 // whose parts stand side by side, has its name's middle within 1px of the
 // middle of the row's box inside its padding. Each offender is named with
-// its tab and offset. MAGPIE_ASSETS runs it at older assets.
+// its tab and offset. SPARROW_ASSETS runs it at older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -24,7 +24,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn, openPart } = require("./reader.cjs");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 
 function settings(lang) {
   return {

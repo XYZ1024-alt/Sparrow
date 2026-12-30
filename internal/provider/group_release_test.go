@@ -18,7 +18,7 @@ import (
 func releaseHome(t *testing.T, ps ...Provider) {
 	t.Helper()
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	type m = map[string]any
 	e := func(id, name, canonical, released string) m {
 		return m{"id": id, "name": name, "canonical_model_id": canonical, "release_date": released}

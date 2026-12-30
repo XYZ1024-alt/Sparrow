@@ -4,7 +4,7 @@
 // out instead, and the row stayed open. A drag across the row's words still
 // selects them and folds nothing, and a double-click on a key's own row
 // still picks its word. In Chromium and WebKit, in English and Chinese.
-// MAGPIE_ASSETS selects older assets to see it fail; BROWSER narrows a run.
+// SPARROW_ASSETS selects older assets to see it fail; BROWSER narrows a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -12,7 +12,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = new Date();
 const ago = (s) => new Date(now.getTime() - s * 1e3).toISOString();
 const M = "deepseek-v4.1-flash";

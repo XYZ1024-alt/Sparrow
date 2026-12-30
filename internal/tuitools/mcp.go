@@ -61,7 +61,7 @@ const Command = "mcp-helper"
 // JSON path, and for Claude Code's interactive mode a file written once
 // Claude Code has listed the tools, which its first message waits for
 // (claudetui.MCPCommand); or, for an agent whose MCP servers are set once for every run
-// (Grok), MAGPIE_MCP_CALLBACK and MAGPIE_MCP_TOOLS in the environment it
+// (Grok), SPARROW_MCP_CALLBACK and SPARROW_MCP_TOOLS in the environment it
 // hands down. It intentionally implements only the MCP methods Claude Code needs.
 func RunMCP(args []string) error {
 	// One P, as tui-helper's: the server answers one agent's tool calls a
@@ -70,8 +70,8 @@ func RunMCP(args []string) error {
 	// on a test Mac with 18 cores an idle server ran 7-12 threads and 16-18
 	// MB of footprint, on one P 4 threads and 15 MB.
 	runtime.GOMAXPROCS(1)
-	if len(args) == 0 && os.Getenv("MAGPIE_MCP_CALLBACK") != "" {
-		args = []string{os.Getenv("MAGPIE_MCP_CALLBACK"), os.Getenv("MAGPIE_MCP_TOOLS")}
+	if len(args) == 0 && os.Getenv("SPARROW_MCP_CALLBACK") != "" {
+		args = []string{os.Getenv("SPARROW_MCP_CALLBACK"), os.Getenv("SPARROW_MCP_TOOLS")}
 	}
 	if len(args) != 2 && len(args) != 3 {
 		return errors.New("claude MCP helper expects callback URL and tools file")

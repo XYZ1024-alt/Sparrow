@@ -18,7 +18,7 @@ func TestParallelPluginSignIns(t *testing.T) {
 	bun := testenv.Bun(t)
 	claudeHome(t)
 	datedCatalog(t) // Keep provider discovery off the network.
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	dir := t.TempDir()
 	t.Cleanup(plugin.Settle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)

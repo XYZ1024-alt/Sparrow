@@ -15,7 +15,7 @@
 // from the first and the filter stays up, or comes back down into its
 // row when they are few, keeping the focus and what is typed. Every
 // language, both engines, wide and narrow; no backend, the API is faked.
-// LANGS, WIDTHS and BROWSER narrow a run; MAGPIE_ASSETS selects older
+// LANGS, WIDTHS and BROWSER narrow a run; SPARROW_ASSETS selects older
 // assets to see it fail; ARTIFACT_DIR keeps screenshots of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -23,7 +23,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const info = (ids) => ids.map((id) => ({ id, ready: true, provider: id.split("/")[0], name: id.split("/")[0].toUpperCase() }));
 const models = [
   { id: "a/m", name: "m", providerName: "A", icon: "generic" },

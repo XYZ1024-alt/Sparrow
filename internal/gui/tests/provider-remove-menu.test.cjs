@@ -8,7 +8,7 @@
 // The rows look as they did: no button is added to them. One a setting is
 // on a model of (#11601) stays, and the status names the setting in the
 // page's words, removed alone or with others from Select. In every
-// language, Chromium and WebKit. MAGPIE_ASSETS runs it on other assets
+// language, Chromium and WebKit. SPARROW_ASSETS runs it on other assets
 // (the old ones, to see it fail).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const provider = (i, off) => ({
   id: "p" + i, name: "Provider " + i, icon: "generic", chat: "https://p" + i + ".example.com/v1", responses: "", anthropic: "", catalog: "",
   host: "p" + i + ".example.com", models: [{ id: "model-" + i, name: "Model " + i, on: true }], agents: [], fallback: [], headers: {},

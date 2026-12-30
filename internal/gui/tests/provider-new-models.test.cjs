@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const PICKS = ["gpt-6.2-codex", "gpt-6.2", "gpt-6.1", "gpt-6", "gpt-5.5"];
 
 function chatgpt(ids, chosen) {

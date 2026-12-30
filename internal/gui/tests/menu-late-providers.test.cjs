@@ -12,7 +12,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { intoSight } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const settings = {
   theme: "light", lang: "en", version: "test", dir: "/test", lanURLs: [], proxy: "", proxySource: "off",
   proxies: [{ id: "px1", name: "Tokyo", url: "http://10.0.0.1:8080", uses: [{ provider: "relay" }] }, { id: "px2", name: "Osaka", url: "http://10.0.0.2:8080" }],

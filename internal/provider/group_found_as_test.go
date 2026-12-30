@@ -21,7 +21,7 @@ import (
 func foundAsHome(t *testing.T, ps ...Provider) {
 	t.Helper()
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	models := func(ids ...string) map[string]any {
 		out := map[string]any{}
 		for _, id := range ids {

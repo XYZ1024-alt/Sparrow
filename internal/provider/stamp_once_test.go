@@ -43,7 +43,7 @@ func TestStampLooksOnceARequest(t *testing.T) {
 
 	// the environment changed between requests: the next one's stamp
 	// is another
-	t.Setenv("MAGPIE_TEST_STAMP_ENV", "1")
+	t.Setenv("SPARROW_TEST_STAMP_ENV", "1")
 	func() {
 		defer Hold()()
 		if StampNow() == first {

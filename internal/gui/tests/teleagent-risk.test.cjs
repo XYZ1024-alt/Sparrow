@@ -10,7 +10,7 @@
 // Once added, TeleAgent's Add sheet tile is marked and its first sign-in
 // stops at the same words, whatever the plugin says of itself. Every
 // language, 980 and 420 wide, both engines; the API is faked here.
-// MAGPIE_ASSETS points at older assets to see it red; BROWSER and LANGS
+// SPARROW_ASSETS points at older assets to see it red; BROWSER and LANGS
 // narrow a run; ARTIFACT_DIR keeps pictures.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const TELE = "opencode-teleagent-auth", OTHER = "@johorion/magpie-teleagent", GEMINI = "magpie-gemini-app", PLAIN = "@magpie-community/opencode-alpha-auth";
 // magpie-gemini-app 0.6.2's own note, as npm has it
 const GEMINI_NOTE = "Google 可能封禁在 Gemini 之外使用的 Gemini App 账号。本插件通过 Gemini App 的非公开接口转发请求，可能被 Google 视为第三方使用并停用账号，请使用丢了也不心疼的账号。";

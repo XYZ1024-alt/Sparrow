@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const A = "a1b2c3d4e5f60718", B = "0f1e2d3c4b5a6978";
 const models = [
   { id: "codex/gpt-6-astra", name: "gpt-6-astra", provider: "codex", providerName: "Codex", icon: "generic" },

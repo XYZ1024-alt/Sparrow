@@ -24,7 +24,7 @@ const lanUsage = `usage: magpie lan [on|off|tunnels [on|off]|localkey [on|off]]
                         Advanced › Require a key on this computer: apps on this computer
                         reach the gateway only with a key; every agent magpie connected
                         is given it
-  The magpie serving the gateway moves at once. MAGPIE_ADDR, when set, is where it
+  The magpie serving the gateway moves at once. SPARROW_ADDR, when set, is where it
   listens whatever is set here; in Docker, publish the port as -p 127.0.0.1:3425:3425
   to keep it on the host.`
 
@@ -114,9 +114,9 @@ func lanStatus() error {
 	} else {
 		fmt.Println("Require a key on this computer: off")
 	}
-	env := os.Getenv("MAGPIE_ADDR")
+	env := os.Getenv("SPARROW_ADDR")
 	if env != "" && gateway.OnNetwork() {
-		fmt.Printf("MAGPIE_ADDR=%s has the gateway listen on the network whatever is set here: set it to 127.0.0.1:%s, or unset it, and restart magpie to keep the gateway on this computer\n", env, gateway.Port())
+		fmt.Printf("SPARROW_ADDR=%s has the gateway listen on the network whatever is set here: set it to 127.0.0.1:%s, or unset it, and restart magpie to keep the gateway on this computer\n", env, gateway.Port())
 	}
 	if l, ok := gateway.ReadListening(); ok {
 		fmt.Printf("the gateway listens on %s (%s, pid %d)\n", l.Addr, l.Serves, l.Pid)

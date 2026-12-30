@@ -143,7 +143,7 @@ func TestSellersOwnPriceBeforeTheMakersLast(t *testing.T) {
 	  "inkling-mini":{"thinkingmachines":{"cost":{"input":0.1,"output":0.2}}},
 	  "inkling-tiny":{"thinkingmachines":{"cost":{"input":0.05,"output":0.1}}},
 	  "inkling-large":{"thinkingmachines":{"cost":{"input":6,"output":20}}}`)
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	os.MkdirAll(settings.Dir(), 0o700)
 	if err := os.WriteFile(filepath.Join(settings.Dir(), "plugins.json"), []byte(`{"plugins":[{"spec":"bench"}]}`), 0o600); err != nil {
 		t.Fatal(err)

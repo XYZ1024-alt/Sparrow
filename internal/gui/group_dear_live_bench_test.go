@@ -20,8 +20,8 @@ import (
 // themselves, as most real routing setups' do: 6 relays of 400 models,
 // 10 groups of 4 members from each.
 func TestDearMembersLiveBench(t *testing.T) {
-	if testing.Short() || os.Getenv("MAGPIE_BENCH") == "" {
-		t.Skip("MAGPIE_BENCH=1")
+	if testing.Short() || os.Getenv("SPARROW_BENCH") == "" {
+		t.Skip("SPARROW_BENCH=1")
 	}
 	sandboxHome(t)
 	const relays, models, groups, per = 6, 400, 10, 4

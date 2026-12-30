@@ -9,14 +9,14 @@
 // window's language. A page the server says nothing about is drawn as
 // before, and a browser's page, whose service the server proxies, isn't
 // asked about. Every language, both engines, a narrow window.
-// MAGPIE_ASSETS selects older assets to see it fail.
+// SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const bridge = path.resolve(__dirname, "../pagebridge.js");
 
 const WARMUP = "a".repeat(32), FINE = "b".repeat(32), WEB = "c".repeat(32);

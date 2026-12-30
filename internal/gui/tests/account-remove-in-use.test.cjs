@@ -9,7 +9,7 @@
 // built-in's with another off (Copilot) and a plugin's only account
 // (Grok, moved onto its plugin: it had Remove before too); Claude Code's account with no other it can be signed in to
 // still has none, as magpie never signs Claude Code out (SignedInError).
-// Every language, 1100 and 420 wide, Chromium and WebKit. MAGPIE_ASSETS
+// Every language, 1100 and 420 wide, Chromium and WebKit. SPARROW_ASSETS
 // selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const A = "ada@gmail.com", B = "bob@gmail.com";
 
 function rowOf(id, name, chat, logins) {

@@ -13,7 +13,7 @@ import (
 
 // jobMarkerEnv, when set, makes TestRelaunchOutlivesItsJobsGroup's binary
 // the app being relaunched: it starts the helper and exits.
-const jobMarkerEnv = "MAGPIE_TEST_RELAUNCH_MARKER"
+const jobMarkerEnv = "SPARROW_TEST_RELAUNCH_MARKER"
 
 // The shell that opens the new version once magpie has quit outlives the
 // end of the launchd job magpie ran in. launchd kills the job's process

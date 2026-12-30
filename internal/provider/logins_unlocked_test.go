@@ -291,7 +291,7 @@ const racingWrites = 12
 // TestLoginsRacer is the other magpie of TestReadersRaceRefreshAndSignOut:
 // it changes one account's row again and again.
 func TestLoginsRacer(t *testing.T) {
-	if os.Getenv("MAGPIE_LOGINS_RACER") == "" {
+	if os.Getenv("SPARROW_LOGINS_RACER") == "" {
 		t.Skip("run by TestReadersRaceRefreshAndSignOut")
 	}
 	for n := 1; n <= racingWrites; n++ {
@@ -379,7 +379,7 @@ func TestReadersRaceRefreshAndSignOut(t *testing.T) {
 	}
 	writers.Go(func() {
 		other := exec.Command(os.Args[0], "-test.run=^TestLoginsRacer$", "-test.count=1")
-		other.Env = append(os.Environ(), "MAGPIE_LOGINS_RACER=1")
+		other.Env = append(os.Environ(), "SPARROW_LOGINS_RACER=1")
 		if out, err := other.CombinedOutput(); err != nil {
 			t.Errorf("the other magpie: %v\n%s", err, out)
 		}

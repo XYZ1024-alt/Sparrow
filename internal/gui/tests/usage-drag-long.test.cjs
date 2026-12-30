@@ -17,7 +17,7 @@
 // edge holds for what else moves by dragCards: a remote's
 // provider boxes on its card, and the panel's Allowances rows when
 // arranged. Chromium and WebKit, every language, a wide and a narrow
-// window; no backend, the API is faked here. MAGPIE_ASSETS runs it on
+// window; no backend, the API is faked here. SPARROW_ASSETS runs it on
 // older assets to see it fail; BROWSER, LANGS and WIDTHS narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -25,7 +25,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const LANGS = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de"];
 const WIDTHS = process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [1100, 420];
 const H = 3600e3;

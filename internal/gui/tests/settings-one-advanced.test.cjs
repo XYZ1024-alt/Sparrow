@@ -11,7 +11,7 @@
 // gateway's recorded conversations, which leave with Sessions turned off.
 // The app and gateway mode, every language, wide and narrow, Chromium and
 // WebKit; the API is faked here and nothing reaches the network.
-// `MAGPIE_ASSETS` selects older assets to see it fail, `BROWSER` and
+// `SPARROW_ASSETS` selects older assets to see it fail, `BROWSER` and
 // `LANGS` narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -20,7 +20,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const adv = { en: "Advanced", zh: "高级", "zh-TW": "進階", ja: "詳細設定", de: "Erweitert", ko: "고급" };
 const pm = { model: "astrlink-guard", name: "AstrLink Guard", supported: true, installed: true, on: true, running: true, size: 39e6, defaultScore: 0.8, minScore: 0.8, managedWeights: true, folder: "/root/.cache/magpie/pii" };
 const ocr = { model: "pp-ocr", name: "PP-OCRv6", managedWeights: true, supported: true, installed: true, on: true, size: 31190469, reader: "PP-OCRv6", system: "" };

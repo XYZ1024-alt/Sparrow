@@ -119,7 +119,7 @@ func TestShimLeavesNoLongPaste(t *testing.T) {
 				t.Skip("Windows has no signal to ask with")
 			}
 			_, cmd, stdin := startShim(t, []string{"FAKE_TYPED=1000,2000", "FAKE_KEEP=1"}, append([]string{fakePath(t)}, pArgs...), []string{msg.String()}, 3)
-			cfg := os.Getenv("MAGPIE_TUI_TEST_CFG")
+			cfg := os.Getenv("SPARROW_TUI_TEST_CFG")
 			theirs := "a paste of the user's own\n" + strings.Repeat("another row\n", 90)
 			if err := os.MkdirAll(filepath.Join(cfg, "paste-cache"), 0o700); err != nil {
 				t.Fatal(err)

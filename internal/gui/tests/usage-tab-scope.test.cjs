@@ -8,14 +8,14 @@
 // opens the calls it leaves out: the Requests not through magpie, a filter
 // lent, so it is gone when the reader comes back to the Requests later.
 // In every language, Chromium and WebKit, wide and narrow; no backend, the
-// API is faked. MAGPIE_ASSETS selects older assets to see it fail.
+// API is faked. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const tot = (calls, tokens, cost) => ({ calls, errors: 0, input: tokens * 0.2, output: tokens * 0.1, cache_write: 0, cache_read: tokens * 0.7, cost });
 
 function ledger(q) {

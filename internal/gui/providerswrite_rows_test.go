@@ -9,7 +9,7 @@ import (
 	"unsafe"
 )
 
-const rowsWriteAllocEnv = "MAGPIE_TEST_ROWS_WRITE_ALLOC"
+const rowsWriteAllocEnv = "SPARROW_TEST_ROWS_WRITE_ALLOC"
 
 // Writing the Providers page's answer took what is kept of it
 // (keptProviders) with every row still in it, a copy of each

@@ -33,7 +33,7 @@ import (
 //
 // The windows are real, so this runs where Windows has a desktop the user
 // sees: on the Windows box's signed-in session, not over ssh (session 0).
-const testQuietShowEnv = "MAGPIE_TEST_QUIET_SHOW"
+const testQuietShowEnv = "SPARROW_TEST_QUIET_SHOW"
 
 func TestRestartBySelfAsksNoAttention(t *testing.T) {
 	var session uint32

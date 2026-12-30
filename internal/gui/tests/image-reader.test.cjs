@@ -13,7 +13,7 @@
 // Nothing it does moves the page. Its model's menu sits as far from Off
 // and On as Find with a local model's (rigentei on X: it sat against
 // them). In every language, Chromium and WebKit, in a wide window and a
-// narrow one; `MAGPIE_ASSETS` selects older
+// narrow one; `SPARROW_ASSETS` selects older
 // assets to see it fail, `BROWSER` narrows a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -22,7 +22,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { reach, watchSettingsReads, settingsDrawn } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const words = {
   en: { name: "Read images with a local model", none: "Unavailable", del: "Delete model", ok: "Delete", cancel: "Cancel", off: "Off", on: "On",
     offNone: "Off: nothing on this computer reads images. Turning it on downloads", offNoneGot: "Off: nothing on this computer reads images. The model is downloaded", offVision: "Off: images are read by Vision. Turning it on downloads", reading: "Reads text in images (", downloading: "Downloading the model:" },

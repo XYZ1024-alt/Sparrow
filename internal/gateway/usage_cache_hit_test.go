@@ -17,7 +17,7 @@ import (
 // vendor counted its prompt.
 func TestUsageCacheHitRate(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	now := time.Now()
 	for i, r := range []usage.Record{
 		{Agent: "codex", Provider: "relay", Model: "m1", Input: 100, CacheRead: 600, CacheWrite: 100},

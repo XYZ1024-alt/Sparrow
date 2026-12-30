@@ -9,7 +9,7 @@
 // and closes; one that is set stays on the first line. The sheet's two
 // edges match in the app, its scroll bar counted in. Every row of the accounts box is
 // ruled off from the one above. In every language, at the window's
-// narrowest and in a phone's browser. MAGPIE_ACC_ASSETS runs it on older
+// narrowest and in a phone's browser. SPARROW_ACC_ASSETS runs it on older
 // assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ACC_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ACC_ASSETS || path.resolve(__dirname, "../assets"));
 const claude = () => ({
   id: "claude", name: "Claude Code", icon: "claude-color", chat: "", responses: "", anthropic: "", catalog: "", routing: "",
   models: [{ id: "claude-opus-5-5", name: "Claude Opus 5.5", on: true }], agents: [], fallback: [], headers: {}, keyList: [],

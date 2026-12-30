@@ -14,12 +14,12 @@ func TestHostToldMagpieExe(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	env := hostEnv([]string{"PATH=/usr/bin", "MAGPIE_EXE=/somewhere/else"})
-	if !slices.Contains(env, "MAGPIE_EXE="+exe) {
-		t.Errorf("no MAGPIE_EXE=%s in %q", exe, env)
+	env := hostEnv([]string{"PATH=/usr/bin", "SPARROW_EXE=/somewhere/else"})
+	if !slices.Contains(env, "SPARROW_EXE="+exe) {
+		t.Errorf("no SPARROW_EXE=%s in %q", exe, env)
 	}
-	if slices.Contains(env, "MAGPIE_EXE=/somewhere/else") {
-		t.Errorf("the environment's own MAGPIE_EXE passed on: %q", env)
+	if slices.Contains(env, "SPARROW_EXE=/somewhere/else") {
+		t.Errorf("the environment's own SPARROW_EXE passed on: %q", env)
 	}
 }
 
@@ -30,16 +30,16 @@ func TestHostToldHelperExe(t *testing.T) {
 	old := helperExe
 	t.Cleanup(func() { helperExe = old })
 	helperExe = func() string { return "/tmp/magpie-helper-501/0123456789abcdef/magpie" }
-	env := hostEnv([]string{"PATH=/usr/bin", "MAGPIE_HELPER_EXE=/somewhere/else"})
-	if !slices.Contains(env, "MAGPIE_HELPER_EXE=/tmp/magpie-helper-501/0123456789abcdef/magpie") {
-		t.Errorf("no MAGPIE_HELPER_EXE in %q", env)
+	env := hostEnv([]string{"PATH=/usr/bin", "SPARROW_HELPER_EXE=/somewhere/else"})
+	if !slices.Contains(env, "SPARROW_HELPER_EXE=/tmp/magpie-helper-501/0123456789abcdef/magpie") {
+		t.Errorf("no SPARROW_HELPER_EXE in %q", env)
 	}
-	if slices.Contains(env, "MAGPIE_HELPER_EXE=/somewhere/else") {
-		t.Errorf("the environment's own MAGPIE_HELPER_EXE passed on: %q", env)
+	if slices.Contains(env, "SPARROW_HELPER_EXE=/somewhere/else") {
+		t.Errorf("the environment's own SPARROW_HELPER_EXE passed on: %q", env)
 	}
 	helperExe = func() string { return "" }
-	for _, e := range hostEnv([]string{"PATH=/usr/bin", "MAGPIE_HELPER_EXE=/somewhere/else"}) {
-		if strings.HasPrefix(e, "MAGPIE_HELPER_EXE=") {
+	for _, e := range hostEnv([]string{"PATH=/usr/bin", "SPARROW_HELPER_EXE=/somewhere/else"}) {
+		if strings.HasPrefix(e, "SPARROW_HELPER_EXE=") {
 			t.Errorf("a build without the small program passed %s", e)
 		}
 	}

@@ -7,14 +7,14 @@
 // signs Claude Code in to that account (login/switch), and its message says
 // only that, not that routing is now In order. Unticked, the rows read
 // Make first and First as before. In every language, Chromium and WebKit,
-// at 1100 and 420 wide. MAGPIE_ASSETS selects older assets to see it fail.
+// at 1100 and 420 wide. SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const W = "work@example.com", S = "spare@example.com";
 const claude = (switchOnly) => ({
   id: "claude", name: "Claude", icon: "claude-color", chat: "", responses: "", anthropic: "", catalog: "", routing: "", switchOnly,

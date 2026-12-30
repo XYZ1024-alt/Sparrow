@@ -5,7 +5,7 @@
 // subscriptions it stops (#1761: a click that didn't mean it left a user with
 // none working), and Cancel leaves it on with nothing posted; taken, Off posts
 // settings/account-discovery {off:true} and is drawn chosen, a save of
-// another setting keeps it, On takes it back. With MAGPIE_NO_ACCOUNTS set
+// another setting keeps it, On takes it back. With SPARROW_NO_ACCOUNTS set
 // the row says so and shows Off. The row fits a narrow window without the
 // page scrolling sideways, and no click moves the page. Every language; no
 // backend, the API is faked here.
@@ -187,12 +187,12 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
           await context.close();
         });
       }
-      // MAGPIE_NO_ACCOUNTS: off for this run, and the row says why
+      // SPARROW_NO_ACCOUNTS: off for this run, and the row says why
       await t.test(lang + " env", async () => {
         const { context, page, errors } = await open(browser, lang, 900, [], { noAccountsEnv: true });
         const box = page.locator("#discoveryList");
-        assert.equal(await box.locator(".opt").nth(0).evaluate((b) => b.classList.contains("on")), true, "Off under MAGPIE_NO_ACCOUNTS");
-        assert((await box.locator(".sub").textContent()).includes("MAGPIE_NO_ACCOUNTS"));
+        assert.equal(await box.locator(".opt").nth(0).evaluate((b) => b.classList.contains("on")), true, "Off under SPARROW_NO_ACCOUNTS");
+        assert((await box.locator(".sub").textContent()).includes("SPARROW_NO_ACCOUNTS"));
         assert.deepEqual(errors, []);
         await context.close();
       });

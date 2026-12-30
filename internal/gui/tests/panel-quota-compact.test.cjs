@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
 const iso = (n) => new Date(n).toISOString();
 const words = {
   en: { minimal: "Minimal", detailed: "Detailed", toMin: "Show each window on one line", toFull: "Show the details of each window", h: "in 2h", d: "in 3d", label: "Refresh this card" },

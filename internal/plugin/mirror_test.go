@@ -135,7 +135,7 @@ func TestAddPastALaggingMirror(t *testing.T) {
 		built := bunCommandAsBuilt(ctx, bun, dir, args...)
 		cmd := exec.CommandContext(ctx, self, args...)
 		cmd.Dir = dir
-		cmd.Env = append(built.Env, "MAGPIE_FAKE_BUN=1", "MAGPIE_FAKE_BUN_LOG="+log, "MAGPIE_FAKE_BUN_MIRROR_LACKS=2.1.4")
+		cmd.Env = append(built.Env, "SPARROW_FAKE_BUN=1", "SPARROW_FAKE_BUN_LOG="+log, "SPARROW_FAKE_BUN_MIRROR_LACKS=2.1.4")
 		return cmd
 	}
 	const spec = "magpie-models-price@2.1.4"

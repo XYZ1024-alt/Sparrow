@@ -22,7 +22,7 @@ import (
 // with the switch on), and reads GitHub only when neither answers.
 
 // catalogURLs is where the list is asked, in order; moved by tests.
-// MAGPIE_PLUGIN_CATALOG puts one address in front, and "off" keeps to
+// SPARROW_PLUGIN_CATALOG puts one address in front, and "off" keeps to
 // GitHub.
 var catalogURLs = []string{
 	"https://raw.githubusercontent.com/magpie-community/plugins/dist/tagged.json",
@@ -90,7 +90,7 @@ func parseCatalog(b []byte, now time.Time) ([]Tagged, error) {
 // answers.
 func askCatalog(ctx context.Context) ([]Tagged, error) {
 	urls := catalogURLs
-	switch v := os.Getenv("MAGPIE_PLUGIN_CATALOG"); v {
+	switch v := os.Getenv("SPARROW_PLUGIN_CATALOG"); v {
 	case "off":
 		return nil, errors.New("catalog is off")
 	case "":

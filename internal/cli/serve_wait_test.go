@@ -29,7 +29,7 @@ func TestServeWaitsForTheGatewayBeforeStartingUp(t *testing.T) {
 		w.Write([]byte(`{"name":"magpie","version":"0.1.2770","pid":4242,"serves":"app","window":true}`))
 	}))
 	defer app.Close()
-	t.Setenv("MAGPIE_ADDR", strings.TrimPrefix(app.URL, "http://"))
+	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(app.URL, "http://"))
 
 	wasEvery, wasStartUp := gatewayFreeEvery, startUp
 	gatewayFreeEvery = 20 * time.Millisecond
@@ -109,7 +109,7 @@ func TestServeUpdatedWhileItWaited(t *testing.T) {
 				w.Write([]byte(`{"name":"magpie","version":"0.1.2770","pid":4242,"serves":"app","window":true}`))
 			}))
 			defer app.Close()
-			t.Setenv("MAGPIE_ADDR", strings.TrimPrefix(app.URL, "http://"))
+			t.Setenv("SPARROW_ADDR", strings.TrimPrefix(app.URL, "http://"))
 			exe := filepath.Join(t.TempDir(), "magpie")
 			if err := os.WriteFile(exe, []byte("old"), 0o755); err != nil {
 				t.Fatal(err)

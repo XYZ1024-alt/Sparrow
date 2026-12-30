@@ -9,7 +9,7 @@
 // math beside emphasis, and math Temml can't read, which keeps its
 // source. A display formula wider than a narrow window scrolls by itself
 // and never the page. In all five languages at 980px and 420px on
-// Chromium and WebKit; MAGPIE_ASSETS selects older assets to see it fail,
+// Chromium and WebKit; SPARROW_ASSETS selects older assets to see it fail,
 // BROWSER, LANGS and WIDTHS narrow a run, ARTIFACT_DIR keeps screenshots.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = (process.env.LANGS || "en,zh,zh-TW,ja,de").split(",");
 const WIDTHS = (process.env.WIDTHS || "980,420").split(",").map(Number);
 

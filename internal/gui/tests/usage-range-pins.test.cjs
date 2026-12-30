@@ -8,14 +8,14 @@
 // so does the page opened again days later. The default strip is as it was
 // with none pinned, and unticking a span takes its tab away again. In all
 // five languages at 1100px and 390px on Chromium and WebKit; the API is
-// faked, and MAGPIE_ASSETS selects older assets to see it fail.
+// faked, and SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 
 function serve(lang, asked) {
   const settings = { theme: "light", lang, quotaLeft: false, currency: "usd" };

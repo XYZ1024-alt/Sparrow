@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const sourcePath = process.env.MAGPIE_PLUGINS_SOURCE ||
+const sourcePath = process.env.SPARROW_PLUGINS_SOURCE ||
   path.join(__dirname, "../assets/plugins.js");
 const source = fs.readFileSync(sourcePath, "utf8");
 const appSource = fs.readFileSync(path.join(__dirname, "../assets/app.js"), "utf8");

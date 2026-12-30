@@ -14,11 +14,11 @@ import (
 )
 
 const (
-	claudeSandboxChild = "MAGPIE_GATEWAY_CLAUDE_SANDBOX_CHILD"
-	claudeSandboxBin   = "MAGPIE_GATEWAY_CLAUDE_SANDBOX_BIN"
-	claudeSandboxRan   = "MAGPIE_GATEWAY_CLAUDE_SANDBOX_RAN"
-	claudeMachineRan   = "MAGPIE_GATEWAY_CLAUDE_MACHINE_RAN"
-	claudeSibling      = "MAGPIE_GATEWAY_CLAUDE_SIBLING"
+	claudeSandboxChild = "SPARROW_GATEWAY_CLAUDE_SANDBOX_CHILD"
+	claudeSandboxBin   = "SPARROW_GATEWAY_CLAUDE_SANDBOX_BIN"
+	claudeSandboxRan   = "SPARROW_GATEWAY_CLAUDE_SANDBOX_RAN"
+	claudeMachineRan   = "SPARROW_GATEWAY_CLAUDE_MACHINE_RAN"
+	claudeSibling      = "SPARROW_GATEWAY_CLAUDE_SIBLING"
 )
 
 // A Claude Code installed on the machine's PATH is no part of the gateway

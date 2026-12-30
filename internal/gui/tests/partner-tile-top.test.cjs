@@ -13,7 +13,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/></svg>';
 const notes = { en: "One plan, every agent shares it", zh: "一份订阅，所有 agent 共享额度", "zh-TW": "一份訂閱，所有 agent 共用額度", ja: "ひとつのプランを全エージェントで", de: "Ein Abo für jeden Agenten" };
 const partners = [

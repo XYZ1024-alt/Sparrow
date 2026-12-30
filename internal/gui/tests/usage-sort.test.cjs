@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const reader = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 
 const G = (id, name, input, output, calls, cost, extra) => ({ id, name, icon: "generic", calls, input, output, cache_read: 0, cache_write: 0, cost, ...extra });
 // sent in the server's order, most tokens first; the cost, calls and names

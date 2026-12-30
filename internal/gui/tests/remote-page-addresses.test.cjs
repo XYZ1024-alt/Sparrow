@@ -92,10 +92,10 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
         assert.deepEqual(errors, []);
       });
 
-      // MAGPIE_ADDR on the network (Docker's image) with the switch off:
+      // SPARROW_ADDR on the network (Docker's image) with the switch off:
       // Settings' read says lan false and onNetwork true, where the
       // providers' says lan true. Settings' pages give the address too.
-      test(`${engine} ${lang} ${width}: MAGPIE_ADDR on the network, a page another computer opened gives the address it was opened at`, async (t) => {
+      test(`${engine} ${lang} ${width}: SPARROW_ADDR on the network, a page another computer opened gives the address it was opened at`, async (t) => {
         const { page, errors, shown, settingsTab, fits } = await setup(t, engine, lang, width, AT,
           { lan: true, web: true, bootGateway: true, settings: { gateway: LOCAL, lan: false, onNetwork: true, addrEnv: "0.0.0.0:3999", lanURLs: [LAN] } });
         await settingsTab("network");
@@ -113,7 +113,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       });
 
       // #10974: shared (g.lan), with no network address listed (lanURLs empty,
-      // e.g. MAGPIE_ADDR pinned to loopback or no IPv4 LAN interface): the
+      // e.g. SPARROW_ADDR pinned to loopback or no IPv4 LAN interface): the
       // page's port still hands client routes to the gateway (onePort), so
       // every address display uses where the page was opened, never 127.0.0.1.
       test(`${engine} ${lang} ${width}: shared with no network address, a page another computer opened gives the address it was opened at`, async (t) => {

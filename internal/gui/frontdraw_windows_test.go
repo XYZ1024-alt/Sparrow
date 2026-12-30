@@ -160,7 +160,7 @@ func TestAppWndProcRestoredAfterLongIsNotDrawnAgain(t *testing.T) {
 // it stays undrawn; brought back with frontMsg's redraw, its page shows.
 // The windows are real, so this runs in the Windows box's signed-in
 // session, not over ssh (session 0).
-const testFrontEnv = "MAGPIE_TEST_FRONT_DRAW"
+const testFrontEnv = "SPARROW_TEST_FRONT_DRAW"
 
 func TestCoveredWindowDrawnWhenBroughtBack(t *testing.T) {
 	var session uint32

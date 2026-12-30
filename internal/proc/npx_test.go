@@ -78,9 +78,9 @@ func TestNpxToolsWhereNpmCaches(t *testing.T) {
 		}},
 		{"another npmrc, with a variable", "linux", func(t *testing.T, home string) string {
 			t.Setenv("NPM_CONFIG_USERCONFIG", filepath.Join(home, "rc"))
-			t.Setenv("MAGPIE_TEST_NPX", filepath.Join(home, "v"))
+			t.Setenv("SPARROW_TEST_NPX", filepath.Join(home, "v"))
 			putNpx(t, filepath.Join(home, ".npmrc"), "cache="+filepath.Join(home, "not")+"\n")
-			putNpx(t, filepath.Join(home, "rc"), "cache=${MAGPIE_TEST_NPX}/npm\n")
+			putNpx(t, filepath.Join(home, "rc"), "cache=${SPARROW_TEST_NPX}/npm\n")
 			return filepath.Join(home, "v", "npm")
 		}},
 	} {

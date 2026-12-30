@@ -17,14 +17,14 @@ import (
 // askingQuit puts magpie's own item in its place, with Command-Q, and no
 // item with the Quit role is left to send terminate:.
 func TestCommandQAsksFirst(t *testing.T) {
-	out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_QUIT_MENU=1"})
+	out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_QUIT_MENU=1"})
 	if err != nil || !strings.Contains(string(out), "quit menu: ok") {
 		t.Fatalf("quit menu: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_QUIT_MENU") != "1" {
+	if os.Getenv("SPARROW_TEST_QUIT_MENU") != "1" {
 		return
 	}
 	fail := func(format string, a ...any) {

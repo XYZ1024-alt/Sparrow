@@ -6,7 +6,7 @@
 // shimmer unless motion is reduced. A skeleton card is never a
 // .rt-gal-card, which tests and code take for a group. In every language,
 // Chromium and WebKit, at the window's width and its least (560px);
-// `MAGPIE_ASSETS` selects older assets to see it fail, `BROWSER`, `LANGS`
+// `SPARROW_ASSETS` selects older assets to see it fail, `BROWSER`, `LANGS`
 // narrow a run, and `ARTIFACT_DIR` keeps a screenshot of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de"];
 const card = (i) => ({ id: "g" + String(i).padStart(11, "0"), url: `https://usemagpie.ai/g/${i}`, title: `Group ${i}`, author: "ZYY", description: "x first, then y", version: 1, members: ["a/x", "b/y"], routing: "order", rules: 2, likes: 0, here: 1, of: 2 });
 const GROUPS = Array.from({ length: 6 }, (_, i) => card(i));

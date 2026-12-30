@@ -55,7 +55,7 @@ func CopiedCLI() string {
 	if runtime.GOOS != "darwin" {
 		return ""
 	}
-	bin := appdir.Getenv("MAGPIE_BIN_DIR")
+	bin := appdir.Getenv("SPARROW_BIN_DIR")
 	if bin == "" {
 		home := os.Getenv("HOME")
 		if home == "" {
@@ -63,7 +63,7 @@ func CopiedCLI() string {
 		}
 		bin = filepath.Join(home, ".local", "bin")
 	}
-	cli := filepath.Join(bin, "magpie")
+	cli := filepath.Join(bin, "sparrow")
 	st, err := os.Lstat(cli)
 	if err != nil || !st.Mode().IsRegular() {
 		return "" // absent, the installer's link, or nothing to point at

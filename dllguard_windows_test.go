@@ -49,7 +49,7 @@ func TestPlantedDLLs(t *testing.T) {
 		copyTo(filepath.Join(sys, "version.dll"), name) // any DLL that does nothing
 	}
 	cmd := exec.Command(filepath.Join(dir, "magpie.exe"), "-test.run=^TestLoadedDLLs$", "-test.v")
-	cmd.Env = append(os.Environ(), "MAGPIE_TEST_DLLS=1")
+	cmd.Env = append(os.Environ(), "SPARROW_TEST_DLLS=1")
 	out, err := cmd.CombinedOutput()
 	win, werr := windows.GetWindowsDirectory()
 	if werr != nil {
@@ -65,7 +65,7 @@ func TestPlantedDLLs(t *testing.T) {
 // TestLoadedDLLs is the copied program of TestPlantedDLLs: it says where
 // the toolkit's DLLs came from.
 func TestLoadedDLLs(t *testing.T) {
-	if os.Getenv("MAGPIE_TEST_DLLS") == "" {
+	if os.Getenv("SPARROW_TEST_DLLS") == "" {
 		t.Skip("run by TestPlantedDLLs")
 	}
 	// taken out of uxtheme.dll before main, which the planted one lacks

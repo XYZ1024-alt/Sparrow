@@ -20,7 +20,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 // canlee886's: two Azure resources named by the user, one turned off
 const AZ = "azure-contoso-eus2", AZ_URL = "https://contoso-eus2.openai.azure.com/openai/v1", AZ_HOST = "contoso-eus2.openai.azure.com";
 const OFF = "Az-FT lab", OFF_ID = "az-ft-lab", OFF_URL = "https://ftlab.cognitiveservices.azure.com/openai/v1", OFF_HOST = "ftlab.cognitiveservices.azure.com";

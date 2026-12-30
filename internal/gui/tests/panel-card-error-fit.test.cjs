@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const LANGS = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de"];
 // the reporter's words, as WorkBuddy's plugin says them
 const WHY = "WorkBuddy refused this account's sign-in (401); it refused the refresh token too (12153:refresh token failed:ids token: invalid_grant: refresh token revoked by the server because the account signed in elsewhere)";

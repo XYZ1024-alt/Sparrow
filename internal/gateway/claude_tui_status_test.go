@@ -183,7 +183,7 @@ func TestClaudeTUICallUsageLateStatus(t *testing.T) {
 
 // A message's second call is made once its first is answered, and
 // Claude Code writes the message a line a block, each line with the
-// message's usage (2.1.339 against a stand-in, MAGPIE_REAL_PACE): the
+// message's usage (2.1.339 against a stand-in, SPARROW_REAL_PACE): the
 // line with the first call before the second is made, the second's
 // after. The status line drew the message as it streamed, with no output
 // yet, and the first call took that; it said the output once the message

@@ -10,7 +10,7 @@
 // kept day has neither, as it has no windows (checked at 1100). With Left shown the tick
 // stands where an even pace would have left the window.
 // Every language, Chromium and WebKit, at 1100 and 420 wide; no backend,
-// the API is faked here. MAGPIE_ASSETS selects older assets to see it
+// the API is faked here. SPARROW_ASSETS selects older assets to see it
 // fail; ARTIFACT_DIR keeps screenshots.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const M = 60e3, H = 60 * M;

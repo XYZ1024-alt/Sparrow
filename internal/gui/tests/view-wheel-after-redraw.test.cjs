@@ -19,7 +19,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_AFTER_REDRAW_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_AFTER_REDRAW_ASSETS || path.resolve(__dirname, "../assets");
 const LANGS = ["en", "zh", "zh-TW", "ja", "de"];
 const model = (id) => ({ key: "model", label: "model", value: id, options: [{ value: id, label: id, ref: "relay/" + id, note: "Relay · via magpie" }] });
 const AGENTS = Array.from({ length: 14 }, (_, i) => ({

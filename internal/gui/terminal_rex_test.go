@@ -334,13 +334,13 @@ func TestOpenInRex(t *testing.T) {
 	}
 }
 
-// The same against the real rex, when MAGPIE_TEST_REX names one: a server
+// The same against the real rex, when SPARROW_TEST_REX names one: a server
 // of the test's own (rex starts one for the socket in XDG_RUNTIME_DIR),
 // with no session, one and two of others, then magpie's among them.
 func TestOpenInRexReal(t *testing.T) {
-	bin := os.Getenv("MAGPIE_TEST_REX")
+	bin := os.Getenv("SPARROW_TEST_REX")
 	if bin == "" {
-		t.Skip("MAGPIE_TEST_REX names no rex program")
+		t.Skip("SPARROW_TEST_REX names no rex program")
 	}
 	run, err := os.MkdirTemp("/tmp", "rx") // a socket path's room is short
 	if err != nil {

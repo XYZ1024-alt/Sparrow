@@ -23,14 +23,14 @@ import (
 // hide an older magpie kept is undone once per computer; a later one is
 // the user's and stays.
 func TestHandoverLeavesTheMenuBarIconForTheNextMagpie(t *testing.T) {
-	out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_TRAY_SHOWN=1"})
+	out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_TRAY_SHOWN=1"})
 	if err != nil || !strings.Contains(string(out), "tray shown: ok") {
 		t.Fatalf("tray shown: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_TRAY_SHOWN") != "1" {
+	if os.Getenv("SPARROW_TEST_TRAY_SHOWN") != "1" {
 		return
 	}
 	app := application.New(application.Options{

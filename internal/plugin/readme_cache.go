@@ -44,14 +44,14 @@ func readmeKey(spec string) string {
 }
 
 // cachedReadme is the README the workflow kept for spec, false when it has
-// none (or isn't asked: MAGPIE_PLUGIN_CATALOG=off keeps to the vendors).
+// none (or isn't asked: SPARROW_PLUGIN_CATALOG=off keeps to the vendors).
 // The next address is asked once the one before it has none or has said
 // nothing for readmeNextAfter, and the first one with the README is heard:
 // one after the other, two that hang took 10 of the page's 12 seconds and
 // left npm 2.
 func cachedReadme(ctx context.Context, spec string) (string, bool) {
 	key := readmeKey(spec)
-	if key == "" || os.Getenv("MAGPIE_PLUGIN_CATALOG") == "off" {
+	if key == "" || os.Getenv("SPARROW_PLUGIN_CATALOG") == "off" {
 		return "", false
 	}
 	ctx, cancel := context.WithTimeout(ctx, readmeCacheWait)

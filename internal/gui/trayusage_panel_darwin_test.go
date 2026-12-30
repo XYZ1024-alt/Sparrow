@@ -17,14 +17,14 @@ import (
 // A separate process runs AppKit on its main thread. It uses an isolated
 // config and a minimal page, without starting magpie's backend or status item.
 func TestTrayCellClickReleasedPanel(t *testing.T) {
-	out, err := runAppKit(t, 20*time.Second, []string{"MAGPIE_TEST_TRAY_PANEL=1"})
+	out, err := runAppKit(t, 20*time.Second, []string{"SPARROW_TEST_TRAY_PANEL=1"})
 	if err != nil || !strings.Contains(string(out), "tray quota: recreated and focused twice") {
 		t.Fatalf("released panel: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_TRAY_PANEL") != "1" {
+	if os.Getenv("SPARROW_TEST_TRAY_PANEL") != "1" {
 		return
 	}
 	seen := make(chan string, 2)

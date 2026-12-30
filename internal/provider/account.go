@@ -1169,7 +1169,7 @@ func askClaudeStatus() (user, plan string, signedOut, ok bool) {
 	}
 	if claudeKeychain && settings.KeychainOff() {
 		// `claude auth status` reads Claude Code's keychain item itself:
-		// with the keychain left alone (MAGPIE_NO_KEYCHAIN) it isn't run
+		// with the keychain left alone (SPARROW_NO_KEYCHAIN) it isn't run
 		return "", "", false, false
 	}
 	path := claudeExecutable()

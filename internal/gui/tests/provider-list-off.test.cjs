@@ -12,7 +12,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const fetched = new Date(Date.now() - 3600e3).toISOString();
 const ark = (listOff) => ({
   id: "volcengine", name: "Volcengine Ark", icon: "generic", preset: "volcengine", host: "ark.cn-beijing.volces.com", chat: "https://ark.cn-beijing.volces.com/api/v3", responses: "", anthropic: "", catalog: "",

@@ -19,7 +19,7 @@ import (
 
 // fakeOlderGateway is the test binary run as another process holding the
 // gateway's port and answering as magpie 0.1.550 would, until it is ended.
-// MAGPIE_TEST_FAKE_VERSION and MAGPIE_TEST_FAKE_SERVES make it another
+// SPARROW_TEST_FAKE_VERSION and SPARROW_TEST_FAKE_SERVES make it another
 // version, started another way: then it also says its pid, streams
 // /stream as an agent's reply (20 lines, 100ms apart) and tells
 // /v1/magpie/concurrency how many of those are in flight, as a magpie
@@ -29,7 +29,7 @@ func fakeOlderGateway(addr string) {
 	if err != nil {
 		os.Exit(3)
 	}
-	version, serves := os.Getenv("MAGPIE_TEST_FAKE_VERSION"), os.Getenv("MAGPIE_TEST_FAKE_SERVES")
+	version, serves := os.Getenv("SPARROW_TEST_FAKE_VERSION"), os.Getenv("SPARROW_TEST_FAKE_SERVES")
 	var streams atomic.Int32
 	http.Serve(ln, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -67,7 +67,7 @@ func TestGatewayFixQuitsOnlyAMagpie(t *testing.T) {
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(h, ".cache"))
 	port := freePort(t)
 	addr := "127.0.0.1:" + strconv.Itoa(port)
-	t.Setenv("MAGPIE_ADDR", addr)
+	t.Setenv("SPARROW_ADDR", addr)
 	was := gateway.Version
 	gateway.Version = "0.1.630"
 	defer func() { gateway.Version = was }()
@@ -115,7 +115,7 @@ func TestGatewayFixQuitsOnlyAMagpie(t *testing.T) {
 			}
 		}
 		cmd := exec.Command(bin, "-test.run=^$")
-		cmd.Env = append(os.Environ(), "MAGPIE_TEST_FAKE_GATEWAY="+addr)
+		cmd.Env = append(os.Environ(), "SPARROW_TEST_FAKE_GATEWAY="+addr)
 		if err := cmd.Start(); err != nil {
 			t.Fatal(err)
 		}

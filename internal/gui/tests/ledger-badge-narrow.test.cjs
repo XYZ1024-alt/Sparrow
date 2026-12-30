@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit, firefox } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS ? path.resolve(process.env.MAGPIE_ASSETS) : path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS ? path.resolve(process.env.SPARROW_ASSETS) : path.resolve(__dirname, "../assets");
 const now = Date.now();
 const at = (i) => new Date(now - i * 60000).toISOString();
 const BASE = { agent: "claude", agentName: "Claude Code", icon: "claudecode-color", req: "claude-sonnet-5", model: "claude-sonnet-5", served: "claude-sonnet-5", in: 1200, out: 300, cache_read: 0, cache_write: 0, ms: 2100, status: 200, cost: 0.01, priced: true };

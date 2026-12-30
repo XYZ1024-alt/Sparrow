@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_GUI_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_GUI_ASSETS || path.resolve(__dirname, "../assets"));
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const trae = () => ({
   id: "trae-cn", name: "Trae CN", icon: "", chat: "", responses: "", anthropic: "", catalog: "", routing: "",

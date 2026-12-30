@@ -24,8 +24,8 @@ func TestPluginsAutoUpdateRoute(t *testing.T) {
 	testenv.SetHome(t, dir)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(dir, "config"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(dir, "cache"))
-	t.Setenv("MAGPIE_BUN", bun)
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "off")
+	t.Setenv("SPARROW_BUN", bun)
+	t.Setenv("SPARROW_PLUGIN_MARKET", "off")
 	t.Cleanup(plugin.Settle)
 	const (
 		ours      = "@magpie-community/opencode-zed-auth"
@@ -126,8 +126,8 @@ func TestPluginsAutoUpdateTurnedOff(t *testing.T) {
 	testenv.SetHome(t, dir)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(dir, "config"))
 	t.Setenv("XDG_CACHE_HOME", filepath.Join(dir, "cache"))
-	t.Setenv("MAGPIE_BUN", bun)
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "off")
+	t.Setenv("SPARROW_BUN", bun)
+	t.Setenv("SPARROW_PLUGIN_MARKET", "off")
 	t.Cleanup(plugin.Settle)
 	const ours, theirs = "@magpie-community/opencode-zed-auth", "opencode-gemini-auth"
 	list := filepath.Join(filepath.Dir(plugin.Dir()), "plugins.json")

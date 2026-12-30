@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROTATE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROTATE_ASSETS || path.join(__dirname, "../assets"));
 const sub = {
   icon: "generic", catalog: "", models: [{ id: "gpt-5.5", name: "GPT-5.5", on: true }], agents: [], fallback: [], headers: {}, routing: "rotate", affinity: "", ready: true,
   id: "codex", name: "Codex", chat: "", responses: "", anthropic: "", keyList: [],

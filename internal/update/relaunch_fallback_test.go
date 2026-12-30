@@ -17,7 +17,7 @@ import (
 func fakeBundle(t *testing.T, exe string) (bundle, started string) {
 	t.Helper()
 	dir := t.TempDir()
-	bundle = filepath.Join(dir, "magpie.app")
+	bundle = filepath.Join(dir, "sparrow.app")
 	started = filepath.Join(dir, "started")
 	macos := filepath.Join(bundle, "Contents", "MacOS")
 	if err := os.MkdirAll(macos, 0o755); err != nil {
@@ -27,7 +27,7 @@ func fakeBundle(t *testing.T, exe string) (bundle, started string) {
 <plist version="1.0"><dict>
 	<key>CFBundleExecutable</key>
 	<string>` + exe + `</string>
-	<key>CFBundleIdentifier</key><string>com.yetone.magpie</string>
+	<key>CFBundleIdentifier</key><string>com.xyz1024.sparrow</string>
 </dict></plist>
 `
 	if err := os.WriteFile(filepath.Join(bundle, "Contents", "Info.plist"), []byte(plist), 0o644); err != nil {
@@ -189,7 +189,7 @@ func TestRelaunchRunsTheProgramInfoPlistNames(t *testing.T) {
 func TestRelaunchLogInMagpiesFolder(t *testing.T) {
 	cfg := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", cfg)
-	want := filepath.Join(cfg, "magpie", relaunchLogName)
+	want := filepath.Join(cfg, "sparrow", relaunchLogName)
 	if got := relaunchLog(); got != want {
 		t.Fatalf("log at %q, want %q", got, want)
 	}

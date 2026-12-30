@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const P = "antigravity";
 const names = ["Gemini 4 Nebula Pro (High)", "Gemini 4 Argon Pro Preview", "Gemini 4 Hydrogen Pro Thinking", "Gemini 3.8 Flash Experimental"];
 const models = names.map((name, i) => ({

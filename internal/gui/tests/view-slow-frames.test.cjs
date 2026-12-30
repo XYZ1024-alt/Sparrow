@@ -19,8 +19,8 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-// MAGPIE_SLOW_ASSETS: an older assets folder, to see the test fail on it
-const assets = process.env.MAGPIE_SLOW_ASSETS || path.resolve(__dirname, "../assets");
+// SPARROW_SLOW_ASSETS: an older assets folder, to see the test fail on it
+const assets = process.env.SPARROW_SLOW_ASSETS || path.resolve(__dirname, "../assets");
 const HOME = "/home/au";
 const AGENTS = Array.from({ length: 20 }, (_, i) => ({
   id: "a" + i, name: "Agent " + i, path: "/t/a" + i + ".json", icon: "generic", wired: true,

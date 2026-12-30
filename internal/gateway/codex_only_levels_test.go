@@ -27,7 +27,7 @@ import (
 // another magpie's, which hands them to its own Codex.
 func TestCodexOnlyLevelsListedToCodexAlone(t *testing.T) {
 	codexAstra63(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	// package agent lists the agents (usage.Agents), and isn't linked here
 	was := usage.PluginAgents
 	usage.PluginAgents = func() []usage.Known {

@@ -12,7 +12,7 @@
 // Try again, which has magpie ask GitHub at once (?again=1); with the
 // cards it could give, how many more couldn't be read, and why. English,
 // Chinese, Japanese and German, wide and 440px, in Chromium and WebKit;
-// nothing scrolls on a click. MAGPIE_WAIT_ASSETS names an older assets
+// nothing scrolls on a click. SPARROW_WAIT_ASSETS names an older assets
 // directory, to see this fail on the code before it.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -20,7 +20,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_WAIT_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_WAIT_ASSETS || path.resolve(__dirname, "../assets"));
 
 const REPOS = [
   { spec: "opencode-claude-auth", repo: "griffinmartin/opencode-claude-auth", url: "https://github.com/griffinmartin/opencode-claude-auth", owner: "griffinmartin", description: "OpenCode plugin that uses your existing Claude Code credentials — no separate login needed. ", stars: 1301, license: "MIT", pushed: "2026-09-22T23:47:15Z", package: "opencode-claude-auth", version: "2.2.1" },

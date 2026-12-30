@@ -22,7 +22,7 @@ import (
 // joined while active and stayed last, behind every app, though in front.
 // The order is the Mac's front-to-back list, which `lsappinfo` prints.
 func TestDockJoinLeadsCommandTab(t *testing.T) {
-	out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_DOCK_ORDER=1"})
+	out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_DOCK_ORDER=1"})
 	if strings.Contains(string(out), "dock order: skip") {
 		t.Skipf("this session can't bring an app to the front:\n%s", out)
 	}
@@ -50,7 +50,7 @@ func lsFirst(pid int) (first, front bool, out string) {
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_DOCK_ORDER") != "1" {
+	if os.Getenv("SPARROW_TEST_DOCK_ORDER") != "1" {
 		return
 	}
 	app := application.New(application.Options{

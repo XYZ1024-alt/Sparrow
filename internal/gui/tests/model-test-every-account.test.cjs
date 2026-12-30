@@ -11,14 +11,14 @@
 // every language, at a narrow width too, in Chromium and WebKit. The
 // answers are taller than "Testing…": a menu with just the room to wait
 // ran past the window's foot as they came, and is placed again then.
-// MAGPIE_ASSETS selects older assets to see it fail.
+// SPARROW_ASSETS selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const USERS = ["a@gmail.com", "b@gmail.com", "c@gmail.com", "d@gmail.com"];
 const BAD = "b@gmail.com", REFUSED = "RESOURCE_EXHAUSTED: this account has used its quota";
 const MODEL = "gemini-4-hydrogen", NAME = "Gemini 4 Hydrogen";

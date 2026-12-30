@@ -20,7 +20,7 @@
 // scroll.
 // Its button opens nothing, so it is never drawn as a link out
 // (linkglyph.cjs, m0eaki on X), and on and off are two drawings;
-// MAGPIE_ASSETS selects older assets to see it fail.
+// SPARROW_ASSETS selects older assets to see it fail.
 // No backend: the API is faked here.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -32,7 +32,7 @@ const linkOut = require("./linkglyph.cjs");
 // the sidebar's Skills star, as navicons.js draws it
 const SKILLS_STAR = require("node:fs").readFileSync(path.join(__dirname, "../assets/navicons.js"), "utf8").match(/\n    skills: \[\["sk", "([^"]+)"/)[1];
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 // what the app draws on what does open somewhere else: the main window, a
 // page on the web, another app, a plugin's place on Plugins
 const LINKS = [["index.html", /id="open"[^]*?<path d="([^"]+)"/], ["app.js", /const OUT = "([^"]+)"/], ["plugins.js", /const OUTL = "([^"]+)"/], ["pluginpagemenu.js", /const GO = "([^"]+)"/], ["plugins/library/client.js", /\n    out: "([^"]+)"/]]

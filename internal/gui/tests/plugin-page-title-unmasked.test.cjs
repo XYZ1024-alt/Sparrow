@@ -14,7 +14,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { reach } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const TITLE = "Light Decision 决策配置", ACCOUNT = "Light", PAGE = "light-decision";
 const USAGE = { en: "Usage", zh: "用量" };
 

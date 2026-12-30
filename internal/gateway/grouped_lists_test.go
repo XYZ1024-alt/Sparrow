@@ -31,7 +31,7 @@ func hidesGrouped(t *testing.T, ids ...string) {
 // model is listed as is listed the model itself.
 func TestModelsLeaveOutGroupedOnes(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	serveOn(t, "one", "k1", []string{"A", "B", "C"}, &keyed{})
 	serveOn(t, "two", "k2", []string{"A", "B"}, &keyed{})
 	hidesGrouped(t, "one", "two")

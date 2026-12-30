@@ -13,7 +13,7 @@
 // idle Routing page asked for a frame every vsync, and the live dot beside
 // its title pulsed forever, which on Linux without a GPU (xrdp, llvmpipe)
 // cost the renderer 459%–830% CPU. Idle, the loop asks for no frames and
-// the dot rests; a request under way wakes both. MAGPIE_ROUTING_ASSETS
+// the dot rests; a request under way wakes both. SPARROW_ROUTING_ASSETS
 // points the page at an older asset tree, to watch this go red there.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -22,7 +22,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const engines = process.env.BROWSER ? [process.env.BROWSER] : ["webkit"];
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const routing = path.join(assets, "plugins/routing/client.js");
 // the page's first draw is part of loading it: app.js, the Routing plugin
 // and the first trace poll can take well over the 5s an action gets on a

@@ -10,7 +10,7 @@
 // The account Claude Code is signed in to says Signed in rather than First
 // while By weight, since the weights, not the order, share the
 // conversations out (Wing8Aqua on X).
-// MAGPIE_ACC_ASSETS runs it on older assets.
+// SPARROW_ACC_ASSETS runs it on older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -18,7 +18,7 @@ const { test } = require("node:test");
 const { expectStatus } = require("./reader.cjs");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ACC_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ACC_ASSETS || path.resolve(__dirname, "../assets"));
 const claude = () => ({
   id: "claude", name: "Claude Code", icon: "claude-color", chat: "", responses: "", anthropic: "", catalog: "", routing: "",
   models: [{ id: "claude-opus-5-5", name: "Claude Opus 5.5", on: true }], agents: [], fallback: [], headers: {}, keyList: [],

@@ -46,7 +46,7 @@ func TestRouteCmd(t *testing.T) {
 	}
 	gw := httptest.NewServer(gateway.New().Handler())
 	defer gw.Close()
-	t.Setenv("MAGPIE_ADDR", strings.TrimPrefix(gw.URL, "http://"))
+	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(gw.URL, "http://"))
 
 	out, err := runOut(t, "route", "7001")
 	if err != nil {
@@ -114,7 +114,7 @@ func TestRouteCmdWithAnOlderOrNoGateway(t *testing.T) {
 		w.Write([]byte(body))
 	}))
 	defer old.Close()
-	t.Setenv("MAGPIE_ADDR", strings.TrimPrefix(old.URL, "http://"))
+	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(old.URL, "http://"))
 	const (
 		magpie   = `{"name":"magpie","version":"0.1.7280"}`
 		older    = "the running gateway is older than this command: restart magpie"
@@ -149,7 +149,7 @@ func TestRouteCmdWithAnOlderOrNoGateway(t *testing.T) {
 	if _, err := runOut(t, "route", "7001"); err == nil || !strings.Contains(err.Error(), "not for this key") {
 		t.Errorf("a refusal: %v", err)
 	}
-	t.Setenv("MAGPIE_ADDR", "127.0.0.1:1")
+	t.Setenv("SPARROW_ADDR", "127.0.0.1:1")
 	if _, err := runOut(t, "route", "7001"); err == nil || !strings.Contains(err.Error(), "no magpie answers on") {
 		t.Errorf("none: %v", err)
 	}

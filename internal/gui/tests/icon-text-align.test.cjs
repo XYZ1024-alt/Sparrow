@@ -18,7 +18,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { inkPairs } = require("./ink-align.cjs");
 
-const assets = path.resolve(__dirname, process.env.MAGPIE_ASSETS || "../assets");
+const assets = path.resolve(__dirname, process.env.SPARROW_ASSETS || "../assets");
 const ALLOWED = 0.1; // of a 16-unit box
 // drawn off their box's middle by design, each with why
 const ALLOW = [

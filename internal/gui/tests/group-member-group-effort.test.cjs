@@ -7,14 +7,14 @@
 // member (groupEfforts), the member's id unchanged; the card says it; Follow
 // takes it away again. Nothing on the page moves, and a narrow window doesn't
 // scroll sideways. In every language, Chromium and WebKit, at 1100px and
-// 420px; `MAGPIE_ASSETS` selects older assets to see it fail.
+// 420px; `SPARROW_ASSETS` selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const models = [
   { id: "p/eye", name: "Eye", providerName: "P", icon: "generic", context: 1048576, efforts: ["low", "medium", "high", "xhigh"] },
   { id: "p/text", name: "Text", providerName: "P", icon: "generic", context: 200000, efforts: ["low", "medium", "high"] },

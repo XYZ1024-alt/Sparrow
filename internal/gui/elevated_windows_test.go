@@ -18,7 +18,7 @@ import (
 
 // elevatedChildEnv starts this test binary as the launch beside a magpie
 // that runs above it (TestLaunchBesideElevatedMagpieSaysSo).
-const elevatedChildEnv = "MAGPIE_TEST_ELEVATED_CHILD"
+const elevatedChildEnv = "SPARROW_TEST_ELEVATED_CHILD"
 
 // The child is told apart before TestMain: it may run at Low integrity,
 // where the test home testenv makes isn't its to write.

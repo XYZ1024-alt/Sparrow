@@ -12,7 +12,7 @@
 // button outside any card counts too, and each place is measured again
 // with every Advanced fold on it open (12-20: Memory's Advanced, opened,
 // sat on the search field under it; the fixtures draw it closed and the
-// search field was no card, so this guard saw neither). MAGPIE_ASSETS runs
+// search field was no card, so this guard saw neither). SPARROW_ASSETS runs
 // it on older assets to see it fail; CARDS_SEEN prints how many cards each
 // place has.
 const assert = require("node:assert/strict");

@@ -12,7 +12,7 @@ import (
 // TestLockHolder is the other magpie of TestLockAcrossProcesses: it takes
 // the lock, says so, and holds it until it is killed.
 func TestLockHolder(t *testing.T) {
-	path := os.Getenv("MAGPIE_FILELOCK_HOLD")
+	path := os.Getenv("SPARROW_FILELOCK_HOLD")
 	if path == "" {
 		t.Skip("run by TestLockAcrossProcesses")
 	}
@@ -29,7 +29,7 @@ func TestLockHolder(t *testing.T) {
 func TestLockAcrossProcesses(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "f.json.lock")
 	holder := exec.Command(os.Args[0], "-test.run=^TestLockHolder$", "-test.count=1")
-	holder.Env = append(os.Environ(), "MAGPIE_FILELOCK_HOLD="+path)
+	holder.Env = append(os.Environ(), "SPARROW_FILELOCK_HOLD="+path)
 	out, _ := holder.StdoutPipe()
 	if err := holder.Start(); err != nil {
 		t.Fatal(err)
@@ -104,7 +104,7 @@ func TestLockMakesFolderOnlyWhenMissing(t *testing.T) {
 func TestLockStuckHolderWaitedOutOnce(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "f.json.lock")
 	holder := exec.Command(os.Args[0], "-test.run=^TestLockHolder$", "-test.count=1")
-	holder.Env = append(os.Environ(), "MAGPIE_FILELOCK_HOLD="+path)
+	holder.Env = append(os.Environ(), "SPARROW_FILELOCK_HOLD="+path)
 	out, _ := holder.StdoutPipe()
 	if err := holder.Start(); err != nil {
 		t.Fatal(err)

@@ -67,7 +67,7 @@ func KeepProgram(exe string, installed bool, beside ...string) error {
 	}
 	holdAbove(exe)
 	// a file moved here kept what it had where it was
-	for _, name := range append([]string{filepath.Base(exe), "magpie.com", "magpie.cmd", "conpty"}, beside...) {
+	for _, name := range append([]string{filepath.Base(exe), "sparrow.com", "sparrow.cmd", "conpty"}, beside...) {
 		onlyMineToChange(filepath.Join(dir, name))
 	}
 	return OthersFolder(exe)

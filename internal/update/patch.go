@@ -180,7 +180,7 @@ func unpackTree(tree, out string) error {
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
 	}
-	return delta.Unpack(f, filepath.Join(out, "magpie.app"))
+	return delta.Unpack(f, filepath.Join(out, "sparrow.app"))
 }
 
 // patched says whether err is nil, logging why a patch that was there

@@ -22,7 +22,7 @@ const { chromium, webkit } = require("playwright");
 const { server, visitPages } = require("./app-pages.cjs");
 
 const ALLOWED = 1.2; // CSS px
-const assets = path.resolve(process.env.MAGPIE_GUI_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_GUI_ASSETS || path.resolve(__dirname, "../assets"));
 const FONT = fs.readFileSync(path.join(__dirname, "fixtures", "line-mid.otf"));
 const copilot = {
   id: "copilot", name: "Copilot", icon: "githubcopilot", chat: "", responses: "", anthropic: "", catalog: "", host: "github.com",

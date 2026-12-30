@@ -9,14 +9,14 @@
 // the heading in place, the page doesn't move, and kept across a reload;
 // Expand's Accounts opens it. At 420px nothing spills. English, Chinese
 // (both), Japanese and German, Chromium and WebKit; no backend, the API is
-// faked here. MAGPIE_ROUTING_ASSETS runs it on older assets.
+// faked here. SPARROW_ROUTING_ASSETS runs it on older assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.resolve(__dirname, "../assets"));
 const now = new Date();
 const ago = (s) => new Date(now.getTime() - s * 1e3).toISOString();
 const M = "glm-5";

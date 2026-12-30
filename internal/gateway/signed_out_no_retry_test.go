@@ -271,7 +271,7 @@ func TestClaudeAccountSignedOutSaysNotToRetry(t *testing.T) {
 func TestPluginAccountSignedOutSaysNotToRetry(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	var asked atomic.Int32
 	signedOutMember(t, &asked)
 	ask := signedOutAsks("fakeco/fake-1")["messages"]

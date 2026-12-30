@@ -348,7 +348,7 @@ func TestAntigravityStartModelKeepsItsLevels(t *testing.T) {
 func TestAntigravityStartInWSLKeepsItsLevels(t *testing.T) {
 	t.Cleanup(provider.AntigravityBuiltinForTest())
 	setup(t, provider.Anthropic, &fake{})
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	var ids []string
 	var models []catalog.Model
 	for i := range 40 {

@@ -9,11 +9,11 @@ import (
 	"testing"
 )
 
-// Set MAGPIE_TEST_BIND_MOUNT to a disposable file bind-mounted into the
-// test container, and MAGPIE_TEST_BIND_MOUNT_RO to a read-only mount of it.
+// Set SPARROW_TEST_BIND_MOUNT to a disposable file bind-mounted into the
+// test container, and SPARROW_TEST_BIND_MOUNT_RO to a read-only mount of it.
 // A file mount, unlike a directory mount, refuses rename with EBUSY (#8820).
 func TestWriteAtomicBindMount(t *testing.T) {
-	p := os.Getenv("MAGPIE_TEST_BIND_MOUNT")
+	p := os.Getenv("SPARROW_TEST_BIND_MOUNT")
 	if p == "" {
 		t.Skip("needs a disposable file bind mount")
 	}
@@ -67,7 +67,7 @@ func TestWriteAtomicBindMount(t *testing.T) {
 	if temps, err := filepath.Glob(filepath.Join(filepath.Dir(p), "."+filepath.Base(p)+".*.tmp")); err != nil || len(temps) != 0 {
 		t.Fatalf("temporary files left beside mount: %v, %v", temps, err)
 	}
-	if ro := os.Getenv("MAGPIE_TEST_BIND_MOUNT_RO"); ro != "" {
+	if ro := os.Getenv("SPARROW_TEST_BIND_MOUNT_RO"); ro != "" {
 		if err := WriteAtomic(ro, []byte("refused")); !errors.Is(err, syscall.EROFS) {
 			t.Fatalf("read-only mount returned %v, want EROFS", err)
 		}

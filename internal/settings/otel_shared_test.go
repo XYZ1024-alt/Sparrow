@@ -40,8 +40,8 @@ func TestOTelExportCopiesNoSettings(t *testing.T) {
 		t.Fatalf("%d bytes allocated for one ask: the settings copied?", r.AllocedBytesPerOp())
 	}
 
-	t.Setenv("MAGPIE_OTEL_ENABLED", "false")
-	t.Setenv("MAGPIE_OTEL_HEADERS", "X-Team=red,X-Other=1")
+	t.Setenv("SPARROW_OTEL_ENABLED", "false")
+	t.Setenv("SPARROW_OTEL_HEADERS", "X-Team=red,X-Other=1")
 	if o := ask(); o.Enabled || !maps.Equal(o.Headers, map[string]string{"X-Team": "red", "X-Other": "1"}) {
 		t.Fatalf("overridden: %+v", o)
 	}

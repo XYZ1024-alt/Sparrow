@@ -37,8 +37,8 @@ func TestPluginKeysURL(t *testing.T) {
 	} {
 		t.Run(c.given, func(t *testing.T) {
 			testenv.SetHome(t, t.TempDir())
-			t.Setenv("MAGPIE_BUN", bun)
-			t.Setenv("MAGPIE_PLUGIN_MARKET", "off")
+			t.Setenv("SPARROW_BUN", bun)
+			t.Setenv("SPARROW_PLUGIN_MARKET", "off")
 			t.Setenv("FAKE_KEYSURL", c.given)
 			t.Cleanup(plugin.Settle)
 			if _, err := plugin.Add(t.Context(), fixture); err != nil {

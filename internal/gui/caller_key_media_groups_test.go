@@ -30,8 +30,8 @@ import (
 // one with no member served, is not offered.
 func TestCallerKeyModelsOfferMediaOnlyGroups(t *testing.T) {
 	sandboxHome(t)
-	t.Setenv("MAGPIE_ADDR", "")
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
 	png := base64.StdEncoding.EncodeToString([]byte("\x89PNG\r\n\x1a\n fake"))
 	var drew atomic.Int32
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

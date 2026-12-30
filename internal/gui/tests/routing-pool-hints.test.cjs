@@ -45,8 +45,8 @@ function fixture(lang, theme, web, posts) {
       return json({ ok: true });
     }
     if (url.pathname.startsWith("/api/")) return json({});
-    const file = url.pathname === "/plugins/routing/client.js" && process.env.MAGPIE_ROUTING_CLIENT
-      ? process.env.MAGPIE_ROUTING_CLIENT : path.join(assets, url.pathname === "/" ? "index.html" : url.pathname);
+    const file = url.pathname === "/plugins/routing/client.js" && process.env.SPARROW_ROUTING_CLIENT
+      ? process.env.SPARROW_ROUTING_CLIENT : path.join(assets, url.pathname === "/" ? "index.html" : url.pathname);
     const contentType = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png" }[path.extname(file)];
     await r.fulfill({ body: await fs.readFile(file), contentType });
   };

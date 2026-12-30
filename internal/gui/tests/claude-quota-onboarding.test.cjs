@@ -10,7 +10,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_QUOTA_ASSETS || path.resolve(__dirname, "../assets");
 const user = "current@example.invalid", other = "saved@example.invalid";
 // The error the helper ends a read with when a first-run screen stays
 // (claudetui's onboard), the screen's text after it cut short; and the

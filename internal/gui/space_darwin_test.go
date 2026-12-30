@@ -20,14 +20,14 @@ import (
 // window doesn't move to the active Space when magpie is activated, and one
 // shown from closed or minimised does, while it is shown.
 func TestDockReopenKeepsTheWindowsSpace(t *testing.T) {
-	out, err := runAppKit(t, 30*time.Second, []string{"MAGPIE_TEST_DOCK_REOPEN=1"})
+	out, err := runAppKit(t, 30*time.Second, []string{"SPARROW_TEST_DOCK_REOPEN=1"})
 	if err != nil || !strings.Contains(string(out), "dock reopen: ok") {
 		t.Fatalf("dock reopen: %v\n%s", err, out)
 	}
 }
 
 func init() {
-	if os.Getenv("MAGPIE_TEST_DOCK_REOPEN") != "1" {
+	if os.Getenv("SPARROW_TEST_DOCK_REOPEN") != "1" {
 		return
 	}
 	app := application.New(application.Options{

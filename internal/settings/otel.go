@@ -55,7 +55,7 @@ func (o OTel) Check() error {
 	return nil
 }
 
-// OTelExport applies explicit MAGPIE_OTEL_* overrides without changing the
+// OTelExport applies explicit SPARROW_OTEL_* overrides without changing the
 // saved preferences. Merely setting an endpoint never enables export. Its
 // Headers are only for reading, as Shared's are: every call through the
 // gateway asks this a few times over, and a copy of all the settings each
@@ -65,7 +65,7 @@ func OTelExport() (OTel, error) {
 	for _, x := range []struct {
 		name string
 		dst  *bool
-	}{{"MAGPIE_OTEL_ENABLED", &o.Enabled}, {"MAGPIE_OTEL_METRICS", &o.Metrics}, {"MAGPIE_OTEL_BODIES", &o.Bodies}, {"MAGPIE_OTEL_BODIES_WHOLE", &o.BodiesWhole}, {"MAGPIE_OTEL_SESSIONS", &o.Sessions}} {
+	}{{"SPARROW_OTEL_ENABLED", &o.Enabled}, {"SPARROW_OTEL_METRICS", &o.Metrics}, {"SPARROW_OTEL_BODIES", &o.Bodies}, {"SPARROW_OTEL_BODIES_WHOLE", &o.BodiesWhole}, {"SPARROW_OTEL_SESSIONS", &o.Sessions}} {
 		if v, ok := os.LookupEnv(x.name); ok {
 			b, err := strconv.ParseBool(v)
 			if err != nil {
@@ -74,17 +74,17 @@ func OTelExport() (OTel, error) {
 			*x.dst = b
 		}
 	}
-	if v, ok := os.LookupEnv("MAGPIE_OTEL_ENDPOINT"); ok {
+	if v, ok := os.LookupEnv("SPARROW_OTEL_ENDPOINT"); ok {
 		o.Endpoint = strings.TrimRight(strings.TrimSpace(v), "/")
 	}
-	if v, ok := os.LookupEnv("MAGPIE_OTEL_HEADERS"); ok {
+	if v, ok := os.LookupEnv("SPARROW_OTEL_HEADERS"); ok {
 		o.Headers = map[string]string{}
 		if v != "" {
 			for _, h := range strings.Split(v, ",") {
 				k, value, ok := strings.Cut(h, "=")
 				value, err := url.PathUnescape(strings.TrimSpace(value))
 				if !ok || err != nil {
-					return OTel{}, fmt.Errorf("MAGPIE_OTEL_HEADERS must be comma-separated name=value pairs")
+					return OTel{}, fmt.Errorf("SPARROW_OTEL_HEADERS must be comma-separated name=value pairs")
 				}
 				o.Headers[strings.TrimSpace(k)] = value
 			}

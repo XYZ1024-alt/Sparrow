@@ -253,7 +253,7 @@ func TestTapEnv(t *testing.T) {
 		t.Fatalf("WSL env %q, want %q", env, want)
 	}
 	// the bridge's guard file, where Claude Code reads it (#4804), handed
-	// down under a neutral name so Claude Code's env has no MAGPIE_* var
+	// down under a neutral name so Claude Code's env has no SPARROW_* var
 	t.Setenv(GuardEnv, filepath.Join(tmp, "guard.json"))
 	guarded, env := newTap(func(p string) string { return "/mnt/c/" + filepath.Base(p) })
 	defer guarded.drop()

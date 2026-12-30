@@ -4,7 +4,7 @@
 // reaching magpie through a Cloudflare Tunnel, with sharing off). Off by
 // default, under Advanced, which stays closed until it is on; On posts
 // /api/settings/tunnels and Advanced opens on the next draw. Not drawn
-// while sharing is on or MAGPIE_ADDR is on the network, which answer
+// while sharing is on or SPARROW_ADDR is on the network, which answer
 // tunnels already. The name's row (instancename.js) keeps its place
 // first beside it. Every language, Chromium and WebKit, 360px; no
 // backend, the API is faked here.
@@ -129,7 +129,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       await page.context().close();
     });
 
-    for (const [why, over] of [["sharing on", { lan: true, lanURLs: ["http://192.168.1.20:3425"] }], ["MAGPIE_ADDR on the network", { onNetwork: true, addrEnv: "0.0.0.0:3425" }]]) {
+    for (const [why, over] of [["sharing on", { lan: true, lanURLs: ["http://192.168.1.20:3425"] }], ["SPARROW_ADDR on the network", { onNetwork: true, addrEnv: "0.0.0.0:3425" }]]) {
       await t.test("not drawn with " + why, async () => {
         const { page, errors } = await open("en", over);
         await page.locator("#lanList .row").first().waitFor();

@@ -28,7 +28,7 @@ func TestTerminalBuildOnLinuxWritesNoTray(t *testing.T) {
 	if _, err := os.Stat(record()); !os.IsNotExist(err) {
 		t.Fatal("on from a terminal build wrote an entry")
 	}
-	writeEntry(t, filepath.Join(sys, "autostart", "magpie.desktop"), shipped)
+	writeEntry(t, filepath.Join(sys, "autostart", "sparrow.desktop"), shipped)
 	if err := Set(true); err != nil {
 		t.Fatalf("on with the package's entry: %v", err)
 	}

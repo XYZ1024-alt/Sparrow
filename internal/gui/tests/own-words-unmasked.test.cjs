@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { fixture } = require("./fixtures/caller-keys.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const boot = process.env.CI ? 60000 : 30000;
 const ENGINES = [["Chromium", chromium], ["WebKit", webkit]].filter(([n]) => !process.env.BROWSER || n.toLowerCase() === process.env.BROWSER);
 const LANGS = ["en", "zh", "zh-TW", "ja", "de", "ko"].filter((l) => !process.env.LANGS || process.env.LANGS.split(",").includes(l));

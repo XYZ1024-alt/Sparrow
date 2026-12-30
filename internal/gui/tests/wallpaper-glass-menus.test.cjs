@@ -12,7 +12,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const WALL = require(process.env.WALL_JSON ? path.resolve(process.env.WALL_JSON) : "./fixtures/look-wallpaper.json");
 // red up to the middle of the gallery's loading rows, blue after it
 const PIC = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="780" height="800" fill="#e03020"/><rect x="780" width="420" height="800" fill="#2050e0"/></svg>`;

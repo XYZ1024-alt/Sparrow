@@ -15,8 +15,8 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { strings } = require("./strings.cjs");
 
-// MAGPIE_ROOMY_ASSETS: an older asset directory, to see this fail on it
-const assets = path.resolve(process.env.MAGPIE_ROOMY_ASSETS || path.join(__dirname, "../assets"));
+// SPARROW_ROOMY_ASSETS: an older asset directory, to see this fail on it
+const assets = path.resolve(process.env.SPARROW_ROOMY_ASSETS || path.join(__dirname, "../assets"));
 const { I18N } = strings();
 const tr = (lang, k) => (lang === "en" ? k : I18N[lang]?.[k] || k);
 

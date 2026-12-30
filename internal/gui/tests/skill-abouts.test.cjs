@@ -23,7 +23,7 @@ const { chromium, webkit } = require("playwright");
 const { strings } = require("./strings.cjs");
 const { reach, settled } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const { I18N } = strings();
 const tr = (lang, key, vars = {}) => {
   let s = key;

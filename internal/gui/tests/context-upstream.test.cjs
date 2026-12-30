@@ -7,7 +7,7 @@
 // Pi's parts at their size and the rest apart, in a plain grey; it opens
 // no text and has no tab of its own, and the state's tip says so. Every
 // language, at a desk's and a phone's width, Chromium and WebKit;
-// MAGPIE_ASSETS selects older assets to see it fail, BROWSER, LANGS and
+// SPARROW_ASSETS selects older assets to see it fail, BROWSER, LANGS and
 // WIDTHS narrow a run, and ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const now = Date.now();
 const ago = (m) => new Date(now - m * 60000).toISOString();
 

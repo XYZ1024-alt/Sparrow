@@ -4,7 +4,7 @@
 // member's provider is now an .rt-open name: a click (or Enter) opens its
 // editor on Providers, with the way back to Routing groups, and never the
 // group's own editor; a click on the rest of the card still opens the
-// group. Both engines, every language, wide and narrow. MAGPIE_ASSETS
+// group. Both engines, every language, wide and narrow. SPARROW_ASSETS
 // selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -12,7 +12,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const who = [["relay", "Relay"], ["moon", "Moon Cloud"]];
 const models = who.map(([id, name]) => ({ id: id + "/gpt-6-astra", name: "gpt-6-astra", provider: id, providerName: name, icon: "generic" }));
 const groups = {

@@ -366,12 +366,12 @@ func TestLateWriteToAPartIsKept(t *testing.T) {
 	hasLate("restarted")
 }
 
-// MAGPIE_MEASURE_ROTATE=1 measures a long-running gateway: a log of
+// SPARROW_MEASURE_ROTATE=1 measures a long-running gateway: a log of
 // abcd___1's size written in ten-minute ticks, with and without the
 // moves, and a start on a log that size from before them.
 func TestMeasureLogRotation(t *testing.T) {
-	if os.Getenv("MAGPIE_MEASURE_ROTATE") == "" {
-		t.Skip("MAGPIE_MEASURE_ROTATE=1 to measure")
+	if os.Getenv("SPARROW_MEASURE_ROTATE") == "" {
+		t.Skip("SPARROW_MEASURE_ROTATE=1 to measure")
 	}
 	rows := 1_800_000 // ~476 MB
 	line := func(i int) []byte {

@@ -8,7 +8,7 @@
 // each column's figures stay under their head. The strip keeps the card's
 // whole colour (rows scroll under it). In both themes over a picture, and
 // without one, at 1180 and 420 wide, every language, Chromium and WebKit;
-// nothing scrolls sideways. No backend, the API is faked; MAGPIE_ASSETS
+// nothing scrolls sideways. No backend, the API is faked; SPARROW_ASSETS
 // selects older assets to see it fail, ARTIFACT_DIR keeps a screenshot of
 // each card.
 const assert = require("node:assert/strict");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const WALL = require("./fixtures/look-wallpaper.json");
 const langs = process.env.LANGS ? process.env.LANGS.split(",") : ["en", "zh", "zh-TW", "ja", "de"];
 const widths = process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [1180, 420];

@@ -9,7 +9,7 @@
 // scrolls in itself, as it did; under it (a narrow window, the panel) it
 // flows in the page, which scrolls as for any long list. Both engines, every
 // language, at 1100px, 600px and in the 440px panel; no backend, the API
-// is faked. MAGPIE_ASSETS runs it on other assets (the code before the
+// is faked. SPARROW_ASSETS runs it on other assets (the code before the
 // change, to see it fail).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const reader = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const H = 3600e3;
 const hour = new Date(Math.floor(now / H) * H).toISOString();

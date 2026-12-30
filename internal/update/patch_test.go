@@ -302,9 +302,9 @@ func TestAppUpdateTakesThePatch(t *testing.T) {
 		root := t.TempDir()
 		f := newFiles(t)
 		src := filepath.Join(root, "src")
-		fakeApp(t, filepath.Join(src, "magpie.app"), "2.0")
+		fakeApp(t, filepath.Join(src, "sparrow.app"), "2.0")
 		zip := filepath.Join(root, "a.zip")
-		cmd := exec.Command("ditto", "-c", "-k", "--keepParent", "magpie.app", zip)
+		cmd := exec.Command("ditto", "-c", "-k", "--keepParent", "sparrow.app", zip)
 		cmd.Dir = src
 		if b, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("ditto: %v: %s", err, b)
@@ -313,7 +313,7 @@ func TestAppUpdateTakesThePatch(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		bundle := filepath.Join(root, "Applications", "magpie.app")
+		bundle := filepath.Join(root, "Applications", "sparrow.app")
 		fakeApp(t, bundle, "1.0")
 		rel := &Release{Version: "2.0", Assets: map[string]Asset{}}
 		f.put(rel, AppAsset(), zb)
@@ -378,13 +378,13 @@ func TestPatchedAppSignatureChecked(t *testing.T) {
 	stubUnregister(t)
 	root := t.TempDir()
 	f := newFiles(t)
-	src := filepath.Join(root, "src", "magpie.app")
+	src := filepath.Join(root, "src", "sparrow.app")
 	fakeApp(t, src, "2.0")
 	// changed after it was signed
-	if err := os.WriteFile(filepath.Join(src, "Contents", "MacOS", "magpie"), []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(src, "Contents", "MacOS", "sparrow"), []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	bundle := filepath.Join(root, "Applications", "magpie.app")
+	bundle := filepath.Join(root, "Applications", "sparrow.app")
 	fakeApp(t, bundle, "1.0")
 	rel := &Release{Version: "2.0", Assets: map[string]Asset{}}
 	f.put(rel, AppAsset(), []byte("the zip"))

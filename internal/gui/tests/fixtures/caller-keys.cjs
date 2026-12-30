@@ -1,6 +1,6 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../../assets"));
 
 const sum = (rows) => ({
   calls: rows.length, errors: rows.filter((r) => r.status >= 400).length,
@@ -32,7 +32,7 @@ function fixture(lang, theme, events, options = {}) {
   const lanURLs = options.lanURLs || ["http://192.168.1.10:3999", "http://10.0.0.10:3999"];
   // options.lanPublic are those of them at an internet address
   const lanPublic = () => lan && options.lanPublic ? { lanPublic: options.lanPublic } : {};
-  // options.publicURL is MAGPIE_PUBLIC_URL's, offered while shared (#1551),
+  // options.publicURL is SPARROW_PUBLIC_URL's, offered while shared (#1551),
   // and options.publicKind what kind of address it is (gateway.URLKind)
   const publicURL = () => lan && options.publicURL ? { publicURL: options.publicURL,
     ...(options.publicKind ? { publicKind: options.publicKind } : {}) } : {};
@@ -80,7 +80,7 @@ function fixture(lang, theme, events, options = {}) {
     if (url.pathname === "/boot.js") return route.fulfill({ contentType: "text/javascript", body: `window.bootPrefs = ${JSON.stringify({ lang, theme, web: !!options.web,
       // with options.publicURL or options.bootGateway, where this process's
       // gateway listens, as magpie's boot.js says it, and while shared the
-      // addresses other machines use, MAGPIE_PUBLIC_URL with them
+      // addresses other machines use, SPARROW_PUBLIC_URL with them
       ...(options.publicURL || options.bootGateway ? { sideGateway: { url: "http://127.0.0.1:3999", running: true, boot: true,
         ...(lan ? { lan, lanURLs } : {}), ...container(), ...publicURL() } } : {}) })};` });
     if (url.pathname === "/wails/runtime.js") return route.fulfill({ contentType: "text/javascript", body: "export const Window = {};" });

@@ -15,8 +15,8 @@
 //	go run build/icon/gen.go web 512 internal/gui/assets/icons/icon-512.png # opaque web/PWA home screen icon
 //	go run build/icon/gen.go win 256 build/windows/icon-256.png # the Windows tile, filling its square
 //	go run build/icon/gen.go win-ico internal/gui/icon-windows.ico # it at the tray's sizes, one .ico
-//	go run build/icon/gen.go icns build/darwin/magpie.icns  # macOS .icns bundle icon
-//	make icons                                              # regenerates all of them plus magpie.icns
+//	go run build/icon/gen.go icns build/darwin/sparrow.icns # macOS .icns bundle icon
+//	make icons                                              # regenerates all of them plus sparrow.icns
 package main
 
 import (

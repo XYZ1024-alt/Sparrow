@@ -35,14 +35,14 @@ func TestRosettaUpdatesToAppleSilicon(t *testing.T) {
 		tr, gui  bool
 		app, bin string
 	}{
-		{"darwin", "amd64", true, true, "magpie-darwin-arm64.zip", "magpie-cli-darwin-arm64"},
-		{"darwin", "amd64", true, false, "magpie-darwin-arm64.zip", "magpie-cli-darwin-arm64"},
-		{"darwin", "amd64", false, true, "magpie-darwin-amd64.zip", "magpie-cli-darwin-amd64"},
-		{"darwin", "arm64", false, true, "magpie-darwin-arm64.zip", "magpie-cli-darwin-arm64"},
+		{"darwin", "amd64", true, true, "sparrow-darwin-arm64.zip", "sparrow-cli-darwin-arm64"},
+		{"darwin", "amd64", true, false, "sparrow-darwin-arm64.zip", "sparrow-cli-darwin-arm64"},
+		{"darwin", "amd64", false, true, "sparrow-darwin-amd64.zip", "sparrow-cli-darwin-amd64"},
+		{"darwin", "arm64", false, true, "sparrow-darwin-arm64.zip", "sparrow-cli-darwin-arm64"},
 		// only macOS has Rosetta: a translated answer elsewhere changes nothing
-		{"windows", "amd64", true, true, "magpie-darwin-amd64.zip", "magpie-windows-amd64.exe"},
-		{"linux", "amd64", true, false, "magpie-darwin-amd64.zip", "magpie-cli-linux-amd64"},
-		{"linux", "arm64", false, true, "magpie-darwin-arm64.zip", "magpie-linux-arm64"},
+		{"windows", "amd64", true, true, "sparrow-darwin-amd64.zip", "sparrow-windows-amd64.exe"},
+		{"linux", "amd64", true, false, "sparrow-darwin-amd64.zip", "sparrow-cli-linux-amd64"},
+		{"linux", "arm64", false, true, "sparrow-darwin-arm64.zip", "sparrow-linux-arm64"},
 	} {
 		onSystem(t, c.os, c.arch, c.tr)
 		GUI = c.gui
@@ -73,10 +73,10 @@ func TestRosettaStagesAppleSiliconsApp(t *testing.T) {
 	defer srv.Close()
 	for _, a := range []string{"amd64", "arm64"} {
 		src := filepath.Join(root, "src-"+a)
-		fakeApp(t, filepath.Join(src, "magpie.app"), "2.0-"+a)
-		name := "magpie-darwin-" + a + ".zip"
+		fakeApp(t, filepath.Join(src, "sparrow.app"), "2.0-"+a)
+		name := "sparrow-darwin-" + a + ".zip"
 		zip := filepath.Join(root, name)
-		cmd := exec.Command("ditto", "-c", "-k", "--keepParent", "magpie.app", zip)
+		cmd := exec.Command("ditto", "-c", "-k", "--keepParent", "sparrow.app", zip)
 		cmd.Dir = src
 		if b, err := cmd.CombinedOutput(); err != nil {
 			t.Fatalf("ditto: %v: %s", err, b)
@@ -89,7 +89,7 @@ func TestRosettaStagesAppleSiliconsApp(t *testing.T) {
 		zips[name] = body
 		assets[name] = Asset{URL: srv.URL + "/" + name, SHA256: hex.EncodeToString(sum[:])}
 	}
-	bundle := filepath.Join(root, "Applications", "magpie.app")
+	bundle := filepath.Join(root, "Applications", "sparrow.app")
 	fakeApp(t, bundle, "1.0-amd64")
 	staged, err := Stage(context.Background(), &Release{Version: "2.0", Assets: assets}, bundle)
 	if err != nil {

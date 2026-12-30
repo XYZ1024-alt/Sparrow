@@ -200,7 +200,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       await context.close();
     });
 
-    // a port moved outside the page (MAGPIE_ADDR, settings.json's) is read
+    // a port moved outside the page (SPARROW_ADDR, settings.json's) is read
     // as the window comes back, in the app and in a browser's page; a
     // window coming back with the gateway where it was asks providers
     // nothing more (#8856)

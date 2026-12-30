@@ -56,7 +56,7 @@ func TestStartStamp(t *testing.T) {
 		t.Fatalf("a pid that isn't running: %q", s)
 	}
 	c := Command(os.Args[0], "-test.run=^TestStartStampChild$")
-	c.Env = append(os.Environ(), "MAGPIE_START_STAMP=1")
+	c.Env = append(os.Environ(), "SPARROW_START_STAMP=1")
 	in, err := c.StdinPipe()
 	if err != nil {
 		t.Fatal(err)
@@ -85,7 +85,7 @@ func TestStartStamp(t *testing.T) {
 // TestStartStampChild is TestStartStamp's child: it runs until its input
 // ends.
 func TestStartStampChild(t *testing.T) {
-	if os.Getenv("MAGPIE_START_STAMP") == "" {
+	if os.Getenv("SPARROW_START_STAMP") == "" {
 		t.Skip("run by TestStartStamp")
 	}
 	io.Copy(io.Discard, os.Stdin)

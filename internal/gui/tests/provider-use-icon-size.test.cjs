@@ -10,7 +10,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const ICONS = ["codex-color", "antigravity-color", "claudecode-color", "opencode", "generic"];
 const providers = ["Relay", "Other"].map((name) => ({
   id: name.toLowerCase(), name, icon: "generic", host: name.toLowerCase() + ".test", chat: `https://${name.toLowerCase()}.test/v1`, responses: "", anthropic: "", catalog: "",

@@ -42,7 +42,7 @@ const (
 const tapEnv = "CLAUDE_TUI_TAP"
 
 // tapGuardEnv is the neutral name newTap hands GuardEnv down to tap.js
-// under, so Claude Code's environment never carries a MAGPIE_* variable
+// under, so Claude Code's environment never carries a SPARROW_* variable
 // even when tap.js is not preloaded (2.1.339+).
 const tapGuardEnv = "CLAUDE_TUI_GUARD"
 
@@ -54,7 +54,7 @@ const tapGuardEnv = "CLAUDE_TUI_GUARD"
 // main request at. The bridge rewrites the file as a turn brings new
 // ones, and tap.js writes <file>.live once it has seen a request it puts
 // them in.
-const GuardEnv = "MAGPIE_CLAUDE_GUARD"
+const GuardEnv = "SPARROW_CLAUDE_GUARD"
 
 // StartValueMax bounds a value of a request's on a Claude Code run's
 // command line or in its environment: Linux refuses to start a program

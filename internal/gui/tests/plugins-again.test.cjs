@@ -7,14 +7,14 @@
 // names, and the cards a redraw left behind go, also while the translation
 // of their words is waiting for the user's yes (abouts.js kept them, and
 // each card its whole section). No backend: the API is faked.
-// MAGPIE_ASSETS picks another assets folder (the old code, to see it red).
+// SPARROW_ASSETS picks another assets folder (the old code, to see it red).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const plugin = (i, name) => ({ package: `opencode-p${i}`, name: name || `Plugin ${i}`, icon: "generic", providers: [`p${i}`], summary: { en: `Models of plugin ${i}.` }, npm: { version: "1.0.0", weekly: 10 } });
 const day = new Date().toISOString().slice(0, 10);
 

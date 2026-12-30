@@ -22,7 +22,7 @@ const { chromium, webkit } = require("playwright");
 const { strings } = require("./strings.cjs");
 const { recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const { I18N } = strings();
 const tr = (lang, key, values = {}) => ((lang === "en" ? key : I18N[lang][key]) || key).replace(/\{(\w+)\}/g, (_, k) => values[k]);
 const out = { current: "0.1.600", latest: "0.1.605", notes: "- Five: asked in the window", url: "https://example.invalid/r", size: 52400000 };

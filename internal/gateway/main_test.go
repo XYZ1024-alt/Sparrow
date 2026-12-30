@@ -22,7 +22,7 @@ import (
 
 // standInsEnv names the folder of a test binary's stand-in CLIs, for a
 // test binary it starts again.
-const standInsEnv = "MAGPIE_GATEWAY_TEST_STAND_INS"
+const standInsEnv = "SPARROW_GATEWAY_TEST_STAND_INS"
 
 func TestMain(m *testing.M) {
 	serveRotation()

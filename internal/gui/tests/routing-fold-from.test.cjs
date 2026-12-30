@@ -7,7 +7,7 @@
 // more, on the stage and in Accounts and keys; Never leaves them open;
 // either sets Automatic and is kept across a reload, and before a pick the
 // page is as it was. In Chromium and WebKit, in every language, at 1100
-// and 420 wide; no backend, the API is faked here. MAGPIE_ASSETS selects
+// and 420 wide; no backend, the API is faked here. SPARROW_ASSETS selects
 // older assets to see it fail; BROWSER, LANGS and WIDTHS narrow a run and
 // ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
@@ -17,7 +17,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { reach, recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = new Date();
 const ago = (s) => new Date(now.getTime() - s * 1e3).toISOString();
 // a rest runs from when the test builds it, not from when the file loaded:

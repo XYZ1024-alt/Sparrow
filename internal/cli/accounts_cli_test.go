@@ -17,7 +17,7 @@ import (
 // Run the public command in a fresh process, with only a fake account,
 // fake /usage and an on-disk snapshot in a temporary home.
 func TestAccountsCachedReading(t *testing.T) {
-	if mode := os.Getenv("MAGPIE_TEST_ACCOUNTS_READING"); mode != "" {
+	if mode := os.Getenv("SPARROW_TEST_ACCOUNTS_READING"); mode != "" {
 		provider.UsageClaudeVia(func(context.Context, string) (string, error) {
 			if strings.HasPrefix(mode, "fresh") {
 				return "Current session: 25% used", nil
@@ -66,7 +66,7 @@ func TestAccountsCachedReading(t *testing.T) {
 			}
 			cmd := exec.Command(self, "-test.run=^TestAccountsCachedReading$")
 			// A minimal environment prevents discovering real sign-ins or tools.
-			cmd.Env = []string{"MAGPIE_TEST_ACCOUNTS_READING=" + mode, "HOME=" + home, "USERPROFILE=" + home,
+			cmd.Env = []string{"SPARROW_TEST_ACCOUNTS_READING=" + mode, "HOME=" + home, "USERPROFILE=" + home,
 				"XDG_CONFIG_HOME=" + filepath.Dir(config), "XDG_CACHE_HOME=" + filepath.Join(home, ".cache"),
 				"CLAUDE_CONFIG_DIR=" + filepath.Join(home, ".claude"), "CODEX_HOME=" + filepath.Join(home, ".codex"), "PATH=" + home,
 				"SystemRoot=" + os.Getenv("SystemRoot"), "USER=magpie-test", "NO_COLOR=1",

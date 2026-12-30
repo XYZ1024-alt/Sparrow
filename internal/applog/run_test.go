@@ -17,7 +17,7 @@ import (
 
 // childEnv has the test binary, started again by an unended-run test,
 // run the app's log and end as it names.
-const childEnv = "MAGPIE_APPLOG_CHILD"
+const childEnv = "SPARROW_APPLOG_CHILD"
 
 // TestRunChild is the child: it starts the log as the app does, then
 // ends the way childEnv says. Not a test of its own.

@@ -47,7 +47,7 @@ func TestLatestAsksTheChannel(t *testing.T) {
 		json.NewEncoder(w).Encode(Release{Version: v})
 	}))
 	defer srv.Close()
-	t.Setenv("MAGPIE_UPDATE_FEED", srv.URL+"/api/latest")
+	t.Setenv("SPARROW_UPDATE_FEED", srv.URL+"/api/latest")
 	ctx := context.Background()
 
 	for _, c := range []struct{ channel, lang, query, version string }{
@@ -110,7 +110,7 @@ func TestStableNotesAreAll(t *testing.T) {
 // and GitHub only skips the feed on every channel (coldin04 on X: Daily
 // and Stable asked usemagpie.ai on GitHub only).
 func TestEveryChannelFollowsTheSource(t *testing.T) {
-	t.Setenv("MAGPIE_UPDATE_FEED", "")
+	t.Setenv("SPARROW_UPDATE_FEED", "")
 	if fallsBack(context.Background()) || githubOnly() {
 		t.Fatalf("empty default siteFeed should disable upstream update sources")
 	}

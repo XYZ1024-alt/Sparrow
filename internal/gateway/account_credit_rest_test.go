@@ -44,7 +44,7 @@ func TestPluginAccountOutOfCreditWaitsForAReading(t *testing.T) {
 	for _, routing := range []string{provider.Fastest, provider.Ordered, ""} {
 		t.Run(cmp.Or(routing, "smart"), func(t *testing.T) {
 			fresh(t)
-			t.Setenv("MAGPIE_BUN", bun)
+			t.Setenv("SPARROW_BUN", bun)
 			t.Setenv("FAKE_DEEPSEEK", "1")
 			t.Cleanup(plugin.Settle)
 			forgetSpeeds()

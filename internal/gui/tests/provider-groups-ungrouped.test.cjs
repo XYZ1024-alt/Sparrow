@@ -10,7 +10,7 @@
 // with that name before keeps it. With nobody in it, its header isn't
 // drawn, until a row is held, to be let go there; with no groups, there is
 // no header at all. Every language, Chromium and WebKit, 1100px and 420px;
-// MAGPIE_ASSETS selects older assets to see it fail, BROWSER, LANGS and
+// SPARROW_ASSETS selects older assets to see it fail, BROWSER, LANGS and
 // WIDTHS narrow a run, and ARTIFACT_DIR keeps a screenshot of each.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const ASSETS = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const ASSETS = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const prov = (id, name, extra = {}) => ({
   id, name, icon: "generic", host: id + ".example.com", chat: "https://" + id + ".example.com/v1", responses: "", anthropic: "", catalog: "",
   models: [{ id: id + "-chat", name: name + " Chat", on: true }], agents: [], fallback: [], headers: {},

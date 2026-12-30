@@ -116,7 +116,7 @@ func TestPluginLabelsSkipAPIKeyWordsForNonKeyPlugins(t *testing.T) {
 // account order and enabled state.
 func TestPluginLoginsRenamesOldAPIKeyLabelsForOAuthOnlyPlugin(t *testing.T) {
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	t.Cleanup(func() { plugin.UseCached(nil) })
 	t.Cleanup(ForgetAccounts)
 

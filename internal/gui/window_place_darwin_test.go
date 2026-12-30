@@ -26,7 +26,7 @@ func TestStartPutsTheWindowBack(t *testing.T) {
 		{"its screen gone", "9000,9000", "centred kept 9000,9000"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			out, err := runAppKit(t, 60*time.Second, []string{"MAGPIE_TEST_START_PLACE=" + c.at})
+			out, err := runAppKit(t, 60*time.Second, []string{"SPARROW_TEST_START_PLACE=" + c.at})
 			if err != nil || !strings.Contains(string(out), "start place: "+c.want) {
 				t.Fatalf("want %q: %v\n%s", c.want, err, out)
 			}
@@ -35,7 +35,7 @@ func TestStartPutsTheWindowBack(t *testing.T) {
 }
 
 func init() {
-	at := os.Getenv("MAGPIE_TEST_START_PLACE")
+	at := os.Getenv("SPARROW_TEST_START_PLACE")
 	if at == "" {
 		return
 	}

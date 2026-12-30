@@ -236,7 +236,7 @@ func TestSignInDuringARefreshStays(t *testing.T) {
 // TestSignsInAgainForAnotherMagpie is the other magpie of
 // TestSignInByAnotherMagpieDuringARefreshStays.
 func TestSignsInAgainForAnotherMagpie(t *testing.T) {
-	which := os.Getenv("MAGPIE_SIGNS_IN_AGAIN")
+	which := os.Getenv("SPARROW_SIGNS_IN_AGAIN")
 	if which == "" {
 		t.Skip("run by TestSignInByAnotherMagpieDuringARefreshStays")
 	}
@@ -260,7 +260,7 @@ func TestSignInByAnotherMagpieDuringARefreshStays(t *testing.T) {
 				a.save(t)
 				h := holdRefresh(t, refused, func() {
 					other := exec.Command(os.Args[0], "-test.run=^TestSignsInAgainForAnotherMagpie$", "-test.count=1")
-					other.Env = append(os.Environ(), "MAGPIE_SIGNS_IN_AGAIN="+a.name)
+					other.Env = append(os.Environ(), "SPARROW_SIGNS_IN_AGAIN="+a.name)
 					if out, err := other.CombinedOutput(); err != nil {
 						t.Errorf("the other magpie: %v\n%s", err, out)
 					}

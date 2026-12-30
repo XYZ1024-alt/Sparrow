@@ -32,13 +32,13 @@ func TestWindowsOnArmUpdatesToArm64(t *testing.T) {
 		em, gui  bool
 		bin      string
 	}{
-		{"windows", "amd64", true, true, "magpie-windows-arm64.exe"},
-		{"windows", "amd64", true, false, "magpie-cli-windows-arm64.exe"},
-		{"windows", "amd64", false, true, "magpie-windows-amd64.exe"},
-		{"windows", "amd64", false, false, "magpie-cli-windows-amd64.exe"},
-		{"windows", "arm64", false, true, "magpie-windows-arm64.exe"},
-		{"darwin", "amd64", true, false, "magpie-cli-darwin-amd64"},
-		{"linux", "amd64", true, true, "magpie-linux-amd64"},
+		{"windows", "amd64", true, true, "sparrow-windows-arm64.exe"},
+		{"windows", "amd64", true, false, "sparrow-cli-windows-arm64.exe"},
+		{"windows", "amd64", false, true, "sparrow-windows-amd64.exe"},
+		{"windows", "amd64", false, false, "sparrow-cli-windows-amd64.exe"},
+		{"windows", "arm64", false, true, "sparrow-windows-arm64.exe"},
+		{"darwin", "amd64", true, false, "sparrow-cli-darwin-amd64"},
+		{"linux", "amd64", true, true, "sparrow-linux-amd64"},
 	} {
 		onSystem(t, c.os, c.arch, false)
 		emulated = func() bool { return c.em }
@@ -62,8 +62,8 @@ func TestWindowsOnArmInstallsArm64Exe(t *testing.T) {
 	canStart = func(string) error { return nil }
 
 	bodies := map[string]string{
-		"magpie-windows-amd64.exe": "2.0 for x64",
-		"magpie-windows-arm64.exe": "2.0 for arm64",
+		"sparrow-windows-amd64.exe": "2.0 for x64",
+		"sparrow-windows-arm64.exe": "2.0 for arm64",
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(bodies[strings.TrimPrefix(r.URL.Path, "/")]))

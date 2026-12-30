@@ -15,7 +15,7 @@
 // provider, one figure, says no share for accounts on several plans, as a
 // fold's doesn't (foldQuota): two Pros' "5h used up" isn't the Max's.
 // Chromium and WebKit; English and Chinese word for word, the other
-// languages by their figures. MAGPIE_ASSETS=<dir> runs it against older
+// languages by their figures. SPARROW_ASSETS=<dir> runs it against older
 // assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -23,7 +23,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const H = 3600e3, D = 24 * H;

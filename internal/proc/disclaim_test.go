@@ -71,8 +71,8 @@ func noShell(t *testing.T) {
 func TestCombinedOutputOwnRuns(t *testing.T) {
 	noShell(t)
 	dir := t.TempDir()
-	cmd := Command("/bin/sh", "-c", "pwd; echo \"$MAGPIE_T\"; echo err >&2; if [ -p /dev/stdin ]; then echo pipe; else echo other; fi; exit 3")
-	cmd.Env = append(os.Environ(), "MAGPIE_T=v")
+	cmd := Command("/bin/sh", "-c", "pwd; echo \"$SPARROW_T\"; echo err >&2; if [ -p /dev/stdin ]; then echo pipe; else echo other; fi; exit 3")
+	cmd.Env = append(os.Environ(), "SPARROW_T=v")
 	cmd.Dir = dir
 	out, err := CombinedOutputOwn(context.Background(), cmd)
 	if err == nil || err.Error() != "exit status 3" {

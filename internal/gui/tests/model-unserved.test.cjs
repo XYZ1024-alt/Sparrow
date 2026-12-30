@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { agentRow } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const languages = (process.env.LANGS || "en,zh,zh-TW,ja,de,ko").split(",");
 const MODEL = "relay/m1", KEY = "custom:magpie/relay/m1";
 const UNSERVED = "magpie can't serve {model} any more. Pick another model for {agent}.";

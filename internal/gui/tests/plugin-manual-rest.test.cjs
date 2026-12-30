@@ -8,14 +8,14 @@
 // and without: at rest (a kind of two cards, the list's end) the pixels
 // round the box are the page's own; held, no card shows through, and the box
 // made again as an install starts is as the last one was. The API is faked.
-// MAGPIE_ASSETS selects older assets to see it fail; BROWSER narrows a run.
+// SPARROW_ASSETS selects older assets to see it fail; BROWSER narrows a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const WALL = require("./fixtures/look-wallpaper.json");
 const PIC = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">${Array.from({ length: 64 }, (_, i) => `<rect x="${(i % 8) * 8}" y="${(i >> 3) * 8}" width="8" height="8" fill="hsl(${(i * 47) % 360} 70% 50%)"/>`).join("")}</svg>`;
 // a long All, 34 agents, two for privacy

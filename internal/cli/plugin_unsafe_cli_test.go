@@ -17,8 +17,8 @@ import (
 func TestPluginListSaysUnsafe(t *testing.T) {
 	bun := testenv.Bun(t)
 	groupsHome(t)
-	t.Setenv("MAGPIE_BUN", bun)
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "off")
+	t.Setenv("SPARROW_BUN", bun)
+	t.Setenv("SPARROW_PLUGIN_MARKET", "off")
 	t.Setenv("NO_COLOR", "1")
 	t.Setenv("FAKE_ID", "agy-tui")
 	t.Cleanup(plugin.Settle)

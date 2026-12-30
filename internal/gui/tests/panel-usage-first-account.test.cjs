@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { expectStatus } = require("./reader.cjs");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const iso = (n) => new Date(n).toISOString();
 const USERS = ["a@example.com", "b@example.com", "c@example.com", "d@example.com"];
 

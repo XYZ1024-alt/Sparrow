@@ -10,7 +10,7 @@
 // editor, opens that provider's editor in the main window. On the Usage
 // page those two get Open settings, to the editor itself, not Advanced.
 // A notice no web sign-in fixes stays text. In every language, Chromium
-// and WebKit. MAGPIE_ASSETS runs it on other assets (the old ones, to see
+// and WebKit. SPARROW_ASSETS runs it on other assets (the old ones, to see
 // it fail).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 // the providers' own words (qianwen_plan.go, qianfan_plan.go, stepfun_plan.go,
 // volc_plan.go)
 const QWEN = "this plan's usage is told only to a sign-in on the Qwen AI platform: sign in in Qwen Token Plan's settings";

@@ -12,10 +12,10 @@ import (
 	"unicode/utf8"
 )
 
-// The test binary stands in for a plugin's child when MAGPIE_STDERR_CHILD is
+// The test binary stands in for a plugin's child when SPARROW_STDERR_CHILD is
 // set: 8 MiB to stderr with no newline, then a marker line, then it exits.
 func init() {
-	if os.Getenv("MAGPIE_STDERR_CHILD") == "1" {
+	if os.Getenv("SPARROW_STDERR_CHILD") == "1" {
 		chunk := strings.Repeat("x", 64<<10)
 		for range 128 {
 			os.Stderr.WriteString(chunk)
@@ -35,7 +35,7 @@ func TestDrainStderrKeepsTheChildGoing(t *testing.T) {
 	t.Cleanup(func() { log.SetOutput(old) })
 
 	cmd := exec.Command(os.Args[0], "-test.run=^TestDrainStderrKeepsTheChildGoing$")
-	cmd.Env = append(os.Environ(), "MAGPIE_STDERR_CHILD=1")
+	cmd.Env = append(os.Environ(), "SPARROW_STDERR_CHILD=1")
 	stderr, err := cmd.StderrPipe()
 	if err != nil {
 		t.Fatal(err)

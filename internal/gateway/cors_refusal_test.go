@@ -60,7 +60,7 @@ func TestRefusalsReadableByListedPages(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			fresh(t)
-			for _, e := range []string{"MAGPIE_ADDR", "MAGPIE_TRUST_PROXY", "MAGPIE_PUBLIC_URL", AllowIPsEnv} {
+			for _, e := range []string{"SPARROW_ADDR", "SPARROW_TRUST_PROXY", "SPARROW_PUBLIC_URL", AllowIPsEnv} {
 				t.Setenv(e, "")
 			}
 			keys, secrets := newCaller(t, "good", "off")
@@ -177,7 +177,7 @@ func TestRefusalsReadableByListedPages(t *testing.T) {
 // Access-Control-Allow-Origin for none.
 func TestListedPageHeadersOnce(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	_, secrets := newCaller(t, "Office")
 	s := settings.Load()
 	s.CORSOrigins = []string{"https://pivot.claude.ai"}

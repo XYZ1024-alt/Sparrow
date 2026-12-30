@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const icons = ["deepseek", "openai", "qwen", "google", "claudecode-color"];
 const models = icons.map((icon, i) => ({ id: `p${i}/flash`, name: "DeepSeek V4.1 Flash", provider: `p${i}`, providerName: `Provider ${i}`, icon }));
 const info = (n) => models.slice(0, n).map((m) => ({ id: m.id, ready: true, icon: m.icon, provider: m.provider, name: m.providerName }));

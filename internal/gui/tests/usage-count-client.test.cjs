@@ -18,7 +18,7 @@ const { chromium, webkit } = require("playwright");
 const reader = require("./reader.cjs");
 const linkOut = require("./linkglyph.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const BRIDGE = "hermes-codex-thread-bridge";
 
 const G = (id, name, calls, tokens, icon) => ({ id, name, icon: icon || "generic", calls, input: tokens - 100, output: 100, cache_read: 0, cache_write: 0, cost: 0 });

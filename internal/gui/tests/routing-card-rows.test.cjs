@@ -19,14 +19,14 @@
 // (5 hours, 7 days, month), Command Code's three, WorkBuddy's four on
 // credits (picked) and WorkBuddy AI's four. Every language, at 1600px (the
 // list wide, as chen's) and at 420px, in both engines. ARTIFACT_DIR keeps a screenshot of each;
-// MAGPIE_ASSETS runs it on other assets.
+// SPARROW_ASSETS runs it on other assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const H = 3600e3, D = 24 * H;

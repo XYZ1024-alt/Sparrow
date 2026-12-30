@@ -10,7 +10,7 @@
 // what Hermes had before magpie; a model picked is posted for that task
 // alone, and the fold stays open through the redraw. No click scrolls the
 // page. In every language, at a normal and a narrow width, in both engines.
-// No backend: the API is faked here; MAGPIE_ASSETS selects older assets to
+// No backend: the API is faked here; SPARROW_ASSETS selects older assets to
 // see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const models = [{ value: "magpie/v/glm", label: "GLM", ref: "v/glm" }, { value: "magpie/v/flash", label: "Flash", ref: "v/flash" }];
 // hermes_aux.go's hermesAuxSlots
 const tasks = [

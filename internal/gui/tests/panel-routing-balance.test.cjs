@@ -9,7 +9,7 @@
 // get the rest, and a provider's name is kept whole while only the account
 // beside it ellipsizes. The window's Routing stage is unchanged. At 380,
 // 440 and 520px, in every language, in both engines. No backend: the API is
-// faked here. MEASURE=1 prints the numbers; MAGPIE_ASSETS selects older
+// faked here. MEASURE=1 prints the numbers; SPARROW_ASSETS selects older
 // assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -17,7 +17,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const now = new Date();
 const at = (min) => new Date(now.getTime() - min * 60e3).toISOString();
 const REMOTE = "Remote Magpie (Mac mini)";

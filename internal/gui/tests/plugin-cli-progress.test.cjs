@@ -5,7 +5,7 @@
 // installDone and installTotal show as "50 MB of 113 MB downloaded" under
 // it, moving as they do, "50 MB downloaded" when the size isn't known, and
 // nothing before a byte is in. Every language, Chromium and WebKit, at
-// 900 and 420 wide; the API is faked here. `MAGPIE_ASSETS` selects older
+// 900 and 420 wide; the API is faked here. `SPARROW_ASSETS` selects older
 // assets to see it fail, `BROWSER`, `LANGS` and `WIDTHS` narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -14,7 +14,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 
 const plugin = { id: "fakeco", pid: "fakeco", name: "FakeCo", icon: "generic", spec: "opencode-fakeco-auth", signedIn: false, models: 3,
   methods: [{ type: "oauth", label: "Sign in with Google" }, { type: "api", label: "API key" }] };

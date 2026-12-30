@@ -8,7 +8,7 @@
 // account is on or off, and the first reads First whenever there is
 // another account, on or off; an account alone still reads In use. Run on
 // a plugin's subscription (agy-tui) and a built-in's (Copilot), in every
-// language, at 1100 and 420 wide, in Chromium and WebKit. MAGPIE_ASSETS
+// language, at 1100 and 420 wide, in Chromium and WebKit. SPARROW_ASSETS
 // selects older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const A = "ada@gmail.com", B = "bob@gmail.com";
 
 function rowOf(id, name, chat, logins) {

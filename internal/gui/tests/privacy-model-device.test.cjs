@@ -15,7 +15,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { wheelTo, watchSettingsReads, settingsDrawn, reach } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const size = 1637572192;
 const words = {
   en: { name: "Runs the model on", auto: "Automatic", autoNote: "The GPU with the most memory", cpuNote: "Slower, leaves the GPU free", igpu: "Integrated GPU", gone: "Vulkan5 isn't on this computer now" },

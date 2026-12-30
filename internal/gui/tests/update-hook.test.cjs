@@ -198,7 +198,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
         await page.context().close();
       });
     }
-    // MAGPIE_UPDATE_HOOK's: said so, and no Remove
+    // SPARROW_UPDATE_HOOK's: said so, and no Remove
     await t.test("from the environment", async () => {
       const ctl = { posts: [], show: true, host: HOST, token: false, env: true, update: { state: "latest", current: "0.1.900" } }, errors = [];
       const page = await open(browser, "en", ctl, errors, 900);
@@ -206,7 +206,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
       await fold.waitFor();
       await click(page, fold.locator("summary"));
       const row = fold.locator(".row.update-hook-row");
-      await row.locator(".sub", { hasText: "From MAGPIE_UPDATE_HOOK" }).waitFor();
+      await row.locator(".sub", { hasText: "From SPARROW_UPDATE_HOOK" }).waitFor();
       assert.equal(await row.getByRole("button", { name: "Remove", exact: true }).count(), 0);
       assert.deepEqual(errors, []);
       await page.context().close();

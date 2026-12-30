@@ -12,7 +12,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 // calls, then the prompt: uncached input and what the cache read back
 const share = (calls, input, read) => ({ calls, input, output: 50 * calls, cache_read: read, cache_write: 0, cost: 0, unpriced: calls });
 const models = [

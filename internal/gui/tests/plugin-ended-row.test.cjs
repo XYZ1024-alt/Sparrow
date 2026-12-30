@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 
 const ENDED = "orca@latest called process.exit(1) while loading, which would end every plugin, so it was left out. Switch it off or remove it on Plugins › Installed.";
 const CRASHED = "opencode-native-auth@latest ended the process every plugin runs in while it loaded (the plugin host quit: signal: segmentation fault), so the others were started without it. Update it, switch it off and on to try again, or remove it on Plugins › Installed.";

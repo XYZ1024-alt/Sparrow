@@ -93,11 +93,11 @@ func TestAgentVarSetByHandStands(t *testing.T) {
 
 // What isn't an agent's variable is magpie's environment as it is.
 func TestOtherVarsDontFollow(t *testing.T) {
-	reg := map[string]string{"MAGPIE_FOLLOW_TEST": "reg"}
+	reg := map[string]string{"SPARROW_FOLLOW_TEST": "reg"}
 	fakeRegistry(t, reg)
-	unset(t, "MAGPIE_FOLLOW_TEST")
+	unset(t, "SPARROW_FOLLOW_TEST")
 	followStart()
-	if _, ok := LookupEnv("MAGPIE_FOLLOW_TEST"); ok {
+	if _, ok := LookupEnv("SPARROW_FOLLOW_TEST"); ok {
 		t.Error("a variable no agent reads followed the registry")
 	}
 }

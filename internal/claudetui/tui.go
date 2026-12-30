@@ -300,7 +300,7 @@ func childEnv(extra ...string) []string {
 			k == "CLAUDE_CODE_SESSION_ID", k == "CLAUDE_CODE_SESSION_ATTENDED", k == "CLAUDE_CODE_EXECPATH",
 			k == "CLAUDE_PID", k == "CLAUDE_EFFORT", k == "TERM", k == "COLUMNS", k == "LINES",
 			strings.HasPrefix(k, "CLAUDE_CODE_MESSAGING_"),
-			strings.HasPrefix(strings.ToUpper(k), "MAGPIE_"):
+			strings.HasPrefix(strings.ToUpper(k), "SPARROW_"):
 			continue
 		case slices.ContainsFunc(extra, func(x string) bool { return strings.HasPrefix(x, k+"=") }):
 			continue

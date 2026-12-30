@@ -23,7 +23,7 @@ func groupedHome(t testing.TB) {
 	t.Setenv("USERPROFILE", home)
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
-	t.Setenv("MAGPIE_NO_ACCOUNTS", "1")
+	t.Setenv("SPARROW_NO_ACCOUNTS", "1")
 	Changed()
 	for _, p := range []Provider{
 		{ID: "one", Name: "One", Key: "k", Chat: "http://127.0.0.1:1/v1", Models: []string{"A", "B", "C"}, HideGrouped: true},

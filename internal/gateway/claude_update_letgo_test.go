@@ -18,7 +18,7 @@ import (
 // ran can then be removed. Its conversation is shelved for its next turn;
 // a run in a turn is left to finish it.
 func TestLetGoIdleClaudeCodeFreesTheExe(t *testing.T) {
-	const child = "MAGPIE_TEST_LETGO_CHILD"
+	const child = "SPARROW_TEST_LETGO_CHILD"
 	if os.Getenv(child) != "" {
 		time.Sleep(2 * time.Minute) // a Claude Code waiting for its next turn
 		return

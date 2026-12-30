@@ -37,14 +37,14 @@ import (
 // CLI: its TUI in a tmux of the test's own, the managed app-server it
 // starts, and a fake OpenAI on loopback that answers the first account's
 // turn with Codex's usage_limit_reached 429 and the second's with a reply.
-// It runs only when MAGPIE_REAL_CODEX names a codex binary (and tmux is
+// It runs only when SPARROW_REAL_CODEX names a codex binary (and tmux is
 // there), in a sandbox HOME and CODEX_HOME; nothing reaches the network,
 // and the TUI, its app-server and the tmux server are the test's and end
 // with it.
 func TestCodexContinueRealCodex(t *testing.T) {
-	exe := os.Getenv("MAGPIE_REAL_CODEX")
+	exe := os.Getenv("SPARROW_REAL_CODEX")
 	if exe == "" {
-		t.Skip("MAGPIE_REAL_CODEX names a codex CLI to run against a fake OpenAI")
+		t.Skip("SPARROW_REAL_CODEX names a codex CLI to run against a fake OpenAI")
 	}
 	tmux, err := exec.LookPath("tmux")
 	if err != nil {
@@ -53,10 +53,10 @@ func TestCodexContinueRealCodex(t *testing.T) {
 	isolate(t)
 	// magpie runs the daemon's restart as a process of its own (disclaimed),
 	// so on macOS one that reaches a removable volume waits on a consent
-	// prompt nobody sees; MAGPIE_REAL_CODEX_TMP puts the sandbox elsewhere
+	// prompt nobody sees; SPARROW_REAL_CODEX_TMP puts the sandbox elsewhere
 	// when the test's temp folder is on such a drive
 	home := t.TempDir()
-	if base := os.Getenv("MAGPIE_REAL_CODEX_TMP"); base != "" {
+	if base := os.Getenv("SPARROW_REAL_CODEX_TMP"); base != "" {
 		d, err := os.MkdirTemp(base, "magpie-cc-")
 		if err != nil {
 			t.Fatal(err)

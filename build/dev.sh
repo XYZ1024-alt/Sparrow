@@ -13,8 +13,8 @@
 # has and exit. A backend that builds but never comes up leaves the old one
 # serving.
 #
-# make passes MAGPIE_ADDR, MAGPIE_DEV_UI, MAGPIE_DEV_BACKEND and
-# MAGPIE_DEV_CONTROL.
+# make passes SPARROW_ADDR, SPARROW_DEV_UI, SPARROW_DEV_BACKEND and
+# SPARROW_DEV_CONTROL.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
@@ -22,7 +22,7 @@ shell='' backend='' watch='' fsw='' draining=''
 
 stop() { [ -n "$1" ] && kill "$1" 2>/dev/null && wait "$1" 2>/dev/null; }
 
-start_backend() { MAGPIE_DEV_ROLE=backend ./sparrow-dev-backend app & backend=$!; }
+start_backend() { SPARROW_DEV_ROLE=backend ./sparrow-dev-backend app & backend=$!; }
 
 # listening waits (up to 30s) for backend $1 to listen on the gateway's
 # port and the backend's; no, once it has exited
@@ -30,7 +30,7 @@ listening() {
 	local i
 	for ((i = 0; i < 150; i++)); do
 		kill -0 "$1" 2>/dev/null || return 1
-		listens "$1" "${MAGPIE_ADDR##*:}" && listens "$1" "${MAGPIE_DEV_BACKEND##*:}" && return 0
+		listens "$1" "${SPARROW_ADDR##*:}" && listens "$1" "${SPARROW_DEV_BACKEND##*:}" && return 0
 		sleep 0.2
 	done
 	return 1
@@ -54,7 +54,7 @@ handover() {
 
 # the shell, and a watcher that ends everything once it is quit
 start_shell() {
-	MAGPIE_DEV_ROLE=shell ./sparrow-dev app & shell=$!
+	SPARROW_DEV_ROLE=shell ./sparrow-dev app & shell=$!
 	{ while kill -0 "$shell" 2>/dev/null; do sleep 1; done; kill -TERM $$; } & watch=$!
 }
 
@@ -88,7 +88,7 @@ start_backend
 start_shell
 exec 3< <(fswatch -r -e '/\.git/' -e '/site/' -e '/sparrow-dev' "$PWD")
 fsw=$!
-echo "  sparrow-dev · UI from internal/gui/assets, reload on save · Go changes restart the backend only · gateway $MAGPIE_ADDR"
+echo "  sparrow-dev · UI from internal/gui/assets, reload on save · Go changes restart the backend only · gateway $SPARROW_ADDR"
 
 while read -r -u 3 path; do
 	relevant "$path" || continue

@@ -21,7 +21,7 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/testenv/deafthread"
 )
 
-// execChild is what the test binary does with MAGPIE_PROC_EXEC set
+// execChild is what the test binary does with SPARROW_PROC_EXEC set
 // (TestMain): it puts another program, itself as a rule, in its place.
 func execChild(what string) {
 	self, err := os.Executable()
@@ -30,7 +30,7 @@ func execChild(what string) {
 		os.Exit(1)
 	}
 	next := func(run func(string, []string, []string) error, what string) {
-		os.Setenv("MAGPIE_PROC_EXEC", what)
+		os.Setenv("SPARROW_PROC_EXEC", what)
 		err := run(self, []string{"the-name"}, os.Environ())
 		fmt.Println("error", err)
 		os.Exit(1)
@@ -91,7 +91,7 @@ func execStarted(t *testing.T, what string, before ...string) (*exec.Cmd, <-chan
 	}
 	argv := append(before, self)
 	cmd := exec.Command(argv[0], argv[1:]...)
-	cmd.Env = append(os.Environ(), "MAGPIE_PROC_EXEC="+what)
+	cmd.Env = append(os.Environ(), "SPARROW_PROC_EXEC="+what)
 	cmd.Stderr = os.Stderr
 	out, err := cmd.StdoutPipe()
 	if err != nil {
@@ -192,10 +192,10 @@ func TestExecFails(t *testing.T) {
 // signal on its way as the program is replaced can end the new one with
 // SIGILL. Exec doesn't wait, so it is run over and over with those signals
 // flying and threads starting. One in tens of thousands does die, so a
-// second go is given. MAGPIE_EXEC_STORM asks for more execs in a row.
+// second go is given. SPARROW_EXEC_STORM asks for more execs in a row.
 func TestExecUnderPreemption(t *testing.T) {
 	n := 40
-	if s := os.Getenv("MAGPIE_EXEC_STORM"); s != "" {
+	if s := os.Getenv("SPARROW_EXEC_STORM"); s != "" {
 		n, _ = strconv.Atoi(s)
 	}
 	for try := 1; ; try++ {

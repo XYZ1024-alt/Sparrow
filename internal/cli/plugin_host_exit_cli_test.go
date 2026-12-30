@@ -28,7 +28,7 @@ import (
 func TestOneShotCommandsStartNoPluginHost(t *testing.T) {
 	bun := testenv.Bun(t)
 	cliHome(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
@@ -78,7 +78,7 @@ func TestOneShotCommandsStartNoPluginHost(t *testing.T) {
 func TestPluginListAsksNoSignIn(t *testing.T) {
 	bun := testenv.Bun(t)
 	cliHome(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	asked := filepath.Join(t.TempDir(), "models.log")
 	t.Setenv("FAKE_MODELS_LOG", asked)
 	t.Cleanup(plugin.Settle)
@@ -121,7 +121,7 @@ func TestPluginListAsksNoSignIn(t *testing.T) {
 
 // hostExitEnv has the test binary start a plugin host on a call that never
 // ends, then end as magpie does: its value says how.
-const hostExitEnv = "MAGPIE_CLI_TEST_HOST_EXIT"
+const hostExitEnv = "SPARROW_CLI_TEST_HOST_EXIT"
 
 // hostThenExit, in the test binary started by TestExitEndsPluginHosts,
 // asks the stuck plugin for its usage, which never answers and holds the
@@ -169,7 +169,7 @@ func readString(path string) string {
 func TestExitEndsPluginHosts(t *testing.T) {
 	bun := testenv.Bun(t)
 	cliHome(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()

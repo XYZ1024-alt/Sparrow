@@ -30,7 +30,7 @@ function server(lang, web, posts, gets) {
       if (req.method() === "GET") { gets.n++; return json(kept); }
       const body = JSON.parse(req.postData());
       posts.push(body);
-      if (body.key === "wrong-wrong-wrong-wrong") return json({ error: "that magpie turned the key away: use the key in the link it printed (MAGPIE_WEB_KEY, or the k= in it)" }, 400);
+      if (body.key === "wrong-wrong-wrong-wrong") return json({ error: "that magpie turned the key away: use the key in the link it printed (SPARROW_WEB_KEY, or the k= in it)" }, 400);
       if (/^http:\/\/magpie\.example\.com/.test(body.url)) return json({ error: "magpie.example.com is a name on the internet: open it over https://, or the key crosses the network unencrypted" }, 400);
       if (/^http:\/\/funnel\.tail1234\.ts\.net/.test(body.url)) return json({ error: "funnel.tail1234.ts.net isn't reached through Tailscale from this computer: turn Tailscale on, or open it over https://" }, 400);
       if (/^http:\/\/100\./.test(body.url)) return json({ error: "100.101.1.2 is a Tailscale address, which a Mac opens over https:// only: type the machine's .ts.net name, or open it over https://" }, 400);

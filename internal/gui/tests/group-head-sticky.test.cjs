@@ -10,7 +10,7 @@
 // says so, as it does unscrolled. In its place the heading is laid out as
 // before (group-fold.test.cjs), and the editor's ring has the list's
 // rounded corners in the middle of the list too. Both engines, desktop and
-// web, at 1100 and 420, in every language; `MAGPIE_ASSETS` selects older
+// web, at 1100 and 420, in every language; `SPARROW_ASSETS` selects older
 // assets to see it fail, `BROWSER`, `LANGS` and `WIDTHS` narrow a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -18,7 +18,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const ids = ["an/opus", "an/sonnet", "oa/gpt-5", "oa/gpt-5-mini", "gg/gemini-3-pro", "gg/gemini-3-flash", "ds/deepseek-v4", "kk/kimi-k3", "zh/glm-5", "qw/qwen-4"];
 const models = ids.map((id) => ({ id, name: id.split("/")[1], providerName: id.split("/")[0].toUpperCase(), icon: "generic" }));
 const grp = (id, name, members) => ({ id, name, members, match: [], fast: [], off: [], routing: "order", ready: true, memberInfo: members.map((m) => ({ id: m, ready: true })) });

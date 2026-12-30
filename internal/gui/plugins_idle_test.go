@@ -76,7 +76,7 @@ func TestPluginIdleOf(t *testing.T) {
 }
 
 func TestPluginBatchEndpoints(t *testing.T) {
-	t.Setenv("MAGPIE_HOME", t.TempDir())
+	t.Setenv("SPARROW_HOME", t.TempDir())
 	origOff, origRm, origKeep := setPluginOff, removePlugin, keepPlugins
 	t.Cleanup(func() { setPluginOff, removePlugin, keepPlugins = origOff, origRm, origKeep })
 

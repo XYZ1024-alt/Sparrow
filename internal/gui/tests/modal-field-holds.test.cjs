@@ -16,7 +16,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_GUI_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_GUI_ASSETS || path.resolve(__dirname, "../assets"));
 const copilot = {
   id: "copilot", name: "Copilot", icon: "githubcopilot", chat: "", responses: "", anthropic: "", catalog: "", host: "github.com",
   models: [{ id: "gpt-5", name: "GPT-5", on: true }, { id: "claude-sonnet-4.5", name: "Claude Sonnet 4.5", on: true }], agents: [], fallback: [], headers: {}, keyList: [],

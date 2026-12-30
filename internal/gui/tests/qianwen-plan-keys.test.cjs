@@ -10,14 +10,14 @@
 // plan's hint says it is the Qwen AI platform's plan, a Qwen plan's the
 // old hint. In every language, both engines, a wide and a narrow window;
 // nothing scrolls sideways. No backend, the API is faked here.
-// MAGPIE_ASSETS runs it on other assets (the old ones, to see it fail).
+// SPARROW_ASSETS runs it on other assets (the old ones, to see it fail).
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const NONE = "this plan's usage is told only to a sign-in on the Qwen AI platform: sign in in Qwen Token Plan's settings";
 const base = "https://token-plan.maas.qianwenaiapi.com";
 

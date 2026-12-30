@@ -10,7 +10,7 @@ import (
 // change saved is seen on the next ask.
 func TestAccountDiscoveryOffParsedOnce(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
-	t.Setenv("MAGPIE_NO_ACCOUNTS", "")
+	t.Setenv("SPARROW_NO_ACCOUNTS", "")
 	s := Load()
 	s.NoAccountDiscovery = true
 	if err := Save(s); err != nil {
@@ -40,7 +40,7 @@ func TestAccountDiscoveryOffParsedOnce(t *testing.T) {
 // the accounts stay off when one setting beside theirs can't be read.
 func TestAccountDiscoveryOffOfABrokenFile(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
-	t.Setenv("MAGPIE_NO_ACCOUNTS", "")
+	t.Setenv("SPARROW_NO_ACCOUNTS", "")
 	writeRaw(t, `{"noAccountDiscovery":true,"proxy":5}`)
 	want, err := LoadChecked()
 	if err == nil || !want.NoAccountDiscovery {

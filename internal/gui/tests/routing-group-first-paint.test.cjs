@@ -5,14 +5,14 @@
 // plan lines and Hide plans, laid out for the page's width, when the
 // allowances answer with the groups or a moment after: no row moves
 // once it is in sight. Every language, Chromium and WebKit, wide and a
-// phone's width. MAGPIE_ROUTING_ASSETS=<dir> runs it on other assets.
+// phone's width. SPARROW_ROUTING_ASSETS=<dir> runs it on other assets.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test, after } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ROUTING_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ROUTING_ASSETS || path.join(__dirname, "../assets"));
 const names = { wb: "WorkBuddy AI", cx: "Codex", lp: "A provider with a much longer name" };
 const models = ["wb/opus", "cx/opus", "lp/opus", "cx/x", "wb/x"].map((id) => ({ id, name: id.split("/")[1], providerName: names[id.split("/")[0]], icon: "generic" }));
 const info = (ids) => ids.map((id) => ({ id, ready: true, provider: id.split("/")[0], name: names[id.split("/")[0]] }));

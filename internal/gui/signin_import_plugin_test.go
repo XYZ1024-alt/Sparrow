@@ -30,7 +30,7 @@ func TestPluginFileImportProxy(t *testing.T) {
 	}
 	catalog.Reset()
 	t.Cleanup(catalog.Reset)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 	const saved = "http://127.0.0.1:8101"
 	const own = "http://127.0.0.1:8102"

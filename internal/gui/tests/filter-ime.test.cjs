@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_FILTER_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_FILTER_ASSETS || path.resolve(__dirname, "../assets");
 
 const models = [
   { id: "a/one", name: "one", providerName: "A", icon: "generic" },

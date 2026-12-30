@@ -15,15 +15,15 @@ import (
 // console one, before magpie.exe), elsewhere a shell script that runs
 // this program by its path. Each passes every argument on as it is.
 func TestLauncherText(t *testing.T) {
-	win := launcherText("windows", `C:\ignored\magpie.exe`, "claude", "run")
-	if win != "@echo off\r\nrem written by magpie: runs magpie claude run\r\n\"%~dp0magpie\" claude run %*\r\n" {
+	win := launcherText("windows", `C:\ignored\sparrow.exe`, "claude", "run")
+	if win != "@echo off\r\nrem written by sparrow: runs sparrow claude run\r\n\"%~dp0sparrow\" claude run %*\r\n" {
 		t.Fatalf("Windows launcher:\n%q", win)
 	}
-	if LauncherFile("windows", "claude-magpie") != "claude-magpie.cmd" || LauncherFile("linux", "claude-magpie") != "claude-magpie" {
+	if LauncherFile("windows", "claude-sparrow") != "claude-sparrow.cmd" || LauncherFile("linux", "claude-sparrow") != "claude-sparrow" {
 		t.Fatal("launcher file names")
 	}
-	sh := launcherText("darwin", "/Users/o'neil/Applications/magpie.app/Contents/MacOS/magpie", "claude", "run")
-	want := "#!/bin/sh\n# written by magpie: runs magpie claude run\nexec '/Users/o'\\''neil/Applications/magpie.app/Contents/MacOS/magpie' 'claude' 'run' \"$@\"\n"
+	sh := launcherText("darwin", "/Users/o'neil/Applications/sparrow.app/Contents/MacOS/sparrow", "claude", "run")
+	want := "#!/bin/sh\n# written by sparrow: runs sparrow claude run\nexec '/Users/o'\\''neil/Applications/sparrow.app/Contents/MacOS/sparrow' 'claude' 'run' \"$@\"\n"
 	if sh != want {
 		t.Fatalf("shell launcher:\n%s\nwant:\n%s", sh, want)
 	}

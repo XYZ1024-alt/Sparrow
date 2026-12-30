@@ -7,14 +7,14 @@
 // and its button's title once Fast. An Anthropic key's model beside it
 // keeps the plain words, which say nothing of extra usage. Window and
 // 440px tray panel, en zh zh-TW ja de ko, Chromium and WebKit;
-// MAGPIE_ASSETS selects older assets to see it fail, BROWSER narrows a run.
+// SPARROW_ASSETS selects older assets to see it fail, BROWSER narrows a run.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 
 const options = [
   { value: "magpie/claude/claude-opus-5-5", ref: "claude/claude-opus-5-5", label: "Opus 5.5", group: "Claude", fastFor: "claude", fastExtra: true },

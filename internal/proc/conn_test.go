@@ -24,7 +24,7 @@ func TestConnOwnerIsTheDialer(t *testing.T) {
 		}
 		defer ln.Close()
 		cmd := exec.Command(os.Args[0], "-test.run=^$")
-		cmd.Env = append(os.Environ(), "MAGPIE_PROC_DIAL="+ln.Addr().String())
+		cmd.Env = append(os.Environ(), "SPARROW_PROC_DIAL="+ln.Addr().String())
 		stdin, err := cmd.StdinPipe()
 		if err != nil {
 			t.Fatal(err)
@@ -85,7 +85,7 @@ func TestConnOwnerOfNoConnection(t *testing.T) {
 // A child's parent is the process that started it.
 func TestParentOfAChild(t *testing.T) {
 	cmd := exec.Command(os.Args[0], "-test.run=^$")
-	cmd.Env = append(os.Environ(), "MAGPIE_PROC_SLEEP=1")
+	cmd.Env = append(os.Environ(), "SPARROW_PROC_SLEEP=1")
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
 		t.Fatal(err)

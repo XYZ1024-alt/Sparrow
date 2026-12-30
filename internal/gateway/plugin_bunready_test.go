@@ -23,7 +23,7 @@ import (
 func TestPluginWhoseBunIsNotReadyFailsOver(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 
 	up := testenv.FakeVendor(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -70,7 +70,7 @@ func TestPluginWhoseBunIsNotReadyFailsOver(t *testing.T) {
 	t.Cleanup(srv.Close)
 	t.Cleanup(func() { close(stalled) })
 	t.Cleanup(plugin.BunReleaseForTest(srv.URL, 300*time.Millisecond))
-	t.Setenv("MAGPIE_BUN", "")
+	t.Setenv("SPARROW_BUN", "")
 	plugin.Restart()
 
 	s := New()
@@ -134,7 +134,7 @@ func TestPluginWhoseBunIsNotReadyFailsOver(t *testing.T) {
 			t.Errorf("%s held as overloaded for a Bun still downloading", c.rest)
 		}
 	}
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	plugin.Restart()
 	if code, body := ask("fakeco/fake-1"); code != 200 || !strings.Contains(body, "from plugin") {
 		t.Fatalf("the plugin's model once its Bun is there: %d %s", code, body)

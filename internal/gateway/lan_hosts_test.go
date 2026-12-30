@@ -31,8 +31,8 @@ func ifacesAre(t *testing.T, as []ifaceAddr) {
 // private ones first, and the public ones are named. Loopback, link-local
 // and IPv6 are not offered.
 func TestLANHostsKeepAPublicAddress(t *testing.T) {
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
 	hostsAre(t, "203.236.50.70", "10.77.70.2", "100.64.0.1", "169.254.3.4", "127.0.0.2", "fe80::1", "2001:db8::5", "198.18.0.1", "8.8.4.4")
 	// private ones first, so the address Settings offers by default is on
 	// this network; the public ones after, in the interfaces' order
@@ -59,8 +59,8 @@ func TestLANHostsKeepAPublicAddress(t *testing.T) {
 // 192.168.110.x other devices reach (coeo91 on Discord). A home network's
 // address comes before Tailscale's carrier-grade NAT one.
 func TestLANHostsLeaveOutAProxysTUN(t *testing.T) {
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
 	hostsAre(t, "198.18.0.1", "100.101.2.3", "198.19.255.1", "192.168.110.23")
 	want := []string{"192.168.110.23", "100.101.2.3"}
 	if got := LANHosts(); !slices.Equal(got, want) {
@@ -82,8 +82,8 @@ func TestLANHostsLeaveOutAProxysTUN(t *testing.T) {
 // 192.168.16.1 to 192.168.144.1, each on :3425): only the real ones are
 // offered now, and magpie web's links, made from the same list, agree.
 func TestLANHostsLeaveOutContainerBridges(t *testing.T) {
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
 	as := []ifaceAddr{
 		{"enp3s0", net.ParseIP("192.168.1.63")},
 		{"wlp4s0", net.ParseIP("192.168.1.10")},
@@ -113,8 +113,8 @@ func TestLANHostsLeaveOutContainerBridges(t *testing.T) {
 // there, and other machines reach it at that: it stays, beside the
 // runtimes' bridges left out on the same computer.
 func TestLANHostsKeepTheLANsOwnBridges(t *testing.T) {
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
 	ifacesAre(t, []ifaceAddr{
 		{"br0", net.ParseIP("192.168.1.20")},
 		{"br-lan", net.ParseIP("192.168.8.1")},
@@ -145,8 +145,8 @@ func TestLANHostsKeepTheLANsOwnBridges(t *testing.T) {
 // are where its guests reach the gateway, and an empty list says it has no
 // address at all.
 func TestLANHostsBridgesWhenThereIsNothingElse(t *testing.T) {
-	t.Setenv("MAGPIE_PUBLIC_URL", "")
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_PUBLIC_URL", "")
+	t.Setenv("SPARROW_ADDR", "")
 	ifacesAre(t, []ifaceAddr{
 		{"eth0", net.ParseIP("fe80::2")},
 		{"docker0", net.ParseIP("172.17.0.1")},

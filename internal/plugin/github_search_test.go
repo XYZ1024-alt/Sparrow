@@ -116,8 +116,8 @@ type bigGitHub struct {
 func serveBig(t *testing.T, items []any, plugins ...string) *bigGitHub {
 	t.Helper()
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
-	t.Setenv("MAGPIE_PLUGIN_MARKET", "")
-	t.Setenv("MAGPIE_PLUGIN_CATALOG", "off")
+	t.Setenv("SPARROW_PLUGIN_MARKET", "")
+	t.Setenv("SPARROW_PLUGIN_CATALOG", "off")
 	g := &bigGitHub{}
 	has := map[string]bool{}
 	for _, p := range plugins {

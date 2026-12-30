@@ -18,7 +18,7 @@ import (
 // Here a shell holds nothing much and its child holds 128 MiB.
 func TestTreeRSSCountsWhatItStarted(t *testing.T) {
 	cmd := exec.Command("/bin/sh", "-c", `"$0" & wait`, os.Args[0])
-	cmd.Env = append(os.Environ(), "MAGPIE_PROC_HOLD=128")
+	cmd.Env = append(os.Environ(), "SPARROW_PROC_HOLD=128")
 	tree, err := StartTree(cmd)
 	if err != nil {
 		t.Fatal(err)

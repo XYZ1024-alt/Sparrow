@@ -38,7 +38,7 @@ func doctorHome(t *testing.T) (asked *int) {
 	}
 	gw := httptest.NewServer(gateway.New().Handler())
 	t.Cleanup(gw.Close)
-	t.Setenv("MAGPIE_ADDR", strings.TrimPrefix(gw.URL, "http://"))
+	t.Setenv("SPARROW_ADDR", strings.TrimPrefix(gw.URL, "http://"))
 	return asked
 }
 

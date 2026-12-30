@@ -30,7 +30,7 @@ import (
 func TestPluginSignedOutLeavesThePool(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Cleanup(plugin.Settle)
 
 	var mu sync.Mutex

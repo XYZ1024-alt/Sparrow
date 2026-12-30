@@ -255,8 +255,8 @@ func cliProgram() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if i := strings.Index(filepath.ToSlash(exe), "/Cellar/magpie/"); i > 0 {
-		opt := filepath.Join(exe[:i], "opt", "magpie", "bin", "magpie")
+	if i := strings.Index(filepath.ToSlash(exe), "/Cellar/sparrow/"); i > 0 {
+		opt := filepath.Join(exe[:i], "opt", "sparrow", "bin", "sparrow")
 		if sameFile(opt, exe) {
 			return opt, nil
 		}
@@ -274,11 +274,11 @@ var cliStuck = func() string {
 
 func cliNames() []string {
 	if runtime.GOOS == "windows" {
-		// PATHEXT's order: magpie.com, the console program magpie writes
-		// beside the app (com.go), runs before magpie.exe
-		return []string{"magpie.com", "magpie.exe", "magpie.cmd", "magpie.bat"}
+		// PATHEXT's order: sparrow.com, the console program sparrow writes
+		// beside the app (com.go), runs before sparrow.exe
+		return []string{"sparrow.com", "sparrow.exe", "sparrow.cmd", "sparrow.bat"}
 	}
-	return []string{"magpie"}
+	return []string{"sparrow"}
 }
 
 // findCLI is the magpie a shell with PATH dirs runs, "" none.
@@ -308,7 +308,7 @@ func sameFile(a, b string) bool {
 
 var (
 	plistVersion = lazyre.New(`<key>CFBundleShortVersionString</key>\s*<string>([^<]+)</string>`)
-	cellarVer    = lazyre.New(`/Cellar/magpie/([^/]+)/`)
+	cellarVer    = lazyre.New(`/Cellar/sparrow/([^/]+)/`)
 )
 
 // otherVersion is the version of the magpie at cmd, read from its .app's
@@ -339,7 +339,7 @@ func profileLine(shell string) string {
 	return `export PATH="$HOME/.local/bin:$PATH"`
 }
 
-const profileMark = "# added by magpie (Settings › Command line)"
+const profileMark = "# added by sparrow (Settings › Command line)"
 
 // addToProfile adds line to the profile at path, unless it has it.
 func addToProfile(path, line string) error {
@@ -417,18 +417,18 @@ func tildeHome(p string) string {
 // it replaces the program where it is, under its name.
 
 // shimName is the file a shim is written to.
-const shimName = "magpie.cmd"
+const shimName = "sparrow.cmd"
 
-// shimText is the magpie.cmd that runs the program exe in its folder.
+// shimText is the sparrow.cmd that runs the program exe in its folder.
 func shimText(exe string) string {
 	name := filepath.Base(strings.ReplaceAll(exe, `\`, "/"))
-	return "@echo off\r\nrem added by magpie (Settings > Command line): the magpie command runs " + name + " in this folder\r\n\"%~dp0" + name + "\" %*\r\n"
+	return "@echo off\r\nrem added by sparrow (Settings > Command line): the sparrow command runs " + name + " in this folder\r\n\"%~dp0" + name + "\" %*\r\n"
 }
 
-// needsShim says whether the program exe can't be run as `magpie` by its
+// needsShim says whether the program exe can't be run as `sparrow` by its
 // own name.
 func needsShim(exe string) bool {
-	return !strings.EqualFold(filepath.Base(strings.ReplaceAll(exe, `\`, "/")), "magpie.exe")
+	return !strings.EqualFold(filepath.Base(strings.ReplaceAll(exe, `\`, "/")), "sparrow.exe")
 }
 
 // writeShim writes the magpie.cmd for exe beside it, when its name needs

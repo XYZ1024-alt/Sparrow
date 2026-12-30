@@ -12,7 +12,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets"));
 const cacheRow = { knob: "cache_ttl", setting: { value: "1h", source: "settings" }, few: true };
 const cases = {
   "gateway mode": { boot: true, tune: { days: 7, agents: [], gateway: true }, shown: false },

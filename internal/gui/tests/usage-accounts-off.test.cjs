@@ -14,7 +14,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const win = (name, used) => ({ name, used, resetSecs: 3 * 3600 });
 const gpt = (user, plan, windows, off) => ({ provider: "codex", name: "ChatGPT", icon: "openai", user, plan, windows, ...(off ? { off: true } : {}) });
 const plus = (user, w5, w7) => gpt(user, "plus", [win("5 hours", w5), win("7 days", w7)]);

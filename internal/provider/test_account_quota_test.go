@@ -23,7 +23,7 @@ func TestPoolTestFailsOverOnAccountQuota(t *testing.T) {
 	defer cancel()
 	bun := testenv.Bun(t)
 	claudeHome(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("FAKE_GROK", "1")
 	t.Cleanup(plugin.Settle)
 

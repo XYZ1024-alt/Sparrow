@@ -11,7 +11,7 @@
 // sum. A balance a window of its card tells counts too, so the sum is every
 // account's. Each account still says its own. English, Chinese (both),
 // Japanese and German, in both engines; no backend, the API is faked here.
-// SHOTS=<dir> keeps a screenshot of each place; MAGPIE_ASSETS selects
+// SHOTS=<dir> keeps a screenshot of each place; SPARROW_ASSETS selects
 // older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
@@ -19,7 +19,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const now = Date.now();
 const iso = (ms) => new Date(ms).toISOString();
 const acct = (provider, name, user, plan, balance, windows) => ({ provider, name, kind: "subscription", icon: "minimax-color", plan, user, balance, readAt: iso(now), windows });

@@ -8,7 +8,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 
-const assets = process.env.MAGPIE_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_ASSETS || path.resolve(__dirname, "../assets");
 const balance = { provider: "deepseek", name: "DeepSeek", icon: "deepseek", windows: [], balance: "¥17.41" };
 const withUsedLeft = { ...balance, windows: [{ name: "5 hours", used: 20 }] };
 

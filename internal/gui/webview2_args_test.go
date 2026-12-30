@@ -178,7 +178,7 @@ func TestWebView2KeepsCodeIntegrityByDefault(t *testing.T) {
 // starts its own binary with the variable set, where the loader's init has
 // run as in the app.
 func TestWebView2ArgsSurviveWailsInit(t *testing.T) {
-	if os.Getenv("MAGPIE_TEST_WEBVIEW2_CHILD") == "1" {
+	if os.Getenv("SPARROW_TEST_WEBVIEW2_CHILD") == "1" {
 		fmt.Printf("os=%q disabled=%q\n", os.Getenv(webview2env.Name), windowsOptions().DisabledFeatures)
 		return
 	}
@@ -187,7 +187,7 @@ func TestWebView2ArgsSurviveWailsInit(t *testing.T) {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(exe, "-test.run=^TestWebView2ArgsSurviveWailsInit$", "-test.count=1")
-	cmd.Env = append(os.Environ(), "MAGPIE_TEST_WEBVIEW2_CHILD=1", webview2env.Name+"=--disable-features=RendererCodeIntegrity")
+	cmd.Env = append(os.Environ(), "SPARROW_TEST_WEBVIEW2_CHILD=1", webview2env.Name+"=--disable-features=RendererCodeIntegrity")
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("child: %v\n%s", err, out)

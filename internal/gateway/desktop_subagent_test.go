@@ -362,7 +362,7 @@ func TestDesktopSubagentCountTokens(t *testing.T) {
 func TestDesktopSubagentUnsetDoesNotDecode(t *testing.T) {
 	// AllocsPerRun counts allocations from the whole process. Run the check
 	// on its own so background work from other gateway tests cannot affect it.
-	const child = "MAGPIE_TEST_DESKTOP_UNSET_ALLOCS"
+	const child = "SPARROW_TEST_DESKTOP_UNSET_ALLOCS"
 	if os.Getenv(child) != "1" {
 		cmd := proc.CommandContext(t.Context(), os.Args[0], "-test.run=^TestDesktopSubagentUnsetDoesNotDecode$")
 		cmd.Env = append(os.Environ(), child+"=1")

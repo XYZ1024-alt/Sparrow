@@ -15,7 +15,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit, devices } = require("playwright");
 
-const assets = path.resolve(process.env.MAGPIE_LEDGER_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_LEDGER_ASSETS || path.join(__dirname, "../assets"));
 const now = Date.now();
 const ROWS = Array.from({ length: 40 }, (_, i) => ({
   route_id: 500 + i, t: new Date(now - (i + 1) * 60e3).toISOString(), agent: "trae", agentName: "Trae CN", icon: "generic",

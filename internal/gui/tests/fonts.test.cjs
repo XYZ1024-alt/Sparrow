@@ -5,7 +5,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { watchSettingsReads, settingsDrawn, reach } = require("./reader.cjs");
-const assets = process.env.MAGPIE_FONT_ASSETS || path.resolve(__dirname, "../assets");
+const assets = process.env.SPARROW_FONT_ASSETS || path.resolve(__dirname, "../assets");
 const face = (family, name = "Regular", weight = 400, style = "normal", stretch = 100) => ({ family, name, weight, style, stretch });
 const harmony = [face("HarmonyOS Sans SC"), face("HarmonyOS Sans SC", "Medium", 500), face("HarmonyOS Sans SC", "Bold", 700)];
 const mono = [face("Consolas"), face("Consolas", "Italic", 400, "italic")];

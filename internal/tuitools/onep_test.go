@@ -23,7 +23,7 @@ func TestMCPServerRunsOnOneP(t *testing.T) {
 		t.Skip("one CPU: GOMAXPROCS is 1 anyway")
 	}
 	cmd := exec.Command(os.Args[0], "-test.run=^TestMCPServerRunsOnOneP$")
-	cmd.Env = append(os.Environ(), "TUITOOLS_ONEP_CHILD=1", "GOMAXPROCS=", "MAGPIE_MCP_CALLBACK=")
+	cmd.Env = append(os.Environ(), "TUITOOLS_ONEP_CHILD=1", "GOMAXPROCS=", "SPARROW_MCP_CALLBACK=")
 	out, err := cmd.Output()
 	if err != nil {
 		t.Fatalf("%v: %s", err, out)

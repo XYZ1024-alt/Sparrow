@@ -23,7 +23,7 @@ import (
 // has. What is refused is told nothing of this computer, its name either.
 func TestUsageDaysGuards(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	keys, secrets := newCaller(t, "Air", "Colleague", "Held", "Reader")
 	for _, i := range []int{0, 2} {
 		if _, err := access.Update("usage-key", access.Change{Key: keys[i].ID, Usage: true}); err != nil {
@@ -104,7 +104,7 @@ func TestUsageDaysGuards(t *testing.T) {
 // itself (ViaHeader) isn't told back to it: it counts its own.
 func TestUsageDaysToARemoteMagpie(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, `{"choices":[{"message":{"role":"assistant","content":"words of the answer"},"finish_reason":"stop"}],"usage":{"prompt_tokens":30,"completion_tokens":5}}`)
@@ -173,7 +173,7 @@ func TestUsageDaysToARemoteMagpie(t *testing.T) {
 // routes answer it as they did.
 func TestKeyFromBeforeUsagePermission(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	if err := provider.Save(provider.Provider{ID: "ra", Name: "RA", Key: "k-a", Models: []string{"m"}, Chat: "http://127.0.0.1:9/v1"}); err != nil {
 		t.Fatal(err)
 	}
@@ -216,7 +216,7 @@ func TestKeyFromBeforeUsagePermission(t *testing.T) {
 // key's name, a folder, a provider's address, a word of a conversation.
 func TestUsageDaysNameNobody(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		io.WriteString(w, `{"model":"/srv/zoe-folder/m1.gguf","choices":[{"message":{"role":"assistant","content":"zoe-answer"},"finish_reason":"stop"}],"usage":{"prompt_tokens":30,"completion_tokens":5}}`)
@@ -275,7 +275,7 @@ func TestUsageDaysNameNobody(t *testing.T) {
 // Remote magpie told its owner is that computer's.
 func TestToldDaysAreNotToldOn(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	_, secrets := newCaller(t, "Friend")
 	now := time.Now()
 	usage.Append(usage.Record{Time: now, Agent: "claude", Provider: "plan", Model: "made-here", Input: 30, Status: 200})
@@ -325,7 +325,7 @@ func TestToldDaysAreNotToldOn(t *testing.T) {
 // none. A part broken before those days holds nothing back.
 func TestUsageDaysOfAnUnreadLog(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_ADDR", "")
+	t.Setenv("SPARROW_ADDR", "")
 	keys, secrets := newCaller(t, "Air")
 	if _, err := access.Update("usage-key", access.Change{Key: keys[0].ID, Usage: true}); err != nil {
 		t.Fatal(err)

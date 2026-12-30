@@ -45,7 +45,7 @@ func agyPools(gemini, other string, geminiWeek, geminiFive float64, week, five t
 func TestAgyTUIWindowCapHoldsItsPool(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("FAKE_ID", "agy-tui")
 	windows := filepath.Join(t.TempDir(), "windows.json")
 	t.Setenv("FAKE_WINDOWS", windows)

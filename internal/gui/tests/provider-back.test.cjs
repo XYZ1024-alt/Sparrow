@@ -16,7 +16,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { openAdd } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const presets = ["anthropic", "openai", "deepseek"].map((id) => ({ id, name: id, icon: "openai", kind: "vendor", chat: `https://api.${id}.example.com/v1`, added: false }));
 const providers = Array.from({ length: 6 }, (_, i) => ({
   id: "p" + i, name: "Provider " + i, icon: "openai", preset: "", host: "api.example.com", chat: "https://api.example.com/v1",

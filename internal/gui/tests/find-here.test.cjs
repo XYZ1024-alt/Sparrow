@@ -12,7 +12,7 @@
 // square and opens its choices, Always magpie among them; nothing is
 // posted until one is picked. Every language, Chromium and WebKit, at
 // 1100px and 440px; no backend, the API is faked here. ARTIFACT_DIR gets
-// screenshots; MAGPIE_ASSETS runs older assets to see it fail.
+// screenshots; SPARROW_ASSETS runs older assets to see it fail.
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -20,7 +20,7 @@ const { test } = require("node:test");
 const { chromium, webkit } = require("playwright");
 const { provPrefsProviders, recordNavigationErrors } = require("./reader.cjs");
 
-const assets = path.resolve(process.env.MAGPIE_ASSETS || path.join(__dirname, "../assets"));
+const assets = path.resolve(process.env.SPARROW_ASSETS || path.join(__dirname, "../assets"));
 const models = [{ value: "gpt-5.5", label: "GPT-5.5", ref: "openai/gpt-5.5" }];
 // as internal/agent/codex.go has them
 const ways = [

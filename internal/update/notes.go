@@ -28,9 +28,9 @@ type Note struct {
 }
 
 // NotesFeed is where the notes of past releases are listed: beside the
-// update feed, on magpie's site. MAGPIE_NOTES_FEED points it elsewhere.
+// update feed, on magpie's site. SPARROW_NOTES_FEED points it elsewhere.
 func NotesFeed() string {
-	if f := os.Getenv("MAGPIE_NOTES_FEED"); f != "" {
+	if f := os.Getenv("SPARROW_NOTES_FEED"); f != "" {
 		return f
 	}
 	return notesFeed
@@ -92,13 +92,13 @@ func askNotes(ctx context.Context, q url.Values, lang string) ([]Note, error) {
 	if NotesFeed() == "" && !githubOnly() {
 		return nil, errNotesDisabled
 	}
-	if os.Getenv("MAGPIE_NOTES_FEED") == "" && githubOnly() {
+	if os.Getenv("SPARROW_NOTES_FEED") == "" && githubOnly() {
 		return githubNotes(ctx, q, lang)
 	}
 	notes, err := siteNotes(ctx, q, lang)
 	// Automatic: the site's notes failing goes on to GitHub's release
 	// list, as the release itself does (fallsBack, #8225)
-	if err != nil && os.Getenv("MAGPIE_NOTES_FEED") == "" && fallsBack(ctx) {
+	if err != nil && os.Getenv("SPARROW_NOTES_FEED") == "" && fallsBack(ctx) {
 		gh, gerr := githubNotes(ctx, q, lang)
 		if gerr != nil {
 			return nil, fmt.Errorf("%w; %w", err, gerr)

@@ -52,7 +52,7 @@ func leakedIdentity(h http.Header) []string {
 func TestNativeAnyDropsProxyIdentity(t *testing.T) {
 	fresh(t)
 	// the proxy here signs its clients in itself (lan.go's trustProxy)
-	t.Setenv("MAGPIE_TRUST_PROXY", "1")
+	t.Setenv("SPARROW_TRUST_PROXY", "1")
 	up := newVendorAPI(t)
 	saveVendor(t, provider.Provider{ID: "vendor", Name: "Vendor", Chat: up.URL + "/v1", Key: "vk", Models: []string{"m"}})
 	h := nativeServe(t)
@@ -75,7 +75,7 @@ func TestNativeAnyDropsProxyIdentity(t *testing.T) {
 // to a remote MCP server.
 func TestPassthroughDropsProxyIdentity(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_TRUST_PROXY", "1")
+	t.Setenv("SPARROW_TRUST_PROXY", "1")
 	var mu sync.Mutex
 	var got http.Header
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -114,7 +114,7 @@ func TestPassthroughDropsProxyIdentity(t *testing.T) {
 // a Chat completion and an Anthropic Messages turn to a Chat vendor.
 func TestTranslatedRoutesDropProxyIdentity(t *testing.T) {
 	fresh(t)
-	t.Setenv("MAGPIE_TRUST_PROXY", "1")
+	t.Setenv("SPARROW_TRUST_PROXY", "1")
 	up := newVendorAPI(t)
 	saveVendor(t, provider.Provider{ID: "vendor", Name: "Vendor", Chat: up.URL + "/v1", Key: "vk", Models: []string{"m"}})
 	h := nativeServe(t)

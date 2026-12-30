@@ -29,7 +29,7 @@ import (
 func TestPluginWeightedSpreadsConversations(t *testing.T) {
 	bun := testenv.Bun(t)
 	fresh(t)
-	t.Setenv("MAGPIE_BUN", bun)
+	t.Setenv("SPARROW_BUN", bun)
 	t.Setenv("FAKE_ID", "opendesign")
 	t.Cleanup(plugin.Settle)
 

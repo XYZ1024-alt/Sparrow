@@ -29,7 +29,7 @@ func openCodeInstall(t *testing.T) (dir, ran string) {
 	}
 	root := t.TempDir()
 	ran = filepath.Join(root, "ran")
-	t.Setenv("MAGPIE_PROC_RAN", ran)
+	t.Setenv("SPARROW_PROC_RAN", ran)
 	dir = filepath.Join(root, "Programs", "ai.opencode.desktop")
 	if err := os.MkdirAll(filepath.Join(dir, "resources"), 0o755); err != nil {
 		t.Fatal(err)

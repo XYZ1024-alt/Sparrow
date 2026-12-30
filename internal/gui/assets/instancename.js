@@ -1,6 +1,6 @@
 // Settings › Network and sharing › Advanced › Name: what this magpie is
 // called, said in its browser tab's title as "<name> · magpie" (starballl
-// on X: several deployed, all titled magpie). MAGPIE_NAME names it while
+// on X: several deployed, all titled magpie). SPARROW_NAME names it while
 // this is empty, and is the field's placeholder; a name typed here wins
 // over it. app.js imports this when Settings is drawn, so it weighs
 // nothing on the core.
