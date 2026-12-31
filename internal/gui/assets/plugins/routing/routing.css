@@ -2063,3 +2063,47 @@ button.rt-gal-sub[aria-expanded="true"] svg { transform: rotate(90deg); }
    hairline over it */
 .rt-depth-menu .pm-item[role="menuitemcheckbox"] { position: relative; margin-top: 9px; }
 .rt-depth-menu .pm-item[role="menuitemcheckbox"]::before { content: ""; position: absolute; left: 8px; right: 8px; top: -5px; height: 1px; background: var(--line); pointer-events: none; }
+
+/* ---- Precision engineering alignment ---- */
+/* Keep live flow wires crisp with packet signals only (no flapping bird sprites) */
+.rt-flier {
+  display: none !important;
+}
+.rt,
+.rt-node,
+.rt-accts li,
+.rt-gtpl-card,
+.rt-gplan-list {
+  border-radius: var(--r-md, 8px);
+  border: 1px solid var(--line);
+}
+.rt-gtpl-card {
+  background: var(--card-2);
+}
+.rt-gimport-text,
+.rt-gsmart-idea {
+  border-radius: var(--r-sm, 6px);
+}
+.rt-gsmart-idea:active {
+  transform: none;
+}
+.rt-hub {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.rt-hub i,
+.rt-accts li.rt-sub i,
+.rt-prov > span:last-child,
+.rt-group .nm code.mdl,
+.rt-group .nm .rt-gsaved {
+  border-radius: var(--r-xs, 4px);
+}
+.rt-group .nm code.mdl {
+  border: 1px solid var(--line-2);
+}
+.rt-found {
+  border-radius: calc(var(--r-md, 8px) - 1px);
+}
+body.panel .rt-found {
+  border-radius: calc(var(--r-md, 8px) - 1px);
+}

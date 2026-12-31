@@ -424,15 +424,15 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 main{width:100%%;max-width:400px}
 .brand{display:flex;align-items:center;gap:6px;font-weight:600;letter-spacing:.01em;margin:0 0 14px 2px}
 .brand svg{display:block;overflow:visible}.brand .parts{display:none}
-.card{background:var(--card);border-radius:12px;box-shadow:var(--edge);padding:20px}
-h1{font-size:17px;font-weight:600;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+h1{font-size:16px;font-weight:600;letter-spacing:-.015em;margin:0 0 6px}
 .why{margin:0 0 16px;color:var(--fg-2);font-size:13px}
-label{display:block;font-size:13px;margin:0 0 6px}
+label{display:block;font-size:12.5px;font-weight:500;margin:0 0 6px}
 .row{display:flex;gap:8px}
-input{flex:1;min-width:0;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 10px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
-button{font:inherit;font-weight:500;color:var(--accent-fg);background:var(--accent);border:0;border-radius:7px;padding:7px 14px;cursor:pointer;transition:transform .12s cubic-bezier(.23,1,.32,1)}
-button:active{transform:scale(.97)}
+input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;outline:none;transition:border-color .12s ease,box-shadow .12s ease}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--ring)}
+button{font:inherit;font-size:13px;font-weight:500;color:var(--accent-fg);background:var(--accent);border:0;border-radius:6px;padding:7px 14px;cursor:pointer;transition:filter .12s ease}
+button:hover{filter:brightness(1.06)}
 button.alt{display:block;width:100%%;margin-top:12px;color:var(--fg);background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
 button:disabled{opacity:.6;cursor:default}
 .note{margin:12px 0 0;color:var(--fg-2);font-size:12px}

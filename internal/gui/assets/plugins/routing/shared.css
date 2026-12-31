@@ -239,3 +239,24 @@ button.rt-cond:focus-visible { border-style: solid; border-color: var(--accent);
 @keyframes sv-row { from { opacity: 0; transform: translateY(4px); } }
 /* motion reduced, by the system or in Settings: fades, nothing moves */
 @keyframes sv-fade { from { opacity: 0; } }
+
+/* ---- Precision engineering alignment ---- */
+.rt-cond,
+.rt-cond.in {
+  border-radius: var(--r-sm, 6px);
+  padding: 0 8px;
+}
+.sv-hero,
+.sv-side,
+.sv-strip,
+.sv-sheet .sv-pic {
+  border-radius: var(--r-md, 8px);
+}
+.sv-side,
+.sv-strip {
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.sv-side:has(> .sv-go:active) {
+  transform: none;
+}

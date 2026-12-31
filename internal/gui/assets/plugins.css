@@ -582,3 +582,68 @@ body.window .pm-manual { --bleed-l: 16px; }
 .pm-mal p { grid-column: 1 / -1; margin: 0; color: var(--fg-2); overflow-wrap: anywhere; }
 .pm-mal .text { color: var(--red); }
 .pm-act.bad { color: var(--red); }
+
+/* ---- Precision engineering alignment ---- */
+.pm-find {
+  border-radius: var(--r-sm, 6px);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: none;
+}
+.pm-find:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.pm-hero,
+.pm-rank,
+.pm-card,
+.pm-plist,
+.pm-facts,
+.pm-manual,
+.pm-updates,
+.pm-idle,
+.pm-ghnone,
+.pm-mal {
+  border-radius: var(--r-md, 8px);
+}
+.pm-hero,
+.pm-rank,
+.pm-card {
+  border: 1px solid var(--line);
+}
+.pm-hero:hover,
+.pm-card:hover {
+  border-color: color-mix(in srgb, var(--fg) 20%, var(--line));
+  box-shadow: none;
+}
+.pm-rrow,
+.pm-pop,
+.pm-check,
+.pm-act,
+.pm-dact .pm-act,
+.pm-minput,
+.pm-browse,
+.pm-link,
+.pm-like,
+.pm-share {
+  border-radius: var(--r-sm, 6px);
+}
+.pm-pop:active,
+.pm-check:active,
+.pm-like:not(:disabled):active,
+.pm-share:active {
+  transform: none;
+}
+.pm-logo {
+  border-radius: var(--r-sm, 6px);
+  border: 1px solid var(--line-2);
+}
+.pm-logo.big {
+  border-radius: var(--r-md, 8px);
+}
+.pm-logo.hero {
+  border-radius: var(--r-lg, 10px);
+}
+.pm-chip {
+  border-radius: var(--r-xs, 4px);
+}

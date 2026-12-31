@@ -129,7 +129,7 @@ let prefs = null; // the settings page: theme, lang, version, dir, gateway
 let rowsOf;
 const rowsStale = () => !prefs || rowsOf !== prefs;
 let providers = null; // { providers, presets, gateway }
-let view = "providers";
+let view = mode === "panel" ? "agents" : "providers";
 let backTo = null, jumpNext = false; // Back (jumpFrom)
 let showAllAgents = false; // the agents no one has set anything on, folded away
 // the words in the Agents page's search (#agQ, agentsearch.js): while there
@@ -597,7 +597,7 @@ function renderAgents() {
     list.append(e);
   }
   const { shown: used, folded } = arrangeAgents();
-  if (mode === "panel") $("#ptabN").textContent = state.agents.length || "";
+  if (mode === "panel") { const n = $("#ptabN"); if (n) n.textContent = state.agents.length || ""; }
   agentsBox();
   const found = !!agQuery && !!self.agentsFound;
   list.classList.toggle("ag-finding", found);
@@ -8626,8 +8626,8 @@ const IOS_EASE = "cubic-bezier(.32, .72, 0, 1)";
 // a declaration, so code above it can ask too
 // the system's Reduce Motion, or Settings' (#3813)
 function calm() { return document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches; }
-// Settings' Loading bird turned off: no bird on a skeleton or a README
-function birdOff() { return document.documentElement.dataset.bird === "off"; }
+// Loading bird overlay disabled in precision UI: skeletons remain calm and static
+function birdOff() { return true; }
 // magpie's bird in parts, its wing and tail free to move (the header's logo
 // holds the shapes)
 const BIRD = `<svg viewBox="0 0 44 44"><use href="#bird" clip-path="url(#bird-body)"/><g class="tail"><use href="#bird" clip-path="url(#bird-tail)"/></g><g class="wing"><use href="#bird" clip-path="url(#bird-wing)"/></g></svg>`;
@@ -16966,6 +16966,8 @@ function panelUseFocus(per) {
 }
 
 if (mode === "panel") {
+  $("#view-agents").hidden = false;
+  $("#view-providers").hidden = true;
   const tabs = $("#ptabs");
   tabs.hidden = false;
   tabs.setAttribute("role", "tablist");
@@ -22287,16 +22289,8 @@ if (mode === "window" && window.bootPrefs?.pin && !web) {
 } else $("#pin").remove();
 
 // reload the config files when the panel comes back into view
-// The magpie in the corner flaps and wags its tail as the window opens and
-// when the pointer comes over it.
-function wag() {
-  const logo = document.querySelector(".brand .logo");
-  if (!logo || logo.classList.contains("wag") || calm()) return;
-  logo.classList.add("wag");
-  logo.querySelector(".tail").addEventListener("animationend", () => logo.classList.remove("wag"), { once: true });
-}
-document.querySelector(".brand")?.addEventListener("mouseenter", wag);
-setTimeout(wag, 250);
+// Brand logo stays static across load, hover, and window focus.
+function wag() {}
 
 // magpie web on a phone, or a browser as narrow: the tabs are a bar at the
 // foot. A phone on its side keeps it, as an iPhone app does; a tablet,
@@ -22401,8 +22395,6 @@ function layoutNav() {
   side.hidden = !on;
   $("#crumb").hidden = !on;
   if (on) {
-    side.addEventListener("pointerover", () => import("./navlamp.js").catch(() => {}), { once: true });
-    import("./navglide.js").catch(() => {});
     side.querySelector(".side-top").append(btn, brand);
     side.querySelector(".side-scroll").append(nav);
     side.querySelector(".side-foot").prepend(prefs);
@@ -22950,7 +22942,7 @@ function loadBack() {
 // and one gone from view, hidden or closed (which hides it first), says
 // so: what its Sessions and Usage pages keep goes 30 s later unless a page
 // asks again (pageAwayFor)
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { playViews(); loadBack(); wag(); refreshLanes(); } else fetch("api/page-away", { method: "POST", keepalive: true }).catch(() => {}); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { playViews(); loadBack(); refreshLanes(); } else fetch("api/page-away", { method: "POST", keepalive: true }).catch(() => {}); });
 // an agent's config can be rewritten, or the agent run round magpie, while the
 // window is up: ask what drifted now and then, and redraw only on a change —
 // never under an open menu, and only on Agents, the one page that shows it
