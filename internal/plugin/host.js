@@ -675,7 +675,7 @@ const via = new AsyncLocalStorage() // the proxy: "", "direct" or its URL
 const bunFetch = globalThis.fetch
 
 function proxyVar(k) {
-  return process.env["SPARROW_" + k] || process.env["SPARROW_" + k.toLowerCase()] || ""
+  return process.env["SPARROW_" + k] || process.env["SPARROW_" + k.toLowerCase()] || process.env["MAGPIE_" + k] || process.env["MAGPIE_" + k.toLowerCase()] || ""
 }
 
 const globalProxy = {
@@ -1089,8 +1089,8 @@ function asked(input, init) {
 // never for its vendor, so a plugin that sends on the headers it was given
 // sends them nowhere.
 const SPARROW_ONLY = [
-  "x-sparrow-work-dir", "x-sparrow-work-git", "x-sparrow-fallback", "x-sparrow-session", "x-sparrow-subagent", "x-sparrow-parent-subagent", "x-sparrow-effort", "x-sparrow-caller-agent", "x-sparrow-caller-name", "x-sparrow-caller-via", "x-sparrow-caller-elsewhere", "x-sparrow-caller-api",
-  "x-magpie-work-dir", "x-magpie-work-git", "x-magpie-fallback", "x-magpie-session", "x-magpie-subagent", "x-magpie-parent-subagent", "x-magpie-effort", "x-magpie-caller-agent", "x-magpie-caller-name", "x-magpie-caller-via", "x-magpie-caller-elsewhere", "x-magpie-caller-api",
+  "x-sparrow-work-dir", "x-sparrow-work-git", "x-sparrow-fallback", "x-sparrow-wait", "x-sparrow-session", "x-sparrow-conversation", "x-sparrow-subagent", "x-sparrow-parent-subagent", "x-sparrow-effort", "x-sparrow-caller-agent", "x-sparrow-caller-name", "x-sparrow-caller-via", "x-sparrow-caller-elsewhere", "x-sparrow-caller-api",
+  "x-magpie-work-dir", "x-magpie-work-git", "x-magpie-fallback", "x-magpie-wait", "x-magpie-session", "x-magpie-conversation", "x-magpie-subagent", "x-magpie-parent-subagent", "x-magpie-effort", "x-magpie-caller-agent", "x-magpie-caller-name", "x-magpie-caller-via", "x-magpie-caller-elsewhere", "x-magpie-caller-api",
 ]
 
 function unsaid(input, init) {
@@ -5211,10 +5211,10 @@ function callerOf(headers) {
       return ""
     }
   }
-  const agent = dec(headers?.["x-sparrow-caller-agent"])
+  const agent = dec(headers?.["x-sparrow-caller-agent"] ?? headers?.["x-magpie-caller-agent"])
   if (!agent) return undefined
-  const via = String(headers["x-sparrow-caller-via"] ?? "").split(",").map(dec).filter(Boolean)
-  return { agent, name: dec(headers["x-sparrow-caller-name"]) || agent, via }
+  const via = String(headers["x-sparrow-caller-via"] ?? headers["x-magpie-caller-via"] ?? "").split(",").map(dec).filter(Boolean)
+  return { agent, name: dec(headers["x-sparrow-caller-name"] ?? headers["x-magpie-caller-name"]) || agent, via }
 }
 
 async function fetchAs(id, record, key, params) {
@@ -5230,7 +5230,15 @@ async function fetchAs(id, record, key, params) {
     const h = new Headers()
     for (const [k, v] of Object.entries(sdkHeaders(npm, o.apiKey))) h.set(k, v)
     for (const [k, v] of Object.entries(o.headers ?? {})) h.set(k, String(v))
-    for (const [k, v] of Object.entries(headers ?? {})) h.set(k, v)
+    for (const [k, v] of Object.entries(headers ?? {})) {
+      h.set(k, v)
+      const lk = k.toLowerCase()
+      if (lk.startsWith("x-sparrow-")) {
+        const mk = "x-magpie-" + lk.slice(10)
+        if (!h.has(mk)) h.set(mk, v)
+      }
+    }
+    if (session && !h.has("x-magpie-conversation")) h.set("x-magpie-conversation", session)
     // chat.headers: what the plugins add to the request, theirs winning.
     // They are told the provider as info builds it once for the account
     // (infoOf), the one object every request is told, as OpenCode tells
@@ -5283,6 +5291,13 @@ async function fetchAs(id, record, key, params) {
     transitionFetch(record, "streaming")
     const rh = {}
     res.headers.forEach((v, k) => (rh[k] = v))
+    for (const [k, v] of Object.entries(rh)) {
+      if (k.startsWith("x-magpie-")) {
+        const sk = "x-sparrow-" + k.slice(9)
+        if (!(sk in rh)) rh[sk] = v
+        delete rh[k]
+      }
+    }
     if (res.status === 401 && !("x-sparrow-sign-in" in rh) && key) {
       const said = await staleAccess(key, before)
       if (said) rh["x-sparrow-sign-in"] = said

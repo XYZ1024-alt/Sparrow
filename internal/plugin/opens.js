@@ -196,8 +196,9 @@ function checked(argv) {
 // bare token ("magpie", or "magpie-<agent>") gets the local key in its
 // place, with the agent after it. A call that carries a key of its own,
 // and every call to another address or port, is sent as it was.
-const gwKey = /^local-[0-9a-f]{48}$/.test(String(process.env.SPARROW_LOCAL_KEY ?? "").trim()) ? String(process.env.SPARROW_LOCAL_KEY).trim() : ""
-const gwPort = String(process.env.SPARROW_ADDR ?? "").trim().match(/:(\d+)$/)?.[1] ?? ""
+const rawGwKey = String(process.env.SPARROW_LOCAL_KEY || process.env.MAGPIE_LOCAL_KEY || "").trim()
+const gwKey = /^local-[0-9a-f]{48}$/.test(rawGwKey) ? rawGwKey : ""
+const gwPort = String(process.env.SPARROW_ADDR || process.env.MAGPIE_ADDR || "").trim().match(/:(\d+)$/)?.[1] ?? ""
 const bareToken = /^(?:sparrow|magpie)(-[\w.@:-]+)?$/
 
 function loopbackName(h) {

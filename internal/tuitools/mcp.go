@@ -70,8 +70,12 @@ func RunMCP(args []string) error {
 	// on a test Mac with 18 cores an idle server ran 7-12 threads and 16-18
 	// MB of footprint, on one P 4 threads and 15 MB.
 	runtime.GOMAXPROCS(1)
-	if len(args) == 0 && os.Getenv("SPARROW_MCP_CALLBACK") != "" {
-		args = []string{os.Getenv("SPARROW_MCP_CALLBACK"), os.Getenv("SPARROW_MCP_TOOLS")}
+	if len(args) == 0 {
+		if cb := os.Getenv("SPARROW_MCP_CALLBACK"); cb != "" {
+			args = []string{cb, os.Getenv("SPARROW_MCP_TOOLS")}
+		} else if cb := os.Getenv("MAGPIE_MCP_CALLBACK"); cb != "" {
+			args = []string{cb, os.Getenv("MAGPIE_MCP_TOOLS")}
+		}
 	}
 	if len(args) != 2 && len(args) != 3 {
 		return errors.New("claude MCP helper expects callback URL and tools file")

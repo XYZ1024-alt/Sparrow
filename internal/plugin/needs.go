@@ -3,10 +3,28 @@ package plugin
 import (
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
+
+// magpieCompatFloor is the upstream Magpie baseline that Sparrow's 0.1.x
+// releases (patch < 1000) inherit for package.json engines.magpie checks.
+const magpieCompatFloor = "0.1.8185"
+
+func magpieCompatVersion(v string) string {
+	rest, ok := strings.CutPrefix(v, "0.1.")
+	if !ok {
+		return v
+	}
+	patch, _, _ := strings.Cut(rest, "-")
+	n, err := strconv.Atoi(patch)
+	if err == nil && n < 1000 {
+		return magpieCompatFloor
+	}
+	return v
+}
 
 // SparrowVersion is this sparrow's own version, set at start (cli.Main);
 // "dev", a build from source, takes every plugin.
@@ -62,7 +80,10 @@ func tooNew(pkg, version string) string {
 
 // newerThanThis is needs when it is a magpie newer than this one, else "".
 func newerThanThis(needs string) string {
-	if needs == "" || !update.Released(SparrowVersion) || !update.Newer(needs, SparrowVersion) {
+	if needs == "" || !update.Released(SparrowVersion) {
+		return ""
+	}
+	if !update.Newer(needs, magpieCompatVersion(SparrowVersion)) {
 		return ""
 	}
 	return needs

@@ -3098,11 +3098,19 @@ func netLine(env []string) string {
 // every interface (SPARROW_ADDR=0.0.0.0:…) is reached on loopback, as
 // gateway.URL does.
 func hostAddr(env []string) string {
-	a := ""
+	a, fb := "", ""
 	for _, e := range env {
-		if k, v, ok := strings.Cut(e, "="); ok && strings.EqualFold(k, "SPARROW_ADDR") && v != "" {
-			a = v
+		if k, v, ok := strings.Cut(e, "="); ok && v != "" {
+			switch {
+			case strings.EqualFold(k, "SPARROW_ADDR"):
+				a = v
+			case strings.EqualFold(k, "MAGPIE_ADDR"):
+				fb = v
+			}
 		}
+	}
+	if a == "" {
+		a = fb
 	}
 	if a == "" {
 		return settings.SavedAddr()
@@ -3124,47 +3132,66 @@ var HostKey = func() string { return "" }
 // to "direct" couldn't go around them. host.js gives each fetch the proxy
 // they name instead. A SOCKS5 one, which Bun can't use, is bridged.
 func hostEnv(env []string) []string {
-	out := make([]string, 0, len(env)+1)
+	out := make([]string, 0, len(env)+12)
 	addr := hostAddr(env)
+	var userKey, userMagpieKey string
 	for _, e := range env {
 		k, v, _ := strings.Cut(e, "=")
 		switch strings.ToUpper(k) {
 		case "HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY":
-			out = append(out, "SPARROW_"+k+"="+netproxy.ForBun(v))
+			p := netproxy.ForBun(v)
+			out = append(out, "SPARROW_"+k+"="+p, "MAGPIE_"+k+"="+p)
 		case "NO_PROXY":
-			out = append(out, "SPARROW_"+k+"="+v)
-		case "SPARROW_ADDR":
+			out = append(out, "SPARROW_"+k+"="+v, "MAGPIE_"+k+"="+v)
+		case "SPARROW_KEY":
+			if v != "" {
+				userKey = v
+			}
+			out = append(out, e)
+		case "MAGPIE_KEY":
+			if v != "" {
+				userMagpieKey = v
+			}
+			out = append(out, e)
+		case "SPARROW_ADDR", "MAGPIE_ADDR":
 			// an empty one is Settings' (hostAddr)
-		case "SPARROW_EXE", "SPARROW_HELPER_EXE", "SPARROW_LOCAL_KEY":
-			// this magpie's own, below
+		case "SPARROW_EXE", "MAGPIE_EXE", "SPARROW_HELPER_EXE", "MAGPIE_HELPER_EXE", "SPARROW_LOCAL_KEY", "MAGPIE_LOCAL_KEY":
+			// this sparrow's own, below
 		default:
 			out = append(out, e)
 		}
 	}
-	out = append(out, "SPARROW_ADDR="+addr)
-	// the key a plugin's own calls to the gateway send (SPARROW_KEY, as
-	// page-usage-board's and page-account-map's servers read it), while
-	// one is asked of this computer's apps too; a key of the user's own
-	// in env stays
-	if k := HostKey(); k != "" && !slices.ContainsFunc(out, func(e string) bool { return strings.HasPrefix(e, "SPARROW_KEY=") && e != "SPARROW_KEY=" }) {
-		out = append(out, "SPARROW_KEY="+k)
+	out = append(out, "SPARROW_ADDR="+addr, "MAGPIE_ADDR="+addr)
+	// the key a plugin's own calls to the gateway send (SPARROW_KEY, and
+	// MAGPIE_KEY for community plugins), while one is asked of this
+	// computer's apps too; a key of the user's own in env stays
+	hostKey := HostKey()
+	if userKey == "" && hostKey != "" {
+		out = append(out, "SPARROW_KEY="+hostKey)
+	}
+	if userMagpieKey == "" {
+		if userKey != "" {
+			out = append(out, "MAGPIE_KEY="+userKey)
+		} else if hostKey != "" {
+			out = append(out, "MAGPIE_KEY="+hostKey)
+		}
 	}
 	// and the local key alone, whatever SPARROW_KEY is, which opens.js puts
 	// on every call to the gateway a plugin's program makes with no key of
 	// its own or the bare token, as most read SPARROW_ADDR only (#10253)
-	if k := HostKey(); k != "" {
-		out = append(out, "SPARROW_LOCAL_KEY="+k)
+	if hostKey != "" {
+		out = append(out, "SPARROW_LOCAL_KEY="+hostKey, "MAGPIE_LOCAL_KEY="+hostKey)
 	}
 	// a plugin that drives an agent's interactive mode runs
-	// `$SPARROW_EXE tui-helper` (internal/tuihelper) for its terminal
+	// `$SPARROW_EXE tui-helper` (or `$MAGPIE_EXE tui-helper`) for its terminal
 	if exe, err := os.Executable(); err == nil {
-		out = append(out, "SPARROW_EXE="+exe)
+		out = append(out, "SPARROW_EXE="+exe, "MAGPIE_EXE="+exe)
 	}
 	// and the program a release runs those helpers as (internal/helperexe),
 	// to start them as directly: the two helpers alone start in half the
-	// time and take ~2.5 MB less each than the whole magpie would
+	// time and take ~2.5 MB less each than the whole sparrow would
 	if p := helperExe(); p != "" {
-		out = append(out, "SPARROW_HELPER_EXE="+p)
+		out = append(out, "SPARROW_HELPER_EXE="+p, "MAGPIE_HELPER_EXE="+p)
 	}
 	return out
 }

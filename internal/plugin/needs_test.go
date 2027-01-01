@@ -117,8 +117,8 @@ func TestCheckUpdatesHoldsAVersionThisMagpieCantRun(t *testing.T) {
 		t.Fatalf("waiting for a version this magpie can't run: %+v", w)
 	}
 
-	// the magpie it needs, or a build from source, takes it
-	for _, v := range []string{"0.1.5217", "dev"} {
+	// the magpie it needs, a Sparrow 0.1.x release, or a build from source, takes it
+	for _, v := range []string{"0.1.5217", "0.1.0", "dev"} {
 		installedAt(t, needy, "0.1.10")
 		installed = nil
 		asMagpie(t, v)
@@ -128,6 +128,13 @@ func TestCheckUpdatesHoldsAVersionThisMagpieCantRun(t *testing.T) {
 		if strings.Join(installed, ",") != needy || Installed(needy+"@latest") != "0.1.12" {
 			t.Fatalf("on magpie %s installed %v", v, installed)
 		}
+	}
+	asMagpie(t, "0.1.0")
+	if got := newerThanThis("0.1.5538"); got != "" {
+		t.Fatalf("sparrow 0.1.0 rejected magpie >=0.1.5538: %q", got)
+	}
+	if got := newerThanThis("0.1.9000"); got != "0.1.9000" {
+		t.Fatalf("sparrow 0.1.0 accepted magpie >=0.1.9000: %q", got)
 	}
 }
 
