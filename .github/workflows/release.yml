@@ -229,7 +229,8 @@ jobs:
           xcrun notarytool submit "dist/sparrow-darwin-${ARCH}.zip" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
           xcrun stapler staple sparrow.app
           ditto -c -k --keepParent sparrow.app "dist/sparrow-darwin-${ARCH}.zip"
-          hdiutil create -volname sparrow -srcfolder sparrow.app -ov -format UDZO "dist/sparrow-darwin-${ARCH}.dmg"
+          mb=$(du -sm sparrow.app | awk '{print $1 + 64}')
+          hdiutil create -volname sparrow -size "${mb}m" -srcfolder sparrow.app -ov -format UDZO "dist/sparrow-darwin-${ARCH}.dmg"
           xcrun notarytool submit "dist/sparrow-darwin-${ARCH}.dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
           xcrun stapler staple "dist/sparrow-darwin-${ARCH}.dmg"
       - uses: actions/upload-artifact@v4

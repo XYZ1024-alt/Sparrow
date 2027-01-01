@@ -196,7 +196,8 @@ release-darwin: assets-pack
 		codesign --force --deep --options runtime --timestamp --entitlements build/darwin/sparrow.entitlements --sign "$(MACOS_SIGN_IDENTITY)" sparrow.app; \
 	fi
 	@ditto -c -k --keepParent sparrow.app dist/sparrow-darwin-$(ARCH).zip
-	@hdiutil create -volname sparrow -srcfolder sparrow.app -ov -format UDZO dist/sparrow-darwin-$(ARCH).dmg
+	@mb=$$(du -sm sparrow.app | awk '{print $$1 + 64}'); \
+	hdiutil create -volname sparrow -size "$${mb}m" -srcfolder sparrow.app -ov -format UDZO dist/sparrow-darwin-$(ARCH).dmg
 
 release-cli: assets-pack
 	@mkdir -p dist

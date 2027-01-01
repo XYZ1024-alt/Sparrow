@@ -26,7 +26,7 @@ jobs:
       - name: Vet (nogui)
         run: go vet -tags nogui,grpcnotrace ./...
       - name: Test build scripts & lean guards
-        run: go test ./build/assetpack ./build/darwin ./build/sign .
+        run: go test -tags nogui,grpcnotrace ./build/assetpack ./build/darwin ./build/sign .
       - name: Test update & netfs packages
         run: go test -tags nogui,grpcnotrace ./internal/update/... ./internal/netfs/...
       - name: Test targeted cli & plugin suites
