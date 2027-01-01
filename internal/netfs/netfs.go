@@ -41,12 +41,12 @@ var (
 // (said-v4.db) under Cache. Config holds everything else of magpie's too.
 var folders = func() []string { return []string{appdir.Config(), appdir.Cache()} }
 
-var magpie = sync.OnceValue(func() []Mount { return find(folders()) })
+var sparrow = sync.OnceValue(func() []Mount { return find(folders()) })
 
-// Magpie is magpie's folders on a network filesystem, read once a run
+// Sparrow is sparrow's folders on a network filesystem, read once a run
 // (the folders don't move while it runs): none on a local disk, on a
 // filesystem that can't be told, and on every system but Linux.
-func Magpie() []Mount { return magpie() }
+func Sparrow() []Mount { return sparrow() }
 
 func find(dirs []string) []Mount {
 	var out []Mount

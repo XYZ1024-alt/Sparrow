@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-nogui:
+    name: Go vet & test (nogui)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - run: go mod download
+      - name: Vet (nogui)
+        run: go vet -tags nogui,grpcnotrace ./...
+      - name: Test build scripts & lean guards
+        run: go test ./build/assetpack ./build/darwin ./build/sign .
+      - name: Test update & netfs packages
+        run: go test -tags nogui,grpcnotrace ./internal/update/... ./internal/netfs/...
+      - name: Test targeted cli & plugin suites
+        run: |
+          go test -tags nogui,grpcnotrace -run 'TestUpdate|TestCPU' ./internal/cli
+          go test -tags nogui,grpcnotrace -run 'TestCheckUpdatesHolds|TestNeeds|TestNPMTold|TestRegistry|TestBunTakes|TestSetRegistry' ./internal/plugin
+
+  build-desktop-linux:
+    name: Verify Linux GUI build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install GTK3 & WebKitGTK 4.1
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libwebkit2gtk-4.1-dev
+      - run: go mod download
+      - name: Build desktop binary
+        run: make build

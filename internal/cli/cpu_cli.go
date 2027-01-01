@@ -96,7 +96,7 @@ func cpuCmd(args []string) error {
 		return fmt.Errorf("%s is there already: name another file (sparrow cpu <file>)", file)
 	}
 	base := gateway.ClientURL()
-	if err := pingMagpie(base); err != nil {
+	if err := pingSparrow(base); err != nil {
 		return err
 	}
 	fmt.Printf("%s sparrow's CPU for %ds, until %s. Use sparrow as you do when it is busy (run Codex) until then.\n",
@@ -122,7 +122,7 @@ func cpuCmd(args []string) error {
 
 // pingMagpie checks that a magpie answers at base before the seconds of
 // recording are waited out.
-func pingMagpie(base string) error {
+func pingSparrow(base string) error {
 	c := gateway.SelfClient(5 * time.Second)
 	res, err := c.Get(base + "/")
 	if err != nil {

@@ -15,7 +15,15 @@ VERSION ?= $(or $(shell git describe --tags --always --dirty 2>/dev/null | tr -c
 # It is read before any init and //go:debug doesn't know it, so it goes in
 # as the runtime's own default. A GODEBUG the user sets still wins.
 HEAPDEPTH = -X runtime.godebugDefault=profstackdepth=20
+SIGNING_KEY ?=
+IMAGE_REPO ?=
 LDFLAGS  = -s -w $(HEAPDEPTH) -X main.version=$(VERSION)
+ifneq ($(SIGNING_KEY),)
+  LDFLAGS += -X github.com/XYZ1024-alt/Sparrow/internal/update.signingKey=$(SIGNING_KEY)
+endif
+ifneq ($(IMAGE_REPO),)
+  LDFLAGS += -X github.com/XYZ1024-alt/Sparrow/internal/update.ImageRepo=$(IMAGE_REPO)
+endif
 TAGS     = production
 # Tags every build of the binary takes. grpcnotrace: sigstore's Rekor v2
 # client links gRPC, whose request tracing (golang.org/x/net/trace) renders
@@ -46,7 +54,7 @@ ifeq ($(shell go env GOOS),android)
   TAGS = nogui
 endif
 
-.PHONY: assets-pack build-release build cli install test test-ui app icons release release-cli release-windows release-linux clean dev dev-once
+.PHONY: assets-pack build-release build cli install test test-ui app icons release release-darwin release-cli release-windows release-linux clean dev dev-once
 
 # A release build embeds the UI's files as one zip instead of the tree
 # (internal/gui/assets_packed.go): a Windows or Linux download is the raw
@@ -157,10 +165,38 @@ icons:
 	@# Xcode 26's actool compiles the layered Dock icon when packaging the app.
 	@go run build/icon/gen.go glyph 1024 build/darwin/AppIcon.icon/Assets/sparrow.png
 
-release: clean build-release
-	@mkdir -p dist
-	@cp sparrow dist/sparrow-$(shell go env GOOS)-$(shell go env GOARCH)
+release: clean
+ifeq ($(shell uname -s),Darwin)
+	@$(MAKE) --no-print-directory release-darwin
+else
+	@$(MAKE) --no-print-directory release-linux
+endif
 	@$(MAKE) --no-print-directory release-cli
+
+ARCH ?= $(shell go env GOARCH)
+MACOS_SIGN_IDENTITY ?=
+# macOS desktop release bundle (.app, self-update .zip, and user-facing .dmg).
+release-darwin: assets-pack
+	@mkdir -p dist
+	@carch=$(ARCH); [ "$$carch" = amd64 ] && carch=x86_64; \
+	echo "  darwin/$(ARCH) (app)"; \
+	$(OVERLAY) $(LEANDEPS) GOOS=darwin GOARCH=$(ARCH) $(HELPER) && CGO_ENABLED=1 GOOS=darwin GOARCH=$(ARCH) CGO_CFLAGS="-mmacosx-version-min=12.0 -arch $$carch" CGO_LDFLAGS="-mmacosx-version-min=12.0 -arch $$carch" go build $$M $$F -tags "$(TAGS) packedassets packedhelper $(LEAN)" -trimpath -ldflags="$(LDFLAGS)" -o sparrow .
+	@rm -rf sparrow.app
+	@mkdir -p sparrow.app/Contents/MacOS sparrow.app/Contents/Resources
+	@cp sparrow sparrow.app/Contents/MacOS/sparrow
+	@cp build/darwin/sparrow.icns sparrow.app/Contents/Resources/sparrow.icns
+	@if xcodebuild -version 2>/dev/null | awk '/^Xcode / { found = int($$2) >= 26 } END { exit !found }'; then \
+		xcrun actool build/darwin/AppIcon.icon --compile sparrow.app/Contents/Resources --platform macosx \
+			--minimum-deployment-target 12.0 --app-icon AppIcon --output-partial-info-plist sparrow.app/partial.plist && \
+			rm -f sparrow.app/partial.plist; \
+	fi
+	@cp THIRD_PARTY_NOTICES sparrow.app/Contents/Resources/THIRD_PARTY_NOTICES
+	@sed 's/@VERSION@/$(VERSION)/' build/darwin/Info.plist > sparrow.app/Contents/Info.plist
+	@if [ -n "$(MACOS_SIGN_IDENTITY)" ]; then \
+		codesign --force --deep --options runtime --timestamp --entitlements build/darwin/sparrow.entitlements --sign "$(MACOS_SIGN_IDENTITY)" sparrow.app; \
+	fi
+	@ditto -c -k --keepParent sparrow.app dist/sparrow-darwin-$(ARCH).zip
+	@hdiutil create -volname sparrow -srcfolder sparrow.app -ov -format UDZO dist/sparrow-darwin-$(ARCH).dmg
 
 release-cli: assets-pack
 	@mkdir -p dist
@@ -199,7 +235,7 @@ release-linux: assets-pack
 	@$(LEANDEPS) $(HELPER) && go build $$M -tags "$(TAGS) packedassets packedhelper $(LEAN)" -trimpath -ldflags="$(LDFLAGS)" -o dist/sparrow-linux-$(shell go env GOARCH) .
 
 clean:
-	rm -rf sparrow sparrow.exe sparrow.app sparrow-dev sparrow-dev-backend sparrow-dev.new magpie.app dist .overlay .leandeps internal/gui/assets.zip internal/*/*.json.gz rsrc_windows_*.syso internal/update/launcher-*.com internal/helperexe/helper.bin internal/helperexe/helper.sum
+	rm -rf sparrow sparrow.exe sparrow.app sparrow-dev sparrow-dev-backend sparrow-dev.new dist .overlay .leandeps internal/gui/assets.zip internal/*/*.json.gz rsrc_windows_*.syso internal/update/launcher-*.com internal/helperexe/helper.bin internal/helperexe/helper.sum
 
 # Development: the UI is served from internal/gui/assets and the window
 # reloads itself when a file there is saved. With fswatch installed, the

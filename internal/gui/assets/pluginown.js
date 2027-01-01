@@ -36,7 +36,7 @@ function list(builtins) {
   of = builtins;
   words = now;
   cards = (Array.isArray(builtins) ? builtins : []).filter((f) => f.optional && navOf(f)).map((f) => {
-    const l = { package: "magpie:" + f.id, builtin: f, name: t(f.name), kind: "page", community: true, tip: "Adds a page of its own to the sidebar", summary: { [now.slice(0, 2)]: t(f.sub) } };
+    const l = { package: "sparrow:" + f.id, builtin: f, name: t(f.name), kind: "page", community: true, tip: "Adds a page of its own to the sidebar", summary: { [now.slice(0, 2)]: t(f.sub) } };
     if (f.on) l.entry = { spec: l.package, builtin: l, ownName: l.name, page: true, providers: [] };
     return l;
   });

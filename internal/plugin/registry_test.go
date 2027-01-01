@@ -69,10 +69,10 @@ func TestRegistryPrecedence(t *testing.T) {
 	want("https://shell.example", FromShell)
 	t.Setenv("BUN_CONFIG_REGISTRY", "https://env.example")
 	want("https://env.example", FromEnv)
-	if _, err := SetRegistry("https://magpie.example/npm/"); err != nil {
+	if _, err := SetRegistry("https://sparrow.example/npm/"); err != nil {
 		t.Fatal(err)
 	}
-	want("https://magpie.example/npm", FromMagpie)
+	want("https://sparrow.example/npm", FromSparrow)
 	if _, err := SetRegistry("default"); err != nil {
 		t.Fatal(err)
 	}

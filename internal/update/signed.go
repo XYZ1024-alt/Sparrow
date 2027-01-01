@@ -27,11 +27,13 @@ import (
 // key yet) are checked by SHA-256 from the feed as before.
 
 // signingKey is the public half (base64, raw 32 bytes) of the release
-// signing key. A var for tests.
-var signingKey = "3XuYQEohIRDF+zxGQry1iXGZ1cfKYFX3vsST6GSSbYQ="
+// signing key. Injected at release build time via -ldflags when
+// UPDATE_SIGNING_KEY is configured; empty in source/dev builds. A var for tests.
+var signingKey = ""
 
-// firstSigned is the first release published with a SHA256SUMS.sig.
-const firstSigned = "0.1.3862"
+// firstSigned is the first Sparrow release version requiring a SHA256SUMS.sig
+// when signingKey is embedded.
+const firstSigned = "0.1.0"
 
 // Signed is a release's SHA256SUMS as published and its ed25519 signature
 // (base64).
@@ -45,7 +47,7 @@ type Signed struct {
 // testing, lifts the requirement (that server can't sign with our key); a
 // signature it does give is still checked.
 func signedRequired(version string) bool {
-	if os.Getenv("SPARROW_UPDATE_FEED") != "" {
+	if os.Getenv("SPARROW_UPDATE_FEED") != "" || signingKey == "" {
 		return false
 	}
 	return !Newer(firstSigned, version)
@@ -62,6 +64,9 @@ func (rel *Release) verify() error {
 		}
 		return nil
 	}
+	if signingKey == "" {
+		return rel.applySignedSums()
+	}
 	pub, err := base64.StdEncoding.DecodeString(signingKey)
 	if err != nil || len(pub) != ed25519.PublicKeySize {
 		return errors.New("update signing key is not valid")
@@ -74,6 +79,10 @@ func (rel *Release) verify() error {
 	if !ed25519.Verify(pub, []byte(msg), sig) {
 		return fmt.Errorf("release %s: the signature does not match; not installed", rel.Version)
 	}
+	return rel.applySignedSums()
+}
+
+func (rel *Release) applySignedSums() error {
 	sums := map[string]string{}
 	for _, line := range strings.Split(rel.Signed.Sums, "\n") {
 		f := strings.Fields(line)

@@ -45,11 +45,11 @@ function server(lang, posts) {
 }
 
 const labels = {
-  en: { row: "Update source", auto: "Automatic", site: "usemagpie.ai only", github: "GitHub only", saved: "Saved" },
-  zh: { row: "更新源", auto: "自动", site: "仅 usemagpie.ai", github: "仅 GitHub", saved: "已保存" },
-  "zh-TW": { row: "更新來源", auto: "自動", site: "僅 usemagpie.ai", github: "僅 GitHub", saved: "已儲存" },
-  ja: { row: "アップデート元", auto: "自動", site: "usemagpie.ai のみ", github: "GitHub のみ", saved: "保存しました" },
-  de: { row: "Update-Quelle", auto: "Automatisch", site: "Nur usemagpie.ai", github: "Nur GitHub", saved: "Gespeichert" },
+  en: { row: "Update source", auto: "Automatic", site: "Update feed only", github: "GitHub only", saved: "Saved" },
+  zh: { row: "更新源", auto: "自动", site: "仅更新源", github: "仅 GitHub", saved: "已保存" },
+  "zh-TW": { row: "更新來源", auto: "自動", site: "僅更新來源", github: "僅 GitHub", saved: "已儲存" },
+  ja: { row: "アップデート元", auto: "自動", site: "更新フィードのみ", github: "GitHub のみ", saved: "保存しました" },
+  de: { row: "Update-Quelle", auto: "Automatisch", site: "Nur Update-Feed", github: "Nur GitHub", saved: "Gespeichert" },
 };
 
 for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium", "webkit"])) {
@@ -66,7 +66,7 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
         const posts = [], errors = [];
         page.on("pageerror", (e) => errors.push(e.message));
         await page.route("**/*", server(lang, posts));
-        await page.goto("http://magpie.test/?view=settings&tab=about");
+        await page.goto("http://sparrow.test/?view=settings&tab=about");
         const row = page.locator("#about #updateSourceRow");
         await row.getByText(l.row, { exact: true }).waitFor();
         // Download source and the menu button are filled in once
@@ -122,16 +122,16 @@ for (const engine of (process.env.BROWSER ? [process.env.BROWSER] : ["chromium",
           assert.equal(got.sub, await page.evaluate((k) => t(k), key));
           assert.equal(got.code, host);
         };
-        await says("Updates are downloaded from usemagpie.ai, and from GitHub when that fails; a mirror can stand in for GitHub where it is slow", "usemagpie.ai");
+        await says("Updates are downloaded from the update feed, and from GitHub when that fails; a mirror can stand in for GitHub where it is slow", "update feed");
         await fits(l.auto);
         await choose(l.github, "github");
         await fits(l.github);
         await says("Update source is GitHub only: updates come from GitHub; a mirror can stand in for it where it is slow", "github.com");
         await choose(l.site, "site");
         await fits(l.site);
-        await says("Update source is usemagpie.ai only: updates never come from GitHub, so no mirror is used", "usemagpie.ai");
+        await says("Update source is update feed only: updates never come from GitHub, so no mirror is used", "update feed");
         await choose(l.auto, "");
-        await says("Updates are downloaded from usemagpie.ai, and from GitHub when that fails; a mirror can stand in for GitHub where it is slow", "usemagpie.ai");
+        await says("Updates are downloaded from the update feed, and from GitHub when that fails; a mirror can stand in for GitHub where it is slow", "update feed");
         // the menu ticks the one chosen
         await pick.click();
         assert.equal(await page.locator(".proto-menu .pm-item.on").textContent(), l.auto);

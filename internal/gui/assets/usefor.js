@@ -420,7 +420,7 @@ self.useForLoad = async function (again) {
   if (gatewayMode) return;
   const s = state?.settings || {};
   if (window.bootPrefs?.useForAsk && !s.useForChosen && !s.useForHintOff) {
-    const set = ((state.served || 0) > 0 || anyMagpieModels()) || state.agents.some((a) => a.wired);
+    const set = ((state.served || 0) > 0 || anySparrowModels()) || state.agents.some((a) => a.wired);
     if (!set && !asked && $("#modal").hidden) {
       asked = true;
       window.useForSheet("new");

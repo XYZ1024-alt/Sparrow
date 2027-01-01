@@ -63,7 +63,7 @@ function takenOut(p, ticks) {
   ticks.append(box);
 }
 
-window.remoteMagpieRows = async function (p, at, live) {
+window.remoteSparrowRows = async function (p, at, live) {
   if (!live()) return;
   const d = draft;
   let ticks;

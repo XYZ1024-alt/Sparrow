@@ -73,6 +73,8 @@ func PushedRelease(m PushMeta, own, want string) (*Release, error) {
 		return nil, fmt.Errorf("%s is not newer than %s, which this sparrow runs", m.Version, own)
 	case strings.TrimSpace(m.Sums) == "" || strings.TrimSpace(m.Sig) == "":
 		return nil, fmt.Errorf("release %s came without its signed checksums; not installed", m.Version)
+	case signingKey == "":
+		return nil, errors.New("this sparrow build has no release signing key, so it does not accept pushed updates")
 	}
 	rel := &Release{Version: m.Version, Assets: map[string]Asset{m.Asset: {}}, Signed: &Signed{Sums: m.Sums, Sig: m.Sig}}
 	if err := rel.verify(); err != nil {

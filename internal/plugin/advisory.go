@@ -788,7 +788,7 @@ func distNewest(ctx context.Context, name string, silent error) (string, error) 
 		return "", &NewestUnknownError{Package: name, Err: fmt.Errorf("%w; %w", silent, err)}
 	}
 	if needs := newerThanThis(d.Needs); needs != "" {
-		return "", &NeedsMagpieError{Package: name, Version: d.Version, Needs: needs, Have: MagpieVersion}
+		return "", &NeedsSparrowError{Package: name, Version: d.Version, Needs: needs, Have: SparrowVersion}
 	}
 	return d.Version, nil
 }

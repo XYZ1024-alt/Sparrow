@@ -19,8 +19,8 @@ import (
 // of its .app still isn't replaced by the terminal build.
 func TestUpdateTakesTheMacTerminalBuild(t *testing.T) {
 	dir := t.TempDir()
-	exe := filepath.Join(dir, "magpie")
-	if err := os.WriteFile(exe, []byte("magpie"), 0o755); err != nil {
+	exe := filepath.Join(dir, "sparrow")
+	if err := os.WriteFile(exe, []byte("sparrow"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	wasB, wasE, wasGUI := bundleOf, executable, update.GUI
@@ -63,7 +63,7 @@ func TestUpdateTakesTheMacTerminalBuild(t *testing.T) {
 		t.Fatalf("the app's binary out of its .app: exe %q, bundle %q", u.exe, u.bundle)
 	}
 	// in its .app, the .app is what is replaced
-	bundleOf = func() string { return filepath.Join(dir, "magpie.app") }
+	bundleOf = func() string { return filepath.Join(dir, "sparrow.app") }
 	u = &updater{}
 	u.place("darwin", true)
 	if u.bundle == "" || u.exe != "" {
@@ -84,11 +84,11 @@ func TestUpdateTakesTheMacTerminalBuild(t *testing.T) {
 // own check said "read-only" and told the user to move magpie to
 // Applications; it is Nix's to update, as a binary in the store is.
 func TestUpdateLeavesTheStoresAppToNix(t *testing.T) {
-	app := "/nix/store/abc123-magpie-0.1.4674/Applications/magpie.app"
+	app := "/nix/store/abc123-sparrow-0.1.4674/Applications/sparrow.app"
 	wasB, wasE := bundleOf, executable
 	t.Cleanup(func() { bundleOf, executable = wasB, wasE })
 	bundleOf = func() string { return app }
-	executable = func() (string, error) { return app + "/Contents/MacOS/magpie", nil }
+	executable = func() (string, error) { return app + "/Contents/MacOS/sparrow", nil }
 
 	u := &updater{}
 	u.place("darwin", true)

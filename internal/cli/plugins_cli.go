@@ -1124,7 +1124,7 @@ func sayUpdated(es []plugin.Entry) {
 // registryFrom says where the npm registry in use came from.
 func registryFrom(r plugin.RegistryInUse) string {
 	switch r.From {
-	case plugin.FromMagpie:
+	case plugin.FromSparrow:
 		return "set in sparrow; sparrow plugin registry default drops it"
 	case plugin.FromEnv:
 		return "from " + r.Var

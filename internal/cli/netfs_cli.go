@@ -4,7 +4,7 @@ import "github.com/XYZ1024-alt/Sparrow/internal/netfs"
 
 // onNetworkFS is magpie's folders on a network filesystem (netfs.Magpie),
 // a variable so a test can name some.
-var onNetworkFS = netfs.Magpie
+var onNetworkFS = netfs.Sparrow
 
 // netfsLine is the start's warning that magpie's folder is on NFS, SMB or
 // another network filesystem, where its SQLite files can be corrupted

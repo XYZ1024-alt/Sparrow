@@ -24,7 +24,7 @@ import (
 // page that doesn't send the channel keeps it.
 func TestUpdateChannelSwitch(t *testing.T) {
 	sandboxHome(t)
-	body := []byte("new magpie")
+	body := []byte("new sparrow")
 	sum := sha256.Sum256(body)
 	var downloads atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -184,7 +184,7 @@ func TestWhatsNewKeyedByChannel(t *testing.T) {
 // stayed on 0.1.10. The version found stands, download and all.
 func TestUpdateFeedBehindKeepsDownload(t *testing.T) {
 	sandboxHome(t)
-	body := []byte("new magpie")
+	body := []byte("new sparrow")
 	sum := sha256.Sum256(body)
 	var downloads atomic.Int32
 	var behind atomic.Bool

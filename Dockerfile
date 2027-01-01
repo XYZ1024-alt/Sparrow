@@ -9,14 +9,19 @@ RUN go mod download
 COPY . .
 
 ARG VERSION=dev
+ARG SIGNING_KEY=
+ARG IMAGE_REPO=
 # grpcnotrace: as LEAN in the Makefile; godebugDefault: as HEAPDEPTH.
-RUN CGO_ENABLED=0 go build -tags nogui,grpcnotrace -trimpath \
-      -ldflags "-s -w -X runtime.godebugDefault=profstackdepth=20 -X main.version=${VERSION}" -o /out/sparrow . \
+RUN LDFLAGS="-s -w -X runtime.godebugDefault=profstackdepth=20 -X main.version=${VERSION}" \
+    && if [ -n "${SIGNING_KEY}" ]; then LDFLAGS="${LDFLAGS} -X github.com/XYZ1024-alt/Sparrow/internal/update.signingKey=${SIGNING_KEY}"; fi \
+    && if [ -n "${IMAGE_REPO}" ]; then LDFLAGS="${LDFLAGS} -X github.com/XYZ1024-alt/Sparrow/internal/update.ImageRepo=${IMAGE_REPO}"; fi \
+    && CGO_ENABLED=0 go build -tags nogui,grpcnotrace -trimpath \
+      -ldflags "${LDFLAGS}" -o /out/sparrow . \
     && mkdir -p /config/home /config/cache /config/data /config/state
 
 # The runtimes the Library's MCP servers start with: npx (most of them,
 # chrome-devtools among them: "npx not found", Passings_z on X), node and
-# npm (magpie installs an npx server's package and runs it with node,
+# npm (sparrow installs an npx server's package and runs it with node,
 # mcp_npx.go), and uvx. Node is the official build, taken from the image
 # of the same Debian release as the one below; uv's static binaries
 # download the Python a uvx server needs into the volume the first time.
@@ -47,7 +52,7 @@ RUN apt-get update \
 # cache) leaves them as they were. With docker.yml's fixed
 # SOURCE_DATE_EPOCH and rewrite-timestamp, a layer whose files are the same
 # is the same blob, and an image update downloads only the layer that
-# changed: /magpie's, not 60MB of node and uv again (chen on Discord).
+# changed: /sparrow's, not 60MB of node and uv again (chen on Discord).
 COPY --link --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --link --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
 COPY --link --from=uv /uv /uvx /usr/local/bin/

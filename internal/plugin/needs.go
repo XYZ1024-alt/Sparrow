@@ -8,9 +8,9 @@ import (
 	"github.com/XYZ1024-alt/Sparrow/internal/update"
 )
 
-// MagpieVersion is this magpie's own version, set at start (cli.Main);
+// SparrowVersion is this sparrow's own version, set at start (cli.Main);
 // "dev", a build from source, takes every plugin.
-var MagpieVersion = "dev"
+var SparrowVersion = "dev"
 
 // needsOf is the lowest magpie a package.json's engines.magpie names:
 // ">=0.1.5217" (the form the community's plugins write), "" for none or
@@ -48,7 +48,7 @@ func engineMagpie(raw json.RawMessage) string {
 // (earayu on X: agy-tui 0.1.11, needing 0.1.5217, on a server's older
 // magpie, every request with tools refused).
 func tooNew(pkg, version string) string {
-	if !update.Released(MagpieVersion) {
+	if !update.Released(SparrowVersion) {
 		return ""
 	}
 	npmMu.Lock()
@@ -62,19 +62,19 @@ func tooNew(pkg, version string) string {
 
 // newerThanThis is needs when it is a magpie newer than this one, else "".
 func newerThanThis(needs string) string {
-	if needs == "" || !update.Released(MagpieVersion) || !update.Newer(needs, MagpieVersion) {
+	if needs == "" || !update.Released(SparrowVersion) || !update.Newer(needs, SparrowVersion) {
 		return ""
 	}
 	return needs
 }
 
-// NeedsMagpieError is a plugin version refused for needing a newer
-// magpie than this one.
-type NeedsMagpieError struct {
+// NeedsSparrowError is a plugin version refused for needing a newer
+// sparrow than this one.
+type NeedsSparrowError struct {
 	Package, Version, Needs, Have string
 }
 
-func (e *NeedsMagpieError) Error() string {
+func (e *NeedsSparrowError) Error() string {
 	v := e.Version
 	if v == "" {
 		v = "its newest version"
@@ -91,7 +91,7 @@ func refuseTooNew(pkg, version string) error {
 			version = npmCached()[pkg].Info.Version
 			npmMu.Unlock()
 		}
-		return &NeedsMagpieError{Package: pkg, Version: version, Needs: needs, Have: MagpieVersion}
+		return &NeedsSparrowError{Package: pkg, Version: version, Needs: needs, Have: SparrowVersion}
 	}
 	return nil
 }

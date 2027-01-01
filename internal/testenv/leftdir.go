@@ -39,7 +39,7 @@ func TempDir(t testing.TB) string {
 // write land inside it.
 func tempDir(t testing.TB, removeAll func(string) error) string {
 	t.Helper()
-	dir, err := os.MkdirTemp("", "magpietest")
+	dir, err := os.MkdirTemp("", "sparrowtest")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -50,11 +50,11 @@ func tempDir(t testing.TB, removeAll func(string) error) string {
 		}
 		ended := time.Now()
 		left := leftFiles(dir, ended)
-		stacks := magpieStacks()
+		stacks := sparrowStacks()
 		// Removed the second time, the red is still a red: a test's folder
 		// written after the test is the bug this names.
 		os.RemoveAll(dir)
-		t.Errorf("removing %s after the test: %v\nleft in it:\n%s\ngoroutines in magpie code:\n%s", dir, err, left, stacks)
+		t.Errorf("removing %s after the test: %v\nleft in it:\n%s\ngoroutines in sparrow code:\n%s", dir, err, left, stacks)
 	})
 	return dir
 }
@@ -90,14 +90,14 @@ func leftFiles(dir string, now time.Time) string {
 	return strings.Join(rows, "\n")
 }
 
-// magpieStacks is every goroutine whose stack runs magpie's own code,
+// sparrowStacks is every goroutine whose stack runs magpie's own code,
 // leaving out the testing runner's.
-func magpieStacks() string {
+func sparrowStacks() string {
 	buf := make([]byte, 8<<20)
 	buf = buf[:runtime.Stack(buf, true)]
 	var keep []string
 	for _, g := range strings.Split(string(buf), "\n\n") {
-		if strings.Contains(g, "github.com/XYZ1024-alt/Sparrow/") && !strings.Contains(g, "testenv.magpieStacks") {
+		if strings.Contains(g, "github.com/XYZ1024-alt/Sparrow/") && !strings.Contains(g, "testenv.sparrowStacks") {
 			keep = append(keep, g)
 		}
 	}

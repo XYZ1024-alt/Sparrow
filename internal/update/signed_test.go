@@ -9,7 +9,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"os"
 	"strings"
 	"testing"
 )
@@ -36,7 +35,7 @@ func signedRelease(t *testing.T, v string, files map[string]string) *Release {
 }
 
 func TestSignedReleaseAccepted(t *testing.T) {
-	rel := signedRelease(t, "0.1.4000", map[string]string{"magpie-linux-amd64": "bin", "magpie-darwin-arm64.zip": "zip"})
+	rel := signedRelease(t, "0.1.4000", map[string]string{"sparrow-linux-amd64": "bin", "sparrow-darwin-arm64.zip": "zip"})
 	if err := rel.verify(); err != nil {
 		t.Fatal(err)
 	}
@@ -105,11 +104,16 @@ func TestSignedByOtherKeyRefused(t *testing.T) {
 	}
 }
 
-// Before the first signed release, no signature is asked for; a bad one
-// there is still refused.
+// Before the first signed release, no signature is asked for; from firstSigned
+// onward, a release must be signed when signingKey is configured.
 func TestUnsignedEraNeedsNoSignature(t *testing.T) {
 	t.Setenv("SPARROW_UPDATE_FEED", "")
-	old := &Release{Version: "0.1.3000", Assets: map[string]Asset{"a": {SHA256: "ab"}}}
+	pub, _, _ := ed25519.GenerateKey(nil)
+	oldKey := signingKey
+	signingKey = base64.StdEncoding.EncodeToString(pub)
+	t.Cleanup(func() { signingKey = oldKey })
+
+	old := &Release{Version: "0.0.1", Assets: map[string]Asset{"a": {SHA256: "ab"}}}
 	if err := old.verify(); err != nil {
 		t.Fatal(err)
 	}
@@ -125,18 +129,38 @@ func TestUnsignedEraNeedsNoSignature(t *testing.T) {
 	}
 }
 
-// The embedded key is the one release CI signs with: a sample signed by
-// the private key (UPDATE_SIGNING_KEY) with openssl, as the workflow does.
-func TestEmbeddedKeyVerifiesCIsSignature(t *testing.T) {
-	pub, _ := base64.StdEncoding.DecodeString(signingKey)
-	msg, err := os.ReadFile("testdata/signed-sample.msg")
-	if err != nil {
+// A build without an embedded signingKey still applies SHA256SUMS and refuses
+// mismatched feed hashes (and validates any embedded signingKey format).
+func TestVerifyWithoutSigningKeyAppliesChecksums(t *testing.T) {
+	oldKey := signingKey
+	signingKey = ""
+	t.Cleanup(func() { signingKey = oldKey })
+
+	h := sha256.Sum256([]byte("1"))
+	want := hex.EncodeToString(h[:])
+	rel := &Release{
+		Version: "0.1.0",
+		Assets:  map[string]Asset{"a": {URL: "https://x/a"}, "extra": {URL: "https://x/extra"}},
+		Signed:  &Signed{Sums: want + "  a\n"},
+	}
+	if err := rel.verify(); err != nil {
 		t.Fatal(err)
 	}
-	b, _ := os.ReadFile("testdata/signed-sample.sig")
-	sig, _ := base64.StdEncoding.DecodeString(strings.TrimSpace(string(b)))
-	if !ed25519.Verify(pub, msg, sig) {
-		t.Fatal("the embedded key does not verify CI's signature")
+	if rel.Assets["a"].SHA256 != want {
+		t.Fatalf("hash %q, want %q", rel.Assets["a"].SHA256, want)
+	}
+	if _, ok := rel.Assets["extra"]; ok {
+		t.Fatal("unlisted file stayed")
+	}
+	rel.Assets["a"] = Asset{URL: "https://x/a", SHA256: strings.Repeat("ab", 32)}
+	if err := rel.verify(); err == nil {
+		t.Fatal("mismatched hash accepted")
+	}
+	if oldKey != "" {
+		pub, err := base64.StdEncoding.DecodeString(oldKey)
+		if err != nil || len(pub) != ed25519.PublicKeySize {
+			t.Fatalf("embedded signingKey invalid: %v (len %d)", err, len(pub))
+		}
 	}
 }
 

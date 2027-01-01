@@ -177,7 +177,7 @@ func Main(v string) {
 	}
 	endProbesOnSignal()
 	gateway.Version = version
-	plugin.MagpieVersion = version
+	plugin.SparrowVersion = version
 	netproxy.Install()
 	update.GUI = hasGUI
 	err = run(os.Args[1:])

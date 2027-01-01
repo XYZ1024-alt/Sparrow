@@ -7,7 +7,7 @@
 window.guideBack = function () {
   const row = $("#guideBackRow");
   if (!row || !state) return;
-  const set = ((state.served || 0) > 0 || anyMagpieModels()) && state.agents.some((a) => a.wired);
+  const set = ((state.served || 0) > 0 || anySparrowModels()) && state.agents.some((a) => a.wired);
   row.hidden = gatewayMode || !state.settings?.guideHidden || set;
   if (row.hidden || row.querySelector("button")) return;
   const b = el("button", "text", t("Show"));

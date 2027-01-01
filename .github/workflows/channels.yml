@@ -1,0 +1,92 @@
+name: Update Channels
+
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  channels:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute daily and stable channel picks
+        id: picks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/channels
+          gh api --paginate "/repos/${GITHUB_REPOSITORY}/releases?per_page=100" > /tmp/releases.json
+          python3 - <<'PY'
+          import datetime, json, re
+
+          with open("/tmp/releases.json") as fh:
+              raw = json.load(fh)
+
+          semver_re = re.compile(r'^v?(\d+\.\d+\.\d+)$')
+          now = datetime.datetime.now(datetime.timezone.utc)
+          three_days = datetime.timedelta(days=3)
+
+          valid = []
+          for r in raw:
+              if r.get("draft") or r.get("prerelease"):
+                  continue
+              m = semver_re.match((r.get("tag_name") or "").strip())
+              if not m:
+                  continue
+              v = m.group(1)
+              ts = datetime.datetime.fromisoformat(r["published_at"].replace("Z", "+00:00"))
+              body = r.get("body") or ""
+              urgent = any(line.strip().startswith("**Urgent release:**") for line in body.splitlines())
+              valid.append((tuple(int(x) for x in v.split(".")), v, ts, urgent))
+
+          if not valid:
+              print("No stable semver releases found; skipping channel update.")
+              raise SystemExit(0)
+
+          valid.sort(reverse=True)
+          daily_ver = valid[0][1]
+          daily_urgent = valid[0][3]
+
+          # Stable prefers the newest release at least 3 days old (or urgent),
+          # falling back to the oldest published release when none has aged 3 days yet.
+          stable = next((x for x in valid if x[3] or (now - x[2]) >= three_days), valid[-1])
+          stable_ver = stable[1]
+          stable_urgent = stable[3]
+
+          with open("/tmp/channels/daily.json", "w") as fh:
+              json.dump({"version": daily_ver, "urgent": daily_urgent}, fh, indent=2)
+              fh.write("\n")
+          with open("/tmp/channels/stable.json", "w") as fh:
+              json.dump({"version": stable_ver, "urgent": stable_urgent}, fh, indent=2)
+              fh.write("\n")
+          print("daily:", daily_ver, "stable:", stable_ver)
+          PY
+      - name: Push channels branch
+        run: |
+          if [ ! -f /tmp/channels/daily.json ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin channels >/dev/null 2>&1; then
+            git fetch origin channels
+            git checkout -B channels FETCH_HEAD
+          else
+            git checkout --orphan channels
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp /tmp/channels/daily.json daily.json
+          cp /tmp/channels/stable.json stable.json
+          git add daily.json stable.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update release channels"
+            git push origin channels
+          fi

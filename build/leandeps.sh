@@ -55,7 +55,7 @@ patch() {
 copy github.com/wailsapp/wails/v3 wails
 patch "$dir/wails/pkg/application/bindings.go" '
 /^func getMethods\(value any\) \(\[\]\*BoundMethod, error\) \{$/ {
-	print "// magpie (build/leandeps.sh): magpie binds no services, and reflect"
+	print "// sparrow (build/leandeps.sh): sparrow binds no services, and reflect"
 	print "// here keeps every exported method of every type in the binary."
 	print "func getMethods(value any) ([]*BoundMethod, error) {"
 	print "\treturn nil, fmt.Errorf(\"this build of sparrow binds no services: %T\", value)"

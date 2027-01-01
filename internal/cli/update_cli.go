@@ -307,15 +307,23 @@ func updateCmd(args []string) error {
 	if exe, err := updateExecutable(); err == nil && !update.Writable(filepath.Dir(exe)) && !updateCanElevate() && updateInContainer() {
 		// an update webhook set (Settings' UpdateHook, SPARROW_UPDATE_HOOK)
 		// pulls it: Watchtower's, a redeploy webhook, the user's own script
+		img := update.Image(rel.Version)
 		if h := update.UpdateHook(); h.On() {
 			fmt.Println(muted.Render("  asking the update webhook at " + h.Host() + " for " + rel.Version + " …"))
 			if err := update.CallHook(context.Background(), h, rel.Version, version); err != nil { // not through --proxy: the hook is often beside the container
 				return err
 			}
-			fmt.Println(green.Render("✓"), "the update webhook at", h.Host(), "took", rel.Version+"; it updates this container from", update.Image(rel.Version))
+			if img != "" {
+				fmt.Println(green.Render("✓"), "the update webhook at", h.Host(), "took", rel.Version+"; it updates this container from", img)
+			} else {
+				fmt.Println(green.Render("✓"), "the update webhook at", h.Host(), "took", rel.Version)
+			}
 			return nil
 		}
-		return fmt.Errorf("this sparrow runs in a container and can't replace itself; pull the image of %s (docker pull %s) and recreate the container from it", rel.Version, update.Image(rel.Version))
+		if img != "" {
+			return fmt.Errorf("this sparrow runs in a container and can't replace itself; pull the image of %s (docker pull %s) and recreate the container from it", rel.Version, img)
+		}
+		return fmt.Errorf("this sparrow runs in a container and can't replace itself; pull the new container image for %s and recreate the container from it", rel.Version)
 	}
 	fmt.Println(muted.Render("  downloading " + update.BinaryAsset() + via(ctx) + " …"))
 	pctx, ended := withDownloadProgress(ctx)

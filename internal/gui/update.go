@@ -245,7 +245,7 @@ func (u *updater) start() {
 	gateway.SetForceRestarter(u.restartBesideNow)
 	gateway.SetUpdater(u.updateAsked) // a magpie using this one updated
 	gateway.SetPusher(u)              // ... or pushes an update to it
-	if update.Feed() == "" {
+	if !update.Enabled() && update.Source() != settings.UpdateSourceSite {
 		return
 	}
 	// and this one's remotes (reaching.go)
@@ -268,7 +268,7 @@ func (u *updater) start() {
 			s := settings.Load()
 			now := time.Now()
 			open := fetchOpen(urgent, update.FetchedAt(), updateNow())
-			if updateDue(s, last, now) || fetchDue(s, st, retry, open, last, now) {
+			if update.Enabled() && (updateDue(s, last, now) || fetchDue(s, st, retry, open, last, now)) {
 				u.checkByClock()
 			}
 			u.autoTick(s)

@@ -111,8 +111,20 @@ func TestStableNotesAreAll(t *testing.T) {
 // and Stable asked usemagpie.ai on GitHub only).
 func TestEveryChannelFollowsTheSource(t *testing.T) {
 	t.Setenv("SPARROW_UPDATE_FEED", "")
-	if fallsBack(context.Background()) || githubOnly() {
-		t.Fatalf("empty default siteFeed should disable upstream update sources")
+	if fallsBack(context.Background()) {
+		t.Fatalf("empty default siteFeed should not fall back from a site feed")
+	}
+	sourceFor(t, "")
+	if !githubOnly() || !Enabled() {
+		t.Fatalf("empty default siteFeed with Automatic should use GitHub Releases")
+	}
+	sourceFor(t, settings.UpdateSourceGitHub)
+	if !githubOnly() || !Enabled() {
+		t.Fatalf("empty default siteFeed with GitHub only should use GitHub Releases")
+	}
+	sourceFor(t, settings.UpdateSourceSite)
+	if githubOnly() || Enabled() {
+		t.Fatalf("empty default siteFeed with UpdateSourceSite should disable updates")
 	}
 	oldFeed := siteFeed
 	siteFeed = "https://updates.example.com/api/latest"

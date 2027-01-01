@@ -19,7 +19,7 @@ mkdir -p "$dir"
 awk '
 /^func sysUnusedOS\(v unsafe.Pointer, n uintptr\) \{$/ { print; inside = 1; next }
 inside && /^}$/ {
-	print "\t// magpie (build/darwin/footprint-overlay.sh): a fresh mapping, so the"
+	print "\t// sparrow (build/darwin/footprint-overlay.sh): a fresh mapping, so the"
 	print "\t// pages leave the footprint now, not when macOS is short of memory"
 	print "\tif p, err := mmap(v, n, _PROT_READ|_PROT_WRITE, _MAP_ANON|_MAP_FIXED|_MAP_PRIVATE, -1, 0); p == v && err == 0 {"
 	print "\t\treturn"

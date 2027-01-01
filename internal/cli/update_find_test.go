@@ -23,7 +23,7 @@ func TestUpdateFindsAMagpieThatWroteNoRecord(t *testing.T) {
 	defer ts.Close()
 	oldProbe, oldCands := updateProbe, updateCandidates
 	t.Cleanup(func() { updateProbe, updateCandidates = oldProbe, oldCands })
-	updateProbe = answersAsMagpie
+	updateProbe = answersAsSparrow
 	updateCandidates = func() []string { return []string{"http://127.0.0.1:1", ts.URL} }
 
 	if got := updateBase(""); got != ts.URL {
@@ -49,14 +49,14 @@ func TestUpdateFindsAMagpieThatWroteNoRecord(t *testing.T) {
 // updateBase asks and in what order, and under a loaded full suite the
 // test's own server answering past 700ms gave the same red as something
 // answering on 3425 (#6223).
-func answersAsMagpie(u string) bool {
+func answersAsSparrow(u string) bool {
 	res, err := (&http.Client{Timeout: 30 * time.Second}).Get(u + "/")
 	if err != nil {
 		return false
 	}
 	defer res.Body.Close()
 	var info struct{ Name string }
-	return json.NewDecoder(res.Body).Decode(&info) == nil && info.Name == "magpie"
+	return json.NewDecoder(res.Body).Decode(&info) == nil && info.Name == "sparrow"
 }
 
 // --force reaches the running magpie, and its answer is told plainly: a

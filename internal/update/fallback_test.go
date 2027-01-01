@@ -17,6 +17,8 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+
+	"github.com/XYZ1024-alt/Sparrow/internal/settings"
 )
 
 // fallbackWorld is a fake GitHub with a signed release and a feed host
@@ -47,7 +49,7 @@ type fallbackWorld struct {
 
 func newFallbackWorld(t *testing.T, version string) *fallbackWorld {
 	t.Helper()
-	w := &fallbackWorld{body: []byte("the new magpie"), asset: BinaryAsset()}
+	w := &fallbackWorld{body: []byte("the new sparrow"), asset: BinaryAsset()}
 	h := sha256.Sum256(w.body)
 	w.sums = hex.EncodeToString(h[:]) + "  " + w.asset + "\n" + strings.Repeat("ab", 32) + "  other-file\n"
 	pub, priv, _ := ed25519.GenerateKey(nil)
@@ -167,7 +169,7 @@ func TestUpdateWorksFromGitHubWhenTheFeedIsUnreachable(t *testing.T) {
 			if _, ok := rel.Assets["other-file"]; !ok {
 				t.Fatal("the signed list's files are all offered")
 			}
-			exe := filepath.Join(t.TempDir(), "magpie")
+			exe := filepath.Join(t.TempDir(), "sparrow")
 			staged, err := stageBinaryFor(context.Background(), rel.Assets[w.asset], exe)
 			if err != nil {
 				t.Fatal(err)
@@ -244,6 +246,50 @@ func TestGitHubIsOnlyAFallback(t *testing.T) {
 	}
 	if w.apiHits.Load() != 0 {
 		t.Fatal("GitHub was asked")
+	}
+}
+
+// When siteFeed and SPARROW_UPDATE_FEED are empty (the default build), Automatic
+// and GitHub only query GitHub Releases directly, while UpdateSourceSite is disabled.
+// Without an embedded signingKey, SHA256SUMS is fetched directly over GitHub TLS
+// (bypassing any download mirror) and verified against each file.
+func TestDefaultGitHubReleasesWorkWithoutSiteFeed(t *testing.T) {
+	w := newFallbackWorld(t, "0.1.0")
+	siteFeed = ""
+	signingKey = ""
+	w.sig = "" // simulate a release before UPDATE_SIGNING_KEY is configured
+
+	mirror := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "SHA256SUMS") {
+			t.Errorf("untrusted mirror must not be asked for SHA256SUMS when signingKey is empty: %s", r.URL.Path)
+			http.Error(rw, "forged", 500)
+			return
+		}
+		http.NotFound(rw, r)
+	}))
+	defer mirror.Close()
+
+	// UpdateSourceSite is disabled when no site feed exists.
+	sourceFor(t, settings.UpdateSourceSite)
+	if _, err := Latest(context.Background()); err == nil {
+		t.Fatal("UpdateSourceSite succeeded without a feed")
+	}
+
+	// Automatic and GitHub-only fetch directly from GitHub Releases.
+	for _, src := range []string{"", settings.UpdateSourceGitHub} {
+		sourceFor(t, src)
+		ctx := WithMirror(context.Background(), mirror.URL+"/")
+		rel, err := Latest(ctx)
+		if err != nil {
+			t.Fatalf("source=%q: %v", src, err)
+		}
+		if rel.Version != "0.1.0" {
+			t.Fatalf("source=%q: got version %q", src, rel.Version)
+		}
+		wantSum := strings.Fields(w.sums)[0]
+		if got := rel.Assets[w.asset].SHA256; got != wantSum {
+			t.Fatalf("source=%q: asset sha256 = %q, want %q", src, got, wantSum)
+		}
 	}
 }
 

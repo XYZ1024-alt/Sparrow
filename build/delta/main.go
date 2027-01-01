@@ -1,7 +1,7 @@
 // delta makes a release's patches from the release before it, and the
 // manifest that lists them (internal/update/delta), into the release's
-// files. magpie-releases' publish job runs it before SHA256SUMS is
-// written, so the patches and the manifest are signed with the rest.
+// files. Release CI's publish job runs it before SHA256SUMS is written,
+// so the patches and the manifest are signed with the rest.
 //
 //	go run ./build/delta -version 0.1.2 -from 0.1.1 -base <0.1.1's files> -dist <0.1.2's files>
 //
@@ -9,7 +9,7 @@
 // each Mac app's zip, whose patch is between the two apps' Trees. Each
 // is made by zstd -19 --long --patch-from (the zstd command; Go's zstd
 // encoder makes patches eight times larger) and decoded again here with
-// the decoder magpie uses before it is listed: a patch that doesn't make
+// the decoder sparrow uses before it is listed: a patch that doesn't make
 // its file exactly is an error, as is a file of either release missing.
 package main
 
@@ -168,7 +168,7 @@ func patch(name, from, oldFile, newFile, dist, scratch string, level int) (delta
 	if b, err := cmd.CombinedOutput(); err != nil {
 		return p, fmt.Errorf("zstd %s: %v: %s", name, err, b)
 	}
-	// decoded again as magpie will, before it is listed
+	// decoded again as sparrow will, before it is listed
 	pb, err := os.ReadFile(out)
 	if err != nil {
 		return p, err

@@ -1493,7 +1493,7 @@ let agentExpandRequest = 0; // a later click supersedes a settings read or closi
 const staleSeen = {}; // agent id → the running copies the reader was told of
 const previews = {}; // agent id → its disconnect preview, as last read
 
-const anyMagpieModels = () => state.agents.some((a) => connectField(a)?.options.some((o) => o.ref));
+const anySparrowModels = () => state.agents.some((a) => connectField(a)?.options.some((o) => o.ref));
 
 // connectKind: "ok", "empty", "no", "link" (Cindy) or "" (the row as it was)
 function connectKind(a) {
@@ -1501,7 +1501,7 @@ function connectKind(a) {
   if (a.import) return "link";
   if (connectable(a)) return "ok";
   if (NATIVE_ONLY[kindOf(a)]) return "no";
-  if (a.fields.length && !anyMagpieModels()) return "empty";
+  if (a.fields.length && !anySparrowModels()) return "empty";
   return "";
 }
 
@@ -1996,7 +1996,7 @@ function agentsLead(list) {
   lead.classList.add("welcome");
   lead.append(el("b", "ag-lead-h", t("Let your agents use the models you set up in sparrow")));
   lead.append(el("p", "", t("Switch an agent on and your models show up as the sparrow provider in its own model list, to change in the agent. Or pick a model right here: the agent is connected and starts on it. Switch it off and it goes back to how it was.")));
-  if (!anyMagpieModels()) {
+  if (!anySparrowModels()) {
     const add = el("button", "text primary", t("Add a provider"));
     add.type = "button";
     add.onclick = () => addProviderFromAgents();
@@ -2016,7 +2016,7 @@ let guideBusy = ""; // what the card is doing: "hide", "template", an agent's id
 // guideShown: the steps' state when the card is to be shown, else null
 function guideShown() {
   if (gatewayMode || !state || state.settings?.guideHidden) return null;
-  const source = (state.served || 0) > 0 || anyMagpieModels();
+  const source = (state.served || 0) > 0 || anySparrowModels();
   const agent = state.agents.some((a) => a.wired);
   if (source && agent) return null;
   const own = guideGroups?.groups?.filter((x) => !x.auto) || [];
@@ -2282,13 +2282,13 @@ function appBackRestart() {
 }
 
 // keepChatGPT: the takeover turned off where it is told (eddie.zhan on
-// Discord), or (alwaysMagpie) Codex kept on magpie for good, its sign-in's
+// Discord), or (alwaysSparrow) Codex kept on magpie for good, its sign-in's
 // Always magpie, so nothing switches at the limit or the reset (#6140)
 function keepChatGPT(a) {
   return loginButton(a, t("Keep on ChatGPT"), "");
 }
 
-function alwaysMagpie(a) {
+function alwaysSparrow(a) {
   return loginButton(a, t("Always sparrow"), "gateway");
 }
 
@@ -2412,7 +2412,7 @@ function connectPanel(a, { fields, fieldBtn }) {
       w.classList.add("ag-warn", "ag-app-out");
       // its own line: WebKit sized a wrapped flex line to the text alone,
       // and the next line lay over the button
-      parts.unshift(w, line(keepChatGPT(a), alwaysMagpie(a)));
+      parts.unshift(w, line(keepChatGPT(a), alwaysSparrow(a)));
     }
     if (a.appBack) {
       const w = line(el("span", "ag-dot"), el("span", "", appBackSaid(a)));
@@ -2913,12 +2913,12 @@ let panelOpenAgent = null; // the one agent row the panel has opened
 // set up: a model, a provider, a role given one, not an effort or a switch;
 // one with 「接入」's switch only when connected or drifted (#726).
 const tweak = (f) => toggled(f) || f.key === "effort" || f.key.endsWith("_effort");
-const onMagpie = (a) => !!(a.added || a.wired || a.drift);
+const onSparrow = (a) => !!(a.added || a.wired || a.drift);
 // one whose only control is its launch command (Cursor Private Inference)
 // has nothing set to tell by, and stays up while it is there
 // one whose CLI is gone has nothing to set, and stays up only while
 // it is connected, to be disconnected
-const agentUsed = (a) => a.cliMissing ? onMagpie(a) : onMagpie(a) || (!connectable(a) && a.fields.some((f) => f.value && !tweak(f))) || (!!a.launch && !a.fields.length && !a.import);
+const agentUsed = (a) => a.cliMissing ? onSparrow(a) : onSparrow(a) || (!connectable(a) && a.fields.some((f) => f.value && !tweak(f))) || (!!a.launch && !a.fields.length && !a.import);
 
 // importButton: the one control of an app magpie is added to by its import
 // link: magpie, once the app has it, or an offer to add it
@@ -2976,7 +2976,7 @@ function arrangeAgents() {
   // with 「接入」 there to use, folding starts once one is on magpie, not for a
   // model an agent not connected has in its own files (#726); with magpie
   // having nothing to connect, once any is set
-  const counts = all.some(connectable) ? onMagpie : agentUsed;
+  const counts = all.some(connectable) ? onSparrow : agentUsed;
   const anyUsed = all.some((a) => !hidden.has(a.id) && counts(a));
   // a new user's first view is Get started alone: its second step names the
   // agents found here, each connected in a click, and the whole list is
@@ -5091,9 +5091,9 @@ function openPicker(agent, field, anchor, ev, only) {
   if (!web || !matchMedia("(pointer: coarse)").matches) q.focus();
 }
 
-// noneOfMagpies: field is the one magpie is picked in, and the agent's
+// noneOfSparrows: field is the one magpie is picked in, and the agent's
 // model list (agent-models) leaves out every one of magpie's models
-const noneOfMagpies = (a, f) => !connectField(a) && !NATIVE_ONLY[kindOf(a)] && a.models?.listed > 0 && !a.models.shown
+const noneOfSparrows = (a, f) => !connectField(a) && !NATIVE_ONLY[kindOf(a)] && a.models?.listed > 0 && !a.models.shown
   && f === (a.fields.find((x) => x.key === "model") || a.fields[0]);
 
 // pickerOptions are what a picker of field offers, in its order, with the
@@ -5173,7 +5173,7 @@ function pickerOptions(agent, field, only) {
   // pick" with none of them ticked): the picker had only Default and the
   // agent's own, with no word of why, and the routing groups seemed gone
   // (linrongbin16 on Discord). The row says so and opens that list.
-  if (!only && !field.menu && !field.onPick && noneOfMagpies(agent, field)) {
+  if (!only && !field.menu && !field.onPick && noneOfSparrows(agent, field)) {
     const at = options.findIndex((o) => !o.reset);
     options.splice(at < 0 ? options.length : at, 0, { value: "\0modellist", label: t("Pick sparrow's models…"), note: t("{agent}'s model list has none of them", { agent: agent.name }), svg: "M2 3.5h2M6 3.5h8M2 8h2M6 8h8M2 12.5h2M6 12.5h8", reset: true, run: (anchor) => openAgentModels(agent, anchor, { stopPropagation() {} }) });
   }
@@ -5697,7 +5697,7 @@ function pathTag(o) {
   } else if (o.direct) {
     tag = el("span", "badge path direct", t("direct, not via sparrow"));
     tag.title = t("straight to {vendor}, not through sparrow", { vendor: o.direct });
-  } else if (o.reset && o.value === "" && leavesMagpie(pick.agent, pick.field, "", o)) {
+  } else if (o.reset && o.value === "" && leavesSparrow(pick.agent, pick.field, "", o)) {
     tag = el("span", "badge path direct", t("off sparrow"));
     tag.title = t("{agent} as installed: sparrow's endpoint and models come out", { agent: pick.agent.name });
   }
@@ -5998,7 +5998,7 @@ async function commit(value) {
   // model of its own asked of its vendor directly) is asked first, as the
   // switch's off is: it moved Claude Code under Not set up at a click
   // (#726)
-  if (leavesMagpie(agent, field, value, opt)) { askLeave(agent, field, value, opt); return; }
+  if (leavesSparrow(agent, field, value, opt)) { askLeave(agent, field, value, opt); return; }
   return setPick(agent, field, value, opt);
 }
 
@@ -6018,12 +6018,12 @@ function asideAccount(a, f) {
   return a?.id === "aside" && f?.key === "account";
 }
 
-// leavesMagpie: picking value in field takes the connected agent off
+// leavesSparrow: picking value in field takes the connected agent off
 // magpie: its Default in the field it is connected through (Set("") takes
 // out what magpie wired in), or a model of its own it asks its vendor for
 // directly (Claude Code's own, which unroutes it). From one of its own
 // models already, the pick doesn't move it off magpie.
-function leavesMagpie(a, field, value, opt) {
+function leavesSparrow(a, field, value, opt) {
   if (a?.native || !a?.wired || !connectable(a)) return false;
   // Reasonix restores each role separately; either role can keep its provider.
   if (kindOf(a) === "reasonix" && value === "") {
@@ -6067,7 +6067,7 @@ async function setPick(agent, field, value, opt) {
     }
     return;
   }
-  const leaving = leavesMagpie(agent, field, value, opt);
+  const leaving = leavesSparrow(agent, field, value, opt);
   const seq = commit.seq = (commit.seq || 0) + 1;
   field.value = value;
   // a pick forgets the one a sync took off (Pi's subagents), as the
@@ -10001,7 +10001,7 @@ function drawEditor(p, presetID) {
   if ((p?.preset || pr?.id) === "remote-sparrow") {
     if (!p?.account) for (const k of [...(p ? ["libraryMCP", "libraryShared"] : []), "connectAgents", "reportAgents"]) draft[k] ??= !!p?.[k];
     const at = ed.appendChild(new Comment()), d = draft;
-    import("./remotesparrow.js").then(() => remoteMagpieRows(p, at, () => draft === d && at.isConnected), statusErr);
+    import("./remotesparrow.js").then(() => remoteSparrowRows(p, at, () => draft === d && at.isConnected), statusErr);
   }
 
   // A user-defined provider can have its own picture; presets keep theirs.
@@ -13722,8 +13722,8 @@ function quotaWhy(err) {
   // front of it answered, not an old sparrow (remoteMissing; yunma1688 on X)
   const unpassed = /^remote sparrow runs ([^,\s]+), which serves this read, but \S+ answered (\d{3})/.exec(err);
   if (unpassed) return t("That computer's sparrow runs {version} but answered HTTP {status} to this read — a proxy or tunnel in front of it may not pass it; hover for more", { version: unpassed[1], status: unpassed[2] });
-  const notMagpie = /^remote sparrow's address answered (\d{3})/.exec(err);
-  if (notMagpie) return t("That address answered HTTP {status} and didn't say it is a sparrow — check the address and any proxy or tunnel in front of it; hover for more", { status: notMagpie[1] });
+  const notSparrow = /^remote sparrow's address answered (\d{3})/.exec(err);
+  if (notSparrow) return t("That address answered HTTP {status} and didn't say it is a sparrow — check the address and any proxy or tunnel in front of it; hover for more", { status: notSparrow[1] });
   if (/answered its key's limit in a form sparrow doesn't read$/.test(err)) return t("That computer answered this key's limit in a form sparrow doesn't read — hover for more");
   // a ClinePass card with its balance but not its limits (#79)
   if (/^ClinePass limits couldn't be read/.test(err)) return t("ClinePass limits couldn't be read — hover for why");

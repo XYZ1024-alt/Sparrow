@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"strings"
 	"time"
 
@@ -65,10 +66,17 @@ func fallsBack(ctx context.Context) bool {
 }
 
 // githubOnly says whether the release is read from GitHub alone, with no
-// try at the feed: Settings' GitHub only, on the default feed, on every
-// channel (Stable's and Daily's pick read from GitHub too).
+// try at a feed: when no custom site feed is compiled in (unless Update source
+// is pinned to site-only), or when Settings' Update source is GitHub only.
+// SPARROW_UPDATE_FEED always overrides GitHub-only mode.
 func githubOnly() bool {
-	return siteFeed != "" && Feed() == siteFeed && Source() == settings.UpdateSourceGitHub
+	if os.Getenv("SPARROW_UPDATE_FEED") != "" {
+		return false
+	}
+	if siteFeed == "" {
+		return Source() != settings.UpdateSourceSite
+	}
+	return Feed() == siteFeed && Source() == settings.UpdateSourceGitHub
 }
 
 // githubLatest is channel's release as GitHub gives it, verified: the
@@ -87,13 +95,23 @@ func githubLatest(ctx context.Context, lang, channel string) (*Release, error) {
 		return nil, err
 	}
 	base := fmt.Sprintf("%s/%s/releases/download/%s/", githubWeb, releaseRepo, tag)
-	sums, err := githubFile(ctx, base+"SHA256SUMS", files["SHA256SUMS"].api)
+	var sums string
+	if signingKey == "" {
+		// Without an embedded signing key, always fetch SHA256SUMS directly
+		// from GitHub over TLS so an untrusted download mirror cannot forge hashes.
+		sums, err = githubDirectFile(ctx, base+"SHA256SUMS", files["SHA256SUMS"].api)
+	} else {
+		sums, err = githubFile(ctx, base+"SHA256SUMS", files["SHA256SUMS"].api)
+	}
 	if err != nil {
 		return nil, err
 	}
 	sig, err := githubFile(ctx, base+"SHA256SUMS.sig", files["SHA256SUMS.sig"].api)
 	if err != nil {
-		return nil, fmt.Errorf("%s has no signature: %w", tag, err)
+		if signingKey != "" {
+			return nil, fmt.Errorf("%s has no signature: %w", tag, err)
+		}
+		sig = ""
 	}
 	rel := &Release{
 		Version: strings.TrimPrefix(tag, "v"),
@@ -237,6 +255,10 @@ func githubTag(ctx context.Context, want string) (tag, notes, page string, files
 // over them is checked.
 func githubFile(ctx context.Context, raw, api string) (string, error) {
 	return githubSmall(ctx, smallTry{u: mirrored(mirrorOf(ctx), raw)}, smallTry{u: api, accept: "application/octet-stream"})
+}
+
+func githubDirectFile(ctx context.Context, raw, api string) (string, error) {
+	return githubSmall(ctx, smallTry{u: raw}, smallTry{u: api, accept: "application/octet-stream"})
 }
 
 // smallTry is one address githubSmall asks, with the Accept it asks in

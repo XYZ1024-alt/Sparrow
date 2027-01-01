@@ -23,7 +23,7 @@ import (
 
 // Where the npm registry in use came from (RegistryInUse.From).
 const (
-	FromMagpie  = "magpie"  // set on the Plugins page or with `magpie plugin registry`
+	FromSparrow = "sparrow" // set on the Plugins page or with `sparrow plugin registry`
 	FromEnv     = "env"     // magpie's environment: BUN_CONFIG_REGISTRY, NPM_CONFIG_REGISTRY
 	FromShell   = "shell"   // the login shell's, which magpie opened from the Dock doesn't have
 	FromBunfig  = "bunfig"  // install.registry in a .bunfig.toml
@@ -57,7 +57,7 @@ var loginEnv = proc.LoginEnvKnown
 // on X: plugins from a custom npm registry).
 func Registry() RegistryInUse {
 	if u, err := CleanRegistry(settings.Shared().NPMRegistry); err == nil && u != "" {
-		return RegistryInUse{URL: u, From: FromMagpie}
+		return RegistryInUse{URL: u, From: FromSparrow}
 	}
 	if r, ok := userRegistry(); ok {
 		return r
@@ -164,11 +164,11 @@ func SetRegistry(u string) (RegistryInUse, error) {
 func registryEnv(env []string) []string {
 	r := Registry()
 	switch r.From {
-	case FromMagpie, FromShell, FromChina:
+	case FromSparrow, FromShell, FromChina:
 	default:
 		return nil
 	}
-	if r.From != FromMagpie {
+	if r.From != FromSparrow {
 		// a variable the environment it runs in has (a test's) is its own
 		for _, kv := range env {
 			k, v, _ := strings.Cut(kv, "=")
@@ -232,7 +232,7 @@ func npmTold(r RegistryInUse, env []string) bool {
 	switch r.From {
 	case FromDefault:
 		return false
-	case FromMagpie:
+	case FromSparrow:
 		return true
 	case FromEnv:
 		if !strings.EqualFold(r.Var, "BUN_CONFIG_REGISTRY") {

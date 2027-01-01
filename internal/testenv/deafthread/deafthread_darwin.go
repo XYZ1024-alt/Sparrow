@@ -38,7 +38,7 @@ static int deafCall(void) {
 	int e = pthread_create(&clock, NULL, deafClock, NULL);
 	if (e != 0) return e;
 	pthread_detach(clock);
-	dispatch_queue_t q = dispatch_queue_create("magpie.deafthread", DISPATCH_QUEUE_SERIAL);
+	dispatch_queue_t q = dispatch_queue_create("sparrow.deafthread", DISPATCH_QUEUE_SERIAL);
 	dispatch_group_t g = dispatch_group_create();
 	dispatch_group_async_f(g, q, NULL, deafRun);
 	dispatch_group_wait(g, DISPATCH_TIME_FOREVER);

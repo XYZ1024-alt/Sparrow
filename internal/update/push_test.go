@@ -38,23 +38,23 @@ func TestPushTaken(t *testing.T) {
 	asked := 0
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { asked++ }))
 	defer srv.Close()
-	rel := signedRelease(t, "0.1.6300", map[string]string{"magpie-cli-linux-amd64": "new program", "magpie-darwin-arm64.zip": "zip"})
-	rel, err := PushedRelease(pushOf(rel, "magpie-cli-linux-amd64"), "0.1.6200", "magpie-cli-linux-amd64")
+	rel := signedRelease(t, "0.1.6300", map[string]string{"sparrow-cli-linux-amd64": "new program", "sparrow-darwin-arm64.zip": "zip"})
+	rel, err := PushedRelease(pushOf(rel, "sparrow-cli-linux-amd64"), "0.1.6200", "sparrow-cli-linux-amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(rel.Assets) != 1 || rel.Assets["magpie-cli-linux-amd64"].SHA256 == "" {
+	if len(rel.Assets) != 1 || rel.Assets["sparrow-cli-linux-amd64"].SHA256 == "" {
 		t.Fatalf("assets %+v", rel.Assets)
 	}
-	path, err := ReceivePushed(strings.NewReader("new program"), rel, "magpie-cli-linux-amd64")
+	path, err := ReceivePushed(strings.NewReader("new program"), rel, "sparrow-cli-linux-amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer os.Remove(path)
-	a := rel.Assets["magpie-cli-linux-amd64"]
-	a.URL = srv.URL + "/magpie-cli-linux-amd64"
-	out := filepath.Join(t.TempDir(), "magpie.new")
-	if err := download(WithPushed(context.Background(), rel, "magpie-cli-linux-amd64", path), a, out); err != nil {
+	a := rel.Assets["sparrow-cli-linux-amd64"]
+	a.URL = srv.URL + "/sparrow-cli-linux-amd64"
+	out := filepath.Join(t.TempDir(), "sparrow.new")
+	if err := download(WithPushed(context.Background(), rel, "sparrow-cli-linux-amd64", path), a, out); err != nil {
 		t.Fatal(err)
 	}
 	if b, _ := os.ReadFile(out); string(b) != "new program" || asked != 0 {
@@ -68,12 +68,12 @@ func TestPushTaken(t *testing.T) {
 // for a signature from a feed of one's own but never from a push.
 func TestPushNeedsTheSignature(t *testing.T) {
 	pushCache(t)
-	rel := signedRelease(t, "0.1.6300", map[string]string{"magpie-cli-linux-amd64": "new program"})
-	good := pushOf(rel, "magpie-cli-linux-amd64")
+	rel := signedRelease(t, "0.1.6300", map[string]string{"sparrow-cli-linux-amd64": "new program"})
+	good := pushOf(rel, "sparrow-cli-linux-amd64")
 
 	// the sender's own list, for bytes of its own, signed with its own key
 	evil := sha256.Sum256([]byte("evil program"))
-	sums := hex.EncodeToString(evil[:]) + "  magpie-cli-linux-amd64\n"
+	sums := hex.EncodeToString(evil[:]) + "  sparrow-cli-linux-amd64\n"
 	_, priv, _ := ed25519.GenerateKey(nil)
 	forged := good
 	forged.Sums, forged.Sig = sums, base64.StdEncoding.EncodeToString(ed25519.Sign(priv, []byte("sparrow release 0.1.6300\n"+sums)))
@@ -93,7 +93,7 @@ func TestPushNeedsTheSignature(t *testing.T) {
 	for _, feed := range []string{"", "http://127.0.0.1:1/feed"} {
 		t.Setenv("SPARROW_UPDATE_FEED", feed)
 		for name, m := range map[string]PushMeta{"another key": forged, "a byte changed": flipped, "a checksum swapped": swapped, "unsigned": unsigned} {
-			got, err := PushedRelease(m, "0.1.6200", "magpie-cli-linux-amd64")
+			got, err := PushedRelease(m, "0.1.6200", "sparrow-cli-linux-amd64")
 			if err == nil {
 				t.Errorf("feed %q, %s: taken, %+v", feed, name, got.Assets)
 				continue
@@ -108,11 +108,11 @@ func TestPushNeedsTheSignature(t *testing.T) {
 		}
 	}
 	// and the forged list's own bytes go nowhere through the good release
-	rel2, err := PushedRelease(good, "0.1.6200", "magpie-cli-linux-amd64")
+	rel2, err := PushedRelease(good, "0.1.6200", "sparrow-cli-linux-amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ReceivePushed(strings.NewReader("evil program"), rel2, "magpie-cli-linux-amd64"); err == nil || !strings.Contains(err.Error(), "SHA-256 differs") {
+	if _, err := ReceivePushed(strings.NewReader("evil program"), rel2, "sparrow-cli-linux-amd64"); err == nil || !strings.Contains(err.Error(), "SHA-256 differs") {
 		t.Fatalf("got %v", err)
 	}
 }
@@ -122,21 +122,21 @@ func TestPushNeedsTheSignature(t *testing.T) {
 // list doesn't name.
 func TestPushRefusedWhenNoUpdate(t *testing.T) {
 	pushCache(t)
-	rel := signedRelease(t, "0.1.6300", map[string]string{"magpie-cli-linux-amd64": "new program", "magpie-cli-linux-arm64": "arm"})
-	m := pushOf(rel, "magpie-cli-linux-amd64")
+	rel := signedRelease(t, "0.1.6300", map[string]string{"sparrow-cli-linux-amd64": "new program", "sparrow-cli-linux-arm64": "arm"})
+	m := pushOf(rel, "sparrow-cli-linux-amd64")
 	notNamed := m
-	notNamed.Asset = "magpie-cli-freebsd-amd64"
+	notNamed.Asset = "sparrow-cli-freebsd-amd64"
 	for name, c := range map[string]struct {
 		m         PushMeta
 		own, want string
 		says      string
 	}{
-		"same":       {m, "0.1.6300", "magpie-cli-linux-amd64", "not newer"},
-		"older":      {m, "0.1.6301", "magpie-cli-linux-amd64", "not newer"},
-		"source":     {m, "0.1.6200-3-gabcdef0", "magpie-cli-linux-amd64", "source"},
-		"other arch": {m, "0.1.6200", "magpie-cli-linux-arm64", "installs from magpie-cli-linux-arm64"},
+		"same":       {m, "0.1.6300", "sparrow-cli-linux-amd64", "not newer"},
+		"older":      {m, "0.1.6301", "sparrow-cli-linux-amd64", "not newer"},
+		"source":     {m, "0.1.6200-3-gabcdef0", "sparrow-cli-linux-amd64", "source"},
+		"other arch": {m, "0.1.6200", "sparrow-cli-linux-arm64", "installs from sparrow-cli-linux-arm64"},
 		"can't":      {m, "0.1.6200", "", "can't replace itself"},
-		"not named":  {notNamed, "0.1.6200", "magpie-cli-freebsd-amd64", "don't name"},
+		"not named":  {notNamed, "0.1.6200", "sparrow-cli-freebsd-amd64", "don't name"},
 	} {
 		if _, err := PushedRelease(c.m, c.own, c.want); err == nil || !strings.Contains(err.Error(), c.says) {
 			t.Errorf("%s: got %v, want it to say %q", name, err, c.says)
@@ -152,29 +152,29 @@ func TestPushedTakesNoOtherFile(t *testing.T) {
 	asked := 0
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { asked++ }))
 	defer srv.Close()
-	rel := signedRelease(t, "0.1.6300", map[string]string{"magpie-cli-linux-amd64": "new program", "magpie-darwin-arm64.zip": "zip"})
+	rel := signedRelease(t, "0.1.6300", map[string]string{"sparrow-cli-linux-amd64": "new program", "sparrow-darwin-arm64.zip": "zip"})
 	full := *rel
 	full.Assets = map[string]Asset{}
 	for k, v := range rel.Assets {
 		full.Assets[k] = v
 	}
-	rel, err := PushedRelease(pushOf(rel, "magpie-cli-linux-amd64"), "0.1.6200", "magpie-cli-linux-amd64")
+	rel, err := PushedRelease(pushOf(rel, "sparrow-cli-linux-amd64"), "0.1.6200", "sparrow-cli-linux-amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
-	path, err := ReceivePushed(strings.NewReader("new program"), rel, "magpie-cli-linux-amd64")
+	path, err := ReceivePushed(strings.NewReader("new program"), rel, "sparrow-cli-linux-amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
-	other := full.Assets["magpie-darwin-arm64.zip"]
+	other := full.Assets["sparrow-darwin-arm64.zip"]
 	other.URL = srv.URL + "/zip"
-	err = download(WithPushed(context.Background(), rel, "magpie-cli-linux-amd64", path), other, filepath.Join(t.TempDir(), "x.zip"))
+	err = download(WithPushed(context.Background(), rel, "sparrow-cli-linux-amd64", path), other, filepath.Join(t.TempDir(), "x.zip"))
 	if err == nil || asked != 0 {
 		t.Fatalf("got %v, network asked %d times", err, asked)
 	}
 	// and a pushed copy changed on disk before it is put in is refused
 	os.WriteFile(path, []byte("changed"), 0o644)
-	if err := download(WithPushed(context.Background(), rel, "magpie-cli-linux-amd64", path), rel.Assets["magpie-cli-linux-amd64"], filepath.Join(t.TempDir(), "y")); err == nil {
+	if err := download(WithPushed(context.Background(), rel, "sparrow-cli-linux-amd64", path), rel.Assets["sparrow-cli-linux-amd64"], filepath.Join(t.TempDir(), "y")); err == nil {
 		t.Fatal("a changed copy was put in")
 	}
 }
@@ -184,14 +184,14 @@ func TestPushedTakesNoOtherFile(t *testing.T) {
 // release isn't pushed.
 func TestForPushSendsTheSignedList(t *testing.T) {
 	pushCache(t)
-	rel := signedRelease(t, "0.1.6300", map[string]string{"magpie-cli-linux-amd64": "new program"})
+	rel := signedRelease(t, "0.1.6300", map[string]string{"sparrow-cli-linux-amd64": "new program"})
 	t.Setenv("SPARROW_UPDATE_FEED", "http://127.0.0.1:1/feed") // no attestation asked
-	own := filepath.Join(t.TempDir(), "magpie")
+	own := filepath.Join(t.TempDir(), "sparrow")
 	os.WriteFile(own, []byte("new program"), 0o755)
 	old := offerable
 	offerable = func() []string { return []string{own} }
 	t.Cleanup(func() { offerable = old })
-	m, path, err := ForPush(context.Background(), rel, "magpie-cli-linux-amd64")
+	m, path, err := ForPush(context.Background(), rel, "sparrow-cli-linux-amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -200,17 +200,24 @@ func TestForPushSendsTheSignedList(t *testing.T) {
 	}
 	// what a magpie on 0.1.6200 makes of it
 	t.Setenv("SPARROW_UPDATE_FEED", "")
-	got, err := PushedRelease(m, "0.1.6200", "magpie-cli-linux-amd64")
+	got, err := PushedRelease(m, "0.1.6200", "sparrow-cli-linux-amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(path)
-	if _, err := ReceivePushed(bytes.NewReader(b), got, "magpie-cli-linux-amd64"); err != nil {
+	if _, err := ReceivePushed(bytes.NewReader(b), got, "sparrow-cli-linux-amd64"); err != nil {
 		t.Fatal(err)
 	}
 	unsigned := *rel
 	unsigned.Signed = nil
-	if _, _, err := ForPush(context.Background(), &unsigned, "magpie-cli-linux-amd64"); err == nil {
+	if _, _, err := ForPush(context.Background(), &unsigned, "sparrow-cli-linux-amd64"); err == nil {
 		t.Fatal("an unsigned release was pushed")
+	}
+	// A build with no embedded signing key must not accept pushed updates.
+	oldKey := signingKey
+	signingKey = ""
+	t.Cleanup(func() { signingKey = oldKey })
+	if _, err := PushedRelease(m, "0.1.6200", "sparrow-cli-linux-amd64"); err == nil {
+		t.Fatal("accepted pushed release without signingKey")
 	}
 }

@@ -388,7 +388,7 @@ func CheckUpdates(ctx context.Context) (Updates, error) {
 		if needs := newerThanThis(latest[pkg].Needs); needs != "" {
 			// a version this magpie can't run: the one installed stays,
 			// and no update waits for the reader that would install it
-			log.Printf("the plugin %s stays at %s: %s needs sparrow %s, this is %s", pkg, have, now, needs, MagpieVersion)
+			log.Printf("the plugin %s stays at %s: %s needs sparrow %s, this is %s", pkg, have, now, needs, SparrowVersion)
 			continue
 		}
 		if !AutoUpdates(e) {

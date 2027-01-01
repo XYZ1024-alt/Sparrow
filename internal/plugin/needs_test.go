@@ -24,9 +24,9 @@ func versionsOnly(v map[string]string) map[string]NPM {
 
 func asMagpie(t *testing.T, v string) {
 	t.Helper()
-	was := MagpieVersion
-	MagpieVersion = v
-	t.Cleanup(func() { MagpieVersion = was })
+	was := SparrowVersion
+	SparrowVersion = v
+	t.Cleanup(func() { SparrowVersion = was })
 }
 
 func TestNeedsOf(t *testing.T) {
@@ -169,7 +169,7 @@ func TestInstallRefusesAVersionThisMagpieCantRun(t *testing.T) {
 	asMagpie(t, "0.1.5100")
 	ctx := context.Background()
 
-	var need *NeedsMagpieError
+	var need *NeedsSparrowError
 	err := Upgrade(ctx, pkg)
 	if !errors.As(err, &need) || need.Version != "0.1.12" || need.Needs != "0.1.5217" || need.Have != "0.1.5100" {
 		t.Fatalf("Upgrade: %v", err)

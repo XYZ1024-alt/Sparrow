@@ -57,7 +57,7 @@ func DownloadPage() string {
 }
 
 var (
-	errUpdatesDisabled = errors.New("update feed disabled")
+	errUpdatesDisabled = errors.New("update feed disabled: set Update source to Automatic or GitHub only, or configure SPARROW_UPDATE_FEED")
 	errNotesDisabled   = errors.New("release notes disabled")
 )
 
@@ -68,6 +68,12 @@ func Feed() string {
 		return f
 	}
 	return siteFeed
+}
+
+// Enabled reports whether update checks have an active source (a feed URL or
+// GitHub Releases).
+func Enabled() bool {
+	return Feed() != "" || githubOnly()
 }
 
 // Release is one published version.
@@ -150,20 +156,20 @@ func Latest(ctx context.Context) (*Release, error) { return LatestIn(ctx, "") }
 // Stable channel it is Stable's release (see Stable).
 func LatestIn(ctx context.Context, lang string) (*Release, error) {
 	feed := Feed()
-	if feed == "" {
-		return nil, errUpdatesDisabled
+	if feed != "" {
+		feed = withChannel(withLang(feed, lang))
 	}
-	return latestAt(ctx, withChannel(withLang(feed, lang)), lang, Channel())
+	return latestAt(ctx, feed, lang, Channel())
 }
 
 // LatestEvery is LatestIn on every version, whatever Settings' channel:
 // what Stable's "up to date" leaves out, the newest release out.
 func LatestEvery(ctx context.Context, lang string) (*Release, error) {
 	feed := Feed()
-	if feed == "" {
-		return nil, errUpdatesDisabled
+	if feed != "" {
+		feed = withLang(feed, lang)
 	}
-	return latestAt(ctx, withLang(feed, lang), lang, "")
+	return latestAt(ctx, feed, lang, "")
 }
 
 // LatestStable is the Stable channel's release, whatever Settings'
@@ -173,27 +179,27 @@ func LatestEvery(ctx context.Context, lang string) (*Release, error) {
 // reads and a failed feed goes on to.
 func LatestStable(ctx context.Context) (*Release, error) {
 	feed := Feed()
-	if feed == "" {
-		return nil, errUpdatesDisabled
+	if feed != "" {
+		u, err := url.Parse(feed)
+		if err != nil {
+			return nil, err
+		}
+		q := u.Query()
+		q.Set("channel", settings.UpdateStable)
+		u.RawQuery = q.Encode()
+		feed = u.String()
 	}
-	u, err := url.Parse(feed)
-	if err != nil {
-		return nil, err
-	}
-	q := u.Query()
-	q.Set("channel", settings.UpdateStable)
-	u.RawQuery = q.Encode()
-	return latestAt(ctx, u.String(), "", settings.UpdateStable)
+	return latestAt(ctx, feed, "", settings.UpdateStable)
 }
 
 // latestAt is channel's release ("" every version) from feed, which asks
 // for it, or from GitHub as Settings' update source says (fallback.go).
 func latestAt(ctx context.Context, feed, lang, channel string) (*Release, error) {
-	if feed == "" && !githubOnly() {
-		return nil, errUpdatesDisabled
-	}
-	if githubOnly() {
+	if githubOnly() && (siteFeed != "" || feed == "") {
 		return githubLatest(ctx, lang, channel)
+	}
+	if feed == "" {
+		return nil, errUpdatesDisabled
 	}
 	if !fallsBack(ctx) {
 		return latestFrom(ctx, feed, lang)

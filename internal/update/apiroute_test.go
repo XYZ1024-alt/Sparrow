@@ -35,7 +35,7 @@ func newFakeGitHub(t *testing.T) *fakeGitHub {
 	g.sum = hex.EncodeToString(s[:])
 	g.srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/XYZ1024-alt/Sparrow/releases/download/v0.1.9/magpie.zip":
+		case "/XYZ1024-alt/Sparrow/releases/download/v0.1.9/sparrow.zip":
 			g.direct.Add(1)
 			if g.directServes {
 				w.Write(g.served)
@@ -44,17 +44,17 @@ func newFakeGitHub(t *testing.T) *fakeGitHub {
 			w.WriteHeader(http.StatusGatewayTimeout)
 		case "/repos/XYZ1024-alt/Sparrow/releases/tags/v0.1.9":
 			g.tags.Add(1)
-			fmt.Fprintf(w, `{"tag_name":"v0.1.9","assets":[{"url":"%[1]s/repos/XYZ1024-alt/Sparrow/releases/assets/6","name":"SHA256SUMS"},{"url":"%[1]s/repos/XYZ1024-alt/Sparrow/releases/assets/7","name":"magpie.zip","uploader":{"url":"%[1]s/users/x"}}]}`, g.srv.URL)
+			fmt.Fprintf(w, `{"tag_name":"v0.1.9","assets":[{"url":"%[1]s/repos/XYZ1024-alt/Sparrow/releases/assets/6","name":"SHA256SUMS"},{"url":"%[1]s/repos/XYZ1024-alt/Sparrow/releases/assets/7","name":"sparrow.zip","uploader":{"url":"%[1]s/users/x"}}]}`, g.srv.URL)
 		case "/repos/XYZ1024-alt/Sparrow/releases/assets/7":
 			g.asset.Add(1)
 			if r.Header.Get("Accept") != "application/octet-stream" {
 				// GitHub describes the file instead
 				g.assetWithoutOctetStreamAsked.Add(1)
-				fmt.Fprint(w, `{"name":"magpie.zip"}`)
+				fmt.Fprint(w, `{"name":"sparrow.zip"}`)
 				return
 			}
-			http.Redirect(w, r, "/blob/magpie.zip?sig=x", http.StatusFound)
-		case "/blob/magpie.zip":
+			http.Redirect(w, r, "/blob/sparrow.zip?sig=x", http.StatusFound)
+		case "/blob/sparrow.zip":
 			g.blob.Add(1)
 			w.Write(g.served)
 		default:
@@ -70,7 +70,7 @@ func newFakeGitHub(t *testing.T) *fakeGitHub {
 }
 
 func (g *fakeGitHub) asset0() Asset {
-	return Asset{URL: g.srv.URL + "/XYZ1024-alt/Sparrow/releases/download/v0.1.9/magpie.zip", SHA256: g.sum}
+	return Asset{URL: g.srv.URL + "/XYZ1024-alt/Sparrow/releases/download/v0.1.9/sparrow.zip", SHA256: g.sum}
 }
 
 // github.com's download address answers 504 on every try: the download
@@ -78,7 +78,7 @@ func (g *fakeGitHub) asset0() Asset {
 // and the file is the release's, checked against the feed's hash.
 func TestDownloadGoesThroughTheAPIWhenGitHubIsBusy(t *testing.T) {
 	g := newFakeGitHub(t)
-	path := filepath.Join(t.TempDir(), "magpie.zip")
+	path := filepath.Join(t.TempDir(), "sparrow.zip")
 	if err := download(context.Background(), g.asset0(), path); err != nil {
 		t.Fatal(err)
 	}
@@ -103,7 +103,7 @@ func TestDownloadTakesTheFeedsAPIAddress(t *testing.T) {
 	g := newFakeGitHub(t)
 	a := g.asset0()
 	a.API = g.srv.URL + "/repos/XYZ1024-alt/Sparrow/releases/assets/7"
-	path := filepath.Join(t.TempDir(), "magpie.zip")
+	path := filepath.Join(t.TempDir(), "sparrow.zip")
 	if err := download(context.Background(), a, path); err != nil {
 		t.Fatal(err)
 	}
@@ -116,8 +116,8 @@ func TestDownloadTakesTheFeedsAPIAddress(t *testing.T) {
 // through it changed fails its hash and is not kept.
 func TestAPIRouteFileIsCheckedLikeAnyOther(t *testing.T) {
 	g := newFakeGitHub(t)
-	g.served = []byte(strings.Repeat("not magpie ", 8192))
-	path := filepath.Join(t.TempDir(), "magpie.zip")
+	g.served = []byte(strings.Repeat("not sparrow ", 8192))
+	path := filepath.Join(t.TempDir(), "sparrow.zip")
 	err := download(context.Background(), g.asset0(), path)
 	if err == nil || !strings.Contains(err.Error(), "does not match its checksum") {
 		t.Fatalf("err = %v, want a checksum failure", err)
@@ -135,7 +135,7 @@ func TestAPIRouteFileIsCheckedLikeAnyOther(t *testing.T) {
 func TestMirrorKeepsPrecedenceOverTheAPIRoute(t *testing.T) {
 	g := newFakeGitHub(t)
 	ctx := WithMirror(context.Background(), "https://mirror.example/")
-	err := download(ctx, g.asset0(), filepath.Join(t.TempDir(), "magpie.zip"))
+	err := download(ctx, g.asset0(), filepath.Join(t.TempDir(), "sparrow.zip"))
 	if err == nil {
 		t.Fatal("download went through")
 	}
@@ -164,7 +164,7 @@ func site(t *testing.T, status int) (*httptest.Server, *atomic.Int32) {
 // address, github.com's beside it.
 func (g *fakeGitHub) onR2(siteURL string) Asset {
 	a := g.asset0()
-	a.GitHub, a.URL = a.URL, siteURL+"/files/v0.1.9/magpie.zip"
+	a.GitHub, a.URL = a.URL, siteURL+"/files/v0.1.9/sparrow.zip"
 	return a
 }
 
@@ -174,7 +174,7 @@ func TestDownloadGoesToGitHubWhenTheSiteIsBusy(t *testing.T) {
 	g := newFakeGitHub(t)
 	g.directServes = true
 	s, asked := site(t, http.StatusServiceUnavailable)
-	path := filepath.Join(t.TempDir(), "magpie.zip")
+	path := filepath.Join(t.TempDir(), "sparrow.zip")
 	if err := download(context.Background(), g.onR2(s.URL), path); err != nil {
 		t.Fatal(err)
 	}
@@ -191,7 +191,7 @@ func TestDownloadGoesToGitHubWhenTheSiteIsBusy(t *testing.T) {
 func TestDownloadGoesOnToTheAPIFromTheSite(t *testing.T) {
 	g := newFakeGitHub(t)
 	s, asked := site(t, http.StatusGatewayTimeout)
-	path := filepath.Join(t.TempDir(), "magpie.zip")
+	path := filepath.Join(t.TempDir(), "sparrow.zip")
 	if err := download(context.Background(), g.onR2(s.URL), path); err != nil {
 		t.Fatal(err)
 	}
@@ -206,7 +206,7 @@ func TestDownloadSaysEachRouteThatFailed(t *testing.T) {
 	g.served = []byte("not magpie")
 	s, _ := site(t, http.StatusGatewayTimeout)
 	host := strings.TrimPrefix(s.URL, "http://")
-	err := download(context.Background(), g.onR2(s.URL), filepath.Join(t.TempDir(), "magpie.zip"))
+	err := download(context.Background(), g.onR2(s.URL), filepath.Join(t.TempDir(), "sparrow.zip"))
 	if err == nil {
 		t.Fatal("download went through")
 	}
@@ -237,9 +237,9 @@ func TestMirrorTakesTheGitHubAddressAfterTheSite(t *testing.T) {
 	t.Cleanup(func() { githubWeb = oldWeb })
 	a := g.onR2(s.URL)
 	// the github.com address as the feed gives it, for mirrored to know
-	a.GitHub = "https://github.com/XYZ1024-alt/Sparrow/releases/download/v0.1.9/magpie.zip"
+	a.GitHub = "https://github.com/XYZ1024-alt/Sparrow/releases/download/v0.1.9/sparrow.zip"
 	ctx := WithMirror(context.Background(), m.URL+"/")
-	if err := download(ctx, a, filepath.Join(t.TempDir(), "magpie.zip")); err == nil {
+	if err := download(ctx, a, filepath.Join(t.TempDir(), "sparrow.zip")); err == nil {
 		t.Fatal("download went through")
 	}
 	if asked.Load() != 1 {
@@ -266,7 +266,7 @@ func TestDownloadLeavesABrokenSiteForGitHub(t *testing.T) {
 		c.Close()
 	}))
 	t.Cleanup(s.Close)
-	path := filepath.Join(t.TempDir(), "magpie.zip")
+	path := filepath.Join(t.TempDir(), "sparrow.zip")
 	if err := download(context.Background(), g.onR2(s.URL), path); err != nil {
 		t.Fatal(err)
 	}

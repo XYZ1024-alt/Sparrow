@@ -31,8 +31,8 @@ func TestUpdateInContainerSaysPullTheImage(t *testing.T) {
 	defer srv.Close()
 	t.Setenv("SPARROW_UPDATE_FEED", srv.URL)
 	dir := t.TempDir()
-	exe := filepath.Join(dir, "magpie")
-	if err := os.WriteFile(exe, []byte("magpie"), 0o755); err != nil {
+	exe := filepath.Join(dir, "sparrow")
+	if err := os.WriteFile(exe, []byte("sparrow"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Chmod(dir, 0o555); err != nil {
@@ -91,8 +91,8 @@ func TestUpdateInContainerAsksTheWebhook(t *testing.T) {
 	t.Setenv("SPARROW_UPDATE_HOOK", hook.URL+"/v1/update/s3cr3t-path")
 	t.Setenv("SPARROW_UPDATE_HOOK_TOKEN", "s3cr3t-token")
 	dir := t.TempDir()
-	exe := filepath.Join(dir, "magpie")
-	if err := os.WriteFile(exe, []byte("magpie"), 0o755); err != nil {
+	exe := filepath.Join(dir, "sparrow")
+	if err := os.WriteFile(exe, []byte("sparrow"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Chmod(dir, 0o555); err != nil {

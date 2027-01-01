@@ -89,11 +89,11 @@ func NotesBack(ctx context.Context, upto string, n int, lang string) ([]Note, er
 // GitHub's (githubNotes) when the site's fails on Automatic; on Settings'
 // GitHub only, GitHub's, and the site isn't asked.
 func askNotes(ctx context.Context, q url.Values, lang string) ([]Note, error) {
-	if NotesFeed() == "" && !githubOnly() {
-		return nil, errNotesDisabled
-	}
 	if os.Getenv("SPARROW_NOTES_FEED") == "" && githubOnly() {
 		return githubNotes(ctx, q, lang)
+	}
+	if NotesFeed() == "" {
+		return nil, errNotesDisabled
 	}
 	notes, err := siteNotes(ctx, q, lang)
 	// Automatic: the site's notes failing goes on to GitHub's release

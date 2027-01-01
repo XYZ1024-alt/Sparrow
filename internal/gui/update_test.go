@@ -24,7 +24,7 @@ import (
 func TestUpdateStagedGivesWayToNewer(t *testing.T) {
 	sandboxHome(t)
 	later := holdUpdateClock(t)
-	body := []byte("new magpie")
+	body := []byte("new sparrow")
 	sum := sha256.Sum256(body)
 	var latest atomic.Value
 	latest.Store("0.1.11")
@@ -102,7 +102,7 @@ func TestUpdateStagedGivesWayToNewer(t *testing.T) {
 func TestUpdateClockFetchesNewerThanWaiting(t *testing.T) {
 	sandboxHome(t)
 	later := holdUpdateClock(t)
-	body := []byte("new magpie")
+	body := []byte("new sparrow")
 	sum := sha256.Sum256(body)
 	var latest atomic.Value
 	latest.Store("0.1.11")
@@ -216,7 +216,7 @@ func TestUpdateFetchDue(t *testing.T) {
 func TestUpdateCheckDuringDownloadKeepsIt(t *testing.T) {
 	sandboxHome(t)
 	later := holdUpdateClock(t)
-	body := []byte("new magpie")
+	body := []byte("new sparrow")
 	sum := sha256.Sum256(body)
 	var latest atomic.Value
 	latest.Store("0.1.11")
@@ -291,7 +291,7 @@ func TestUpdateCheckDuringDownloadKeepsIt(t *testing.T) {
 // waiting with: a check meanwhile doesn't swap it for a download.
 func TestUpdateWaitingRestartKeepsItsDownload(t *testing.T) {
 	sandboxHome(t)
-	body := []byte("new magpie")
+	body := []byte("new sparrow")
 	sum := sha256.Sum256(body)
 	var latest atomic.Value
 	latest.Store("0.1.11")
