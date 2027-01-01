@@ -13,7 +13,7 @@ import (
 // tail and wing by index.html's clip paths, each piece turned about the
 // same point through the same keyframes over the same .9s,
 // cubic-bezier(.3, 0, .3, 1) between each two of them, and the whole bird
-// bobbing about its feet. TestDockFlapIsTheLogos holds them to app.css.
+// rocking on its belly. TestDockFlapIsTheLogos holds them to app.css.
 const (
 	flapSecs  = 0.9
 	flapEvery = 0.03
@@ -27,7 +27,7 @@ var (
 	tailKeys = []flapKey{{0, 0}, {.18, -14}, {.36, 7}, {.54, -9}, {.72, 3}, {.86, -2}, {1, 0}}
 	bobKeys  = []flapKey{{0, 0}, {.18, 4}, {.40, -2}, {.62, 1}, {1, 0}}
 	// transform-origin, in the 44-unit viewBox
-	wingAt, tailAt, bobAt = [2]float64{18.5, 19.5}, [2]float64{30.5, 30.5}, [2]float64{18, 39}
+	wingAt, tailAt, bobAt = [2]float64{18.4, 20.2}, [2]float64{30.8, 27.8}, [2]float64{16, 37.8}
 )
 
 // flapAt is the bob, tail and wing turns at t, 0..1 of the flap.

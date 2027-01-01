@@ -3,7 +3,7 @@
 // Icon generator. Everything sparrow shows is drawn from one bird: a round
 // little sparrow in profile facing left, black and white, on a 44-unit grid.
 // sparrow.svg is the full drawing; the app tile uses it from 64px up.
-// sparrow-small.svg simplifies the eye, cheek, feet and wing bar for small
+// sparrow-small.svg enlarges the eye and omits the cheek and wing bar for small
 // sizes; the tray, smaller tiles, and the header in
 // internal/gui/assets/index.html use it.
 //
@@ -357,16 +357,14 @@ func edt(set []bool, N int) []float64 {
 // .logo.wag): the drawing cut into body, tail and wing by the same clip
 // paths, each piece turned about the same point through the same keyframes
 // over the same .9s, cubic-bezier(.3, 0, .3, 1) between each two of them,
-// and the whole bird bobbing about its feet. Keep the two alike.
+// and the whole bird rocking on its belly. Keep the two alike.
 const (
 	flapSecs  = 0.9
 	flapEvery = 0.03 // a frame every 30ms: internal/gui's flap plays them so
-	// the clip paths of index.html's #bird-body (even-odd: the wing is cut
-	// out of it), #bird-tail and #bird-wing, their H and V written as L for
-	// parse
-	clipBody = "M0 0L44 0L44 25.2L35.8 25.2L33.4 28.4L31.2 31.4L29 34L29 44L0 44Z M18.6 18.8L21 18L25.5 18.8L30.5 22.8L33.2 26.8L31 30.4L28 31.8L23 30.8L18.5 27.8L16.2 23.5L16.8 20Z"
-	clipTail = "M34 23.5L44 23.5L44 44L28.8 44L27.6 35L27.6 32.5L29.8 29.4L32.2 26.2Z"
-	clipWing = "M17 17.8L20.5 17.5L25.5 18.8L30.5 22.8L33.2 26.8L31 30.4L28 31.8L23 30.8L18.5 27.8L16.2 23.5L16.5 19.6Z"
+	// Match index.html's #bird-body (even-odd), #bird-tail and #bird-wing.
+	clipBody = "M0 0L44 0L44 19.5L32.4 19.5L33.6 24.7L31.5 27.4L30 30L30 44L0 44Z M18.3 18.4L21.6 16L27.8 16.8L32.8 22.6L32.1 26.1L28.2 26.8L23.2 26.3L19.6 24.7L18.2 21.8Z"
+	clipTail = "M32.2 24.5L44 24.5L44 37L30 30.1L29.3 28.5L30.5 26.2Z"
+	clipWing = "M17.2 18.2L20.5 14.8L25.2 12.6L36.6 23.2L36.1 25L32.6 26.6L28.2 27.6L22.8 27.1L18.9 25.4L17.4 22.2Z"
 )
 
 // A keyframe: at is the fraction of the animation, deg the rotation.
@@ -386,7 +384,7 @@ var (
 	loopTail = []key{{0, 0}, {.38, -10}, {.74, 4}, {1, 0}}
 	loopBob  = []key{{0, 0}, {.32, 3}, {.72, -1}, {1, 0}}
 	// transform-origin, in the viewBox
-	wingAt, tailAt, bobAt = [2]float64{18.5, 19.5}, [2]float64{30.5, 30.5}, [2]float64{18, 39}
+	wingAt, tailAt, bobAt = [2]float64{18.4, 20.2}, [2]float64{30.8, 27.8}, [2]float64{16, 37.8}
 )
 
 const loopFrames = 12
@@ -643,7 +641,7 @@ func tile(n int, inset, radius float64, dark bool) image.Image {
 	if n <= 64 {
 		ss = 8
 	}
-	// under 64px the eye is a grey speck; leave it out
+	// Use the simpler wing and larger eye below 64px.
 	shape := fullSVG
 	if n < 64 {
 		shape = smallSVG

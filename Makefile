@@ -119,7 +119,12 @@ app: build-release
 	@mkdir -p sparrow.app/Contents/MacOS sparrow.app/Contents/Resources
 	@cp sparrow sparrow.app/Contents/MacOS/sparrow
 	@cp build/darwin/sparrow.icns sparrow.app/Contents/Resources/sparrow.icns
-	@cp build/darwin/Assets.car sparrow.app/Contents/Resources/Assets.car
+	@# Use the new layered icon where supported, otherwise keep the .icns.
+	@if xcodebuild -version 2>/dev/null | awk '/^Xcode / { found = int($$2) >= 26 } END { exit !found }'; then \
+		xcrun actool build/darwin/AppIcon.icon --compile sparrow.app/Contents/Resources --platform macosx \
+			--minimum-deployment-target 12.0 --app-icon AppIcon --output-partial-info-plist sparrow.app/partial.plist && \
+			rm sparrow.app/partial.plist; \
+	fi
 	@cp THIRD_PARTY_NOTICES sparrow.app/Contents/Resources/THIRD_PARTY_NOTICES
 	@sed 's/@VERSION@/$(VERSION)/' build/darwin/Info.plist > sparrow.app/Contents/Info.plist
 	@echo "  sparrow.app"
@@ -149,18 +154,8 @@ icons:
 	else \
 		go run build/icon/gen.go icns build/darwin/sparrow.icns; \
 	fi
-	@# macOS 26 draws the Dock icon from AppIcon.icon (Xcode 26's actool) in every icon
-	@# style: light, dark, and clear or tinted, where the bird's luminance takes the tint;
-	@# the compiled Assets.car is kept in the tree so a release needn't have it
+	@# Xcode 26's actool compiles the layered Dock icon when packaging the app.
 	@go run build/icon/gen.go glyph 1024 build/darwin/AppIcon.icon/Assets/sparrow.png
-	@if command -v xcrun >/dev/null; then \
-		rm -rf build/darwin/actool && mkdir -p build/darwin/actool; \
-		xcrun actool build/darwin/AppIcon.icon --compile build/darwin/actool --platform macosx \
-			--minimum-deployment-target 11.0 --app-icon AppIcon --output-partial-info-plist build/darwin/actool/partial.plist >/dev/null; \
-		mv build/darwin/actool/Assets.car build/darwin/Assets.car && rm -rf build/darwin/actool; \
-	else \
-		echo "  skipping build/darwin/Assets.car (requires macOS xcrun actool)"; \
-	fi
 
 release: clean build-release
 	@mkdir -p dist
